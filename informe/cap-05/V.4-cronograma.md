@@ -13,7 +13,7 @@ El presupuesto se construye sobre las horas semanales declaradas en el Instrumen
 | **Presupuesto efectivo resultante**              | **190 h: 136 técnicas y 54 de reserva**                                                  |
 | Fase de cierre posterior al período (estimación) | 48 h efectivas en las semanas 15 y 16, sujetas a la confirmación de las fechas de la AE4 |
 
-*Tabla 14. Presupuesto de horas-persona del proyecto. Fuente: elaboración propia sobre el Instrumento 24.*
+*Tabla 32. Presupuesto de horas-persona del proyecto. Fuente: elaboración propia sobre el Instrumento 24.*
 
 ### Asignación por iteración
 
@@ -25,7 +25,7 @@ El presupuesto se construye sobre las horas semanales declaradas en el Instrumen
 | 4 | 6 | 16 | 11 | −5 |
 | **Total** | **53** | **136** | **136** | **0** |
 
-*Tabla 15. Asignación de las horas técnicas por iteración, con la capacidad efectiva y la diferencia. Fuente: elaboración propia sobre el Instrumento 24.*
+*Tabla 33. Asignación de las horas técnicas por iteración, con la capacidad efectiva y la diferencia. Fuente: elaboración propia sobre el Instrumento 24.*
 
 Nota: el reparto de 136 h entre los 53 días redondea las 15,4 h de la cuarta iteración a 16 h para conservar el total. El cómputo excluye los domingos 25/10 y 08/11/2026 entre iteraciones.
 
@@ -35,9 +35,9 @@ La dedicación efectiva queda por contrastar con el plan: [DATO PENDIENTE: regis
 
 La reserva efectiva asigna 14 h a la AE2 y 20 h a la Ventana de Mejora y Cumplimiento y las correcciones del informe de la AE1. Se destinan 13 h a los Capítulos VI y IX; el resto de la reserva cubre la preparación de la medición final, detallada debajo. La estimación de la línea de base, de 16 a 23 h, se carga a la Ventana (Anexo III, D-41). Su cota alta excede por 3 h las 20 h de esa reserva, aun antes de las correcciones del informe.
 
-Las 54 h de reserva tienen asignación completa. La estimación del 24/10/2026 agrega 12 h de precisiones que quedan fuera de ese reparto. El plan conserva 190 h; sin absorción registrada, la previsión asciende a 202 h. El desvío agrega $106.512 (USD 68,94), todavía sin imputar en la Tabla 22 de costos de X.3; allí constan el valor horario y el factor de conversión.
+Las 54 h de reserva tienen asignación completa. La estimación del 24/10/2026 agrega 12 h de precisiones que quedan fuera de ese reparto. El plan conserva 190 h; sin absorción registrada, la previsión asciende a 202 h. El desvío agrega $106.512 (USD 68,94), todavía sin imputar en la Tabla 48 de costos de X.3; allí constan el valor horario y el factor de conversión.
 
-La preparación de la medición final se estima en 10 h: 7 h de reserva entre el 26/10 y el 14/11/2026 y 3 h de la fase de cierre desde el 15/11. La Figura 3 representa del 26/10 al 07/11 la preparación de escenarios y remuestreo, y del 09/11 al 14/11 la fijación del texto de la instrucción. La preparación del cierre integra la barra de medición final y análisis.
+La preparación de la medición final se estima en 10 h: 7 h de reserva entre el 26/10 y el 14/11/2026 y 3 h de la fase de cierre desde el 15/11. La Figura 6 representa del 26/10 al 07/11 la preparación de escenarios y remuestreo, y del 09/11 al 14/11 la fijación del texto de la instrucción. La preparación del cierre integra la barra de medición final y análisis.
 
 Antes del corte del 07/11/2026, la preparación comprende:
 
@@ -55,7 +55,7 @@ La fase de cierre se estima en dos semanas según la correspondencia de clases d
 
 ### Estimación por tareas
 
-La estimación descompone cada iteración en tareas y les asigna horas por juicio del autor, sobre la base de su experiencia en desarrollo de software (Cohn, 2005). La Tabla 16 asigna las 136 h técnicas a los requisitos Must y a la estabilización prevista en la Tabla 11 del apartado V.1. La estimación precede a la adopción, el 30/09/2026, de una herramienta de inteligencia artificial como apoyo a la escritura del código sobre fichas del autor (Anexo III). Las horas cubren la especificación, la revisión y la verificación de cada tarea. Su suficiencia se controla mediante el registro de horas de la segunda iteración.
+La estimación descompone cada iteración en tareas y les asigna horas por juicio del autor, sobre la base de su experiencia en desarrollo de software (Cohn, 2005). La Tabla 34 asigna las 136 h técnicas a los requisitos Must y a la estabilización prevista en la Tabla 29 del apartado V.1. La estimación precede a la adopción, el 30/09/2026, de una herramienta de inteligencia artificial como apoyo a la escritura del código sobre fichas del autor (Anexo III). Las horas cubren la especificación, la revisión y la verificación de cada tarea. Su suficiencia se controla mediante el registro de horas de la segunda iteración.
 
 | **Iteración** | **Tarea**                                                                           | **Requisitos**                              | **Horas** |
 |---------------|-------------------------------------------------------------------------------------|---------------------------------------------|-----------|
@@ -85,7 +85,7 @@ La estimación descompone cada iteración en tareas y les asigna horas por juici
 | 4             | Corrección de defectos, regresión completa, prueba de clonado y archivo de lectura; acreditación de RNF-06 y RNF-07 | Requisitos Must; RNF-06 y RNF-07 | 11        |
 |               | **Total de la capacidad técnica efectiva**                                          |                                             | **136**   |
 
-*Tabla 16. Estimación de horas por tarea e iteración. Fuente: elaboración propia.*
+*Tabla 34. Estimación de horas por tarea e iteración. Fuente: elaboración propia.*
 
 Nota: la estimación del 24/10/2026 agrega las siguientes tareas a las previstas al 02/10:
 
@@ -103,7 +103,7 @@ Las comprobaciones de RNF-06 y RNF-07 se planifican dentro de las 11 h de estabi
 
 ![Cronograma del proyecto](../figuras/cap-05/figura-cronograma-gantt.png){width="6.2in"}
 
-*Figura 3. Cronograma del proyecto con dependencias entre tareas consecutivas y los hitos de la cadencia, según las tareas de la Tabla 16. La iteración 1 se presenta por los incrementos con que se construye el v1. Las barras rayadas corresponden a la fase de cierre, cuya duración se estima. Fuente: elaboración propia sobre la Tabla 16.*
+*Figura 6. Cronograma del proyecto con dependencias entre tareas consecutivas y los hitos de la cadencia, según las tareas de la Tabla 34. La iteración 1 se presenta por los incrementos con que se construye el v1. Las barras rayadas corresponden a la fase de cierre, cuya duración se estima. Fuente: elaboración propia sobre la Tabla 34.*
 
 La ruta crítica enlaza las tareas de cada iteración:
 
@@ -119,7 +119,7 @@ La figura omite tres dependencias no consecutivas: núcleo → hallazgos, cadena
 
 ### Cláusula de contingencia
 
-La cláusula de contingencia toma como base las 136 h técnicas: un tercio equivale a 45 h redondeadas y deja 91 h. La Tabla 17 libera esas 45 h mediante postergaciones en el orden indicado. La exigencia (vii) de la consigna se refiere a un tercio del presupuesto: sobre las 190 h serían 63 h redondeadas. Las 18 h restantes quedan sin cobertura definida. La reserva financia entregables de fecha fija y conserva su asignación (Anexo III, D-38 a D-40).
+La cláusula de contingencia toma como base las 136 h técnicas: un tercio equivale a 45 h redondeadas y deja 91 h. La Tabla 35 libera esas 45 h mediante postergaciones en el orden indicado. La exigencia (vii) de la consigna se refiere a un tercio del presupuesto: sobre las 190 h serían 63 h redondeadas. Las 18 h restantes quedan sin cobertura definida. La reserva financia entregables de fecha fija y conserva su asignación (Anexo III, D-38 a D-40).
 
 | **Orden** | **Qué se posterga**                                                                                                       | **Horas liberadas** | **Acumulado** |
 |-----------|---------------------------------------------------------------------------------------------------------------------------|---------------------|---------------|
@@ -131,11 +131,11 @@ La cláusula de contingencia toma como base las 136 h técnicas: un tercio equiv
 | 6         | RF-07 · hallazgos, con su vista web y su salida por línea de comandos (CU-04). Sale del MVP y deja incompleto el flujo de verificación | 16 | 35 |
 | 7         | Estabilización, reducida de 11 h a 1 h                                                                                    | 10                  | 45            |
 
-*Tabla 17. Cláusula de contingencia ante una caída de un tercio de la capacidad técnica. Fuente: elaboración propia sobre la Tabla 16.*
+*Tabla 35. Cláusula de contingencia ante una caída de un tercio de la capacidad técnica. Fuente: elaboración propia sobre la Tabla 34.*
 
 Se postergan primero las capacidades ajenas a la medición final y a la mitigación del riesgo principal. Entre ellas, se difiere antes la que menos debilita un objetivo específico. Al activarse la contingencia, se redefine el MVP y se actualiza el catálogo: los Must postergados salen del conjunto comprometido. Las postergaciones constan en la bitácora y el tablero. El efecto de cada orden sobre los objetivos específicos consta en el Anexo III, A.III.3.
 
-El orden 6 retira RF-07 del MVP y deja incompleto el flujo de verificación: conserva la consulta de decisión y pierde el diagnóstico de la regla sin efecto. Su postergación deja sin acreditar OE-3 y sin evaluar la condición de detección. La cobertura de los problemas se revisa antes del corte del 07/11/2026; con menos de tres cubiertos se activa la rama de respaldo, según sus condiciones de detección y falsos positivos (apartado I.3.4).
+El orden 6 retira RF-07 del MVP y deja incompleto el flujo de verificación: conserva la consulta de decisión y pierde el diagnóstico de la regla sin efecto. Su postergación deja sin acreditar OE-3 y sin evaluar la condición de detección. La cobertura de los problemas se revisa antes del corte del 07/11/2026; con menos de tres cubiertos se activa la rama de respaldo, según sus condiciones de detección y falsos positivos (Anexo I, A.I.8).
 
 Se conservan en todos los órdenes:
 
@@ -145,7 +145,7 @@ Se conservan en todos los órdenes:
 
 - La seguridad de RNF-01, RNF-04 y RNF-05.
 
-- Los casos mínimos de análisis con advertencia de versión, consulta de valores y consulta de permisos definidos en la Tabla 18 (apartado V.5).
+- Los casos mínimos de análisis con advertencia de versión, consulta de valores y consulta de permisos definidos en la Tabla 36 (apartado V.5).
 
 - La decisión de RF-02, incluido CA-9, con RF-06, RF-08 y RF-09; su explicación en prosa queda sujeta al orden 4.
 

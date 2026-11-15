@@ -14,7 +14,7 @@ La inversión se descarta por la amenaza de competidores potenciales sin barrera
 
 El régimen de la Ley N.º 27.506 de Promoción de la Economía del Conocimiento no alcanza al proyecto en el período porque carece de persona jurídica beneficiaria y de explotación comercial.
 
-La Tabla 7 presenta el lienzo de modelo de negocio (Osterwalder y Pigneur, 2019) con la implicancia de cada bloque sobre el alcance comprometido.
+La Tabla 25 presenta el lienzo de modelo de negocio (Osterwalder y Pigneur, 2019) con la implicancia de cada bloque sobre el alcance comprometido.
 
 | **Bloque del lienzo**       | **Contenido**                                                                                                                                                                                                                                                                                                                        | **Implicancia sobre el alcance comprometido**                                                                                                 |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
@@ -28,7 +28,7 @@ La Tabla 7 presenta el lienzo de modelo de negocio (Osterwalder y Pigneur, 2019)
 | Socios clave | Proyecto OpenCode, como fuente del esquema y del código reutilizado; referente de EMSA, como validadora; comunidades de desarrolladores, como ámbito de difusión y posibles aportes de adaptadores | La licencia de RIGE conserva la atribución que exige la licencia MIT de OpenCode (Capítulo X) |
 | Estructura de costos | Costo provisorio del período de unos $1,93 millones (USD 1.246), con un desembolso de $154.500 (USD 100) en suscripciones. La readaptación se estima en unos $820.000 por año con intervenciones trimestrales; el cálculo y sus supuestos constan en X.3 | Cada herramienta adicional agrega mantenimiento recurrente, cuyo punto de equilibrio y sensibilidad se analizan en X.3 |
 
-*Tabla 7. Lienzo de modelo de negocio de RIGE, con la implicancia de cada bloque sobre el alcance comprometido. Fuente: elaboración propia sobre Osterwalder y Pigneur (2019).*
+*Tabla 25. Lienzo de modelo de negocio de RIGE, con la implicancia de cada bloque sobre el alcance comprometido. Fuente: elaboración propia sobre Osterwalder y Pigneur (2019).*
 
 El lienzo recoge decisiones originadas en el relevamiento y en la línea de base. D-59, del 01/10/2026, agrega la procedencia de la regla determinante (RF-02, CA-8). La línea de base origina la precisión de rutas de CA-9 y la forma propuesta de RF-07, CA-5. El lienzo ordena las consecuencias de esos cambios registrados; su efecto adicional sobre el alcance se desconoce (Anexo III, D-59 y D-66).
 

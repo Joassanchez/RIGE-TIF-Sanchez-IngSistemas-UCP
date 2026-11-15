@@ -2,7 +2,7 @@
 
 RIGE se ejecuta en el equipo del desarrollador, sin infraestructura de servidor propia, y guarda sus resoluciones en un almacén SQLite fuera del proyecto analizado. La escucha local, la operación sin conexiones salientes y la lectura de configuración sin escritura se describen en IX.1.1. La aplicación se ejecuta sobre el código fuente con `bun run`. Su configuración se lee de `rige.env` en forma explícita, con el puerto 4747 como valor por defecto (ADR-062). El equipo del autor utilizado para la construcción se describe en X.2 y los recursos tecnológicos, en X.4.
 
-La Tabla IX.5 distingue el propósito de cada entorno y el procedimiento para reproducirlo.
+La Tabla 43 distingue el propósito de cada entorno y el procedimiento para reproducirlo.
 
 | **Entorno** | **Propósito** | **Plataforma** | **Cómo se reproduce** |
 |---|---|---|---|
@@ -12,7 +12,7 @@ La Tabla IX.5 distingue el propósito de cada entorno y el procedimiento para re
 | Comprobación | Ejecución por un tercero según el manual | Instalación nativa, sin contenedor | Requisitos previos con versión exacta y comandos del archivo de lectura del código |
 | Uso | Consulta del desarrollador o de un agente externo | Equipo del desarrollador, con Ubuntu 26.04 o Windows 11 | El mismo procedimiento que la comprobación |
 
-*Tabla IX.5. Entornos de trabajo de RIGE, con su propósito y su forma de reproducirlos. Fuente: elaboración propia (registro de la evidencia, Anexo I, A.I.11).*
+*Tabla 43. Entornos de trabajo de RIGE, con su propósito y su forma de reproducirlos. Fuente: elaboración propia (registro de la evidencia, Anexo I, A.I.11).*
 
 Los documentos de reproducción incluyen la declaración de herramientas auxiliares en el archivo de lectura del código, que también se consulta en la bitácora.
 

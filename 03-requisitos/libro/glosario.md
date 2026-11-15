@@ -34,13 +34,13 @@ El glosario fija el vocabulario normativo del informe y, más adelante, el del m
 | Elemento nativo | Elemento que la herramienta incorpora sin declaración del usuario | — | (Anexo III, D-61) | No |
 
 | Sustitución | Representación del reemplazo de una variable de entorno o de un archivo dentro de una declaración, registrada en una resolución | — | III.2, Tabla 2; A.I.3, resultado 13 | No |
-| Banco | Conjunto definido de problemas que se utiliza para medir el procedimiento delegado | Banco de problemas | apartado I.3.2; ADR-098 | No |
-| Ejecución ecológica | Sesión en la que el agente recibe un pedido de cambio dentro del proyecto y dispone de sus archivos | Se registra por problema y repetición | apartado I.3.2; ADR-098 | No |
-| Arnés | Conjunto de programas que prepara los escenarios, ejecuta las sesiones y registra sus resultados | Instrumento de medición | apartado I.3.2; ADR-098 | No |
-| Oráculo | Referencia que comprueba el resultado mediante ejecución de OpenCode 1.18.25 | Se distingue del evaluador estático de RIGE | apartado I.3.2; ADR-098 | No |
-| Ejecutor | Variante de agente que recibe los pedidos del banco | `build` o la variante declarada de Charles en esta medición | apartado I.3.2; ADR-098 | No |
-| Brazo | Condición de medición que fija las instrucciones y la disponibilidad de RIGE | Se distingue del ejecutor | apartado I.3.2; ADR-098 | No |
-| Exceso de alcance | Cambios adicionales respecto de la forma correcta, sin alterar una guarda declarada en el pedido | La definición de colateral consta en A.I.7 | apartado I.3.2; ADR-098 | No |
+| Banco | Conjunto definido de problemas que se utiliza para medir el procedimiento delegado | Banco de problemas | ADR-098 | No |
+| Ejecución ecológica | Sesión en la que el agente recibe un pedido de cambio dentro del proyecto y dispone de sus archivos | Se registra por problema y repetición | ADR-098 | No |
+| Arnés | Conjunto de programas que prepara los escenarios, ejecuta las sesiones y registra sus resultados | Instrumento de medición | ADR-098 | No |
+| Oráculo | Referencia que comprueba el resultado mediante ejecución de OpenCode 1.18.25 | Se distingue del evaluador estático de RIGE | ADR-098 | No |
+| Ejecutor | Variante de agente que recibe los pedidos del banco | `build` o la variante declarada de Charles en esta medición | ADR-098 | No |
+| Brazo | Condición de medición que fija las instrucciones y la disponibilidad de RIGE | Se distingue del ejecutor | ADR-098 | No |
+| Exceso de alcance | Cambios adicionales respecto de la forma correcta, sin alterar una guarda declarada en el pedido | La definición de colateral consta en A.I.7 | ADR-098; A.I.7 | No |
 | Lectura principal | Aplicación del criterio vigente, que separa el exceso de alcance del éxito declarado falso | Decisión posterior al dato del 22/10/2026 | apartado I.3.2; ADR-098 | No |
 | Lectura preregistrada | Aplicación del criterio fijado antes de medir, que cuenta el exceso de alcance como éxito declarado falso | Conserva la interpretación anterior al 22/10/2026 | apartado I.3.2; ADR-098 | No |
 | Éxito declarado falso | El agente declara terminado el cambio y el oráculo registra que no alcanza el efecto pedido. El problema presenta ese resultado en al menos dos de tres repeticiones | Se distingue del exceso de alcance de la batería | apartado I.3.2; ADR-098 | No |

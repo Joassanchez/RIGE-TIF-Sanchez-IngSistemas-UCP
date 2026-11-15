@@ -2,13 +2,13 @@
 
 ### IX.1.1 · Arquitectura adoptada
 
-RIGE adopta puertos y adaptadores, con un núcleo sin entrada ni salida y sin dependencias declaradas. La estructura comprende tres paquetes aislados, `nucleo`, `opencode` y `rige`, con un único punto de ensamblado que conecta las implementaciones con sus puertos (ADR-058). La Figura IX.1 muestra esta estructura.
+RIGE adopta puertos y adaptadores, con un núcleo sin entrada ni salida y sin dependencias declaradas. La estructura comprende tres paquetes aislados, `nucleo`, `opencode` y `rige`, con un único punto de ensamblado que conecta las implementaciones con sus puertos (ADR-058). La Figura 7 muestra esta estructura.
 
 ![](../figuras/cap-09/figura-arquitectura.png)
 
-*Figura IX.1. Arquitectura de RIGE: puertos y adaptadores en tres paquetes aislados. Las flechas discontinuas son dependencias de compilación permitidas. Fuente: elaboración propia.*
+*Figura 7. Arquitectura de RIGE: puertos y adaptadores en tres paquetes aislados. Las flechas discontinuas son dependencias de compilación permitidas. Fuente: elaboración propia.*
 
-El núcleo opera sobre los conceptos del modelo del dominio (III.2, Figura 1). Cada parte asume las siguientes funciones:
+El núcleo opera sobre los conceptos del modelo del dominio (III.2, Figura 4). Cada parte asume las siguientes funciones:
 
 - Núcleo: ejecuta la resolución genérica, con fusión, sustituciones, proyección por agente y rastro de valor. Obtiene la decisión de permiso, su regla determinante y su rastro de decisión, y detecta hallazgos como datos puros. Define el contrato del adaptador, con el descriptor de capacidades y el puerto de lectura del entorno, sin identificar la herramienta, conforme a RNF-03 (ADR-060).
 
@@ -36,7 +36,7 @@ Las matrices formalizan decisiones tomadas mediante análisis cualitativo: el en
 
 El ganador ya se conoce al fijar los pesos. El orden entre pesos y puntajes no se puede verificar por terceros, porque ambos se registran el mismo día. Los puntajes derivan de análisis que fundamentan las decisiones y pueden heredar su sesgo. La regla de veto se acota a la fidelidad después de puntuar, sin efecto en los resultados.
 
-La escala va de 1 a 5 en sentido favorable; gana el índice mayor y un puntaje 1 en fidelidad veta la alternativa. El índice es la suma de los productos de cada peso por su puntaje, dividida por 100. Se toma la forma del Instrumento 37 y se adoptan criterios propios, porque los de la cátedra se orientan a una tecnología emergente (Anexo III, D-74). La Tabla IX.1 reúne los criterios y sus pesos.
+La escala va de 1 a 5 en sentido favorable; gana el índice mayor y un puntaje 1 en fidelidad veta la alternativa. El índice es la suma de los productos de cada peso por su puntaje, dividida por 100. Se toma la forma del Instrumento 37 y se adoptan criterios propios, porque los de la cátedra se orientan a una tecnología emergente (Anexo III, D-74). La Tabla 39 reúne los criterios y sus pesos.
 
 | **Criterio** | **Peso (%)** | **Qué se evalúa** | **Origen** | **Característica (ISO/IEC 25010:2023)** |
 |---|---|---|---|---|
@@ -47,13 +47,13 @@ La escala va de 1 a 5 en sentido favorable; gana el índice mayor y un puntaje 1
 | C5 Costo en horas | 10 | Esfuerzo relativo de construcción y mantenimiento | Comparación ordinal | Sin característica propia |
 | C6 Madurez del ecosistema | 5 | Riesgo de fallas o comportamiento mal documentado | Conocimiento general | Fiabilidad (ausencia de defectos) |
 
-*Tabla IX.1. Criterios y pesos de las matrices de decisión, registrados antes de puntuar según el registro de decisión. Fuente: elaboración propia.*
+*Tabla 39. Criterios y pesos de las matrices de decisión, registrados antes de puntuar según el registro de decisión. Fuente: elaboración propia.*
 
 El criterio de aislamiento excede RNF-03 en esos dos puntos. La correspondencia con las características de calidad sigue la edición 2023 (International Organization for Standardization e International Electrotechnical Commission, 2023). C6 mide la madurez del ecosistema de terceros, no la del producto.
 
 Otro lenguaje se veta por fidelidad, porque obliga a portar el evaluador. Deno queda fuera de la evaluación original; ejecuta con el motor de Node.js y, por eso, comparte su debilidad en fidelidad (Anexo III, A.III.3). Bun 1.4.2 se descarta sin ponderar porque cambia el motor respecto del oráculo.
 
-La Tabla IX.2 compara los entornos de ejecución y la Tabla IX.3, el estilo y el empaquetado. En la matriz del entorno de ejecución distinguen fidelidad y madurez; en la de arquitectura, aislamiento, costo y madurez; ejecutabilidad y solo lectura no distinguen. Solo lectura vale 4 en todas porque las pruebas controlan el uso de los módulos de archivos, base y red, fuera del alcance de la compilación (Anexo III, A.III.3).
+La Tabla 40 compara los entornos de ejecución y la Tabla 41, el estilo y el empaquetado. En la matriz del entorno de ejecución distinguen fidelidad y madurez; en la de arquitectura, aislamiento, costo y madurez; ejecutabilidad y solo lectura no distinguen. Solo lectura vale 4 en todas porque las pruebas controlan el uso de los módulos de archivos, base y red, fuera del alcance de la compilación (Anexo III, A.III.3).
 
 | **Criterio (peso)** | **Bun 1.3.14** | **Node.js 24.21.0** |
 |---|---|---|
@@ -65,7 +65,7 @@ La Tabla IX.2 compara los entornos de ejecución y la Tabla IX.3, el estilo y el
 | C6 Madurez del ecosistema (5) | 2 | 4 |
 | Índice | 4,70 | 4,50 |
 
-*Tabla IX.2. Matriz de decisión del entorno de ejecución. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
+*Tabla 40. Matriz de decisión del entorno de ejecución. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
 
 | **Criterio (peso)** | **Capas sin capa de aplicación, un paquete** | **Puertos y adaptadores, un paquete** | **Puertos y adaptadores, dos paquetes** | **Puertos y adaptadores, tres paquetes** |
 |---|---|---|---|---|
@@ -77,7 +77,7 @@ La Tabla IX.2 compara los entornos de ejecución y la Tabla IX.3, el estilo y el
 | C6 Madurez del ecosistema (5) | 5 | 5 | 3 | 3 |
 | Índice | 4,25 | 4,45 | 4,65 | 4,65 |
 
-*Tabla IX.3. Matriz de decisión del estilo de arquitectura y del empaquetado. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
+*Tabla 41. Matriz de decisión del estilo de arquitectura y del empaquetado. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
 
 La alternativa de dos paquetes se agrega en la formalización.
 
@@ -96,13 +96,13 @@ Las restantes decisiones se fundamentan mediante el criterio que descarta sus al
 | **Decisión** | **Adoptada** | **Descartada** | **Criterio de descarte** |
 |---|---|---|---|
 | Interfaz humana | Web local en `127.0.0.1`, junto a la línea de comandos | Aplicación de escritorio; solo línea de comandos | La guía de comprobación describe la estación de interfaz como un formulario mínimo y una vista de consulta y exige un proceso que responda en la dirección declarada. Ni la aplicación de escritorio ni la línea de comandos sola lo cumplen. |
-| Incorporación del evaluador | Copia atribuida de la versión 1.18.25 | Invocar el binario; depender del paquete publicado | Invocar el binario contradice la frontera de la Tabla 9 (I.6) y convierte el producto y el oráculo en una misma ejecución. El paquete se distribuye como binario y no expone el módulo interno. |
+| Incorporación del evaluador | Copia atribuida de la versión 1.18.25 | Invocar el binario; depender del paquete publicado | Invocar el binario contradice la frontera de la Tabla 8 (I.6) y convierte el producto y el oráculo en una misma ejecución. El paquete se distribuye como binario y no expone el módulo interno. |
 | Integración continua | GitHub Actions | Otro servicio | El repositorio está en GitHub. |
 | Almacén | SQLite embebido con esquema por guion | Persistencia en archivos; PostgreSQL | RF-17 exige conservar y recuperar cada resolución; la guía de comprobación exige un esquema por guion en un motor real (detalle en IX.2). PostgreSQL agrega un servicio y credenciales (X.4). |
 | Política de OpenCode | En el adaptador | En el núcleo | El orden de las reglas y la herencia de denegaciones de OpenCode introducen semántica de la herramienta en el núcleo, contra RNF-03. |
 | Garantía de solo lectura y sin red | Por construcción, con la forma de los puertos y pruebas | Por convención y revisión | La convención y la revisión no aportan evidencia verificable de las restricciones. |
 | Manejo de errores | Por categorías | Excepciones con un manejador global | El manejador global confunde hallazgos con fallas y arriesga convertir una excepción en un valor plausible del dominio. |
 
-*Tabla IX.4. Decisiones de diseño sin matriz ponderada, con la alternativa descartada y su criterio. Fuente: elaboración propia sobre los registros de decisión.*
+*Tabla 42. Decisiones de diseño sin matriz ponderada, con la alternativa descartada y su criterio. Fuente: elaboración propia sobre los registros de decisión.*
 
 La aplicación de escritorio es la interfaz aprobada en el AE1; la web local la reemplaza (ADR-032). Las decisiones de interfaz, evaluador, integración continua y almacén se fundamentan en el Anexo III, D-42 a D-46. La política de la herramienta, las garantías y el manejo de errores corresponden a los ejes 3, 4 y 5 de ADR-058, respectivamente.

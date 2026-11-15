@@ -1,6 +1,6 @@
 ﻿## III.1 · Entorno del Sistema de Información
 
-El entorno reúne los elementos que quedan fuera del control de RIGE y condicionan sus decisiones de diseño. Un elemento lo integra solo si su supresión modifica alguna decisión del proyecto. La Tabla 1 organiza los elementos en las cuatro categorías de la plantilla, con la fuente del Capítulo II o del acta de validación del 26/09/2026 que los acredita. Cada fila declara la implicancia de diseño y el requisito o la decisión que origina.
+El entorno reúne los elementos que quedan fuera del control de RIGE y condicionan sus decisiones de diseño. Un elemento lo integra solo si su supresión modifica alguna decisión del proyecto. La Tabla 19 organiza los elementos en las cuatro categorías de la plantilla, con la fuente del Capítulo II o del acta de validación del 26/09/2026 que los acredita. Cada fila declara la implicancia de diseño y el requisito o la decisión que origina.
 
 | **Categoría** | **Elemento** | **Fuente (Cap. II / acta)** | **Implicancia de diseño declarada** |
 |---|---|---|---|
@@ -13,11 +13,11 @@ El entorno reúne los elementos que quedan fuera del control de RIGE y condicion
 | Infraestructura | Sistema de archivos local y permisos de lectura del usuario | Acta del 26/09/2026, sección 2 | La lectura del entorno individual usa los permisos del usuario y excluye las rutas que requieren privilegios administrativos y la configuración remota y administrada (apartado III.4). |
 | Infraestructura | Archivos originales de configuración | Acta del 26/09/2026, L-01; apartado I.6.4 | El archivo original pertenece al entorno. RIGE registra su representación por resolución y conserva el original como entrada de solo lectura (RR-01). |
 | Infraestructura | Rutas de configuración dependientes del sistema operativo | Acta del 26/09/2026, L-11 | El descubrimiento resuelve las rutas según el sistema operativo, sobre Ubuntu 26.04 y Windows 11 (RNF-06). |
-| Infraestructura | Variables de entorno del proceso de RIGE, que pueden diferir de las de la terminal desde la cual se ejecuta OpenCode | Acta del 26/09/2026, sección 2 | La condición de las variables del proceso se declara en el resultado (apartado I.6.4). El límite se recoge en III.4. Su fundamento consta en el Anexo III, A.III.3. |
+| Infraestructura | Variables de entorno del proceso de RIGE, que pueden diferir de las de la terminal desde la cual se ejecuta OpenCode | Acta del 26/09/2026, sección 2 | RIGE advierte la variable faltante (apartado I.6.5) y declara esa limitación (apartado III.4). Su fundamento consta en el Anexo III, A.III.3. |
 | Infraestructura | Credenciales contenidas en las variables de entorno y en los archivos que una sustitución incorpora a una declaración | Acta del 26/09/2026, L-03 | La protección del contenido sustituido se rige por RNF-04 y RR-02, con el tratamiento descripto en I.6.3. |
 | Infraestructura | Escritura concurrente sobre las entradas mientras RIGE opera | Acta del 26/09/2026, E-02 | Cada resultado identifica el estado de las entradas mediante el resumen del conjunto leído y se conserva con su fecha (RF-17). |
 
-*Tabla 1. Elementos del entorno del sistema, con su fuente y su implicancia de diseño. Fuente: elaboración propia.*
+*Tabla 19. Elementos del entorno del sistema, con su fuente y su implicancia de diseño. Fuente: elaboración propia.*
 
 La licencia MIT constituye la norma aplicable a la reutilización de OpenCode. El relevamiento no acredita normativa que regule esta configuración (apartado I.1.4).
 

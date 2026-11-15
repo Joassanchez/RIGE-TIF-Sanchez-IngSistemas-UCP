@@ -1,6 +1,6 @@
 ## VII.4 · Canales
 
-Durante el período, el régimen de acceso establece un repositorio privado con el docente como colaborador, conforme a ADR-057 (apartado IV.1, Tabla 7). Este canal académico queda fuera del análisis de mercado y no corresponde a un rol de VII.1. Las sesiones y constancias sostienen el contacto con la referente (Anexo II, A.II.1).
+Durante el período, el régimen de acceso establece un repositorio privado con el docente como colaborador, conforme a ADR-057 (apartado IV.1, Tabla 25). Este canal académico queda fuera del análisis de mercado y no corresponde a un rol de VII.1. Las sesiones y constancias sostienen el contacto con la referente (Anexo II, A.II.1).
 
 La evidencia impone límites: falta identificar un usuario fuera del autor, existe un solo mantenedor y EMSA queda fuera de la implantación. La integración con el agente externo carece de construcción y de medición. Se elige el autoservicio descrito en VII.3 porque esos límites impiden fundar un compromiso de acompañamiento o integración; su costo es que la adopción queda sin acreditar (Anexo III, D-73).
 

@@ -22,7 +22,7 @@ El modelado identifica sustantivos del dominio (Larman, 2004) a partir del vocab
 | Regla de permiso         | Representación registrada en una resolución de una regla nativa o declarada que produce una decisión de permiso | A.I.3, resultados 5, 7 y 8 | Rige sobre uno o más agentes; su pertenencia a la cadena tiene posición y carácter efectivo; si es declarada, proviene de una declaración |
 | Hallazgo                 | Defecto detectado en el ecosistema, con su localización                                              | A.I.3, resultados 3, 5, 13 y 14      | Recae sobre un elemento, una declaración, una entrada, una sustitución o una regla de permiso, pendiente de revalidación (R-11) |
 
-*Tabla 2. Entidades del dominio, con su fuente y sus relaciones principales. Fuente: elaboración propia sobre el relevamiento técnico del Anexo I, A.I.3.*
+*Tabla 20. Entidades del dominio, con su fuente y sus relaciones principales. Fuente: elaboración propia sobre el relevamiento técnico del Anexo I, A.I.3.*
 
 Agente es la única especialización de Elemento porque concentra la cadena de reglas de permiso, las denegaciones que se agregan a los subagentes y las instrucciones aplicables. Se descartan entidades separadas para los restantes tipos porque comparten el tratamiento de resolución y relación (Anexo III, D-19). El criterio del agente como eje de la representación se fundamenta en I.6.1.
 
@@ -41,7 +41,7 @@ Las candidatas descartadas se conservan con su reclasificación para fundamentar
 | Versión de OpenCode | Atributo de otra entidad | Atributo de la resolución y del proyecto analizado; opera además como restricción del entorno. No posee datos ni reglas propios dentro del sistema |
 | Credencial de autenticación | Elemento del entorno | Excluida del alcance, conforme al apartado III.4 (L-03) |
 
-*Tabla 3. Candidatas descartadas con su reclasificación. Fuente: elaboración propia.*
+*Tabla 21. Candidatas descartadas con su reclasificación. Fuente: elaboración propia.*
 
 ### III.2.3 · Modelo del dominio
 
@@ -49,17 +49,17 @@ Las relaciones se enuncian como frases del negocio y constan con su multiplicida
 
 ![Modelo del dominio de RIGE](../figuras/cap-03/figura-modelo-dominio.png){width="6in"}
 
-*Figura 1. Modelo del dominio de RIGE. Entidades, relaciones y multiplicidades. Fuente: elaboración propia sobre el relevamiento del Anexo I, A.I.3 y el acta de validación.*
+*Figura 4. Modelo del dominio de RIGE. Entidades, relaciones y multiplicidades. Fuente: elaboración propia sobre el relevamiento del Anexo I, A.I.3 y el acta de validación.*
 
 Las trece relaciones se conservan. Entrada se registra por resolución, aunque varias resoluciones lean el mismo archivo. El valor efectivo y su declaración determinante se calculan por agente y clave. «Desplaza» se lee en cadena: cada declaración enlaza con la siguiente de mayor precedencia.
 
 La posición y el carácter efectivo pertenecen a la pertenencia de una Regla de permiso a la cadena de un Agente. Una misma regla puede ocupar posiciones distintas o quedar sin efecto para un agente y determinar la decisión de otro.
 
-La relación reflexiva integra el modelo y representa los vínculos entre elementos (apartado I.6.1, Tabla 6). Sus multiplicidades constan en el Anexo II, A.II.9. La representación de esos vínculos se difiere (RF-13, L-12).
+La relación reflexiva integra el modelo y representa los vínculos entre elementos (Anexo II, A.II.9). Sus multiplicidades constan en el Anexo II, A.II.9. La representación de esos vínculos se difiere (RF-13, L-12).
 
 ### III.2.4 · Reglas de negocio y glosario
 
-El dominio se gobierna por catorce reglas de negocio: ocho de derivación, tres de restricción y tres de existencia. La referente valida su pertinencia y su expresión en el vocabulario del equipo, con las salvedades de revalidación de la Tabla 4 (Anexo II, A.II.1). La corrección de las reglas de derivación se verifica contra OpenCode 1.18.25 mediante escenarios controlados y lectura del código, según el relevamiento técnico del Anexo I. La ejecución del 13/10/2026 corrige el error de RD-05 en su redacción validada el 26/09/2026 (Anexo III, D-65). La referente confirma esa corrección en la segunda extensión del acta del 15/10/2026, que también valida RE-01, RE-03 y RR-02. La precisión vigente de RD-05 sobre sesión nueva e identificador exacto queda pendiente en R-16; las reglas de sesión se delimitan en III.4. El registro completo consta en el Anexo II, A.II.7. La Tabla 4 muestra reglas de los tres tipos e incluye RD-08, pendiente de revalidación (R-11).
+El dominio se gobierna por catorce reglas de negocio: ocho de derivación, tres de restricción y tres de existencia. La referente valida su pertinencia y su expresión en el vocabulario del equipo, con las salvedades de revalidación de la Tabla 22 (Anexo II, A.II.1). La corrección de las reglas de derivación se verifica contra OpenCode 1.18.25 mediante escenarios controlados y lectura del código, según el relevamiento técnico del Anexo I. La ejecución del 13/10/2026 corrige el error de RD-05 en su redacción validada el 26/09/2026 (Anexo III, D-65). La referente confirma esa corrección en la segunda extensión del acta del 15/10/2026, que también valida RE-01, RE-03 y RR-02. La precisión vigente de RD-05 sobre sesión nueva e identificador exacto queda pendiente en R-16; las reglas de sesión se delimitan en III.4. El registro completo consta en el Anexo II, A.II.7. La Tabla 22 muestra reglas de los tres tipos e incluye RD-08, pendiente de revalidación (R-11).
 
 | **Cód.** | **Tipo**    | **Enunciado verificable**                                                                                                                                                                         | **Fuente**                        | **Estado**              | **Requisito derivado** |
 |----------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|-------------------------|------------------------|
@@ -68,6 +68,6 @@ El dominio se gobierna por catorce reglas de negocio: ocho de derivación, tres 
 | RR-01    | Restricción | RIGE no modifica ninguna entrada de configuración; escribe únicamente en su propio almacén                                                                                                        | Acta de validación, decisión L-01 | Validada                | RNF-01                 |
 | RE-02 | Existencia | Una regla se marca sin efecto si otra posterior del mismo tipo abarca todos sus casos. También si declara ruta absoluta del árbol de trabajo para `read` o `edit` en las herramientas `read`, `edit`, `write` y `apply_patch` (RF-07). | H-05; adaptado de Al-Shaer y Hamed (2004); constancia v2, punto 4.5: archivo confirmado. Extensión a directorio pendiente (R-07, R-11); A.I.8; H-24 | Pendiente | RF-07 |
 
-*Tabla 4. Reglas de negocio representativas y nueva derivación pendiente de revalidación. Registro completo en el Anexo II. Fuente: elaboración propia.*
+*Tabla 22. Reglas de negocio representativas y nueva derivación pendiente de revalidación. Registro completo en el Anexo II. Fuente: elaboración propia.*
 
 El glosario del Anexo II fija el vocabulario del informe. Con la referente se adopta «entrada de configuración» frente a las denominaciones *source*, capa, alcance, nivel y fuente que aparecen en la documentación. Se distingue «permiso», la decisión, de «regla de permiso», la regla nativa o que el usuario escribe en una declaración.

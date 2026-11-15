@@ -21,7 +21,7 @@ Cada solución se ubica según las capacidades relevadas al 01/10/2026 mediante 
 
 ![Mapa de posicionamiento de las soluciones relevadas](../figuras/cap-04/figura-mapeo-competencia.png){width="5.625in" height="4.21875in"}
 
-*Figura 2. Mapa de posicionamiento según explicación y procedencia. La posición de RIGE es prevista. El círculo identifica soluciones sobre OpenCode y el cuadrado, sobre otras herramientas; las posiciones compartidas se agrupan con su cantidad. Fuente: elaboración propia sobre el relevamiento del 01/10/2026 (Anexo I, A.I.4).*
+*Figura 5. Mapa de posicionamiento según explicación y procedencia. La posición de RIGE es prevista. El círculo identifica soluciones sobre OpenCode y el cuadrado, sobre otras herramientas; las posiciones compartidas se agrupan con su cantidad. Fuente: elaboración propia sobre el relevamiento del 01/10/2026 (Anexo I, A.I.4).*
 
 La posición prevista de RIGE es la celda (3, 2), decisión con procedencia por declaración. El contraste documental del autor del 01/10/2026 deja esa combinación sin alternativa acreditada entre las 33 soluciones (Anexo I, A.I.4).
 

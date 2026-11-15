@@ -14,13 +14,13 @@ Galster, Mohsenimofidi, Lulla et al. (2026), investigadores de Bamberg, Heidelbe
 
 #### Cambios entre versiones
 
-La cadencia de publicación y los cambios declarados de configuración, permisos y agentes introducen un riesgo de obsolescencia, documentado en el apartado I.1.4. Ese riesgo sostiene mantener fija la versión 1.18.25 y declarar la versión sobre la que se resuelve el estado efectivo.
+La cadencia de publicación y los cambios declarados de configuración, permisos y agentes introducen un riesgo de obsolescencia, con los datos y sus límites en la Tabla 14. Ese riesgo sostiene mantener fija la versión 1.18.25 y declarar la versión sobre la que se resuelve el estado efectivo.
 
 #### Exigencia normativa sin acreditar
 
 La exigencia normativa de documentar, auditar o conservar esta configuración queda sin acreditar (apartado I.1.4). Se excluye la exigencia normativa de los desencadenantes acreditados y se funda la verificación en el comportamiento observado y la práctica relevada.
 
-El caso regional, su equipo y los motivos de adopción constan en el apartado II.3.3. El encuadre carece de datos sectoriales propios sobre la adopción de herramientas agénticas en el Nordeste argentino; el caso individual se conserva con ese límite. La Tabla 12 reúne la caracterización de las fuentes citadas.
+El caso regional, su equipo y los motivos de adopción constan en el apartado II.3.3. El encuadre carece de datos sectoriales propios sobre la adopción de herramientas agénticas en el Nordeste argentino; el caso individual se conserva con ese límite. La Tabla 11 reúne la caracterización de las fuentes citadas.
 
 ### II.5.2 · Análisis del entorno (PESTEL)
 
@@ -29,7 +29,7 @@ El análisis incorpora únicamente los factores cuya evidencia modifica una deci
 | **Dimensión** | **Factor y evidencia** | **Implicancia decisoria** |
 |---------------|------------------------|---------------------------|
 | Tecnológica | Los mecanismos de configuración difieren entre herramientas, según el estudio caracterizado en el apartado II.5.1 (Galster, Mohsenimofidi, Lulla et al., 2026) | Se delimita el alcance inicial a OpenCode. El núcleo común con adaptadores es una decisión de diseño fundada en la visión y RNF-03; los demás adaptadores quedan diferidos (apartado I.6.5) |
-| Tecnológica | El autor cuenta 227 versiones estables entre el 01/01 y el 30/09/2026. La clasificación de las notas, con apoyo de una herramienta de IA con búsqueda web, identifica 43 confirmadas y 23 posibles con cambios de configuración, permisos o agentes (anomalyco, s. f.-c; anomalyco, s. f.-d; apartado I.1.4) | Sostiene fijar la versión 1.18.25 durante todo el desarrollo y que RIGE declare la versión sobre la cual resuelve el estado efectivo |
+| Tecnológica | En el relevamiento propio se cuentan 227 versiones estables entre el 01/01 y el 30/09/2026. La clasificación de las notas, con apoyo de una herramienta de IA con búsqueda web, identifica 43 confirmadas y 23 posibles con cambios de configuración, permisos o agentes (anomalyco, s. f.-c; anomalyco, s. f.-d). El registro del productor se consulta el 01/10/2026; el conteo carece de auditoría independiente | La necesidad de readaptar RIGE por esos cambios queda por determinar. Sostiene fijar la versión 1.18.25 durante todo el desarrollo y que RIGE declare la versión sobre la cual resuelve el estado efectivo |
 | Tecnológica | La documentación del tag explicita la última coincidencia en `permissions.mdx`. Enumera ocho fuentes frente a doce entradas del código, omite el orden interno de `.opencode` y declara `deny` para `.env` donde el código aplica `ask` (Anexo I, A.I.3) | RIGE resuelve según el comportamiento verificado y explica por qué prevalece una entrada. La verificación automática contra la propia herramienta constituye una condición de corrección (OE-1 y OE-2) |
 | Tecnológica | Amp evalúa acciones y Codex evalúa comandos; `config/read` informa orígenes por clave y capa. La procedencia por posición queda fuera de esas funciones (Anexo I, A.I.4). Winning (2026) propone procedencia por capa y archivo desde la línea de comandos | El diferencial combina la decisión, su regla determinante y la procedencia por declaración (entrada, archivo y posición), con valores implícitos y declaraciones sin efecto (Anexo III, D-59). La oportunidad se delimita en el apartado I.1.3 |
 | Tecnológica | La práctica declarada de delegación y el pedido de consulta programática constan en el apartado II.3.3 | Sostiene la interfaz de línea de comandos con salida estructurada para el agente consumidor (apartado I.6.2). Sus límites se declaran en el apartado I.6.5 |
@@ -37,7 +37,7 @@ El análisis incorpora únicamente los factores cuya evidencia modifica una deci
 | Económica | La referente declara consumo de tokens por consultas de configuración y por acciones repetidas ante resultados distintos de los esperados (apartado II.3.3) | La línea de comandos obtiene el estado por lectura directa (apartado I.6.2). El costo de su uso dentro del procedimiento delegado se controla con la salvaguarda (apartado I.3.4). El costo relatado queda sin medir (apartado I.3.1) |
 | Legal | La aplicación de la Ley N.º 25.326 a los datos personales del relevamiento se delimita en el apartado I.1.4 | Se cuenta con el consentimiento otorgado por la referente (apartado II.2.3). La autorización para publicar nombre y rol se solicita según II.6.2 |
 
-*Tabla 15. Factores del entorno con implicancia decisoria. Fuente: elaboración propia.*
+*Tabla 14. Factores del entorno con implicancia decisoria. Fuente: elaboración propia.*
 
 ### II.5.3 · Cadena de valor
 
@@ -54,7 +54,7 @@ Se aplica la cadena de valor al desarrollo de software asistido por agentes, den
 | De apoyo | Gestión de permisos y de seguridad del entorno | Requiere conocer la decisión efectiva y las protecciones nativas | Se distinguen reglas nativas y declaradas y se advierte la desactivación de una protección nativa (RF-02 y RF-09) |
 | De apoyo | Documentación y convenciones del proyecto | Provee los archivos de contexto que integran la configuración efectiva | Se incluyen las instrucciones como entradas y se excluye evaluar la calidad de su contenido (apartado I.6.5) |
 
-*Tabla 16. Cadena de valor del desarrollo asistido por agentes y localización de la pérdida. Fuente: elaboración propia. Puntos de pérdida: ejecución supervisada y aprobación de acciones; revisión y verificación del resultado; configuración y mantenimiento del entorno del agente.*
+*Tabla 15. Cadena de valor del desarrollo asistido por agentes y localización de la pérdida. Fuente: elaboración propia. Puntos de pérdida: ejecución supervisada y aprobación de acciones; revisión y verificación del resultado; configuración y mantenimiento del entorno del agente.*
 
 La intervención principal de RIGE se ubica en la revisión y verificación del resultado, una actividad primaria. La configuración constituye la actividad de apoyo donde se origina el cambio que se verifica. El tiempo humano consumido y el retrabajo permanecen sin medir; el consumo de tokens relatado y sus límites constan en el apartado II.3.3.
 
@@ -71,9 +71,9 @@ La intervención principal de RIGE se ubica en la revisión y verificación del 
 | O1. Las soluciones relevadas sobre OpenCode dejan vacante la combinación de decisión y procedencia por declaración del contraste de II.3.4 (Anexo I, A.I.4) | La combinación diferencial sostiene la prioridad de la explicación de permisos y la detección de declaraciones sin efecto |
 | O2. La dificultad trasciende a OpenCode y está registrada públicamente en herramientas de otros proveedores (Winning, 2026) | Se conserva como decisión de diseño el núcleo independiente de la herramienta, por la visión del producto y RNF-03. Se prevé un único adaptador inicial |
 | O3. La consulta programática y la delegación integran la práctica declarada que recoge el apartado II.3.3 | Sostiene la línea de comandos del apartado I.6.5. En la modificación, la verificación declarativa resulta insuficiente ante los éxitos declarados falsos (apartado I.3.2). La atribución acierta con el ejecutor principal (Anexo I, A.I.2) |
-| A1. Los cambios de versión introducen un riesgo de obsolescencia (apartado I.1.4) | Impone la versión congelada, la declaración de la versión resuelta y la verificación de cada caso antes de medir |
+| A1. Los cambios de versión introducen un riesgo de obsolescencia (Tabla 14) | Impone la versión congelada, la declaración de la versión resuelta y la verificación de cada caso antes de medir |
 
-*Tabla 17. Matriz FODA con implicancia decisoria por elemento. Fuente: elaboración propia.*
+*Tabla 16. Matriz FODA con implicancia decisoria por elemento. Fuente: elaboración propia.*
 
 ### II.5.5 · Encuadre del sector del cual provienen los recursos
 
@@ -86,13 +86,13 @@ El sector de los recursos es el de Software y Servicios Informáticos de Argenti
 | Marco promocional | Ley N.º 27.506, modificada por la Ley N.º 27.570 | Congreso de la Nación Argentina; norma nacional. Publicaciones del 10/06/2019 y del 26/10/2020, respectivamente | Su incidencia corresponde a una eventual explotación posterior; queda fuera de la ejecución académica |
 | Instituciones de articulación | CESSI y su observatorio, Polo IT Corrientes, Polo IT Chaco, Silicon Misiones y la Universidad de la Cuenca del Plata | Autodescripciones institucionales, consultadas el 04/11/2026 (Observatorio Permanente de la Industria del Software y Servicios Informáticos, 2025; Polo IT Corrientes, s. f.; Polo IT Chaco, s. f.; Silicon Misiones, 2025; Universidad de la Cuenca del Plata, 2023) | Fuentes de información y vinculación ante una eventual explotación. El proyecto se ejecuta sin depender de esa articulación |
 
-*Tabla 18. Parámetros del sector de los recursos. Fuente: elaboración propia sobre las fuentes citadas.*
+*Tabla 17. Parámetros del sector de los recursos. Fuente: elaboración propia sobre las fuentes citadas.*
 
 La factibilidad sectorial se sostiene en un único perfil cubierto por el autor y en una referencia nacional de costo. La disponibilidad regional de perfiles queda declarada como no acreditada.
 
 ### II.5.6 · Lectura preliminar de la rivalidad del sector
 
-Las cinco fuerzas competitivas (Porter, 1980) orientan la lectura preliminar; su consolidación como análisis de rivalidad amplificada corresponde al apartado IV.3. La rivalidad entre las soluciones relevadas sobre OpenCode es baja, conforme al Instrumento 33, porque su cobertura deja vacante la combinación diferencial de la Tabla 15. La amenaza de nuevos competidores es alta por las funciones existentes que los proveedores pueden ampliar; sostiene conservar ese diferencial combinado (Anexo III, D-59).
+Las cinco fuerzas competitivas (Porter, 1980) orientan la lectura preliminar; su consolidación como análisis de rivalidad amplificada corresponde al apartado IV.3. La rivalidad entre las soluciones relevadas sobre OpenCode es baja, conforme al Instrumento 33, porque su cobertura deja vacante la combinación diferencial de la Tabla 14. La amenaza de nuevos competidores es alta por las funciones existentes que los proveedores pueden ampliar; sostiene conservar ese diferencial combinado (Anexo III, D-59).
 
 El procedimiento manual con comandos nativos constituye un sustituto. Su delegación en un agente acierta en la atribución con el ejecutor principal (Anexo I, A.I.2). Al modificar la configuración, la verificación declarativa resulta insuficiente en los éxitos declarados falsos observados (apartado I.3.2). La práctica de consulta y delegación del equipo relevado consta en el apartado II.3.3. El costo se controla mediante la salvaguarda del apartado I.3.4.
 

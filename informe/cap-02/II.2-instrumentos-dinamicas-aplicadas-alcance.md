@@ -24,7 +24,7 @@ La unidad es el problema, compuesto por un escenario, un pedido, un objetivo com
 
 La admisión se realiza exclusivamente por reproducción nativa con OpenCode, sin agente, antes de ejecutar la medición.
 
-La familia de ruta absoluta se incorpora conociendo la falla del agente; las fechas y el alcance de sus antecedentes se desarrollan en I.1.3 a). El resultado se desglosa por familia y por ejecuciones que escriben reglas por ruta (Anexo I, A.I.8).
+La familia de ruta absoluta se incorpora conociendo la falla del agente; las fechas y el alcance de sus antecedentes constan en I.1.3 a) y en el Anexo I, A.I.6. El resultado se desglosa por familia y por ejecuciones que escriben reglas por ruta (Anexo I, A.I.8).
 
 Los estratos del banco, sus cantidades y sus funciones constan en la Tabla 2 del apartado I.3.2.
 
@@ -48,9 +48,15 @@ La entrevista individual se aplica a la referente técnica de una organización 
 
 #### Aplicación y alcance efectivo
 
-La persona consultada es Valeria Areco, desarrolladora del equipo de Sistemas de EMSA. El canal, las fechas y la duración de los contactos constan en el apartado I.1.2. El consentimiento para las entrevistas está otorgado, según la declaración del autor del 24/10/2026. La autorización explícita para publicar nombre y rol se solicita según II.6.2; la constancia vigente figura en el Anexo I, A.I.5.
+La persona consultada es Valeria Areco, desarrolladora del equipo de Sistemas de EMSA. El canal, las fechas, la duración y el motivo de los tres contactos se detallan en este apartado. El consentimiento para las entrevistas está otorgado, según la declaración del autor del 24/10/2026. La autorización explícita para publicar nombre y rol se solicita según II.6.2; la constancia vigente figura en el Anexo I, A.I.5.
 
-La decisión sobre el relevamiento del equipo completo consta en el apartado I.1.2. Sus consecuencias se declaran en el apartado II.2.4. La guía y las condiciones de aplicación se documentan en el Anexo I, A.I.5.
+La entrevista semiestructurada del 29/08/2026 es presencial y dura unos 30 minutos. Se aplica el guion descripto en este apartado para relevar la práctica del equipo y presentar la maqueta v0. De ese contacto procede la frecuencia de consulta utilizada en el apartado I.3.1.
+
+El seguimiento del 24/09/2026 es presencial y dura unos 30 minutos. Su motivo es conocer los episodios del apartado I.1.3 y las prácticas del equipo para suplir la carencia.
+
+La sesión de validación del 26/09/2026 es presencial y dura 35 minutos. Su motivo es revisar las definiciones, el entorno, los límites, el catálogo de requisitos y el modelo del dominio. Comprende también el recorrido de la maqueta reformulada del prototipo v0 (Anexo II, A.II.1). El problema reformulado y los criterios agregados el 22/10/2026 requieren validación; su estado se detalla en II.6.2. El registro de contactos, con persona, canal y motivo, consta en el Portafolio Digital.
+
+Se descarta relevar al equipo completo mediante un cuestionario propio porque una declaración colectiva sobre un procedimiento deja sin recoger los episodios concretos de quien los vive (Anexo III, D-01). Sus consecuencias se declaran en el apartado II.2.4. La guía y las condiciones de aplicación se documentan en el Anexo I, A.I.5.
 
 #### Estructura del guion y registro
 

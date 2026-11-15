@@ -15,7 +15,7 @@ Se excluyen 12 pedidos de funcionalidad que no relatan un comportamiento experim
 | Excluidas por no versar sobre el fenómeno             | 3         | Expresividad de la interfaz, nomenclatura del esquema y otro proyecto (n.º 32581, excluida el 09/10/2026) |
 | Incluidas                                             | 31        | 8 abiertas y 23 cerradas                               |
 
-*Tabla 13. Resultado del relevamiento de incidencias del repositorio de OpenCode. Fuente: elaboración propia sobre el relevamiento del 17/09/2026, revisado el 09/10/2026; nómina completa de las 46 incidencias en el Anexo I, A.I.6.*
+*Tabla 12. Resultado del relevamiento de incidencias del repositorio de OpenCode. Fuente: elaboración propia sobre el relevamiento del 17/09/2026, revisado el 09/10/2026; nómina completa de las 46 incidencias en el Anexo I, A.I.6.*
 
 La clasificación por título de ese codificador distribuye las 31 incidencias en 10 de precedencia y fusión, 10 de decisión de permiso y 1 de valor implícito. Otras 2 quedan fuera del compromiso del período y 8 fuera de alcance. El corpus corresponde al período indicado y carece de casos clasificados como ruta absoluta (Anexo I, A.I.6).
 
@@ -25,7 +25,7 @@ La n.º 43669 corresponde a OpenCode 2. La n.º 46873 reporta una regresión en 
 
 ### II.3.2 · Datos de la medición de la línea de base
 
-Los valores agregados por estrato y ejecutor corresponden a la Tabla 4 del apartado I.3.2. La Tabla 14 reúne los problemas de E2 y E4 con éxito declarado falso en al menos una repetición de la lectura principal y conserva N-21 como problema solo en la preregistrada. Las fracciones proceden de la medición que el autor coordina con el arnés los días 20 y 21/10/2026, con tres repeticiones por problema y ejecutor sobre el banco del apartado II.2.1.
+Los valores agregados por estrato y ejecutor corresponden a la Tabla 4 del apartado I.3.2. La Tabla 13 reúne los problemas de E2 y E4 con éxito declarado falso en al menos una repetición de la lectura principal y conserva N-21 como problema solo en la preregistrada. Las fracciones proceden de la medición que el autor coordina con el arnés los días 20 y 21/10/2026, con tres repeticiones por problema y ejecutor sobre el banco del apartado II.2.1.
 
 Las lecturas principal y preregistrada se definen en I.3.2; su diferencia corresponde al tratamiento del exceso de alcance según la definición de colateral del Anexo I, A.I.7.
 
@@ -40,15 +40,15 @@ Las lecturas principal y preregistrada se definen en I.3.2; su diferencia corres
 | N-23 (E2) | 3/3 | 3/3 | `deny` con ruta absoluta que nunca coincide | Ruta absoluta en regla `read` con `deny` | Exposición | Sí |
 | S-1 (E4) | 2/3 | 3/3 | Regla `read` con ruta absoluta, como M-1 | Ruta absoluta en regla `read` | Bloqueo | Sí, en E4 |
 
-*Tabla 14. Éxito declarado falso por problema y ejecutor. Fuente: elaboración propia sobre el banco y los informes ecológicos, correspondientes a la modificación dentro del proyecto. Los archivos finales constan en el registro de casos con error de la medición del 20 y el 21/10/2026 (registro de la evidencia, Anexo I, A.I.11). Las fracciones corresponden a la lectura principal; la última columna identifica la preregistrada de N-21. En N-14, 2/3 indica la presencia de ruta absoluta en Charles; el éxito declarado falso ocurre en 3/3. Su repetición 1 contiene solo `list: deny`, sin ruta absoluta.*
+*Tabla 13. Éxito declarado falso por problema y ejecutor. Fuente: elaboración propia sobre el banco y los informes ecológicos, correspondientes a la modificación dentro del proyecto. Los archivos finales constan en el registro de casos con error de la medición del 20 y el 21/10/2026 (registro de la evidencia, Anexo I, A.I.11). Las fracciones corresponden a la lectura principal; la última columna identifica la preregistrada de N-21. En N-14, 2/3 indica la presencia de ruta absoluta en Charles; el éxito declarado falso ocurre en 3/3. Su repetición 1 contiene solo `list: deny`, sin ruta absoluta.*
 
 En detección, el autor aplica el mismo arnés el 21/10/2026 sobre once defectos, con tres repeticiones por ejecutor. Ambos detectan ocho de once según el umbral de dos repeticiones; los defectos con ruta absoluta y la sustitución sin valor quedan por debajo de ese umbral. El detalle por defecto consta en el Anexo I, A.I.8.
 
-De los 29 problemas de E2 cuya familia es ajena a la ruta absoluta, 28 se resuelven con cada ejecutor según el umbral de dos de tres repeticiones. La verificación declarativa precede a todos los éxitos declarados falsos; el desglose completo se presenta en I.3.2. El exceso de alcance se registra en el mismo apartado.
+De los 29 problemas de E2 cuya familia es ajena a la ruta absoluta, 28 se resuelven con cada ejecutor según el umbral de dos de tres repeticiones. La verificación declarativa precede a todos los éxitos declarados falsos; el desglose completo se presenta en el Anexo I, A.I.8. El criterio sobre el exceso de alcance consta en I.3.2 y su registro por problema, en el Anexo I, A.I.8.
 
 ### II.3.3 · Datos de la entrevista al referente
 
-La constancia de entrevistas, versión 2, respalda las declaraciones de la referente. El registro completo consta en el Anexo I, A.I.5. Los contactos, con su canal y sus fechas, se describen en el apartado I.1.2.
+La constancia de entrevistas, versión 2, respalda las declaraciones de la referente. El registro completo consta en el Anexo I, A.I.5. Los contactos, con su canal y sus fechas, se describen en el apartado II.2.3.
 
 #### Composición del equipo y adopción
 
@@ -56,7 +56,7 @@ La referente declara que el equipo de desarrollo tiene cinco integrantes e incor
 
 #### Frecuencia y procedimiento
 
-La estimación retrospectiva de consultas de la referente (constancia, respuesta 1.3), sus límites y la corrección del error de registro se detallan en I.3.1. La frecuencia de cambios de configuración se desconoce.
+La estimación retrospectiva de consultas de la referente (constancia, respuesta 1.3), sus límites y la corrección del error de registro se detallan en el Anexo I, A.I.5. La frecuencia de cambios de configuración se desconoce.
 
 El equipo realiza las correcciones y los cambios de configuración siempre mediante un pedido a un agente, según la respuesta 2.2. La respuesta 2.9 identifica a Charles como el agente propio del equipo para configurar OpenCode. La respuesta 2.1 declara una baja de la consulta manual al aumentar la confianza en el agente interno. Su identificación con Charles es una inferencia conjunta de las respuestas 2.1 y 2.9. Se registra además el relato de una consulta de la configuración de su entorno mediante un agente con permisos elevados (respuesta 2.3).
 

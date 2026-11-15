@@ -21,8 +21,8 @@ El manual es una pieza de adopción, además de un entregable, porque conecta la
 
 El autor construye RIGE, pero todavía no lo usa en un proyecto propio. [DATO PENDIENTE: uso propio del autor en un proyecto real, con fecha, versión, consultas y fricciones].
 
-En el equipo de la referente, los cambios de configuración se delegan en un agente externo (apartado II.3.3). La consulta instruida de la medición es una condición experimental; su incorporación espontánea al procedimiento se contrasta por separado (apartado I.3.4).
+En el equipo de la referente, los cambios de configuración se delegan en un agente externo (apartado II.3.3). La consulta instruida de la medición es una condición experimental; su incorporación espontánea al procedimiento se contrasta por separado (Anexo I, A.I.8; Anexo III, D-41).
 
-La referente valida el flujo de consulta de la maqueta el 26/09/2026 (Anexo II, A.II.2). La reorientación hacia la verificación del efecto es posterior (Anexo III, D-66). La segunda extensión del 15/10/2026 cubre RF-02 CA-9 y RF-07, con el alcance de A.II.1. El problema reformulado y los cambios posteriores a esa fecha siguen pendientes de presentación a la referente (R-08 y siguientes). La motivación de la referente no consta; la conformidad de la referente no reemplaza la validación de utilidad para su equipo (apartado I.3.4).
+La referente valida el flujo de consulta de la maqueta el 26/09/2026 (Anexo II, A.II.2). La reorientación hacia la verificación del efecto es posterior (Anexo III, D-66). La segunda extensión del 15/10/2026 cubre RF-02 CA-9 y RF-07, con el alcance de A.II.1. El problema reformulado y los cambios posteriores a esa fecha siguen pendientes de presentación a la referente (R-08 y siguientes). La motivación de la referente no consta; la conformidad de la referente no reemplaza la validación de utilidad para su equipo (Anexo I, A.I.8).
 
 Las experiencias de lectura y aportes de la comunidad y de relación con el mantenedor del patrocinador son supuestas. Su contraste depende de la publicación y de la participación efectiva, según los intercambios de VII.5.

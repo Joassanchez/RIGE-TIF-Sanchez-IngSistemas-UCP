@@ -4,15 +4,15 @@
 
 RF-17 exige conservar y fechar cada Resolución, recuperarla con los mismos valores, procedencias y Declaraciones desplazadas (CA-1), y conservar las últimas 20 por Proyecto (CA-3). Como el núcleo construye el estado completo, el almacén lo guarda como documento JSON con formato versionado.
 
-El modelo del dominio comprende nueve entidades (III.2, Figura 1). Tres tienen representación en tablas del almacén: Proyecto, Resolución y Entrada de configuración leída. Elemento, Agente, Declaración, Sustitución y Regla de permiso se conservan dentro del documento. Los Hallazgos se calculan en vivo sobre las Entradas actuales y no se guardan (ADR-105).
+El modelo del dominio comprende nueve entidades (III.2, Figura 4). Tres tienen representación en tablas del almacén: Proyecto, Resolución y Entrada de configuración leída. Elemento, Agente, Declaración, Sustitución y Regla de permiso se conservan dentro del documento. Los Hallazgos se calculan en vivo sobre las Entradas actuales y no se guardan (ADR-105).
 
 La ruta canónica del Proyecto y las versiones de la herramienta y de RIGE de cada Resolución ocupan columnas. El resto del estado resuelto queda en el documento; el árbol de trabajo del Proyecto no se persiste. La especialización de Agente se conserva dentro del documento, conforme al modelo mixto del dominio (ADR-019).
 
-Las consultas sobre Resoluciones guardadas se derivan del documento recuperado, sin volver a resolver las Entradas. La línea de comandos y las consultas en vivo de la web resuelven sobre las Entradas actuales. La Figura IX.2 muestra las tablas, sus claves y multiplicidades.
+Las consultas sobre Resoluciones guardadas se derivan del documento recuperado, sin volver a resolver las Entradas. La línea de comandos y las consultas en vivo de la web resuelven sobre las Entradas actuales. La Figura 8 muestra las tablas, sus claves y multiplicidades.
 
 ![](../figuras/cap-09/figura-modelo-datos.png)
 
-*Figura IX.2. Modelo de datos del almacén: tablas, claves y multiplicidades. Fuente: elaboración propia sobre los guiones de esquema del almacén.*
+*Figura 8. Modelo de datos del almacén: tablas, claves y multiplicidades. Fuente: elaboración propia sobre los guiones de esquema del almacén.*
 
 Los guiones de esquema del almacén definen las tablas, sus columnas y las siguientes restricciones (registro de la evidencia, Anexo I, A.I.11):
 

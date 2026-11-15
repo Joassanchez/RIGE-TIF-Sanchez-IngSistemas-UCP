@@ -13,7 +13,7 @@ El relevamiento se apoya en seis fuentes primarias. Se contrasta la declaración
 | Definición de Charles entregada por Valeria Areco | Artefacto del equipo de Sistemas de EMSA | Entrega con consentimiento de uso; [DATO PENDIENTE: canal de entrega] | Entrega el 13/10/2026; [DATO PENDIENTE: fecha de creación de la definición] | Observar el agente utilizado para configurar OpenCode y evaluar su incorporación como segundo ejecutor |
 | Agentes de programación como ejecutores de la línea de base (`build` y Charles, `gpt-6.1-sol`) | Sujetos de medición | Ejecución automatizada en el contenedor de referencia | Medición descrita en el apartado II.2.1 | Medir el éxito declarado falso del procedimiento delegado (apartado II.2.1) |
 
-*Tabla 11. Fuentes primarias del relevamiento. Fuente: elaboración propia.*
+*Tabla 10. Fuentes primarias del relevamiento. Fuente: elaboración propia.*
 
 La definición de Charles acredita un artefacto observado: un agente primario de OpenCode destinado a configurar la herramienta, con restricciones de `bash` y skills propias del equipo. Se consigna su función y sus condiciones de uso, con reserva del contenido privado (Anexo III, D-41).
 
@@ -28,6 +28,6 @@ Cada fuente externa se presenta con su productor, el método, el universo y el p
 | Chatlatanagulchai et al. (2025), *Agent READMEs* | [DATO PENDIENTE: productor y propósito de Chatlatanagulchai et al., sin verificar en el registro de fuentes] | [DATO PENDIENTE: método y universo de Chatlatanagulchai et al., sin verificar en el registro de fuentes] | [DATO PENDIENTE: período de los repositorios relevados por Chatlatanagulchai et al.] |
 | Winning (2026), *Expose effective config provenance from the CLI*, incidencia n.º 26255 del repositorio de OpenAI Codex | Usuario individual de la herramienta, sin vínculo declarado con el proveedor. Registra una carencia funcional desde su interés como usuario. Un proceso automático aplica las etiquetas; la incidencia carece de intervención del equipo de mantenimiento a la fecha de consulta | Reporte individual que enlaza siete incidencias relacionadas del mismo repositorio; no constituye un muestreo sistemático                                                                                          | Apertura el 03/06/2026; consulta el 01/10/2026            |
 
-*Tabla 12. Fuentes secundarias, con productor, método, universo y período de referencia. Fuente: elaboración propia.*
+*Tabla 11. Fuentes secundarias, con productor, método, universo y período de referencia. Fuente: elaboración propia.*
 
-La incidencia del repositorio de Codex documenta una carencia registrada públicamente que permanece abierta al 01/10/2026. Su autor es un usuario individual, como se identifica en la Tabla 12; el reconocimiento de la carencia por el proveedor queda sin acreditar. Las siete incidencias que enlaza constituyen reportes individuales de ocurrencia sobre la procedencia de la configuración.
+La incidencia del repositorio de Codex documenta una carencia registrada públicamente que permanece abierta al 01/10/2026. Su autor es un usuario individual, como se identifica en la Tabla 11; el reconocimiento de la carencia por el proveedor queda sin acreditar. Las siete incidencias que enlaza constituyen reportes individuales de ocurrencia sobre la procedencia de la configuración.

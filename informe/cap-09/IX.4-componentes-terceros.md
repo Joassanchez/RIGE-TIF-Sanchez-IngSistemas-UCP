@@ -2,7 +2,7 @@
 
 Se admite una dependencia de ejecución solo si OpenCode la utiliza en la misma versión, para que RIGE interprete la configuración como la herramienta. Se fijan las versiones exactas de las dependencias del producto y se instala con el archivo de bloqueo sin cambios (ADR-062). Se descarta reimplementar el evaluador porque la documentación describe un mecanismo incompleto (Anexo III, D-06). RIGE adopta la licencia MIT, con publicación tras la aprobación del TIF; el archivo de licencia del código y el aviso de atribución se incorporan antes de la etiqueta entregada (ADR-057).
 
-La Tabla IX.6 declara los componentes incorporados al producto y los prerrequisitos de ejecución.
+La Tabla 44 declara los componentes incorporados al producto y los prerrequisitos de ejecución.
 
 | **Componente** | **Versión** | **Licencia** | **Forma de incorporación** | **Motivo de la elección** |
 |---|---|---|---|---|
@@ -12,9 +12,9 @@ La Tabla IX.6 declara los componentes incorporados al producto y los prerrequisi
 | Bun (entorno de ejecución, SQLite, pruebas y servidor integrados) | 1.3.14 | MIT para el código propio; incluye JavaScriptCore bajo LGPL-2 (Oven, s. f.-a) | Prerrequisito de ejecución instalado por el usuario, fuera de la distribución de RIGE | El entorno de ejecución con que se compila la herramienta (IX.1) |
 | SQLite, embebido en Bun | 3.53.0 (incluida en Bun 1.3.14; medida el 08/11/2026 en Windows; en Linux, sin medir) | Dominio público (Hipp, s. f.) | A través del módulo de SQLite de Bun | Almacén con esquema por guion en un motor real (IX.2) |
 
-*Tabla IX.6. Componentes de terceros incorporados al producto, con versión, licencia, forma de incorporación y motivo. Fuente: elaboración propia sobre los archivos de licencia y el registro de fuentes.*
+*Tabla 44. Componentes de terceros incorporados al producto, con versión, licencia, forma de incorporación y motivo. Fuente: elaboración propia sobre los archivos de licencia y el registro de fuentes.*
 
-La Tabla IX.7 reúne los componentes de desarrollo y verificación, que quedan fuera de la distribución del producto.
+La Tabla 45 reúne los componentes de desarrollo y verificación, que quedan fuera de la distribución del producto.
 
 | **Componente** | **Versión** | **Licencia** | **Uso y motivo de la elección** |
 |---|---|---|---|
@@ -25,7 +25,7 @@ La Tabla IX.7 reúne los componentes de desarrollo y verificación, que quedan f
 | Node.js y OpenCode publicado | 22 y 1.18.25 | MIT (Node.js, s. f.-a; OpenCode, 2026) | Instalación de la herramienta real como referencia nativa del canal (ADR-102) |
 | Imagen Ubuntu 26.04 | Fijada por resumen | Licencias de la distribución | Contenedor de referencia (IX.3). Base común del oráculo y las mediciones (ADR-054) |
 
-*Tabla IX.7. Componentes de terceros de desarrollo y verificación, no distribuidos con el producto. Fuente: elaboración propia sobre el archivo de bloqueo y el registro de fuentes.*
+*Tabla 45. Componentes de terceros de desarrollo y verificación, no distribuidos con el producto. Fuente: elaboración propia sobre el archivo de bloqueo y el registro de fuentes.*
 
 El canal usa versiones mayores de las acciones y Node.js 22 sin fijar el número menor, porque son herramientas del canal; las dependencias del producto fijan versiones exactas. La versión 24.21.0 de Node.js es la alternativa de la matriz (IX.1); la 22 solo instala OpenCode publicado en el canal y la 26.6.3 corresponde a tipos transitivos. Los costos y las versiones de Docker Desktop y WSL se tratan en X.4.
 

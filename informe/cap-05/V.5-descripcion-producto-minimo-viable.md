@@ -1,6 +1,6 @@
 ## V.5 · Descripción del producto mínimo viable
 
-El producto mínimo viable comprende los casos de uso de la Tabla 18, cuatro objetivos del usuario y una subfunción. Junto con los requisitos transversales, satisfacen los dieciocho requisitos Must del catálogo sin excedente ni faltante, conforme a la coincidencia declarada en el apartado III.5. Los casos se enuncian al nivel del objetivo del usuario (Cockburn, 2001). CU-01 constituye una subfunción, un paso incluido por los demás casos para completar su objetivo. Se distinguen dos actores del entorno: el desarrollador, que opera la interfaz web local o la línea de comandos, y el agente externo, que consume la línea de comandos.
+El producto mínimo viable comprende los casos de uso de la Tabla 36, cuatro objetivos del usuario y una subfunción. Junto con los requisitos transversales, satisfacen los dieciocho requisitos Must del catálogo sin excedente ni faltante, conforme a la coincidencia declarada en el apartado III.5. Los casos se enuncian al nivel del objetivo del usuario (Cockburn, 2001). CU-01 constituye una subfunción, un paso incluido por los demás casos para completar su objetivo. Se distinguen dos actores del entorno: el desarrollador, que opera la interfaz web local o la línea de comandos, y el agente externo, que consume la línea de comandos.
 
 Este alcance corresponde al plan vigente. Al activarse la contingencia de V.4, se redefine el MVP y se actualiza el catálogo: los Must postergados salen de ambos conjuntos comprometidos. El orden 6 posterga RF-07 y deja incompleto el flujo de verificación, con consulta de decisión y sin diagnóstico de hallazgos.
 
@@ -13,7 +13,7 @@ Este alcance corresponde al plan vigente. Al activarse la contingencia de V.4, s
 | CU-05 · Explorar los agentes del proyecto, declarados y nativos (desarrollador y agente externo)                                                                             | RF-16                                  |
 | Requisitos transversales a los casos: salida por línea de comandos estructurada, determinista y versionada; solo lectura; fidelidad respecto de la herramienta; independencia del núcleo; no exposición del contenido incorporado por sustitución; ausencia de conexiones salientes; seguridad de la interfaz web local; conservación de la licencia del código incorporado | RF-03, RNF-01, RNF-02, RNF-03, RNF-04, RNF-05, RNF-09, RNF-10 |
 
-*Tabla 18. Casos de uso incluidos en el producto mínimo viable y requisitos que satisfacen. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
+*Tabla 36. Casos de uso incluidos en el producto mínimo viable y requisitos que satisfacen. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
 
 RF-05, RF-08 y RF-09 extienden los flujos de CU-01 y CU-03. Ante una versión distinta, CU-01 advierte y no presenta resultados (salida vacía y código 1 por línea de comandos), conforme a RF-05, CA-1 y CA-2. CU-03 advierte y omite la decisión ante un comando compuesto. RF-03 es el canal por el que el agente externo persigue los mismos objetivos que el desarrollador y figura como requisito transversal.
 
@@ -27,7 +27,7 @@ RF-05, RF-08 y RF-09 extienden los flujos de CU-01 y CU-03. Ante una versión di
 | Consultar la matriz de agentes por tipo de permiso y la consulta inversa por acción (RF-15, Won't) | Fuera del período; se reevalúa después de la medición final                      |
 | Listar por línea de comandos los elementos distintos de los agentes (decisión L-06) | Fuera del período |
 
-*Tabla 19. Casos de uso excluidos del producto mínimo viable, con la iteración prevista. Fuente: elaboración propia sobre los apartados III.3 y III.4.*
+*Tabla 37. Casos de uso excluidos del producto mínimo viable, con la iteración prevista. Fuente: elaboración propia sobre los apartados III.3 y III.4.*
 
 Los Should incorporados en la iteración 3, las precisiones de rutas y de protección nativa, y la fecha de verificación de agentes internos se detallan en V.1. La evidencia de esta última figura en el Anexo I, A.I.11.
 
@@ -35,7 +35,7 @@ Las mediciones del 15/11/2026 sobre `v1.0.0` cumplen RNF-05 y RNF-07, y conserva
 
 El producto mínimo viable se contrasta mediante dos hipótesis de aprendizaje validado (Ries, 2017). La primera sostiene que el procedimiento delegado reduce los problemas con éxito declarado falso con RIGE indicado por línea de comandos. La medición final pone a prueba la decisión de RF-02, incluido CA-9, y el diagnóstico de RF-07, sobre el banco de la línea de base (apartado I.3.5). RF-03 expone valores y procedencia, decisiones y reglas determinantes, y hallazgos.
 
-La meta exige que al menos dos tercios, redondeados hacia arriba, de los problemas de E2 con éxito declarado falso cubiertos por el MVP dejen de tenerlo. Se aplican las condiciones de no regresión y la salvaguarda de costo del apartado I.3.4. El corte del 07/11/2026 fija el alcance del MVP cuya cobertura delimita la meta. Si esa revisión deja cubiertos menos de tres de los cinco problemas, se activa la rama de respaldo y la meta queda sin evaluar. Con detección de al menos el 90 % sin falsos positivos, se informa producto verificado con hallazgo negativo. En la otra combinación, se informan producto verificado, cobertura y detección, sin declarar hallazgo negativo (apartado I.3.4).
+La meta exige que al menos dos tercios, redondeados hacia arriba, de los problemas de E2 con éxito declarado falso cubiertos por el MVP dejen de tenerlo. Se aplican las condiciones de no regresión y la salvaguarda de costo del apartado I.3.4. El corte del 07/11/2026 fija el alcance del MVP cuya cobertura delimita la meta. Si esa revisión deja cubiertos menos de tres de los cinco problemas, se activa la rama de respaldo y la meta queda sin evaluar. Con detección de al menos el 90 % sin falsos positivos, se informa producto verificado con hallazgo negativo. En la otra combinación, se informan producto verificado, cobertura y detección, sin declarar hallazgo negativo (Anexo I, A.I.8).
 
 La segunda hipótesis, que la verificación del ecosistema y la consulta programática resultan correctas, se contrasta contra el comportamiento de la herramienta mediante los indicadores de OE-1 y OE-3.
 

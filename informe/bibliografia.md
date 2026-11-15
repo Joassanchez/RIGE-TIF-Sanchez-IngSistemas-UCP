@@ -145,10 +145,6 @@ OpenCode. (2026). *OpenCode* (Versión 1.18.25) \[Software\]. GitHub. https://gi
 
 OpenQube. (2026). *Encuesta de sueldos 2026.01* [Tablero de datos]. Sysarmy. Recuperado el 15 de octubre de 2026, de https://sueldos.openqube.io/encuesta-sueldos-2026.01/
 
-Open Source Collective. (s. f.-a). *Fees*. Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/welcome-and-introduction-to-osc/fees
-
-Open Source Collective. (s. f.-b). *Is OSC right for my project?* Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/interested-in-joining-osc/is-osc-right-for-me
-
 Osterwalder, A. y Pigneur, Y. (2019). *Generación de modelos de negocio*. Deusto. (Obra original publicada en 2010).
 
 ouyangjian28. (2026, 29 de agosto). *Permission read/edit rules with absolute path patterns are silently ignored (matching appears workspace-relative only)* (Incidencia n.º 46133) [Incidencia de GitHub]. https://github.com/anomalyco/opencode/issues/46133
