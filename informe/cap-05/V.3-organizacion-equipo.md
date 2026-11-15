@@ -4,7 +4,7 @@ El Proyecto Integrador Final es de autoría individual, conforme a la Guía ráp
 
 | **Integrante** | **Rol y responsabilidades** | **Horas semanales comprometidas** | **Apartados y componentes a cargo** |
 |---|---|---|---|
-| Joaquín Sebastián Sánchez | Técnico: especificación, arquitectura, desarrollo y verificación, incluidas las pruebas, el oráculo y el canal de integración continua; documental y de gestión: redacción del informe, tablero, bitácora y portafolio; investigación: diseño y administración de las mediciones con agentes | 28 h: 20 técnicas y 8 de reserva documental y de validación | Todos los capítulos del informe; repositorio y etiquetas v1, v2, v3 y congelada; instrumentos de medición |
+| Joaquín Sebastián Sánchez | Técnico: especificación, arquitectura, desarrollo y verificación, incluidas las pruebas, el oráculo y el canal de integración continua; documental y de gestión: redacción del informe, tablero, bitácora y portafolio; investigación: diseño y administración de las mediciones con agentes | 28 h: 20 técnicas y 8 de reserva documental y de validación | Todos los capítulos del informe; repositorio y etiquetas v1, v2, v3 y `v1.0.0`; revisión `0df6cb7`, publicada como versión congelada el 03/11/2026; instrumentos de medición |
 
 *Tabla 13. Declaración de trabajo individual: roles, dedicación y componentes a cargo. Fuente: elaboración propia.*
 

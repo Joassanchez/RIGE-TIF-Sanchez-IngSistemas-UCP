@@ -90,7 +90,7 @@ Va sin agentes reales: no gasta cuota de medición. Da validez al resultado: la 
 ### B6 · Propagar y consolidar
 
 - [ ] **Autor:** constancia de la referente, con el resultado y los cambios acumulados (VER-03, VER-13). OE-4 exige «Criterio cumplido» y su conformidad.
-- [ ] Propagar: I.3, II.6, IV.3, V.2, V.5, A.I.8, XI (decisión de perseverar o pivotar).
+- [~] Propagar: I.3, II.6, IV.3, V.2, V.5, A.I.8, XI (decisión de perseverar o pivotar). Hecho el 15/11/2026 con el redactor (ficha `20261115-medicion-final-v1.0.0`): versión final `v1.0.0`, OE-1 a OE-3, resultado en I.3.4 y A.I.8, V.1 a V.3, V.5, VII, Anexo III y la oración del Resumen. Falta: XI, Conclusiones y Resumen completo; constancia de la referente.
 - [ ] Conclusiones y Resumen de hasta 600 palabras, al final (AE4-11).
 - [ ] Pase único de consolidación: cifras, terminología y voz en todo el informe (lista 09, punto 25).
 - [ ] Crítico sobre el informe completo.

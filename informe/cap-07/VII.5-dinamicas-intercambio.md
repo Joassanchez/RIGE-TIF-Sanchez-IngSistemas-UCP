@@ -1,6 +1,6 @@
 ## VII.5 · Dinámicas de intercambio
 
-Las incidencias que comunica el desarrollador orientan correcciones; su recepción requiere distinguir el defecto de la falta de comprensión del resultado. El circuito de validación de la referente exige solicitar conformidad sobre la versión congelada y el resultado de la medición final; esa parte de OE-4 sigue pendiente (apartado I.2.4).
+Las incidencias que comunica el desarrollador orientan correcciones; su recepción requiere distinguir el defecto de la falta de comprensión del resultado. El circuito de validación de la referente exige solicitar conformidad sobre la versión final `v1.0.0` y el resultado de la medición final; esa parte de OE-4 sigue pendiente (apartado I.2.4).
 
 La comunidad puede aportar incidencias o código por decisión voluntaria. Se entrega el código bajo MIT sin exigir esos aportes; su motivación se supone y requiere contraste. Si llegan aportes, su incorporación exige revisar la fidelidad y mantener la atribución correspondiente, incluida la del código reutilizado de OpenCode (apartado IV.1, Tabla 7).
 

@@ -336,13 +336,14 @@ El anexo registra las corridas del canal de construcción del repositorio, defin
 | [DATO PENDIENTE: identificadores y fechas de las corridas con los dos fallos de Windows] | Corrección el 30/10/2026 | Revisiones fallidas por identificar; correcciones T2-19 en `8862069` y `5007e4c` | Dos fallos corregidos |
 | 41720793417 | 03/11/2026 | Iteración 3 · `893a309`, posterior a v3 | Exitosa |
 | 41743284212 | 03/11/2026 | main · `0df6cb7` | Exitosa |
-| 41743288096 | 03/11/2026 | congelada · `0df6cb7` | Exitosa |
+| 41743288096 | 03/11/2026 | Revisión `0df6cb7`, publicada como versión congelada el 03/11/2026 | Exitosa |
+| 43504990440 | 13/11/2026 | `v1.0.0` · `606fb04` | Exitosa |
 
 *Tabla A.III.9. Registro de las corridas del canal de construcción del repositorio. Fuente: elaboración propia.*
 
 Las tres corridas fallidas del 29 y el 30/09/2026 preceden a la primera corrida exitosa del 01/10/2026. El 30/10 se corrigen otros dos fallos de Windows mediante T2-19: la raíz de la unidad sin repositorio y la guarda del caché con nombres cortos 8.3. Los resultados exitosos se circunscriben a las corridas listadas.
 
-La corrida n.º 41720793417 corresponde a `893a309`, corrección T3-12 posterior a la etiqueta v3, que apunta a `d8fa23e`. Esa etiqueta carece de corrida exitosa propia registrada. La última registrada es la n.º 41743288096, sobre `congelada`, del 03/11/2026, exitosa en Ubuntu y Windows en los trabajos de verificación y referencia nativa. La n.º 41743284212 acredita la misma revisión en `main`.
+La corrida n.º 41720793417 corresponde a `893a309`, corrección T3-12 posterior a la etiqueta v3, que apunta a `d8fa23e`. Esa etiqueta carece de corrida exitosa propia registrada. La corrida n.º 41743288096, sobre la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026, resulta exitosa en Ubuntu y Windows en los trabajos de verificación y referencia nativa. La n.º 41743284212 acredita esa revisión en `main`. La versión final `v1.0.0`, commit `606fb04`, registra la corrida exitosa n.º 43504990440 del 13/11/2026 (Anexo I, A.I.11).
 
 ## A.III.10 · Constancia de la búsqueda marcaria
 

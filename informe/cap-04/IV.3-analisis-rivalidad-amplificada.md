@@ -91,7 +91,7 @@ Los errores por caso, la sensibilidad del criterio estricto y la tanda adicional
 
 La revisión modifica la meta del objetivo general (apartado I.2.3). El orden previsto antes de la reorientación ubica evaluador y cadena, valores implícitos, protección nativa, explicación y vista web de permisos; el descubrimiento y los hallazgos corresponden a la iteración siguiente. Después del 14/10/2026 se adelantan la decisión con rutas de RF-02 y los hallazgos de RF-07, con el diagnóstico, sobre las restantes capacidades. El cambio afecta el orden del trabajo restante y conserva las iteraciones comprometidas (apartado V.1).
 
-El registro de estado informa la versión congelada cerrada y publicada el 03/11/2026. Por ello, el adelanto se conserva como decisión histórica, sin inferir aquí nuevas propiedades del código. El orden 6 de la contingencia posterga RF-07 y deja incompleto el flujo vigente, que requiere decisión y diagnóstico (apartado V.4).
+El registro de estado informa la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026. Por ello, el adelanto se conserva como decisión histórica, sin inferir aquí nuevas propiedades del código. El orden 6 de la contingencia posterga RF-07 y deja incompleto el flujo vigente, que requiere decisión y diagnóstico (apartado V.4).
 
 #### Condiciones de revisión del flujo vigente
 

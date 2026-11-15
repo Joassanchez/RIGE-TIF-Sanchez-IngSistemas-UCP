@@ -13,7 +13,7 @@ La planificación comprende el período técnico del 21 de septiembre al 14 de n
 
 *Tabla 11. Iteraciones del período técnico, con su objetivo verificable, sus requisitos comprometidos y su entregable de cierre. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
 
-Las fechas de la Tabla 11 constituyen la línea de base; las publicaciones reales y sus desvíos constan en V.2. La etiqueta congelada se publica el 03/11/2026, antes del inicio planificado de la iteración 4. Toda corrección posterior se publica con una etiqueta nueva, sin mover la publicada.
+Las fechas de la Tabla 11 constituyen la línea de base; las publicaciones reales y sus desvíos constan en V.2. La revisión `0df6cb7`, publicada como versión congelada el 03/11/2026, antecede al inicio planificado de la iteración 4. Su etiqueta se retira y la versión final es `v1.0.0`, commit `606fb04`, del 13/11/2026 (ADR-080).
 
 La dependencia técnica impone primero el esqueleto arquitectónico ejecutable y, en la segunda iteración, el evaluador, la cadena de reglas y la línea de comandos. RF-02 es el primer incremento funcional completo de esa iteración y concentra el diferencial (apartado IV.3). La contingencia de la verificación de agentes internos consta en el Anexo III, A.III.3.
 

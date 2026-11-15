@@ -119,9 +119,9 @@ Un incumplimiento concluyente prevalece sobre la incertidumbre. Las condiciones 
 
 Se adopta esta regla y se descarta exigir solo la ejecución completa porque esa condición se cumple incluso si falla la meta (Anexo III, D-70).
 
-Nota: si el brazo descriptivo con instrucción de probar alcanza la meta atribuible, la reducción no se atribuye a RIGE. Si solo alcanza la meta operativa, se informa que resuelve la meta sin atribución suficiente frente al control contemporáneo. Sin ese brazo, se informa lo observado con RIGE indicado, sin afirmar que RIGE produzca la reducción. OE-4 requiere «Criterio cumplido» y constancia de conformidad de la referente; «Meta alcanzada sin atribución suficiente» no lo alcanza. OE-1 a OE-3 se evalúan por separado.
+Nota: si el brazo descriptivo con instrucción de probar alcanza la meta atribuible, la reducción no se atribuye a RIGE. Si solo alcanza la meta operativa, se informa que resuelve la meta sin atribución suficiente frente al control contemporáneo. Sin ese brazo, se informa lo observado con RIGE indicado, sin afirmar que RIGE produzca la reducción. OE-4 registra «Meta alcanzada con costo excedido», sin réplica, y mantiene pendiente la conformidad de la referente (apartado I.2.4). OE-1 a OE-3 se evalúan por separado.
 
-La medición final sigue el protocolo de validación del OE-4 sobre el mismo banco, ejecutores, modelo y versión de OpenCode de la línea de base, con la versión final publicada de RIGE. La revisión efectiva es `congelada`, `0df6cb7`, del 03/11/2026; todo cambio posterior lleva una etiqueta nueva. El criterio principal corresponde a `build` con `gpt-6.1-sol`, en el brazo que indica al agente que consulte RIGE para verificar el cambio (Anexo III, D-41).
+La medición final sigue el protocolo de validación del OE-4 sobre el mismo banco, modelo y versión de OpenCode de la línea de base, con `build` y sin réplica de Charles, con la versión final publicada de RIGE. La revisión efectiva es `v1.0.0`, commit `606fb04`, del 13/11/2026. La etiqueta `congelada` se retira por decisión del 13/11/2026 (ADR-080). El criterio principal corresponde a `build` con `gpt-6.1-sol`, en el brazo que indica al agente que consulte RIGE para verificar el cambio (Anexo III, D-41).
 
 La comparación histórica se refiere al paquete «RIGE más la instrucción de verificar», sin atribución a la herramienta aislada. Los cinco problemas corren también con `build` sin RIGE y con la instrucción original, como control contemporáneo. Solo cuenta como atribuible una mejora cuyo problema no se resuelve también en ese control; el control limita la amenaza temporal a esos cinco. Las formas de referencia defectuosas se corrigen antes de medir y se conserva la línea de base; los casos se identifican en el Anexo I, A.I.8.
 
@@ -143,7 +143,7 @@ En el conjunto reservado se admite que RIGE indicado supere al brazo sin RIGE en
 
 #### Cobertura
 
-El contraste sin agente del 05/11/2026 sobre `congelada` compara las formas de los 33 problemas de E2 con la admisión nativa. Cubre 22 de 33 y los cinco de cinco con éxito declarado falso; la meta sigue en cuatro. La acreditación de cobertura corresponde a la versión final. La normalización de rutas de RF-02, CA-9, se precisa para archivos y directorios después del dato, el 22/10/2026. Los criterios acreditados por el contraste se distinguen de la trazabilidad de requisitos por problema. Todo problema observado que quede fuera del MVP congelado se informa junto a la meta, con su motivo; la lectura preregistrada agrega uno sin cobertura por exceso de alcance (Anexo I, A.I.8).
+El contraste sin agente del 05/11/2026 sobre la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026, compara las formas de los 33 problemas de E2 con la admisión nativa. Cubre 22 de 33 y los cinco de cinco con éxito declarado falso; la meta sigue en cuatro. El contraste del 13/11/2026 sobre `v1.0.0` conserva esas cifras, con las mismas decisiones y hallazgos en las 140 formas (Anexo I, A.I.11). La normalización de rutas de RF-02, CA-9, se precisa para archivos y directorios después del dato, el 22/10/2026. Los criterios acreditados por el contraste se distinguen de la trazabilidad de requisitos por problema. Todo problema observado que quede fuera del MVP de `v1.0.0` se informa junto a la meta, con su motivo; la lectura preregistrada agrega uno sin cobertura por exceso de alcance (Anexo I, A.I.8).
 
 #### Salvaguarda de costo
 
@@ -153,7 +153,7 @@ Como condición vinculante, el costo por pedido resuelto con efecto admite los m
 
 #### Rama de respaldo
 
-Si la revisión del MVP antes del corte del 07/11/2026 activa la rama de respaldo, se informa el producto verificado mediante OE-1 a OE-3, junto con la cobertura y la detección. Se declara hallazgo negativo solo con detección del agente de al menos el 90 % sin falsos positivos; en la otra combinación, se conserva el problema observado (Anexo III, D-41).
+Si la revisión del MVP de `v1.0.0` activa la rama de respaldo, se informa el producto verificado mediante OE-1 a OE-3, junto con la cobertura y la detección. Se declara hallazgo negativo solo con detección del agente de al menos el 90 % sin falsos positivos; en la otra combinación, se conserva el problema observado (Anexo III, D-41).
 
 Las lecturas y los brazos descriptivos se informan por separado del criterio principal para conservar los contrastes y mostrar el efecto de las decisiones posteriores al dato (Anexo I, A.I.8). La coincidencia de RIGE con OpenCode se verifica como propiedad del producto mediante OE-1 y OE-2, por separado de la mejora del procedimiento delegado.
 
@@ -163,7 +163,11 @@ El conjunto reservado de variantes de ruta absoluta describe el ajuste a los cas
 
 Si alcanza la cuota, se incorpora además el brazo sin RIGE con instrucción de probar el efecto ejecutando OpenCode. El aporte frente a esa alternativa en diagnóstico de RF-07, causa y forma correcta, y en costo comparado entre brazos se afirma solo si lo muestra el dato. El aporte en costo exige una mediana de cocientes de indicado sobre probar menor que uno. Si el brazo no alcanza la meta, se informa la diferencia por problema. Su omisión por cuota se declara como la principal amenaza a la validez del criterio (Anexo III, D-41).
 
-El corte del 07/11/2026 fija el MVP cuya cobertura delimita la meta. El 14/11/2026 se conserva como línea de base planificada del congelamiento. La medición final usa la versión final publicada. La cobertura, las tolerancias y los textos de las instrucciones se fijan el 05/11/2026; el autor acepta la modificación el 06/11/2026. Lo que se completa después del 07/11/2026 lleva su fecha real y la corrección declarada, sin antedatar (Anexo I, A.I.8).
+La cobertura que delimita la meta corresponde a todo el manifiesto de `v1.0.0`, sin corte del 07/11/2026 (ADR-098, punto 50). El 14/11/2026 se conserva como línea de base planificada del congelamiento. La medición final usa la versión final publicada. La cobertura, las tolerancias y los textos de las instrucciones se fijan el 05/11/2026; el autor acepta la modificación el 06/11/2026. Lo que se completa después del 07/11/2026 lleva su fecha real y la corrección declarada, sin antedatar (Anexo I, A.I.8).
+
+La medición del 14 y el 15/11/2026, mediante el arnés sobre el banco readmitido con `build` y `gpt-6.1-sol`, arroja «Meta alcanzada con costo excedido», sin réplica. Mejoran cinco de cinco problemas, frente a la meta de cuatro; cuatro mejoras son atribuibles frente al control contemporáneo. Se cumplen todas las condiciones de no regresión. La mediana de cocientes de costo cumple en E2, 1,120 frente a 1,15, y excede el límite de E1, 1,153 frente a 1,10 (Anexo I, A.I.8).
+
+El brazo con instrucción de probar también alcanza la meta en los cinco problemas. La interpretación preregistrada del 24/10/2026 acredita el aporte de RIGE frente a esa alternativa en diagnóstico y costo, sin atribuirle la reducción del éxito falso (ADR-098, punto 21). El diagnóstico se acredita en los cinco; los cocientes de costo de RIGE sobre probar son 0,726 en E2 y 0,655 en E1. Las prioridades 3 y 4 se omiten por cuota, con declaración de resultado sin réplica y de las lecturas ausentes. La tarifa de las sesiones anidadas de prueba se fija el 14/11/2026, después del dato; el detalle y los límites constan en A.I.8.
 
 ### I.3.5 · Primer requisito y riesgo principal
 
