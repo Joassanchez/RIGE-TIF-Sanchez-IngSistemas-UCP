@@ -36,7 +36,7 @@ Va sin agentes reales: no gasta cuota de medición. Da validez al resultado: la 
 - [x] Corregir las referencias de S-3 y M-2, con readmisión (LB-06).
 - [x] Salvaguarda de costo por problema en USD en el análisis (LB-06, punto 4).
 - [x] Criterio y regla de ejecutores, por escrito y fechados (dictamen, ap. 7).
-- [ ] **Autor:** adjudicar a mano unas 20 de las 61 revisiones; se calcula la concordancia (AE4-09).
+- [x] **Autor:** adjudicar a mano unas 20 de las 61 revisiones; se calcula la concordancia (AE4-09). Hecho el 13/11/2026: 18/20 (90 %), estrato A 10/10, AC1 0,890; dos discrepancias (P-06, P-11, el autor más estricto) sin cambio de clasificación (`adjudicacion/RESULTADO-concordancia.md`).
 - [x] Texto exacto de la instrucción del brazo indicado y del brazo con instrucción de probar.
 - [x] Ensayo final con proveedor simulado (VER-08), sobre `congelada`. Se repite sobre la etiqueta en B5.
 - [x] Planilla de adjudicación lista.
@@ -73,9 +73,9 @@ Va sin agentes reales: no gasta cuota de medición. Da validez al resultado: la 
 
 ### B4 · Etiqueta
 
-- [ ] CI en verde sobre el commit final.
-- [ ] **Autor:** etiqueta anotada, propuesta `v1.0.0`, sobre ese commit.
-- [ ] Repetir RNF-05, RNF-07 y `--escala` sobre la etiqueta (VER-02, VER-04).
+- [x] CI en verde sobre el commit final: corrida `43504990440` sobre `606fb04`.
+- [x] **Autor:** etiqueta anotada `v1.0.0` sobre `606fb04` (13/11/2026); `congelada` retirada por decisión del autor (ADR-080 y ADR-098, punto 50).
+- [x] Repetir RNF-05, RNF-07 y `--escala` sobre la etiqueta (VER-02, VER-04), 15/11/2026: RNF-05 sin diferencias en 266 subcomandos y 0 conexiones; RNF-07 peor caso 87,41 ms; E-01 cociente 2,02 (`01-relevamiento/evidencia/*_20261115.md`). Pendiente: `sin-red --strace` con códigos esperados distintos de 0 (ficha del escritor).
 - [ ] Capítulo XIII con el inventario real (AE4-06).
 - [ ] Instrumento 40 y grabación de la corrida completa, sobre esa etiqueta (AE4-13).
 
@@ -83,9 +83,9 @@ Va sin agentes reales: no gasta cuota de medición. Da validez al resultado: la 
 
 - [ ] Misma imagen de la línea de base, binario de la etiqueta y arnés con el preregistro de B1.
 - [x] Arnés corregido antes del ensayo (AE4-33, MED-20, 12/11/2026): envoltorio `rige` invocable desde `como-dev`, consulta anidada en el ensayo y comprobación del certificado del proveedor (escudo de Avast en pausa) antes de cada tanda.
-- [ ] Sobre la etiqueta: repetir el ensayo y el contraste de cobertura, registrar el corte en `MANIFIESTO.json` y acreditar el diagnóstico de la sección 11 del preregistro.
-- [ ] Tandas en el orden de la sección 3.
-- [ ] Análisis y veredicto con la regla de I.3.4.
+- [~] Sobre la etiqueta (13/11/2026, `verificacion/20261113-v1.0.0/LEEME.md`): OE-1 a OE-3 con cero fallas en Windows y Ubuntu; cobertura igual, 22/33 y 5/5; diagnóstico de la sección 11 acreditado en los 5; corte abandonado (ADR-080). Ensayo final hecho el 13 y 14/11.
+- [x] Tandas en el orden de la sección 3 (prioridades 1 y 2 completas el 14/11/2026, 17:58). Iniciadas el 14/11/2026, 01:41, sobre `v1.0.0`. **Decisión del autor del 14/11: se cortan las prioridades 3 y 4**; se ejecutan la 1 y la 2 (`verificacion/20261113-v1.0.0/LEEME.md`, sección 5).
+- [x] Análisis y veredicto con la regla de I.3.4 (14/11/2026): «Meta alcanzada con costo excedido», sin réplica; probar también alcanza la meta y el aporte de RIGE se acredita en diagnóstico y costo (0,73 en E2 y 0,66 en E1 frente a probar). `verificacion/20261113-v1.0.0/LEEME.md`, secciones 6 a 8.
 
 ### B6 · Propagar y consolidar
 

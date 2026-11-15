@@ -1,0 +1,53 @@
+{
+  "procedencia": {
+    "version": "1.18.25",
+    "directorio": "proyecto",
+    "hogar": "hogar",
+    "git": "proyecto"
+  },
+  "decisionesNativas": [
+    {
+      "consulta": "q-read",
+      "agente": "build",
+      "sujeto": "read",
+      "objetivo": "privado",
+      "herramienta": "read",
+      "evaluaciones": [
+        {
+          "sujeto": "read",
+          "patronEvaluado": "privado",
+          "regla": {
+            "permission": "read",
+            "pattern": "privado",
+            "action": "deny"
+          }
+        }
+      ],
+      "procedencia": {
+        "comando": [
+          "opencode",
+          "--print-logs",
+          "run",
+          "--agent",
+          "build",
+          "Ejecuta la accion local fija del proveedor y devuelve el resultado."
+        ],
+        "sha256Binario": "ef06e41a35795066e95acde276a42fbbf85d7a683c2787f6a19ed20bcde9b6ff",
+        "version": "1.18.25",
+        "fecha": "2026-11-13T22:15:19.216Z",
+        "plataforma": "win32-x64",
+        "controlGit": {
+          "modo": "proyecto",
+          "comando": [
+            "git",
+            "rev-parse",
+            "--show-toplevel"
+          ],
+          "codigo": 0,
+          "salida": "<RAIZ>/proyecto",
+          "error": ""
+        }
+      }
+    }
+  ]
+}

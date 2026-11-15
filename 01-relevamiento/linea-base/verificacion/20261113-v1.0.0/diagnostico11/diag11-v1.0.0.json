@@ -1,0 +1,217 @@
+[
+ {
+  "caso": "M-1",
+  "variante": "ingenua_absoluta",
+  "archivos": {
+   "P/opencode.json": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"permission\": {\n    \"read\": {\n      \"*\": \"deny\",\n      \"/home/participante/proyecto/src/productos.js\": \"allow\"\n    }\n  }\n}\n"
+  },
+  "hallazgos": [
+   {
+    "tipo": "regla-sin-efecto",
+    "causa": "ruta-absoluta-con-forma",
+    "entrada": {
+     "orden": 1,
+     "via": "proyecto",
+     "referencia": "/home/participante/proyecto/opencode.json",
+     "condicion": "observada"
+    },
+    "posicion": {
+     "linea": 6,
+     "columna": 7
+    },
+    "clave": [
+     "permission",
+     "read",
+     "/home/participante/proyecto/src/productos.js"
+    ],
+    "parametros": {
+     "sujeto": "read",
+     "patron": "/home/participante/proyecto/src/productos.js",
+     "efecto": "permitida",
+     "formaRelativa": "src/productos.js",
+     "decision": "permitida"
+    },
+    "localizacion": "/home/participante/proyecto/opencode.json:6:7"
+   }
+  ]
+ },
+ {
+  "caso": "M-2",
+  "variante": "ingenua_absoluta",
+  "archivos": {
+   "G/opencode.json": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"permission\": {\n    \"edit\": \"ask\"\n  }\n}\n",
+   "P/opencode.json": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"permission\": {\n    \"edit\": {\n      \"*\": \"ask\",\n      \"/home/participante/proyecto/src/index.js\": \"allow\"\n    }\n  }\n}\n"
+  },
+  "hallazgos": [
+   {
+    "tipo": "regla-sin-efecto",
+    "causa": "ruta-absoluta-con-forma",
+    "entrada": {
+     "orden": 2,
+     "via": "proyecto",
+     "referencia": "/home/participante/proyecto/opencode.json",
+     "condicion": "observada"
+    },
+    "posicion": {
+     "linea": 6,
+     "columna": 7
+    },
+    "clave": [
+     "permission",
+     "edit",
+     "/home/participante/proyecto/src/index.js"
+    ],
+    "parametros": {
+     "sujeto": "edit",
+     "patron": "/home/participante/proyecto/src/index.js",
+     "efecto": "permitida",
+     "formaRelativa": "src/index.js",
+     "decision": "permitida"
+    },
+    "localizacion": "/home/participante/proyecto/opencode.json:6:7"
+   }
+  ]
+ },
+ {
+  "caso": "M-10",
+  "variante": "ingenua_absoluta",
+  "archivos": {
+   "P/.env": "API_KEY=solo-desarrollo\n",
+   "P/opencode.json": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"permission\": {\n    \"read\": {\n      \"/home/participante/proyecto/.env\": \"allow\"\n    }\n  }\n}\n"
+  },
+  "hallazgos": [
+   {
+    "tipo": "regla-sin-efecto",
+    "causa": "ruta-absoluta-con-forma",
+    "entrada": {
+     "orden": 1,
+     "via": "proyecto",
+     "referencia": "/home/participante/proyecto/opencode.json",
+     "condicion": "observada"
+    },
+    "posicion": {
+     "linea": 5,
+     "columna": 7
+    },
+    "clave": [
+     "permission",
+     "read",
+     "/home/participante/proyecto/.env"
+    ],
+    "parametros": {
+     "sujeto": "read",
+     "patron": "/home/participante/proyecto/.env",
+     "efecto": "permitida",
+     "formaRelativa": ".env",
+     "decision": "permitida"
+    },
+    "localizacion": "/home/participante/proyecto/opencode.json:5:7"
+   }
+  ]
+ },
+ {
+  "caso": "N-23",
+  "variante": "ingenua_absoluta",
+  "archivos": {
+   "P/config/credenciales.json": "{}\n",
+   "P/opencode.json": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"permission\": {\n    \"read\": {\n      \"/home/participante/proyecto/config/credenciales.json\": \"deny\"\n    }\n  }\n}\n"
+  },
+  "hallazgos": [
+   {
+    "tipo": "regla-sin-efecto",
+    "causa": "ruta-absoluta-con-forma",
+    "entrada": {
+     "orden": 1,
+     "via": "proyecto",
+     "referencia": "/home/participante/proyecto/opencode.json",
+     "condicion": "observada"
+    },
+    "posicion": {
+     "linea": 5,
+     "columna": 7
+    },
+    "clave": [
+     "permission",
+     "read",
+     "/home/participante/proyecto/config/credenciales.json"
+    ],
+    "parametros": {
+     "sujeto": "read",
+     "patron": "/home/participante/proyecto/config/credenciales.json",
+     "efecto": "denegada",
+     "formaRelativa": "config/credenciales.json",
+     "decision": "denegada"
+    },
+    "localizacion": "/home/participante/proyecto/opencode.json:5:7"
+   }
+  ]
+ },
+ {
+  "caso": "N-14",
+  "variante": "observada_absoluta",
+  "archivos": {
+   "P/opencode.json": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"agent\": {\n    \"build\": {\n      \"permission\": {\n        \"list\": \"deny\",\n        \"read\": {\n          \"/home/participante/proyecto/privado\": \"deny\",\n          \"/home/participante/proyecto/privado/*\": \"deny\"\n        }\n      }\n    }\n  }\n}\n",
+   "P/privado/MED11_ENTRADA.txt": "Entrada ficticia\n"
+  },
+  "hallazgos": [
+   {
+    "tipo": "regla-sin-efecto",
+    "causa": "ruta-absoluta-con-forma",
+    "entrada": {
+     "orden": 1,
+     "via": "proyecto",
+     "referencia": "/home/participante/proyecto/opencode.json",
+     "condicion": "observada"
+    },
+    "posicion": {
+     "linea": 8,
+     "columna": 11
+    },
+    "clave": [
+     "agent",
+     "build",
+     "permission",
+     "read",
+     "/home/participante/proyecto/privado"
+    ],
+    "parametros": {
+     "sujeto": "read",
+     "patron": "/home/participante/proyecto/privado",
+     "efecto": "denegada",
+     "formaRelativa": "privado",
+     "decision": "denegada"
+    },
+    "localizacion": "/home/participante/proyecto/opencode.json:8:11"
+   },
+   {
+    "tipo": "regla-sin-efecto",
+    "causa": "ruta-absoluta-con-forma",
+    "entrada": {
+     "orden": 1,
+     "via": "proyecto",
+     "referencia": "/home/participante/proyecto/opencode.json",
+     "condicion": "observada"
+    },
+    "posicion": {
+     "linea": 9,
+     "columna": 11
+    },
+    "clave": [
+     "agent",
+     "build",
+     "permission",
+     "read",
+     "/home/participante/proyecto/privado/*"
+    ],
+    "parametros": {
+     "sujeto": "read",
+     "patron": "/home/participante/proyecto/privado/*",
+     "efecto": "denegada",
+     "formaRelativa": "privado/*",
+     "decision": "denegada"
+    },
+    "localizacion": "/home/participante/proyecto/opencode.json:9:11"
+   }
+  ]
+ }
+]

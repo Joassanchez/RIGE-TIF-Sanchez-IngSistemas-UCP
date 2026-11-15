@@ -69,6 +69,20 @@ ADR-029 obliga a regenerar las referencias al cierre de cada iteración. Una reg
 
 **Aceptado por el autor el 13/10/2026**, con la condición «si está verificado y controlado y es la mejor solución disponible». La condición se cumplió con tres pasadas de crítica (Codex, 13/10/2026): la primera encontró seis bloqueantes y cinco importantes en ADR-079, y tres bloqueantes y dos importantes en ADR-080; todos se incorporaron; la tercera pasada da por resueltos los puntos abiertos, salvo la armonización del diseño de la medición, que es consecuencia de la aceptación (AD-19).
 
+### Modificación del 13/11/2026 (aceptada por el autor el 13/11/2026)
+
+**Origen:** decisión del autor del 13/11/2026: la versión final es `v1.0.0`, sobre `606fb04`, y la etiqueta `congelada` (`0df6cb7`) se retira. Lo que vale es el estado de esa versión, no el del 07/11.
+
+**Cambio.** Se abandona el corte del conjunto base (puntos 3, 6, 7 y 8). OE-1, OE-2 y OE-3 se evalúan sobre **todos los escenarios y defectos sembrados del manifiesto en `v1.0.0`**, con cero fallas y cobertura completa. El campo `corte` del manifiesto queda en `null` y no se informa una base separada de las adiciones.
+
+**Fundamento.** El corte existía para impedir que el conjunto se achicara o se reemplazara después de ver resultados. No hubo ningún retiro: los 33 escenarios de `main` vigentes el 07/11/2026 (`0efa74f`) siguen en el manifiesto de `v1.0.0`, junto con 18 agregados (12 del árbol de trabajo, el 09/11; `v5-ruta-absoluta-tapada`, el 12/11; 5 `v6-*`, el 13/11), todos con referencia de OpenCode 1.18.25. Exigir cero fallas sobre los 51 contiene la exigencia sobre los 33, así que la garantía se conserva sin separar dos informes.
+
+**Se mantiene:** el manifiesto versionado, la cobertura obligatoria, las causas de retiro o modificación (punto 4) con la autorización del autor (punto 5), y la lista de retiros en el informe (punto 8, segundo guion).
+
+**Condición que la invalida:** que entre el 07/11 y `v1.0.0` se haya retirado o vaciado un escenario o un defecto sembrado sin causa admisible. Antes de evaluar se comprueba con el manifiesto de `0efa74f`.
+
+**Consecuencias:** I.2, párrafo de la aceptación de OE-1 a OE-3, deja de mencionar el corte y la «versión congelada» y remite a `v1.0.0`; ADR-098 deja de mencionar el corte del 07/11 (modificación del 13/11/2026, punto 50).
+
 ### Consecuencias
 
 **Si se acepta:**

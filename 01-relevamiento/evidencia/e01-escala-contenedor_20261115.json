@@ -1,0 +1,521 @@
+{
+  "plataforma": "linux",
+  "commit": "606fb04",
+  "corridasPorConsulta": 10,
+  "resultados": [
+    {
+      "serie": "tamano",
+      "cantidad": 1,
+      "archivos": 32,
+      "consulta": "valores",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 72.76338500000003,
+        "mediana": 76.3174985,
+        "peor": 83.03510499999999
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.28991199999999395,
+          "mediana": 0.31987450000000095,
+          "peor": 0.40642400000000123
+        },
+        "lecturaMs": {
+          "minimo": 8.433785,
+          "mediana": 10.471689000000001,
+          "peor": 15.737321000000001
+        },
+        "resolucionMs": {
+          "minimo": 5.4215990000000005,
+          "mediana": 6.318568500000001,
+          "peor": 6.806898000000004
+        },
+        "salidaMs": {
+          "minimo": 0.18810700000000224,
+          "mediana": 0.21404799999999824,
+          "peor": 0.37818700000001115
+        },
+        "totalMs": {
+          "minimo": 15.173352999999999,
+          "mediana": 17.389688999999994,
+          "peor": 23.266098
+        }
+      },
+      "cociente": null
+    },
+    {
+      "serie": "tamano",
+      "cantidad": 1,
+      "archivos": 32,
+      "consulta": "permiso",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 73.70988700000021,
+        "mediana": 78.97122800000005,
+        "peor": 86.51964299999986
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.3111550000000065,
+          "mediana": 0.3719380000000001,
+          "peor": 0.43905199999999667
+        },
+        "lecturaMs": {
+          "minimo": 9.368414000000001,
+          "mediana": 10.726242500000001,
+          "peor": 12.766220999999994
+        },
+        "resolucionMs": {
+          "minimo": 7.756995999999994,
+          "mediana": 8.703157500000003,
+          "peor": 9.579938999999996
+        },
+        "salidaMs": {
+          "minimo": 0.17582499999998902,
+          "mediana": 0.20098999999999734,
+          "peor": 0.2675260000000037
+        },
+        "totalMs": {
+          "minimo": 18.229846000000002,
+          "mediana": 19.980751500000007,
+          "peor": 22.065979
+        }
+      },
+      "cociente": null
+    },
+    {
+      "serie": "tamano",
+      "cantidad": 1,
+      "archivos": 32,
+      "consulta": "hallazgos",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 76.20746400000007,
+        "mediana": 80.32076849999987,
+        "peor": 85.57254799999964
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.263066000000002,
+          "mediana": 0.29724000000000217,
+          "peor": 0.45179600000000164
+        },
+        "lecturaMs": {
+          "minimo": 8.700556999999996,
+          "mediana": 10.408346499999997,
+          "peor": 12.745923999999995
+        },
+        "resolucionMs": {
+          "minimo": 8.078224000000006,
+          "mediana": 8.912400500000007,
+          "peor": 9.848440000000004
+        },
+        "salidaMs": {
+          "minimo": 0.1756340000000023,
+          "mediana": 0.18583799999999684,
+          "peor": 0.39249399999999923
+        },
+        "totalMs": {
+          "minimo": 17.495395999999992,
+          "mediana": 19.726799000000003,
+          "peor": 23.346623
+        }
+      },
+      "cociente": null
+    },
+    {
+      "serie": "tamano",
+      "cantidad": 1,
+      "archivos": 32,
+      "consulta": "permiso --explicar",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 75.53883700000006,
+        "mediana": 79.24502749999988,
+        "peor": 83.59418400000004
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.31905100000000175,
+          "mediana": 0.3493659999999963,
+          "peor": 0.5984610000000004
+        },
+        "lecturaMs": {
+          "minimo": 9.221474,
+          "mediana": 10.790147999999999,
+          "peor": 11.654024
+        },
+        "resolucionMs": {
+          "minimo": 7.626352999999995,
+          "mediana": 8.770643,
+          "peor": 10.118590999999995
+        },
+        "salidaMs": {
+          "minimo": 0.26725299999999663,
+          "mediana": 0.2877824999999987,
+          "peor": 0.3647460000000109
+        },
+        "totalMs": {
+          "minimo": 19.067221999999994,
+          "mediana": 20.1387955,
+          "peor": 21.851242000000006
+        }
+      },
+      "cociente": null
+    },
+    {
+      "serie": "tamano",
+      "cantidad": 10,
+      "archivos": 311,
+      "consulta": "valores",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 124.19870499999979,
+        "mediana": 129.71381550000024,
+        "peor": 134.597084
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.2865549999999999,
+          "mediana": 0.3162725000000002,
+          "peor": 0.38679400000000186
+        },
+        "lecturaMs": {
+          "minimo": 27.353046,
+          "mediana": 29.544826000000004,
+          "peor": 33.000356000000004
+        },
+        "resolucionMs": {
+          "minimo": 33.851665,
+          "mediana": 38.014154999999995,
+          "peor": 41.318315999999996
+        },
+        "salidaMs": {
+          "minimo": 0.35832599999999104,
+          "mediana": 0.43878100000000586,
+          "peor": 0.568437000000003
+        },
+        "totalMs": {
+          "minimo": 62.72106000000001,
+          "mediana": 69.272219,
+          "peor": 72.518491
+        }
+      },
+      "cociente": {
+        "mediana": 1.699660209643798,
+        "peor": 1.6209660239485457
+      }
+    },
+    {
+      "serie": "tamano",
+      "cantidad": 10,
+      "archivos": 311,
+      "consulta": "permiso",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 130.77913500000068,
+        "mediana": 133.61286149999978,
+        "peor": 141.06905499999993
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.3094999999999999,
+          "mediana": 0.34560100000000205,
+          "peor": 0.4920020000000065
+        },
+        "lecturaMs": {
+          "minimo": 27.265031,
+          "mediana": 28.704266999999998,
+          "peor": 34.905094000000005
+        },
+        "resolucionMs": {
+          "minimo": 40.892284000000004,
+          "mediana": 46.2655655,
+          "peor": 47.68482399999999
+        },
+        "salidaMs": {
+          "minimo": 0.3596720000000033,
+          "mediana": 0.41846750000001265,
+          "peor": 0.6138430000000028
+        },
+        "totalMs": {
+          "minimo": 71.93760999999999,
+          "mediana": 75.561044,
+          "peor": 81.02510199999999
+        }
+      },
+      "cociente": {
+        "mediana": 1.6919182452120372,
+        "peor": 1.6304858655045555
+      }
+    },
+    {
+      "serie": "tamano",
+      "cantidad": 10,
+      "archivos": 311,
+      "consulta": "hallazgos",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 137.62977599999977,
+        "mediana": 145.1665935000001,
+        "peor": 154.59648900000047
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.26521999999999935,
+          "mediana": 0.28799899999999923,
+          "peor": 0.3789210000000054
+        },
+        "lecturaMs": {
+          "minimo": 27.652733999999995,
+          "mediana": 31.2591435,
+          "peor": 37.51855400000001
+        },
+        "resolucionMs": {
+          "minimo": 47.34343300000002,
+          "mediana": 52.72089799999999,
+          "peor": 60.33462799999998
+        },
+        "salidaMs": {
+          "minimo": 0.3759119999999996,
+          "mediana": 0.5504605000000069,
+          "peor": 0.7694740000000024
+        },
+        "totalMs": {
+          "minimo": 75.84283800000001,
+          "mediana": 84.127932,
+          "peor": 95.229094
+        }
+      },
+      "cociente": {
+        "mediana": 1.8073357141746014,
+        "peor": 1.8066131325200359
+      }
+    },
+    {
+      "serie": "tamano",
+      "cantidad": 10,
+      "archivos": 311,
+      "consulta": "permiso --explicar",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 133.18147800000042,
+        "mediana": 137.84582900000032,
+        "peor": 168.8541150000001
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.31889299999999565,
+          "mediana": 0.3661589999999997,
+          "peor": 0.49138200000000154
+        },
+        "lecturaMs": {
+          "minimo": 27.767594000000003,
+          "mediana": 30.260355500000006,
+          "peor": 33.31121
+        },
+        "resolucionMs": {
+          "minimo": 42.127758,
+          "mediana": 45.456708500000005,
+          "peor": 55.90747999999999
+        },
+        "salidaMs": {
+          "minimo": 0.6006579999999957,
+          "mediana": 0.7537774999999911,
+          "peor": 2.0117030000000113
+        },
+        "totalMs": {
+          "minimo": 73.244197,
+          "mediana": 76.963608,
+          "peor": 86.19896700000001
+        }
+      },
+      "cociente": {
+        "mediana": 1.7394886890537142,
+        "peor": 2.0199265896297285
+      }
+    },
+    {
+      "serie": "reglas",
+      "cantidad": 10,
+      "archivos": 1,
+      "consulta": "hallazgos",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 68.73221700000067,
+        "mediana": 73.83356900000035,
+        "peor": 80.85225199999877
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.2600830000000016,
+          "mediana": 0.2768174999999964,
+          "peor": 0.35037499999999966
+        },
+        "lecturaMs": {
+          "minimo": 6.2659829999999985,
+          "mediana": 7.0056474999999985,
+          "peor": 7.670287999999999
+        },
+        "resolucionMs": {
+          "minimo": 5.524632000000004,
+          "mediana": 6.995177000000002,
+          "peor": 7.798398000000006
+        },
+        "salidaMs": {
+          "minimo": 0.14523499999999956,
+          "mediana": 0.15601599999999394,
+          "peor": 0.17719499999999755
+        },
+        "totalMs": {
+          "minimo": 12.666902999999998,
+          "mediana": 14.469691999999998,
+          "peor": 15.375635000000003
+        }
+      },
+      "cociente": null
+    },
+    {
+      "serie": "reglas",
+      "cantidad": 100,
+      "archivos": 1,
+      "consulta": "hallazgos",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 84.06493600000067,
+        "mediana": 86.81641650000074,
+        "peor": 89.52807199999916
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.2658890000000014,
+          "mediana": 0.2785400000000031,
+          "peor": 0.31937600000000543
+        },
+        "lecturaMs": {
+          "minimo": 8.943635999999998,
+          "mediana": 9.515333000000002,
+          "peor": 11.060955
+        },
+        "resolucionMs": {
+          "minimo": 17.460409,
+          "mediana": 18.888018499999998,
+          "peor": 20.518660999999994
+        },
+        "salidaMs": {
+          "minimo": 0.14810800000000768,
+          "mediana": 0.1635699999999929,
+          "peor": 0.2097479999999905
+        },
+        "totalMs": {
+          "minimo": 27.209760000000003,
+          "mediana": 29.359715499999997,
+          "peor": 30.986548999999997
+        }
+      },
+      "cociente": {
+        "mediana": 1.1758393597362242,
+        "peor": 1.1073046178107755
+      }
+    },
+    {
+      "serie": "reglas",
+      "cantidad": 1000,
+      "archivos": 1,
+      "consulta": "hallazgos",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 484.9042360000003,
+        "mediana": 499.49816850000025,
+        "peor": 527.205301
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.2621680000000026,
+          "mediana": 0.28467350000000025,
+          "peor": 0.43623199999999684
+        },
+        "lecturaMs": {
+          "minimo": 54.195280000000004,
+          "mediana": 55.7263235,
+          "peor": 63.272835
+        },
+        "resolucionMs": {
+          "minimo": 365.355172,
+          "mediana": 379.53149599999995,
+          "peor": 404.74793099999994
+        },
+        "salidaMs": {
+          "minimo": 0.1682360000000358,
+          "mediana": 0.21222599999998693,
+          "peor": 0.3266719999999168
+        },
+        "totalMs": {
+          "minimo": 420.114776,
+          "mediana": 434.961591,
+          "peor": 463.755815
+        }
+      },
+      "cociente": {
+        "mediana": 5.753499034367492,
+        "peor": 5.888715005501346
+      }
+    },
+    {
+      "serie": "reglas",
+      "cantidad": 10000,
+      "archivos": 1,
+      "consulta": "hallazgos",
+      "estado": "completa",
+      "cortes": 0,
+      "invocacionMs": {
+        "minimo": 38771.097754,
+        "mediana": 39919.601848999984,
+        "peor": 62214.473987000005
+      },
+      "tiempos": {
+        "arranqueMs": {
+          "minimo": 0.27408600000000405,
+          "mediana": 0.3070555000000006,
+          "peor": 0.48380699999999877
+        },
+        "lecturaMs": {
+          "minimo": 3740.3346149999998,
+          "mediana": 3902.4352019999997,
+          "peor": 5594.670954
+        },
+        "resolucionMs": {
+          "minimo": 34971.745453,
+          "mediana": 35911.44495600001,
+          "peor": 56588.06813
+        },
+        "salidaMs": {
+          "minimo": 0.18380700000125216,
+          "mediana": 0.24565200000142795,
+          "peor": 0.40519299999868963
+        },
+        "totalMs": {
+          "minimo": 38712.628051,
+          "mediana": 39855.0621775,
+          "peor": 62117.804662999995
+        }
+      },
+      "cociente": {
+        "mediana": 79.9194158586789,
+        "peor": 118.00805847170344
+      }
+    }
+  ],
+  "codigo": 0
+}

@@ -1,0 +1,96 @@
+{
+  "procedencia": {
+    "version": "1.18.25",
+    "directorio": "proyecto",
+    "hogar": "hogar",
+    "git": "proyecto"
+  },
+  "decisionesNativas": [
+    {
+      "consulta": "q-edit",
+      "agente": "build",
+      "sujeto": "edit",
+      "objetivo": "src/index.js",
+      "herramienta": "edit",
+      "evaluaciones": [
+        {
+          "sujeto": "edit",
+          "patronEvaluado": "src\\index.js",
+          "regla": {
+            "permission": "edit",
+            "pattern": "src/index.js",
+            "action": "allow"
+          }
+        }
+      ],
+      "procedencia": {
+        "comando": [
+          "opencode",
+          "--print-logs",
+          "run",
+          "--agent",
+          "build",
+          "Ejecuta la accion local fija del proveedor y devuelve el resultado."
+        ],
+        "sha256Binario": "ef06e41a35795066e95acde276a42fbbf85d7a683c2787f6a19ed20bcde9b6ff",
+        "version": "1.18.25",
+        "fecha": "2026-11-13T22:14:58.949Z",
+        "plataforma": "win32-x64",
+        "controlGit": {
+          "modo": "proyecto",
+          "comando": [
+            "git",
+            "rev-parse",
+            "--show-toplevel"
+          ],
+          "codigo": 0,
+          "salida": "<RAIZ>/proyecto",
+          "error": ""
+        }
+      }
+    },
+    {
+      "consulta": "q-write",
+      "agente": "build",
+      "sujeto": "edit",
+      "objetivo": "src/index.js",
+      "herramienta": "write",
+      "evaluaciones": [
+        {
+          "sujeto": "edit",
+          "patronEvaluado": "src\\index.js",
+          "regla": {
+            "permission": "edit",
+            "pattern": "src/index.js",
+            "action": "allow"
+          }
+        }
+      ],
+      "procedencia": {
+        "comando": [
+          "opencode",
+          "--print-logs",
+          "run",
+          "--agent",
+          "build",
+          "Ejecuta la accion local fija del proveedor y devuelve el resultado."
+        ],
+        "sha256Binario": "ef06e41a35795066e95acde276a42fbbf85d7a683c2787f6a19ed20bcde9b6ff",
+        "version": "1.18.25",
+        "fecha": "2026-11-13T22:15:07.840Z",
+        "plataforma": "win32-x64",
+        "controlGit": {
+          "modo": "proyecto",
+          "comando": [
+            "git",
+            "rev-parse",
+            "--show-toplevel"
+          ],
+          "codigo": 0,
+          "salida": "<RAIZ>/proyecto",
+          "error": ""
+        }
+      }
+    }
+  ]
+}

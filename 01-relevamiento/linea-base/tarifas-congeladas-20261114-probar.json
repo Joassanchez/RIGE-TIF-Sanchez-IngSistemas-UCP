@@ -1,0 +1,19 @@
+{
+  "descripcion": "Tarifa de referencia congelada para valorizar las sesiones anidadas del brazo con instrucción de probar de la medición final (ADR-098, puntos 17 y 21). El agente las abre con `opencode run` sin `-m`, y OpenCode 1.18.25 usa por defecto `openai/gpt-5.6-terra-fast`, que no figuraba en tarifas-congeladas-20261001.json. Se fija después del dato (14/11/2026) y se declara; es un dato externo, no un criterio. Complementa tarifas-congeladas-20261001.json; misma estructura y misma regla.",
+  "fecha_congelamiento": "2026-11-14",
+  "moneda": "USD",
+  "unidad": "por millón de tokens",
+  "fuente": {
+    "api": "OpenAI. (s. f.). Pricing. OpenAI API. https://developers.openai.com/api/docs/pricing (gpt-5.6-terra, nivel Fast, que la página identifica como el antiguo Priority desde el 30/07/2026; consultado el 14/11/2026)"
+  },
+  "umbral_contexto_largo_tokens_entrada_por_solicitud": 272000,
+  "regla": "Por solicitud: si los tokens de entrada (sin caché más en caché) superan el umbral, se aplica la tarifa de contexto largo; si no, la de contexto corto. Costo = (entrada_sin_cache * entrada + entrada_en_cache * cache + salida * salida) / 1000000. El costo de un caso es la suma de sus solicitudes. Es un equivalente informativo: la medición se paga con la suscripción.",
+  "modelos": [
+    {
+      "modelo": "gpt-5.6-terra-fast",
+      "rol": "Sesiones anidadas de prueba del brazo con instrucción de probar (modelo por defecto de OpenCode 1.18.25 con la credencial del desarrollador)",
+      "contexto_corto": {"entrada": 4.0, "entrada_en_cache": 0.4, "salida": 24.0},
+      "contexto_largo": {"entrada": 8.0, "entrada_en_cache": 0.8, "salida": 36.0}
+    }
+  ]
+}

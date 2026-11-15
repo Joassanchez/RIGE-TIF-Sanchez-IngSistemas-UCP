@@ -315,6 +315,18 @@ Los puntos 40 a 45 salen de las dos pasadas del crítico (Codex, `gpt-6.1-sol`, 
 48. **Ensayo con la invocación anidada** (precisa el punto 39 y el ensayo de `verificacion/20261105-med19/README.md`). **[D]** Los guiones del ensayo llaman a `rige` directo; por eso el defecto del punto 47 pasó las revisiones del arnés y el ensayo del 06/11/2026. El ensayo de los brazos `indicado` y `disponible` suma una consulta por `como-dev 'rige …'`, que debe responder byte a byte lo mismo que la directa, y se repite sobre la etiqueta (AE4-24).
 49. **Interceptación de TLS en la máquina de la medición** (precondición del entorno; no cambia el instrumento). Observación del autor del 12/11/2026: con el escudo web de Avast activo, OpenCode no se conecta al proveedor. Las tandas fallidas están en `C:/Users/Joa/piloto-gemini-20261112-fallo-tls/`, sin el diagnóstico del certificado. El mismo escudo ya se pausó para la medición de RNF-07 (`01-relevamiento/evidencia/rnf07-medicion-contenedor_20261104.md`). Antes de cada tanda se pausa el escudo y se comprueba desde el contenedor que el emisor del certificado del proveedor no es Avast; si lo es, la tanda no se lanza. Es un paso del README de MED-19.
 
+### Modificación del 13/11/2026 (aceptada por el autor el 13/11/2026, punto 50)
+
+**Origen:** decisión del autor del 13/11/2026: la versión final es `v1.0.0`, sobre `606fb04`, y la etiqueta `congelada` (`0df6cb7`) se retira. Se fija antes de ejecutar agentes con RIGE sobre la versión final y antes de repetir el contraste de cobertura.
+
+50. **Versión medida y cobertura sobre `v1.0.0`** (precisa los puntos 31, 37 y 48).
+    - **Versión.** La medición final usa el binario compilado de `v1.0.0`. Donde este ADR y el preregistro dicen «la etiqueta» o «la etiqueta final», es `v1.0.0`. Lo que dice «sobre `congelada`» (contraste de cobertura y ensayo del 05 y 06/11, punto 37) se refiere al commit `0df6cb7` y se conserva como antecedente.
+    - **Corte.** El corte del MVP de la revisión de `main` del 07/11/2026 se abandona (ADR-080, modificación del 13/11/2026). El MVP sigue siendo los 18 Must.
+    - **Cobertura.** El contraste sin agente se repite sobre `v1.0.0` antes de la primera tanda, y su resultado es el que se informa. La meta no cambia: 4 de los 5 problemas originales (punto 45). Si sobre `v1.0.0` alguno de los cinco deja de estar cubierto, sigue en el denominador, se declara y no se reemplaza. Si cambia la cifra de 22 de 33, se informa la nueva junto a la anterior.
+    - **Diagnóstico de la sección 11 del preregistro:** se acredita sobre `v1.0.0`.
+    - **Alternativas:** A, esto; B, reutilizar el nombre `congelada` para `606fb04`, que vuelve ambiguo todo lo registrado «sobre `congelada`»; C, medir sobre `0df6cb7`, que deja fuera las correcciones de fidelidad de T5-28 y T6-01 a T6-06.
+    - **Recomendación: A.** **Condición que la invalida:** un defecto de RIGE durante la medición: se corrige con `v1.0.1` sin mover `v1.0.0` (plan de cierre, sección 3).
+
 ### Consecuencias
 
 **Si se acepta:**
