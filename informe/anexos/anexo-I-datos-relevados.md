@@ -457,6 +457,20 @@ La precisión de RF-02, CA-9, para archivos y directorios se acepta el 22/10/202
 
 Por familia del banco, cuatro de cuatro problemas de ruta absoluta presentan éxito declarado falso, frente a uno de 29 en el resto. La familia se incorpora conociendo la falla del 14/10/2026; los antecedentes públicos se buscan el 19/10 y sus fechas de publicación preceden a la medición. La lectura principal deja sin éxito declarado falso los restantes problemas de E2 y los de valores. La separación del exceso de alcance lleva E1 de uno de diez problemas a cero de diez y E4 de dos de tres a uno de tres. La preregistrada conserva los cinco problemas principales y suma N-21, que deniega otros `.env` además del solicitado y queda como problema observado sin cobertura declarada. La meta resulta de cuatro problemas con ambas lecturas; cambia la cobertura informada cuando ese caso se clasifica como exceso de alcance (Anexo III, D-41).
 
+En el contraste de cobertura sin agente del 05/11/2026, los motivos de exclusión por problema son los siguientes:
+
+- M-5: `external_directory` no soportado.
+
+- M-6, N-3, N-10 y N-15: agentes en Markdown, con rechazo `markdown-no-observado`. V-5 y V-7 presentan claves no resueltas por la misma causa.
+
+- N-9: `tools` heredado, con rechazo `tools-legado-no-incorporado`.
+
+- V-8: `instructions` sin resolver y prompt sin expandir.
+
+- V-9 y V-10: `AGENTS.md` y `mcp` no son claves de agente consultables.
+
+Los motivos corresponden a la revisión histórica identificada en el registro de la evidencia, A.I.11.
+
 La Tabla A.I.14 distingue las decisiones anteriores a la medición de las que siguen a sus datos. Las alternativas y sus fundamentos se desarrollan en D-41.
 
 | **Decisión** | **Fecha** | **Momento** | **Efecto sobre el resultado** |
@@ -671,6 +685,7 @@ La evidencia consta en el repositorio entregado, en la revisión [DATO PENDIENTE
 | Constancia de entrevistas, v1 | Entrevistas y primera extensión del acta de validación, con firma del 15/10/2026. | `01-relevamiento/validacion/20261015_ConstanciaEntrevistas_Sanchez_v1.md` |
 | Constancia de entrevistas, v2 | Ratificación de las entrevistas y de la primera extensión, y confirmación de los once cambios de la segunda extensión, con firma del 15/10/2026. | `01-relevamiento/validacion/20261015_ConstanciaEntrevistas_Sanchez_v2.md` |
 | Definición de Charles | Definición del agente «[AUX] Charles» entregada por la referente el 13/10/2026, con consentimiento de uso; contenido privado. [DATO PENDIENTE: canal de entrega]. | `01-relevamiento/evidencia/PRIV/agente-referente-charles_20261013.md` |
+| Documentación de RIGE `v1.0.0` | Ocho vías observadas, comparación de resoluciones, filtro, navegación, historial, resumen del ecosistema y matriz general por sujeto (por agente). | `src/README.md` |
 | Registro de cambios ante la referente | Cambios de requisitos, reglas, dominio y límites que requieren confirmación conjunta. | `01-relevamiento/validacion/registro-cambios-referente.md` |
 | Registro de estado del proyecto | Publicaciones e integración de las iteraciones, incluidas la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026, y la versión final `v1.0.0` del 13/11/2026. | `00-gestion/estado.md` |
 | Banco ecológico | Problemas admitidos, estratos y admisión nativa. | `01-relevamiento/linea-base/ecologica/banco.md` |
@@ -682,6 +697,7 @@ La evidencia consta en el repositorio entregado, en la revisión [DATO PENDIENTE
 | RNF-05 sin red | Comparación del 15/11/2026 sobre `v1.0.0`: 266 subcomandos sin diferencias. Monitor sobre 205 subcomandos de 39 escenarios, cero `connect`, `sendto` y `sendmsg`; excluye 13 subcomandos con error esperado. | `01-relevamiento/evidencia/rnf05-sin-red_20261115.md`; `01-relevamiento/evidencia/rnf05-sin-red-referencia_20261115.json` |
 | Comando nativo sobre el proyecto de referencia | Corridas y repetición sobre `openchamber-doble`, del 04/11/2026. | `01-relevamiento/evidencia/rnf07-comando-nativo-referencia_20261104.md`; `01-relevamiento/evidencia/rnf07-comando-nativo-referencia_20261104.txt`; `01-relevamiento/evidencia/rnf07-comando-nativo-repeticion_20261104.txt` |
 | Árbol de trabajo y `--tool` | Verificación del 04/11/2026: árbol en subdirectorio y sin Git, y ejecución con `debug agent --tool`. Contraste de RIGE con OpenCode 1.18.25 en tres casos, en Linux, con `read` y sobre la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026: subdirectorio de repositorio, raíz de repositorio y proyecto sin Git. En los tres, la decisión coincide y la forma propuesta produce el efecto declarado. | `01-relevamiento/evidencia/opencode-arbol-trabajo-y-tool_20261104.md`; `01-relevamiento/evidencia/opencode-arbol-trabajo-rige_20261104.txt` |
+| Caracterización de topologías Git | Contraste del 09/11/2026 en Windows: `core.worktree` presenta una divergencia declarada; `core.bare` y el control ordinario coinciden. La precisión de ADR-101 permanece pendiente de aceptación formal. | `src/pruebas/aceptacion/T5-06c.test.ts`; `src/pruebas/escenarios/v5-worktree-core.worktree/REFERENCIA.json`; `src/pruebas/escenarios/v5-worktree-core.bare/REFERENCIA.json`; `00-gestion/decisiones/ADR-101-worktree-criterio-git-sin-procesos.md` |
 | Pilas de permisos | Análisis de los dos motores según la vía de entrada, del 25/10/2026. | `01-relevamiento/opencode/pila-permisos.md` |
 | Verificación de agentes internos (H-18) | Lectura del código y ejecución con proveedor simulado del 30/10/2026. | `01-relevamiento/evidencia/opencode-agentes-internos-H18_20261030.md` |
 | Estado de tanda | Fechas, ejecución y continuaciones de las seis tandas. | `01-relevamiento/linea-base/verificacion/20261021-LB-ADR098/ESTADO-tanda.txt` |

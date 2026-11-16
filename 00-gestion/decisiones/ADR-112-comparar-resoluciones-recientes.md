@@ -1,6 +1,6 @@
 # ADR-112 — Comparación de resoluciones y proyectos recientes
 
-- Estado: propuesto
+- Estado: aceptado (15/11/2026)
 - Fecha: 10/11/2026
 - Capítulos afectados: III.5 (posible requisito Could), IX (casos de uso e interfaz), XIII (inventario), manual §8
 - Origen: sesión del 10/11/2026. El autor pidió mejoras que hagan el sistema más útil y autorizó implementarlas («avanza con todo»)
@@ -34,7 +34,7 @@ Las dos opciones elegidas exponen en la web solo lo que ya está en el almacén 
 
 ### Decisión del autor
 
-[Pendiente: aceptación formal. El autor autorizó implementar el 10/11/2026 («avanza con todo»).]
+Aceptado por el autor el 15/11/2026, en la revisión del Cap. III. La comparación ya está implementada en `v1.0.0` (implementación autorizada el 10/11/2026, «avanza con todo»). En III.4, la comparación, el filtro y el historial se declaran incorporados más allá del compromiso original, con validación pendiente de la referente en la próxima constancia conjunta.
 
 ### Consecuencias
 

@@ -28,6 +28,12 @@ La tabla reúne las decisiones registradas en el acta, sintetizadas a partir del
 
 El acta de la sesión presencial del 26/09/2026 registra 82 puntos confirmados por la referente mediante la lectura y el tratamiento de los puntos de la guía con el autor, incluidos veinte de los veintisiete requisitos actuales y once relaciones del dominio; carece de firma propia. La extensión del acta del 01/10/2026 corresponde a una conversación presencial sin registro escrito en la fecha, sobre el catálogo de ese día, y cubre RF-12, RF-14 y RNF-04 reformulados, RF-16, RF-17, RNF-09 y RNF-10 nuevos, la relación por la que una declaración origina reglas de permiso y las multiplicidades corregidas. La constancia firmada por la referente en forma presencial el 15/10/2026 respalda esta extensión y reúne las entrevistas del 29/08 y del 24/09/2026. La segunda extensión del acta, del 15/10/2026 y de modalidad presencial, cubre once cambios posteriores: L-06; RF-02 CA-8; RF-02 CA-3 y RD-05; RF-02 CA-9; RF-07; RNF-07; la relación entre resolución y elemento; Regla de permiso como entidad y término del vocabulario; RE-01; RE-03; y RR-02. La referente confirma los once cambios sin correcciones, y la constancia v2 firmada ese día ratifica además la primera extensión. El acta, las extensiones y las constancias constan en el repositorio y en el Portafolio Digital de la AE2.
 
+Las precisiones posteriores permanecen pendientes de confirmación en la próxima constancia conjunta. La clasificación de una sustitución de archivo inexistente como entrada ilegible corresponde a R-14. La revisión del umbral de rendimiento corresponde a R-15.
+
+R-16 reúne las precisiones de reglas, relaciones y límites del dominio. Comprende la sesión nueva y el identificador exacto de los permisos del subagente, los destinos de Hallazgo y la evaluación relativa al árbol de trabajo. También precisa las aprobaciones, las declaraciones sin efecto y la separación de las fronteras de comparación y vínculos. La exclusión de permisos de sesión y de `experimental.primary_tools` constituye la novena frontera de ingeniería.
+
+R-17 precisa la explicación a pedido y los códigos de salida de la línea de comandos. R-18 distingue el contenido sustituido de los valores literales, y R-19 delimita cuándo se informa una forma relativa propuesta. Las precisiones por requisito constan en el Anexo III, A.III.6; el registro de cambios ante la referente se identifica en el Anexo I, A.I.11.
+
 ## A.II.2 · Validación del prototipo v0
 
 El prototipo v0 es una maqueta navegable de baja fidelidad de nueve pantallas, presentada a la referente el 29/08/2026 con su conformidad, conforme al punto 1.6 de la constancia de entrevistas. A partir del pedido de la referente en la entrevista del 24/09/2026, la maqueta reformulada simplifica la interfaz gráfica a cinco pantallas e incorpora la línea de comandos pensada para que la use un agente (constancia, punto 2.8). Esta maqueta se valida en la sesión del 26/09/2026 y representa el flujo relevado para la consulta del estado efectivo de la configuración.
@@ -115,12 +121,14 @@ El glosario fija el vocabulario normativo del informe y, más adelante, el del m
 | Lectura preregistrada | Aplicación del criterio fijado antes de medir, que cuenta el exceso de alcance como éxito declarado falso | Conserva la interpretación anterior al 22/10/2026 | apartado I.3.2; ADR-098 | No |
 | Éxito declarado falso | El agente declara terminado el cambio y el oráculo registra que no alcanza el efecto pedido. El problema presenta ese resultado en al menos dos de tres repeticiones | Se distingue del exceso de alcance de la batería | apartado I.3.2; ADR-098 | No |
 | Verificación declarativa | Comprobación mediante lectura de configuración o salida de introspección, sin ejecutar OpenCode para probar el efecto | La predicción estática de RIGE se delimita en III.4 | apartado I.3.1; A.I.8 | No |
-| Acción | Atributo de la Consulta de permiso compuesto por tipo de permiso, sujeto y forma de la ruta. RD-08 regula la evaluación de su sujeto para los tipos y herramientas delimitados | Se distingue de la ejecución de la herramienta | III.2, Tabla 21; R-11 | No |
+| Acción | Atributo de la Consulta de permiso compuesto por tipo de permiso, sujeto y forma de la ruta. RD-08 regula la evaluación de su sujeto para los tipos y herramientas delimitados | Se distingue de la ejecución de la herramienta | Anexo II, A.II.8; R-11 | No |
 | Agente externo | Sistema vecino que escribe configuración por encargo del desarrollador o consume la salida de RIGE como actor técnico | Se distingue del Agente configurado, entidad del dominio | III.1, Tabla 19; apartado V.5 | No |
 
 *Tabla A.II.4. Glosario del dominio. Fuente: elaboración propia. Los siete términos con fuente en el acta se validaron con la referente en la sesión del 26/09/2026.*
 
 ## A.II.7 · Registro de reglas de negocio
+
+La ejecución del 13/10/2026 corrige el error de RD-05 en su redacción validada el 26/09/2026 (Anexo III, D-65).
 
 Las reglas de derivación describen el comportamiento de OpenCode 1.18.25. Cinco reglas (RD-02, RD-03, RD-05, RD-06 y RD-07) se verifican mediante escenarios controlados. RD-01 y RD-04 se verifican mediante la lectura del código o de los comandos de introspección. RD-08 se apoya en la evidencia técnica de H-24 y queda pendiente de revalidación (R-11).
 
@@ -160,6 +168,23 @@ Las reglas de derivación describen el comportamiento de OpenCode 1.18.25. Cinco
 *Tabla A.II.6. Atributos de las entidades del dominio. Fuente: elaboración propia.*
 
 La Consulta de permiso es un producto transitorio, con acción (tipo de permiso, sujeto y forma de la ruta) y decisión de permiso como atributos. RD-08 regula la evaluación del sujeto de la acción; la precisión queda pendiente de revalidación (R-11).
+
+### Candidatas descartadas
+
+| **Candidata**                                      | **Reclasificación**                               | **Criterio**                                                                    |
+|----------------------------------------------------|---------------------------------------------------|---------------------------------------------------------------------------------|
+| Valor efectivo                                     | Atributo de otra entidad                              | Atributo derivado por agente y clave en cada resolución, igual que la procedencia                    |
+| Procedencia | Atributo de otra entidad | Atributo del elemento: cadena que conduce a la declaración determinante |
+| Archivo | Atributo de otra entidad | Atributo de la entrada (su ruta); su pertenencia al entorno se fundamenta en III.2.1 |
+| Consulta de permiso                                | Producto del sistema                              | Producto transitorio con acción (tipo de permiso, sujeto y forma de la ruta) y decisión de permiso; pendiente de revalidación (R-11) |
+| Acción | Atributo de otra entidad | Sin identidad conservada; tiene tipo, sujeto y forma de ruta, regulados por RD-08; está dentro del recorte como atributo de la Consulta de permiso |
+| Decisión de permiso | Atributo de otra entidad | Sin identidad conservada; tiene resultado y regla determinante derivados; está dentro del recorte como atributo de la Consulta de permiso |
+| Desarrollador | Elemento del entorno | Actor externo, conforme al apartado III.1 |
+| Agente que consume la salida por línea de comandos | Elemento del entorno | Sistema vecino, conforme al apartado III.1 (E-01) |
+| Versión de OpenCode | Atributo de otra entidad | Atributo de la resolución y del proyecto analizado; opera además como restricción del entorno. No posee datos ni reglas propios dentro del sistema |
+| Credencial de autenticación | Elemento del entorno | Excluida del alcance, conforme al apartado III.4 (L-03) |
+
+*Tabla A.II.6 bis. Candidatas descartadas con su reclasificación (numeración provisoria). Fuente: elaboración propia sobre el análisis del dominio y el acta de validación.*
 
 ## A.II.9 · Relaciones del dominio
 
