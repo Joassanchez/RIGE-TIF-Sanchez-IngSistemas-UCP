@@ -132,6 +132,8 @@ Orden contrastado con ADR-098 al cerrar B1 (puntos 38 y 43), aceptado por el aut
 
 ## 4. Capítulos
 
+**Revisión del 15 y el 16/11/2026:** los Caps. I a V, VII, IX y X quedan revisados (función por apartado, sin repeticiones, detalle al anexo, coherentes con `v1.0.0`, sin resultados de la medición final). Los insumos de VI, VIII, XI, XII, XIII y Conclusiones, y lo que hay que validar antes, están en `00-gestion/insumos-capitulos-pendientes.md`; ese archivo prevalece sobre la columna de insumos de esta tabla.
+
 | Cap. | Insumos | Lo que la corrección verifica | Trampa conocida |
 |---|---|---|---|
 | VI | `metodo-programacion.md`, CI, manifiesto, `src/pruebas/` | Resultados por requisito Must; ramas y etiquetas; revisión y retrospectiva con evidencia | V.1 descarta las ceremonias de Scrum: contar lo aplicado. Actas reconstruidas, rotuladas |
