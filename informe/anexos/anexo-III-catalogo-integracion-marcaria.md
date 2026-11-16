@@ -186,7 +186,7 @@ El catálogo registra 19 requisitos validados y ocho pendientes, seis de ellos M
 | Tipo                   | No funcional — portabilidad                                                                                                                                         |
 | Prioridad y criterio   | Should. El descubrimiento debe resolver las rutas de cada plataforma. La referente declara que el equipo programa en Windows, mientras que las mediciones se realizan en Ubuntu. Se prioriza como Should porque la consulta se verifica en el entorno de referencia aunque quede pendiente la comprobación cruzada y la instalación con cuenta común. Su postergación limita las plataformas acreditadas. |
 | Criterio de aceptación | CA-1: Sobre el mismo escenario ejecutado en Ubuntu 26.04 y en Windows 11, se verifica coincidencia en el 100 % de las entradas descubiertas y los valores efectivos, con las rutas comparadas en forma relativa a la raíz del escenario y con «/» como separador; las decisiones de permiso quedan fuera de esta comparación. CA-2: En los escenarios que ejercitan rutas, se verifica coincidencia en el 100 % de los valores con los de OpenCode 1.18.25 ejecutado en Windows 11. CA-3: La instalación, siguiendo el README.md, se completa con una cuenta sin privilegios administrativos en las dos plataformas |
-| Trazabilidad           | H-04, H-19 (pendiente de reproducción en Ubuntu); acta del 26/09/2026, decisión L-11. Redacción validada el 26/09/2026. La acreditación por ejecución permanece pendiente y se distingue de la validación del requisito |
+| Trazabilidad           | H-04, H-19 (pendiente de reproducción en Ubuntu); acta del 26/09/2026, decisión L-11. Redacción validada el 26/09/2026. CA-2 cuenta con comprobación automatizada y la mitad Linux de CA-3 queda acreditada mediante el ensayo del manual del 16/11/2026 (VI.5). Permanecen pendientes CA-3 en Windows 11 y CA-1 entre plataformas. La acreditación por ejecución se distingue de la validación del requisito |
 
 | **Identificador**      | **RNF-07**                                                                                                                                                                                                  |
 |------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -350,11 +350,11 @@ La corrida n.º 41720793417 corresponde a `893a309`, corrección T3-12 posterior
 
 La versión entregada `v1.0.0+docs.1` (`4b014df`), con el mismo código que `v1.0.0`, registra corridas exitosas del 16/11/2026: n.º 43955620014 sobre la etiqueta y n.º 43952943950 sobre el mismo commit en su rama (XIII.1).
 
-RNF-06 permanece sin acreditar: faltan la ejecución real del mismo escenario en Ubuntu 26.04 y Windows 11 y la instalación con cuenta común en ambas plataformas. Las simulaciones en memoria y las corridas de integración continua constituyen comprobaciones parciales.
+El estado de RNF-06 consta en VI.5.
 
 ## A.III.10 · Constancia de la búsqueda marcaria
 
-La consulta de «RIGE», signo denominativo, se realiza el 16/11/2026 entre las 15:19 y las 15:35, hora de la Argentina, en el buscador público avanzado del INPI (Instituto Nacional de la Propiedad Industrial, s. f.). Se aplican los modos «empieza con» y «contiene», con todas las resoluciones y sin filtros de titular ni de fechas. La Tabla A.III.10 reproduce los resultados de las nueve consultas documentadas en la constancia de búsqueda de esa fecha.
+La consulta de «RIGE», signo denominativo, se realiza el 16/11/2026 entre las 15:19 y las 15:35, hora de la Argentina, en el buscador público avanzado del INPI (Instituto Nacional de la Propiedad Industrial, s. f.). Se aplican los modos «empieza con» y «contiene», con todas las resoluciones y sin filtros de titular ni de fechas. La Tabla A.III.10 reproduce los resultados de las once consultas documentadas en la constancia de búsqueda de esa fecha, incluidas las dos consultas sin filtro de vigencia de las 18:27 a las 18:29.
 
 | Consulta | Denominación | Modo | Clase | Solo vigentes | Resultado |
 |---|---|---|---|---|---|
@@ -367,8 +367,10 @@ La consulta de «RIGE», signo denominativo, se realiza el 16/11/2026 entre las 
 | 7 | RIGUE, RIJE, RYGE, RIGGE, RIGHE y RIYE | Empieza con | 9 y 42 | Sí | 0 en cada variante y clase |
 | 8 | R.I.G.E y R I G E | Empieza con | Todas | Sí | 0 |
 | 9 | RIGE | Empieza con | 35 | Sí | 2: RIGEL ENERGY y RIGESA |
+| 10 | RIGE | Empieza con | 9 | No | 3: RIGELLO, RIGE LIGHTING AND AUDIO EQUIPMENT y RIGEL |
+| 11 | RIGE | Empieza con | 42 | No | 2: RIGE 2000 y RIGECIN LABORATORIOS |
 
-*Tabla A.III.10. Consultas por denominación, clase y vigencia. Fuente: consulta al buscador público avanzado del INPI del 16/11/2026, entre las 15:19 y las 15:35, hora de la Argentina.*
+*Tabla A.III.10. Consultas por denominación, clase y vigencia. Fuente: consulta al buscador público avanzado del INPI del 16/11/2026, entre las 15:19 y las 15:35 y entre las 18:27 y las 18:29, hora de la Argentina.*
 
 El detalle de las actas se consulta el 16/11/2026 a las 15:51, hora de la Argentina. La Tabla A.III.10 bis reúne los productos y servicios protegidos bajo la modalidad «solamente».
 
@@ -383,10 +385,32 @@ El detalle de las actas se consulta el 16/11/2026 a las 15:51, hora de la Argent
 
 *Tabla A.III.10 bis. Detalle de los seis antecedentes seleccionados. Fuente: fichas públicas de las actas del INPI, consultadas el 16/11/2026 a las 15:51, hora de la Argentina.*
 
-HIRIGE y HERIGEM INTELLIGENCE+CLOUD provienen de las consultas con «contiene»; entre las 17 coincidencias vigentes, las consultas 3 y 4 descartan una marca «RIGE» idéntica en las clases 9 o 42. Para las 74 coincidencias sin filtro de vigencia, la constancia registra el total sin un desglose que acredite esa ausencia por clase.
+HIRIGE y HERIGEM INTELLIGENCE+CLOUD provienen de las consultas con «contiene»; entre las 17 coincidencias vigentes, las consultas 3 y 4 descartan una marca «RIGE» vigente idéntica en las clases 9 o 42. Las consultas 10 y 11, sin filtro de vigencia, identifican RIGE LIGHTING AND AUDIO EQUIPMENT en la clase 9 y RIGE 2000 en la clase 42, ambas vencidas.
 
 Las consultas 1 a 7 se registran entre las 15:19:36 y las 15:19:51; las consultas 8 y 9, a las 15:35:33. Las cantidades corresponden a las coincidencias que devuelve esa base con los filtros indicados, sin extender el resultado a otras denominaciones o fechas. Los antecedentes seleccionados y su valoración se consignan en VIII.3; la decisión de registro corresponde a VIII.4.
 
+La consulta 10 se registra entre las 18:27 y las 18:29; la consulta 11, entre las 18:28 y las 18:29. Las cantidades de las capturas se confirman mediante consulta al buscador a las 18:29 del 16/11/2026.
+
 La consulta pública RDAP de NIC Argentina se realiza el 16/11/2026 a las 15:35 para `rige.com.ar` y `rige.ar` (NIC Argentina, s. f.). Ambos responden con código 404, sin registro, y se consideran disponibles a esa fecha. Como control, `google.com.ar` y `mercadolibre.com.ar` responden con código 200.
 
-Las capturas de las consultas 1, 3 y 4 y del buscador de NIC Argentina se incorporan como figuras de este apartado.
+Las cinco figuras reproducen las consultas 2, 10 y 11, la ficha del acta 4339206 de RIGEL y la búsqueda de `rige.com.ar` en NIC Argentina. La disponibilidad de `rige.ar` consta por la consulta RDAP y la de `rige.com.ar`, además, por la captura del buscador.
+
+![](../figuras/anexo-III/inpi-rige_20261116-todas.png)
+
+*Figura 9. Búsqueda de «RIGE» en todas las clases, sin filtro de vigencia (74 resultados). Fuente: captura del buscador de marcas del INPI, 16/11/2026, 18:28.*
+
+![](../figuras/anexo-III/inpi-rige_20261116-clase9.png)
+
+*Figura 10. Búsqueda de «RIGE» en la clase 9, sin filtro de vigencia (3 resultados). Fuente: captura del buscador de marcas del INPI, 16/11/2026, 18:27.*
+
+![](../figuras/anexo-III/inpi-rige_20261116-clase42.png)
+
+*Figura 11. Búsqueda de «RIGE» en la clase 42, sin filtro de vigencia (2 resultados). Fuente: captura del buscador de marcas del INPI, 16/11/2026, 18:28.*
+
+![](../figuras/anexo-III/inpi-rige_20261116-acta4339206.png)
+
+*Figura 12. Ficha del acta 4339206 de RIGEL, marca mixta de la clase 9. Fuente: captura de la ficha pública del INPI, 16/11/2026, 18:33.*
+
+![](../figuras/anexo-III/nic-rige_20261116.png)
+
+*Figura 13. Disponibilidad de `rige.com.ar` para su registro. Fuente: captura del buscador de NIC Argentina, 16/11/2026, 18:34.*

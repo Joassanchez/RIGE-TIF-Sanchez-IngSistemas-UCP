@@ -71,7 +71,7 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 
 El detalle por problema de la Tabla 4 consta en II.3.2.
 
-El 22/10/2026, después del dato, se decide separar el exceso de alcance del indicador principal y contar el mecanismo observado en los archivos finales (Anexo III, D-41). Los cinco problemas de E2 se sostienen en la lectura principal, la preregistrada y la sensibilidad sin colateral (Anexo I, A.I.8).
+El 22/10/2026, después del dato, se decide separar el exceso de alcance del indicador principal y contar el mecanismo observado en los archivos finales (Anexo III, D-41). Los cinco problemas de E2 de la lectura principal se sostienen en la sensibilidad sin colateral y en la preregistrada, que suma N-21 y registra seis en E2. Esta última agrega C-6 en E1 y S-3 en E4 (Anexo I, A.I.8).
 
 ### I.3.3 · Diagnóstico del sistema de información actual
 

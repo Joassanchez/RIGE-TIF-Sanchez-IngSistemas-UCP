@@ -45,7 +45,7 @@ El análisis con `build` compara el banco readmitido del 14/11/2026 con la líne
 
 - La conformidad de la referente, la confirmación del problema reformulado y la revalidación de los cambios registrados después de la validación permanecen pendientes (II.6.2). La aceptación técnica conserva ese límite respecto de la validación del contenido (Anexo II, A.II.1).
 
-- RNF-06 mantiene pendientes el contraste real entre plataformas y la instalación con cuenta común (VI.5). La prueba del manual por un tercero también permanece pendiente (VI.6).
+- RNF-06 acredita la mitad Linux de CA-3 en Ubuntu 26.04 y mantiene pendientes la instalación con cuenta común en Windows 11 y el contraste real entre plataformas de CA-1 (VI.5). La prueba del manual por un tercero también permanece pendiente (VI.6).
 
 - El uso real por desarrolladores ajenos permanece pendiente de medición. La capacidad entregada acredita una consulta disponible, mientras la adopción y la utilidad externa requieren evidencia propia (VII.1).
 

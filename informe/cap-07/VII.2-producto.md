@@ -1,6 +1,6 @@
 ## VII.2 · Producto
 
-La oferta comprende las capacidades observadas en `v1.0.0` y las piezas que recibe cada interesado para decidir su participación. La construcción de los Must y los Should del cierre consta en la documentación de la versión (Anexo I, A.I.11). La comparación, el historial y el filtro son ampliaciones incorporadas pendientes de confirmación de la referente (III.4). La portabilidad, RNF-06, sigue sin acreditar en ejecución real (Anexo III, A.III.9).
+La oferta comprende las capacidades observadas en `v1.0.0` y las piezas que recibe cada interesado para decidir su participación. La construcción de los Must y los Should del cierre consta en la documentación de la versión (Anexo I, A.I.11). La comparación, el historial y el filtro son ampliaciones incorporadas pendientes de confirmación de la referente (III.4). RNF-06 acredita la mitad Linux de CA-3 en Ubuntu 26.04; quedan pendientes la instalación con cuenta común en Windows 11 y el contraste entre plataformas de CA-1 (Anexo III, A.III.9).
 
 RIGE se publica con cualquier veredicto, con la oferta limitada a lo verificado y a las afirmaciones que admite ese veredicto (Anexo III, D-73).
 

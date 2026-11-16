@@ -1,14 +1,14 @@
 ## XI.4 · Hoja de ruta
 
-El punto de partida medido es `v1.0.0`, commit `606fb04`, del 13/11/2026. La versión entregada y el criterio de versionado corresponden a XIII.1. La construcción cubre los 18 Must de III.3 y los Should incorporados según VI.1. RNF-06 queda por acreditar en la instalación con cuenta común; su estado consta en VI.5.
+El punto de partida medido es `v1.0.0`, commit `606fb04`, del 13/11/2026. La versión entregada y el criterio de versionado corresponden a XIII.1. La construcción cubre los 18 Must de III.3 y los Should incorporados según VI.1. RNF-06 acredita la mitad Linux de CA-3 en Ubuntu 26.04; quedan pendientes CA-3 en Windows 11 con cuenta común y el contraste entre plataformas de CA-1 (VI.5).
 
-La instalación con cuenta común de RNF-06 queda por acreditar, junto con el contraste real entre plataformas; su estado consta en VI.5. Los requisitos RF-13, RF-14 y RF-15 quedan fuera desde la delimitación del alcance (III.4 y III.5).
+Los requisitos RF-13, RF-14 y RF-15 quedan fuera desde la delimitación del alcance (III.4 y III.5).
 
 Los horizontes de la Tabla 56 son rangos desde la publicación y dependen de las condiciones indicadas. La comparación de resoluciones guardadas pertenece al producto actual; la evolución se concentra en las necesidades que permanecen abiertas.
 
 | Horizonte | Evolución | Necesidad y evidencia | Perfil | Condición de activación o dependencia | Métrica de éxito |
 |---|---|---|---|---|---|
-| Ahora, v1.x, 0 a 3 meses | Completar la acreditación de RNF-06 con cuenta común | Plataformas del equipo de la referente (RNF-06) y alcance de L-11 | Desarrollador en Windows | Equipo y cuenta común disponibles; completar el contraste entre plataformas | Coincidencia completa entre plataformas y con OpenCode en Windows; instalación sin privilegios en ambas plataformas |
+| Ahora, v1.x, 0 a 3 meses | Completar CA-3 de RNF-06 en Windows 11 con cuenta común y el contraste de CA-1 | Plataformas del equipo de la referente (RNF-06) y alcance de L-11 | Desarrollador en Windows | Equipo y cuenta común disponibles; completar el contraste entre plataformas | Coincidencia completa entre plataformas y con OpenCode en Windows; instalación sin privilegios en ambas plataformas |
 | Ahora, v1.x, 0 a 3 meses | Completar escala web y Windows 11; buscar proyectos y contar reglas por agente | E-01 mide el contenedor; quedan S-03, S-04 y S-05 por contrastar | Desarrollador y agente externo | E-02 y repetición de la búsqueda | Umbrales de E-02 cumplidos; mayor tamaño y cantidad de reglas observados; peores tiempos en Windows |
 | Ahora, v1.x, 0 a 3 meses | Publicar el repositorio con licencia MIT | Acceso externo necesario para E-03 y E-05 | Comunidad, desarrollador y patrocinador | Aprobación del TIF, conforme a IV.1 | Repositorio público con licencia y manual accesibles |
 | Próximo, v2.0, 3 a 9 meses | Readaptación trimestral a una versión posterior de OpenCode | RF-05 restringe el uso a la versión soportada | Desarrollador que actualiza OpenCode | E-04, sostenido por E-05 | Referencia nativa aprobada, documentación y hasta 22 h por intervención |

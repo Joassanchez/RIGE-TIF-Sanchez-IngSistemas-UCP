@@ -4,6 +4,8 @@ Se valora «RIGE» como registrable con riesgo medio en la clase 9 por RIGEL, cu
 
 En la clase 42, el riesgo es bajo: los antecedentes protegen servicios de laboratorio o servicios en línea bajo otro signo. La valoración por antecedente consta en la Tabla 41.
 
+El signo cuenta con registros anteriores en las clases 9 y 42, ambos vencidos, que no condicionan el riesgo, determinado por RIGEL en la clase 9.
+
 RIGE EDITORIAL tiene prioridad desde el 02/11/2026 solo en las clases 16 y 41, ajenas a las solicitadas. Su riesgo es bajo por los productos y servicios protegidos; se vigilan ambas solicitudes hasta su resolución.
 
 La solicitud en la clase 9 limita la protección, bajo la modalidad «solamente» que usa RIGEL, a software para el desarrollo de software y para leer y explicar la configuración de herramientas de programación. Esta delimitación separa los productos de los de control industrial, aunque subsiste la superposición con «software» sin especificar. Si persiste una objeción del examen o una oposición de RIGEL, se solicita un signo compuesto con un elemento distintivo propio, sin marcas ajenas, o se cambia la denominación antes de la publicación. Ambas alternativas requieren una nueva búsqueda.

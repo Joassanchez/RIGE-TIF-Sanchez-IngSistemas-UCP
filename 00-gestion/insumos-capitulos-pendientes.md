@@ -21,6 +21,8 @@ El Cap. V quedó como plan fechado; la ejecución se cuenta aquí:
 
 ## Pendientes del Cap. VI (borrador del 16/11/2026)
 
+**Aplicado el 16/11/2026 (fichas cap6-3 y cap6-4):** `v1.0.0+docs.1` en VI.2, VI.4 y VI.5 (sin la salvedad de `apply_patch`, recuentos y CI de la etiqueta); RNF-06 acreditado en Ubuntu y pendiente en Windows en VI.5, VI.6, VII, XI.4, XIII.3, Conclusiones, A.III.4, A.III.6 y A.III.9; I.3 lectura preregistrada; A.I.11 fechas y ensayo del manual. **Sigue pendiente:** prueba por un tercero (VI.2, VI.6, Conclusiones) y RNF-06 en Windows 11 con cuenta común y CA-1.
+
 - **VI.2:** agregar la oración de la prueba por un tercero cuando el autor traiga `00-gestion/constancia-prueba-manual.md` completa (sobre `v1.0.0+docs.1`). Si no se hace, declararla no cumplida.
 - **VI.2 y VI.4:** la revisión de entrega `v1.0.0+docs.1` (T7-01, `d7c9add`, mismo código que `v1.0.0`) corrige el README y el MANUAL (marcadores, «etiqueta prevista», recuento, §2 sobre RNF-06), regenera la referencia de `apply_patch` y elimina el Instrumento 35 del 03/11. Reducir el párrafo de excepciones del README de VI.2 a «corregidas en `v1.0.0+docs.1`», sumar la etiqueta a VI.4 y quitar la salvedad de `apply_patch` de VI.5 (RF-02 y RNF-02 ahora se comparan con el binario en esas consultas). Agregar a A.III.9 la corrida del CI sobre la etiqueta (número que trae el autor).
 - **VI.5:** el ensayo del 16/11 acredita la mitad Linux de RNF-06, CA-3 (`01-relevamiento/evidencia/ensayo-manual-v1.0.0_20261116.md`); Windows con cuenta común sigue pendiente (autor).
@@ -47,7 +49,7 @@ El capítulo describe la entrega en su estado de carga. Antes de cargar, comprob
 
 ## Pendientes del Cap. VIII (borrador del 16/11/2026)
 
-- **Capturas (autor):** INPI, consultas 1, 3 y 4 y la ficha del acta 4339206 (RIGEL), y el buscador de NIC Argentina para `rige.com.ar` y `rige.ar`; guardarlas en `01-relevamiento/evidencia/` e incorporarlas como figuras en A.III.10, que ya anuncia que las contiene. Sin ellas la búsqueda no cumple la rúbrica (fecha, criterio, resultado y captura).
+- **Hecho el 16/11/2026:** capturas del INPI (todas las clases, clase 9, clase 42, ficha de RIGEL) y de NIC Argentina, figuras 9 a 13 en A.III.10; antecedentes vencidos RIGE LIGHTING (clase 9) y RIGE 2000 (clase 42) en VIII.3 y VIII.4.
 - **Instrumento 38:** redactarlo en la tanda de alineación de los Instrumentos 36, 37 y 39, desde la evidencia `inpi-busqueda-rige_20261116.md` y el Cap. VIII.
 - **ADR-057** dice que la licencia MIT propia está en el repositorio desde `v1`; IX.4 y VIII.1 declaran su ausencia en `v1.0.0` (decisión del autor del 16/11). Modificar el ADR con `/aceptar` o una nota del autor.
 - A.I.11 no registra la constancia de búsqueda marcaria; agregarla en la revisión final.

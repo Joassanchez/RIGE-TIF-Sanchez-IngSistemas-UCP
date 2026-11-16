@@ -4,7 +4,7 @@ Se distingue el recorrido disponible de la experiencia documentada de cada perfi
 
 ### Desarrollador
 
-Antes del uso, descubre la propuesta y consulta el manual de despliegue que integra `v1.0.0`. La prueba del manual por un tercero en máquina limpia y la acreditación de portabilidad, RNF-06, siguen pendientes. En Windows, los lanzadores de pnpm o bun pueden impedir determinar la versión de OpenCode. Esta instancia separa la existencia de instrucciones de su suficiencia para instalar sin acompañamiento.
+Antes del uso, descubre la propuesta y consulta el manual de despliegue que integra la versión entregada `v1.0.0+docs.1`. La prueba del manual por un tercero en máquina limpia sigue pendiente. RNF-06 acredita la mitad Linux de CA-3 en Ubuntu 26.04; quedan pendientes la instalación con cuenta común en Windows 11 y el contraste entre plataformas de CA-1. En Windows, los lanzadores de pnpm o bun pueden impedir determinar la versión de OpenCode. Esta instancia separa la existencia de instrucciones de su suficiencia para instalar sin acompañamiento.
 
 Durante el uso, selecciona el proyecto y consulta valores, permisos o hallazgos. Las explicaciones mediante plantillas deterministas acompañan el resultado; su fundamento consta en I.6.2. Ante otra versión de OpenCode, la línea de comandos termina con código 1 y la web responde 422. Fijar la versión soportada constituye una fricción de acceso.
 

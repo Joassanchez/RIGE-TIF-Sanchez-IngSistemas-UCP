@@ -14,7 +14,7 @@ El cierre de la tercera iteración incorpora los cuatro Should condicionados: RF
 
 Entre el 09 y el 13/11, la cuarta iteración corrige defectos y amplía el alcance. Las correcciones de fidelidad con OpenCode y los nuevos escenarios de la revisión externa del 13/11 caben en la estabilización prevista; la revisión se cuantifica en VI.3. Las capacidades nuevas exceden el plan: se agregan consultas y vistas, junto con cambios en la navegación y en la salida por línea de comandos; el alcance resultante consta en III.3. Sus límites se precisan en III.4. RNF-06, de prioridad Should, queda sin acreditar en esa iteración.
 
-La versión congelada resulta insatisfactoria en el uso propio y se amplía con ese uso y con la revisión externa del 13/11. Se descarta conservarla como entrega final y se retira su etiqueta (Anexo III, A.III.4). Los cambios posteriores requieren revalidación con la referente, mediante los registros R-17 a R-22 (Anexo II, A.II.1). La constancia conjunta permanece pendiente (apartado II.6.2).
+La versión congelada resulta insatisfactoria en el uso propio y se amplía con ese uso y con la revisión externa del 13/11. Se descarta conservarla como versión final y se retira su etiqueta (Anexo III, A.III.4). Los cambios posteriores requieren revalidación con la referente, mediante los registros R-17 a R-22 (Anexo II, A.II.1). La constancia conjunta permanece pendiente (apartado II.6.2).
 
 ### Actividad registrada y límites de dedicación
 

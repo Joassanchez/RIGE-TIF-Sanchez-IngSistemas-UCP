@@ -1,6 +1,6 @@
 # Búsqueda de antecedentes marcarios de «RIGE» en el INPI · 16/11/2026
 
-Consulta hecha por el ingeniero (Claude Code, Opus 5.5) por delegación del autor, sobre la base pública de marcas del INPI. **Pendiente del autor:** repetir las consultas 1, 3 y 4 en su navegador y guardar las capturas junto a este archivo (`inpi-rige_20261116-c1.png`, etc.); el control de acceso del sitio bloqueó la captura automatizada.
+Consulta hecha por el ingeniero (Claude Code, Opus 5.5) por delegación del autor, sobre la base pública de marcas del INPI. **Capturas:** tomadas por el autor el 16/11/2026 entre las 18:27 y las 18:34, con fecha y hora visibles (ver abajo).
 
 | Campo | Valor |
 |---|---|
@@ -22,10 +22,16 @@ Consulta hecha por el ingeniero (Claude Code, Opus 5.5) por delegación del auto
 | 7 | RIGUE, RIJE, RYGE, RIGGE, RIGHE, RIYE | Empieza con | 9 y 42 | Sí | 0 en cada una |
 | 8 | R.I.G.E y R I G E (16/11/2026, 15:35:33) | Empieza con | Todas | Sí | 0 |
 | 9 | RIGE (16/11/2026, 15:35:33) | Empieza con | 35 | Sí | 2 (RIGEL ENERGY, RIGESA) |
+| 10 | RIGE (16/11/2026, 18:27 a 18:29) | Empieza con | 9 | No | 3 (RIGELLO, RIGE LIGHTING AND AUDIO EQUIPMENT, RIGEL) |
+| 11 | RIGE (16/11/2026, 18:28 a 18:29) | Empieza con | 42 | No | 2 (RIGE 2000, RIGECIN LABORATORIOS) |
 
-**Dominios (NIC Argentina, 16/11/2026, 15:35):** consulta RDAP pública de NIC Argentina (`https://rdap.nic.ar/domain/<dominio>`): `rige.com.ar` y `rige.ar` responden 404 (sin registro); como control, `google.com.ar` y `mercadolibre.com.ar` responden 200. Ambos dominios están disponibles a esa fecha. La captura del buscador de NIC Argentina queda a cargo del autor.
+**Antecedentes no vigentes con el signo RIGE en las clases solicitadas** (consultas 10 y 11, sin el filtro de vigencia): RIGE LIGHTING AND AUDIO EQUIPMENT, acta 2830889, clase 9, mixta, ingresada el 11/06/2008, **vencida el 10/06/2019**; RIGE 2000, acta 2214285, clase 42, denominativa, ingresada el 16/04/1999, **vencida el 08/09/2010**. No están vigentes, de modo que no oponen un registro anterior; muestran que el signo ya se usó para aparatos de iluminación y sonido y para servicios de la clase 42.
 
-No hay una marca idéntica «RIGE» en las clases 9 ni 42.
+**Capturas del autor (16/11/2026, con fecha y hora visibles en la barra de tareas):** `inpi-rige_20261116-todas.png` (consulta 2: todas las clases, sin filtro de vigencia, 74 resultados, 18:28), `inpi-rige_20261116-clase9.png` (consulta 10, 18:27) `inpi-rige_20261116-clase42.png` (consulta 11, 18:28), `inpi-rige_20261116-acta4339206.png` (ficha de RIGEL: mixta, con logotipo; clase 9, protección «Solamente», limitación que incluye «SOFTWARE»; 18:33) y `nic-rige_20261116.png` (NIC Argentina: rige.com.ar disponible para registrarlo; 18:34). Cantidades confirmadas por consulta al buscador a las 18:29.
+
+**Dominios (NIC Argentina, 16/11/2026, 15:35):** consulta RDAP pública de NIC Argentina (`https://rdap.nic.ar/domain/<dominio>`): `rige.com.ar` y `rige.ar` responden 404 (sin registro); como control, `google.com.ar` y `mercadolibre.com.ar` responden 200. Ambos dominios están disponibles a esa fecha. El buscador de NIC Argentina confirma `rige.com.ar` disponible a las 18:34 (captura); `rige.ar` consta solo por RDAP.
+
+No hay una marca **vigente** idéntica «RIGE» en las clases 9 ni 42; las dos con el signo en esas clases están vencidas (consultas 10 y 11).
 
 ## Antecedentes relevantes
 
@@ -57,8 +63,7 @@ Lectura: RIGEL incluye «software» sin especificar en la clase 9, de modo que s
 
 Los demás resultados (RIGEL en clases 25 y 35, RIGENOL, RIGESA, RIGENERA, RIGEVIDON, RIGELEC y los que contienen «origen» o «refrigeración») no comparten el elemento dominante o están en clases ajenas al software; se omiten de la tabla y constan en las capturas.
 
-## Pendiente
+## Estado
 
-- Capturas del autor (consultas 1, 3 y 4 como mínimo, con fecha y hora visibles).
-- Disponibilidad de `rige.com.ar` en NIC Argentina, con fecha y captura.
-- La valoración del riesgo es una propuesta del ingeniero; la decide el autor en el Instrumento 38.
+- Capturas del autor incorporadas como figuras en el Anexo III, A.III.10 (16/11/2026).
+- La valoración del riesgo es la del Cap. VIII (VIII.3 y VIII.4).

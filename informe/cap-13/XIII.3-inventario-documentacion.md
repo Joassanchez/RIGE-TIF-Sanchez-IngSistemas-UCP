@@ -28,4 +28,4 @@ Los cuatro PDF de carga tienen nombres fijos. El informe y el Capítulo XII corr
 
 Los documentos `.docx` de los instrumentos 24, 27 y 32 a 35 son los entregados en la AE2; sus fuentes vigentes se conservan en `instrumentos/`.
 
-Los resultados de pruebas constan en VI.5; la prueba del manual por un tercero, en VI.6; RNF-06, en VI.5. Las mediciones se registran en A.I.11, y la medición final se interpreta en las Conclusiones. El alcance comprometido frente al entregado se contrasta en VI.1 y XI.4. El cuadro de texto de la carga consigna el enlace al repositorio, la etiqueta y su commit, la última corrida del CI, el tablero, el Portafolio, el protocolo de contingencia y la declaración de IA.
+Los resultados de pruebas y el estado de RNF-06 constan en VI.5; la prueba del manual por un tercero, en VI.6. Las mediciones se registran en A.I.11, y la medición final se interpreta en las Conclusiones. El alcance comprometido frente al entregado se contrasta en VI.1 y XI.4. El cuadro de texto de la carga consigna el enlace al repositorio, la etiqueta y su commit, la última corrida del CI, el tablero, el Portafolio, el protocolo de contingencia y la declaración de IA.

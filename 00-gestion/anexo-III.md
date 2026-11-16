@@ -332,7 +332,7 @@ Se descarta v1.1 porque v1 constituye la primera etiqueta publicada. El desvío 
 
 Después del 14/10/2026 se adelantan la decisión con rutas y los hallazgos con diagnóstico respecto de las capacidades restantes, con las iteraciones comprometidas conservadas. La localización de declaraciones se traslada de la segunda a la tercera iteración el 30/10/2026. En la tercera se aceptan la normalización de rutas y la forma que coincide, con escenarios y controles (RF-02, CA-9; RF-07, CA-5). También se acepta la protección nativa de confirmación de RF-09, CA-3. Su cierre incorpora los Should RF-10, RF-11, RF-12 y RNF-08. La verificación de agentes internos se registra el 30/10/2026, después del cierre planificado de la segunda iteración (Anexo I, A.I.11).
 
-RNF-06 permanece sin acreditar: faltan la ejecución real del mismo escenario en Ubuntu 26.04 y Windows 11 y la instalación con cuenta común en ambas plataformas. Las simulaciones en memoria y las corridas de integración continua constituyen comprobaciones parciales.
+RNF-06 acredita la mitad Linux de CA-3 mediante el ensayo del manual del 16/11/2026 en Ubuntu 26.04: instalación de Bun y RIGE, ejecución y suite con cuenta sin privilegios administrativos. Quedan pendientes CA-3 en Windows 11 con cuenta común y el contraste del mismo escenario entre plataformas de CA-1. CA-2 conserva su comprobación automatizada.
 
 ## A.III.5 · Declaración de coautoría
 
