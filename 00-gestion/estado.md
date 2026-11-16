@@ -53,7 +53,8 @@ Estados: `borrador` → `revisada` → `aprobada` (esta última solo la asigna e
 | AE3 | Parcial teórico: no aporta insumos al informe (autor, 05/11/2026) |
 | Plan | `00-gestion/plan-cierre-ae4.md`, propuesto el 05/11/2026 |
 | Cap. VII | Revisado el 06/11/2026 (ADR-108, D-73); con el marcador de uso propio del autor (AE4-26) |
-| Caps. VI, VIII, IX, XI, XII, XIII y Conclusiones | Sin redactar |
+| Cap. VI | Borrador del 16/11/2026 (VI.1 a VI.6), con crítica y consistencia aplicadas; falta la oración de la prueba por un tercero en VI.2 |
+| Caps. VIII, XI, XII, XIII y Conclusiones | Sin redactar |
 | Instrumentos 36, 37 y 39 | Borrador del 05/11/2026 con revisión de Codex (consigna, consistencia, crítico y fuentes) y hallazgos aplicados. Con marcadores para el autor (`pendientes.md`, AE4-18) |
 | Instrumentos 38 y 40, manual de despliegue, plan de implantación, actas | Sin elaborar |
 | Anexos | ADR-107 **propuesto**: I, II y III con tabla de equivalencias. Archivos y remisiones sin cambiar hasta su aceptación |

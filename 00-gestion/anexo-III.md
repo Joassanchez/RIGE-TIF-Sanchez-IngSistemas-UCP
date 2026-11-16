@@ -311,8 +311,8 @@ Al decidir, Node.js 24.21.0 era la versión de soporte prolongado activa (Node.j
 |---------------------------------------------|---------------|
 | Enlace al repositorio                       | <https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP> |
 | Enlace al tablero de gestión                | <https://trello.com/b/BhNydwGK> |
-| Período cubierto por el historial           | 24/09/2026 al 02/10/2026 |
-| Cantidad de commits del autor en el período | 59 |
+| Período cubierto por el historial           | 24/09/2026 al 13/11/2026 (`v1.0.0`) |
+| Cantidad de commits del autor en el período | 216 |
 
 *Tabla A.III.5. Referencias del repositorio y del tablero. Fuente: elaboración propia.*
 
@@ -323,10 +323,10 @@ Las fechas planificadas se conservan como línea de base para contrastar las pub
 | **Hito** | **Cierre planificado** | **Publicación efectiva** | **Commit** | **Desvío** | **Motivo registrado** |
 |---|---|---|---|---|---|
 | v1 | 01/10/2026 | 15/10/2026 | `a57c26b` | +14 días | Al hito consta el incremento 0; el recorrido vertical se integra el 05/10 y se publica durante la Ventana de Mejora y Cumplimiento |
-| v2 | 24/10/2026 | 30/10/2026 | `be010cf` | +6 días | Sin motivo registrado |
-| v3 | 07/11/2026 | 03/11/2026 | `d8fa23e` | −4 días | Sin motivo registrado |
-| Publicación histórica como versión congelada | 14/11/2026 | 03/11/2026 | `0df6cb7` | −11 días | Sin motivo registrado |
-| Versión final `v1.0.0` | 14/11/2026 | 13/11/2026 | `606fb04` | −1 día | Versión final aceptada el 13/11/2026, con la corrida exitosa n.º 43504990440 |
+| v2 | 24/10/2026 | 30/10/2026 | `be010cf` | +6 días | Fecha ajustada a otras evaluaciones del cursado, sin motivo técnico |
+| v3 | 07/11/2026 | 03/11/2026 | `d8fa23e` | −4 días | Fecha ajustada a otras evaluaciones del cursado, sin motivo técnico |
+| Publicación histórica como versión congelada | 14/11/2026 | 03/11/2026 | `0df6cb7` | −11 días | Fecha ajustada a otras evaluaciones del cursado, sin motivo técnico |
+| Versión final `v1.0.0` | 14/11/2026 | 13/11/2026 | `606fb04` | −1 día | El autor no da por satisfactoria la versión congelada y amplía la cuarta iteración; versión final aceptada el 13/11/2026, con la corrida exitosa n.º 43504990440 |
 
 Se descarta v1.1 porque v1 constituye la primera etiqueta publicada. El desvío del recorrido vertical se absorbe con horas de la segunda iteración. La publicación histórica de `0df6cb7` antecede al inicio planificado de la cuarta iteración, el 09/11/2026. Su etiqueta se retira por decisión del 13/11/2026 y la versión final es `v1.0.0`.
 

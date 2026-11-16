@@ -44,6 +44,9 @@ Lo escribe el autor. Hechos que pueden servir: la reorientación desde la atribu
 - Visibilidad del repositorio y acceso de la cátedra (marcador en X.4).
 - `src/README.md` y `src/MANUAL.md` conservan «etiqueta prevista» y «versión congelada», y el README omite el código 3 de `hallazgos --estricto` en la lista de códigos de salida (ficha del escritor).
 - El contenedor con Bun 1.3.14 usado para medir RNF-07 no tiene receta versionada (el `Dockerfile` reproduce solo el entorno del oráculo y de la línea de base); IX.3 lo declara como límite.
+- **Criterio de versionado semántico** (Instrumento 36.4): VI.4 remite aquí.
+- `src/README.md` §8 y `src/MANUAL.md` §11 de `v1.0.0` conservan marcadores `[AUTOR: …]` y el README §2 afirma la operación sin privilegios en Windows 11, que RNF-06 no acredita (VI.2 lo declara). El Instrumento 35 del 03/11 en `src/` atribuye la prueba de clonado a un rol genérico, no a un tercero: aclararlo en el inventario.
+- La etiqueta `v1.0.0` y su commit llevan el correo de ejemplo `tu-mail@ejemplo.com` de la configuración local (VI.4 lo declara).
 - Licencia: `v1.0.0` no tiene `src/LICENSE` ni `src/NOTICE`; la atribución de OpenCode está en `vendor/` (decisión del autor del 16/11: la licencia MIT propia se agrega al publicar tras la aprobación del TIF). Declararlo así en el inventario.
 
 ## Conclusiones

@@ -333,7 +333,7 @@ El anexo registra las corridas del canal de construcción del repositorio, defin
 | 37034201193 | 02/10/2026 16:28 UTC | main · dbe036c | Exitosa |
 | 37041182988 | 02/10/2026 17:30 UTC | main · 6b871bd | Exitosa |
 | 38822464930 | 15/10/2026 23:16 UTC | v1 · a57c26b | Exitosa |
-| [DATO PENDIENTE: identificadores y fechas de las corridas con los dos fallos de Windows] | Corrección el 30/10/2026 | Revisiones fallidas por identificar; correcciones T2-19 en `8862069` y `5007e4c` | Dos fallos corregidos |
+| Corridas sin identificador registrado | Corrección el 30/10/2026 | Revisiones fallidas por identificar; correcciones T2-19 en `8862069` y `5007e4c` | Dos fallos corregidos |
 | 41720793417 | 03/11/2026 | Iteración 3 · `893a309`, posterior a v3 | Exitosa |
 | 41743284212 | 03/11/2026 | main · `0df6cb7` | Exitosa |
 | 41743288096 | 03/11/2026 | Revisión `0df6cb7`, publicada como versión congelada el 03/11/2026 | Exitosa |

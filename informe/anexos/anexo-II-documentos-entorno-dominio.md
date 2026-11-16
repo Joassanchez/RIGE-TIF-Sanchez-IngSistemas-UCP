@@ -34,6 +34,16 @@ R-16 reúne las precisiones de reglas, relaciones y límites del dominio. Compre
 
 R-17 precisa la explicación a pedido y los códigos de salida de la línea de comandos. R-18 distingue el contenido sustituido de los valores literales, y R-19 delimita cuándo se informa una forma relativa propuesta. Las precisiones por requisito constan en el Anexo III, A.III.6; el registro de cambios ante la referente se identifica en el Anexo I, A.I.11.
 
+El registro incorpora los siguientes cambios del 15/11/2026, pendientes de confirmación por la referente.
+
+| **Cambio** | **Fecha** | **Elemento afectado** | **Contenido** | **Estado** |
+|---|---|---|---|---|
+| R-20 | 15/11/2026 | Límites, configuración administrada; RF-04, CA-1 | `v1.0.0` observa el directorio administrado de OpenCode: son ocho vías observadas. Quedan fuera las vías remotas, las preferencias gestionadas de macOS y los archivos que exijan privilegios de lectura elevados | Pendiente |
+| R-21 | 15/11/2026 | Límites, L-09 y L-10 | `v1.0.0` incorpora la comparación entre dos resoluciones guardadas, el filtro, la navegación, el historial y la matriz general por sujeto de cada agente. Siguen fuera el estado completo con su exportación (RF-14), la matriz de decisiones para una acción y la consulta inversa (RF-15) | Pendiente |
+| R-22 | 15/11/2026 | RF-03, CA-5 | `hallazgos --estricto` termina con código de salida 3 cuando hay hallazgos, además de los códigos ya validados | Pendiente |
+
+*Tabla A.II.1 bis. Cambios del 15/11/2026 pendientes de confirmación. Fuente: registro de cambios con la referente (Anexo I, A.I.11).*
+
 ## A.II.2 · Validación del prototipo v0
 
 El prototipo v0 es una maqueta navegable de baja fidelidad de nueve pantallas, presentada a la referente el 29/08/2026 con su conformidad, conforme al punto 1.6 de la constancia de entrevistas. A partir del pedido de la referente en la entrevista del 24/09/2026, la maqueta reformulada simplifica la interfaz gráfica a cinco pantallas e incorpora la línea de comandos pensada para que la use un agente (constancia, punto 2.8). Esta maqueta se valida en la sesión del 26/09/2026 y representa el flujo relevado para la consulta del estado efectivo de la configuración.

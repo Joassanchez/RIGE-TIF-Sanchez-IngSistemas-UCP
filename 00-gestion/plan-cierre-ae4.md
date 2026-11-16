@@ -51,9 +51,9 @@ Va sin agentes reales: no gasta cuota de medición. Da validez al resultado: la 
 - [ ] XI Oportunidades, desde los Instrumentos 36, 37 y 39, con el veredicto como condición.
 - [ ] VIII Propiedad Intelectual, con Instrumento 38. Espera el INPI.
 - [ ] IX Diseño, con matriz ponderada y tabla de terceros (AE4-06). **Próximo capítulo** (autor, 06/11/2026): empezar por llevarle los criterios y pesos de la matriz.
-- [ ] VI Metodologías, con plan de pruebas y resultados por requisito (AE4-06).
-- [ ] Actas, plan de implantación (AE4-07). Espera la consulta del autor sobre los sprints.
-- [ ] Horas reales por iteración: propuesta desde los commits, corregida por el autor (AE4-08).
+- [x] VI Metodologías, con plan de pruebas y resultados por requisito (AE4-06): borrador del 16/11/2026; falta la oración de la prueba por un tercero.
+- [~] Actas, plan de implantación (AE4-07): actas de las iteraciones 1 a 3 reconstruidas el 16/11/2026 (`actas-revision-retrospectiva.md`); faltan el plan de implantación y el acta de cierre.
+- [x] Horas reales por iteración (AE4-08): sin registro; se declaran como límite en VI.1, con commits por tramo como indicador de actividad (decisión del autor, 16/11/2026).
 - [ ] V y X conciliados con lo ejecutado.
 - [ ] Observaciones abiertas del dictamen (AE4-10).
 
