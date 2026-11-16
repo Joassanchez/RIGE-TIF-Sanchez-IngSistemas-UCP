@@ -1,6 +1,6 @@
 # ADR-114 — CLI: salida legible en la consola y JSON completo para programas
 
-- Estado: propuesto
+- Estado: aceptado (16/11/2026)
 - Fecha: 11/11/2026
 - Complementa: ADR-058 (interfaces CLI y web con paridad), sin cambiar sus contratos JSON
 - Capítulos afectados: IX (interfaz de línea de comandos), XIII (inventario), manual §6 y §8
@@ -41,7 +41,7 @@ F-A, D-A, M-A y U-A.
 
 ### Decisión del autor
 
-[Pendiente: aceptación formal. El autor aceptó F-A, D-A, M-A y U-A y autorizó su implementación en la sesión del 11/11/2026 («si, pero ve lanzándolas de a una»).]
+Aceptado formalmente por el autor el 16/11/2026, en la revisión del Cap. IX. El autor aceptó F-A, D-A, M-A y U-A y autorizó su implementación en la sesión del 11/11/2026 («si, pero ve lanzándolas de a una»); está implementada en `v1.0.0`.
 
 ### Consecuencias
 

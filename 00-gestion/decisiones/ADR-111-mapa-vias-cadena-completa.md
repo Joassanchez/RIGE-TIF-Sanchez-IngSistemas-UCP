@@ -1,6 +1,6 @@
 # ADR-111 — Mapa completo de vías y cadena completa de permisos por agente
 
-- Estado: propuesto
+- Estado: aceptado (16/11/2026)
 - Fecha: 09/11/2026
 - Capítulos afectados: III.5 (RF-04 y RF-02, si el autor decide reflejarlo como precisión), IX (interfaz y contratos), XIII (inventario), manual §8
 - Origen: sesión del 09/11/2026. El autor preguntó por qué la página de Entradas muestra «solo 5» y si la interfaz muestra todo lo que ofrece RIGE
@@ -42,7 +42,7 @@ Las dos carencias afectan la explicación del producto en el coloquio y la confi
 
 ### Decisión del autor
 
-[Pendiente: aceptar o rechazar. Si se acepta, el ingeniero escribe las fichas del escritor y, si corresponde, la precisión de RF-04 y RF-02 para el registro ante la referente.]
+Aceptado por el autor el 16/11/2026, en la revisión del Cap. IX: la decisión está implementada en `v1.0.0`.
 
 ### Consecuencias
 

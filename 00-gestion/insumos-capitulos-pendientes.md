@@ -30,6 +30,7 @@ El Cap. V quedó como plan fechado; la ejecución se cuenta aquí:
 - Escalabilidad de negocio: sostenimiento sin financiamiento (IV.1, IV.2.2), punto de equilibrio (X.3), amenaza de corrección nativa o regla léxica (I.1.5, FODA de II.5.4, IV.3).
 - **Experimento de adopción E-03, retirado del Cap. VII el 16/11** (consta en el Instrumento 39): ventana de 14 días, reclutamiento y elegibilidad, umbrales y repetición, plazo de nueve meses, tratamiento de causas y salida conservadora, condiciones de integración con el agente externo, protocolo de cobertura recurrente. VII.4 conserva solo la métrica del canal y remite aquí.
 - **Escalabilidad del patrocinio, retirada de VII.5:** costo marginal de infraestructura nulo frente al mantenimiento periódico, la readaptación como primera restricción y la dependencia circular entre adopción y financiamiento.
+- **Evolución técnica, retirada de IX.2 el 16/11:** pivotes de los experimentos E-01 y E-02, optimización mediante índice por agente y sujeto, y escenarios futuros (formato 3 del documento para relaciones, consultas históricas por elemento, varias herramientas).
 - El Instrumento 39 conserva mediciones históricas y pendientes técnicos que difieren de la evidencia de `v1.0.0` (A.I.11): alinearlo antes de volcarlo al Cap. XI.
 
 ## Cap. XII · Lecciones aprendidas (individual, en primera persona, firmado por el autor)
@@ -41,7 +42,9 @@ Lo escribe el autor. Hechos que pueden servir: la reorientación desde la atribu
 - Inventario con `v1.0.0` (`606fb04`), manual de despliegue y ubicación de cada artefacto.
 - Mediciones de cierre del 15/11/2026 sobre `v1.0.0` (RNF-05, RNF-07, E-01; Anexo I, A.I.11) y RNF-06 sin acreditar en Windows con instalación sin privilegios.
 - Visibilidad del repositorio y acceso de la cátedra (marcador en X.4).
-- `src/README.md` conserva «etiqueta prevista» y «versión congelada» (ficha del escritor).
+- `src/README.md` y `src/MANUAL.md` conservan «etiqueta prevista» y «versión congelada», y el README omite el código 3 de `hallazgos --estricto` en la lista de códigos de salida (ficha del escritor).
+- El contenedor con Bun 1.3.14 usado para medir RNF-07 no tiene receta versionada (el `Dockerfile` reproduce solo el entorno del oráculo y de la línea de base); IX.3 lo declara como límite.
+- Licencia: `v1.0.0` no tiene `src/LICENSE` ni `src/NOTICE`; la atribución de OpenCode está en `vendor/` (decisión del autor del 16/11: la licencia MIT propia se agrega al publicar tras la aprobación del TIF). Declararlo así en el inventario.
 
 ## Conclusiones
 

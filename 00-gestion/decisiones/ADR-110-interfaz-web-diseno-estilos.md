@@ -1,6 +1,6 @@
 # ADR-110 — Diseño visual y de uso de la interfaz web local
 
-- Estado: propuesto
+- Estado: aceptado (16/11/2026)
 - Fecha: 09/11/2026
 - Capítulos afectados: IX (IX.1 y IX.3, interfaz), XIII (inventario), manual de despliegue §6 y §8
 - Origen: sesión del 09/11/2026. El autor, al recorrer la interfaz en Docker, la juzgó impresentable y pidió mejorar UI y UX; eligió tema claro y oscuro automático y alcance de UI y UX completo
@@ -42,7 +42,7 @@ No cambian los datos, los contratos JSON, el JSON embebido ni la CLI.
 
 ### Decisión del autor
 
-[Pendiente: aceptar o rechazar. El autor eligió el 09/11/2026 la dirección visual y el alcance, y delegó en el ingeniero la decisión técnica E-A.]
+Aceptado por el autor el 16/11/2026, en la revisión del Cap. IX: la decisión está implementada en `v1.0.0`. El autor eligió el 09/11/2026 la dirección visual y el alcance, y delegó en el ingeniero la decisión técnica E-A.
 
 ### Consecuencias
 

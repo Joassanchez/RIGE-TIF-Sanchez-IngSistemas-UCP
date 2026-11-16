@@ -289,6 +289,22 @@ Con los puntajes de la primera versión, los índices eran 4,70 frente a 3,65 en
 
 **Verificación posterior.** Ninguna condición que invalidaba las decisiones se cumplió durante la construcción: la herramienta se compila con Bun 1.3.14; el evaluador se aisló en seis funciones copiadas con su resumen SHA-256; la instalación aislada no produjo fricción con la verificación de tipos, las pruebas ni la integración continua; y la prueba con el adaptador ficticio de RNF-03 pasa, aunque no distingue entre dos y tres paquetes.
 
+### Modelo de datos y retención (IX.2)
+
+Se persiste un modelo híbrido: tablas para lo que se consulta y se restringe (Proyecto, Resolución y entradas leídas) y la Resolución completa del núcleo como documento JSON con formato versionado. Se descarta el modelo relacional completo de declaraciones, valores y rastros porque duplica en SQL un modelo que ya vive en el núcleo y cada cambio del rastro exigiría una migración. La retención conserva las últimas 20 resoluciones por proyecto, depuradas en la misma transacción del alta. Se descarta la retención ilimitada porque deja crecer el almacén sin límite, también ante solicitudes disparadas desde otra página, y la retención por antigüedad porque depende del reloj y no acota el volumen.
+
+### Errores del entorno del usuario (IX.1)
+
+Los errores del entorno que RIGE puede detectar antes de operar, por ejemplo una variable que apunta a un directorio inexistente o a un archivo, se informan como error de uso con un mensaje que nombra la variable, y no como falla interna. Se descarta informarlos como falla interna porque un agente que consume la línea de comandos leería un defecto de RIGE donde el arreglo corresponde al usuario, y se descarta un código nuevo porque no aporta una diferencia práctica para quien lo consume.
+
+### Garantía de solo lectura y sin red (IX.1)
+
+La lectura exclusiva de las entradas y la ausencia de conexiones salientes se garantizan por construcción, con la forma de los puertos y pruebas. Se descarta garantizarlas por convención y revisión.
+
+### Entorno de ejecución frente a Node.js (IX.1)
+
+Al decidir, Node.js 24.21.0 era la versión de soporte prolongado activa (Node.js Release Working Group, s. f.; Node.js, s. f.-b). La alternativa de dos paquetes se agrega en la formalización del 08/11/2026, y el criterio C6 mide la madurez del ecosistema de terceros, no la del producto.
+
 ## A.III.4 · Historial del repositorio
 
 | **Campo**                                   | **Contenido** |

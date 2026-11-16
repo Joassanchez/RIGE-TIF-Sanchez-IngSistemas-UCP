@@ -2,7 +2,7 @@
 
 ### Licencias de terceros
 
-La distribución conserva la atribución MIT de OpenCode y la licencia MIT de RIGE, con las obligaciones de terceros detalladas en IX.4. Los servicios y suscripciones se declaran en X.4.
+La copia de OpenCode conserva su licencia MIT y avisos en `vendor/`. La licencia MIT propia de RIGE se incorpora al publicar tras la aprobación del TIF. Las obligaciones de terceros constan en IX.4. Los servicios y suscripciones se declaran en X.4.
 
 ### Capacitación
 
