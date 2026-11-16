@@ -4,7 +4,7 @@ Condición de aceptación de V.2: una persona ajena al desarrollo ejecuta RIGE e
 
 ## Instrucciones para quien prueba
 
-1. Clonar el repositorio y posicionarse en la etiqueta: `git clone <enlace>` y `git checkout v1.0.0`.
+1. Clonar el repositorio y posicionarse en la etiqueta: `git clone <enlace>` y `git checkout v1.0.0+docs.1`.
 2. Seguir **solo** `src/MANUAL.md`, de principio a fin, sin pedir ayuda al autor durante la prueba. Si algo no se entiende o falla, anotarlo y seguir si se puede.
 3. Ejecutar la prueba de humo y el comando de pruebas automatizadas que indica el manual.
 
@@ -18,7 +18,7 @@ Condición de aceptación de V.2: una persona ajena al desarrollo ejecuta RIGE e
 | Equipo (modelo) y sistema operativo con versión | |
 | Cuenta usada (común o administrador) | |
 | Versiones instaladas (Git, Bun, OpenCode si corresponde) | |
-| Etiqueta probada | `v1.0.0` |
+| Etiqueta probada | `v1.0.0+docs.1` |
 
 ## Resultado por paso del manual
 

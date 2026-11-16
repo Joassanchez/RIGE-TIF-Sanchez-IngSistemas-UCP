@@ -1,6 +1,6 @@
 ## XI.4 · Hoja de ruta
 
-El punto de partida medido es `v1.0.0`, commit `606fb04`, del 13/11/2026. La versión entregada y el criterio de versionado corresponden al Capítulo XIII. La construcción cubre los 18 Must de III.3 y los Should incorporados según VI.1. RNF-06 queda por acreditar en la instalación con cuenta común; su estado consta en VI.5.
+El punto de partida medido es `v1.0.0`, commit `606fb04`, del 13/11/2026. La versión entregada y el criterio de versionado corresponden a XIII.1. La construcción cubre los 18 Must de III.3 y los Should incorporados según VI.1. RNF-06 queda por acreditar en la instalación con cuenta común; su estado consta en VI.5.
 
 La instalación con cuenta común de RNF-06 queda por acreditar, junto con el contraste real entre plataformas; su estado consta en VI.5. Los requisitos RF-13, RF-14 y RF-15 quedan fuera desde la delimitación del alcance (III.4 y III.5).
 

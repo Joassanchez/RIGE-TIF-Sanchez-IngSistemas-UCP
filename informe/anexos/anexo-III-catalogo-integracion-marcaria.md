@@ -349,4 +349,39 @@ RNF-06 permanece sin acreditar: faltan la ejecución real del mismo escenario en
 
 ## A.III.10 · Constancia de la búsqueda marcaria
 
-[DATO PENDIENTE: captura y constancia de la búsqueda en la base de marcas del INPI, con fecha y criterio]
+La consulta de «RIGE», signo denominativo, se realiza el 16/11/2026 entre las 15:19 y las 15:35, hora de la Argentina, en el buscador público avanzado del INPI (Instituto Nacional de la Propiedad Industrial, s. f.). Se aplican los modos «empieza con» y «contiene», con todas las resoluciones y sin filtros de titular ni de fechas. La Tabla A.III.10 reproduce los resultados de las nueve consultas documentadas en la constancia de búsqueda de esa fecha.
+
+| Consulta | Denominación | Modo | Clase | Solo vigentes | Resultado |
+|---|---|---|---|---|---|
+| 1 | RIGE | Empieza con | Todas | Sí | 17 |
+| 2 | RIGE | Empieza con | Todas | No | 74, incluidas caducas, abandonadas y denegadas |
+| 3 | RIGE | Empieza con | 9 | Sí | 1: RIGEL |
+| 4 | RIGE | Empieza con | 42 | Sí | 1: RIGECIN LABORATORIOS |
+| 5 | RIGE | Contiene | 9 | Sí | 23, sobre todo por «origen» y «refrigeración» |
+| 6 | RIGE | Contiene | 42 | Sí | 26, sobre todo por «origen» y «refrigeración» |
+| 7 | RIGUE, RIJE, RYGE, RIGGE, RIGHE y RIYE | Empieza con | 9 y 42 | Sí | 0 en cada variante y clase |
+| 8 | R.I.G.E y R I G E | Empieza con | Todas | Sí | 0 |
+| 9 | RIGE | Empieza con | 35 | Sí | 2: RIGEL ENERGY y RIGESA |
+
+*Tabla A.III.10. Consultas por denominación, clase y vigencia. Fuente: consulta al buscador público avanzado del INPI del 16/11/2026, entre las 15:19 y las 15:35, hora de la Argentina.*
+
+El detalle de las actas se consulta el 16/11/2026 a las 15:51, hora de la Argentina. La Tabla A.III.10 bis reúne los productos y servicios protegidos bajo la modalidad «solamente».
+
+| Acta | Denominación | Tipo | Productos protegidos (extracto) | Fecha de ingreso |
+|---|---|---|---|---|
+| 4820163 | RIGE EDITORIAL | Denominativa | Clase 16: cuadernos, libros, manuales y material educativo impreso | 02/11/2026 |
+| 4820164 | RIGE EDITORIAL | Denominativa | Clase 41: edición y publicación de libros, libros electrónicos, textos y manuales pedagógicos y de formación, sin software | 02/11/2026 |
+| 4339206 | RIGEL | Mixta | Clase 9: dispositivos de test y control de calidad; software sin especificar, de apoyo a la producción, de control de contenidos y procesos, industrial y para automatización industrial y robótica de procesos | 07/03/2024 |
+| 4151026 | RIGECIN LABORATORIOS | Mixta | Clase 42: servicios de laboratorio | 26/07/2022 |
+| 4186943 | HIRIGE | Mixta | Clase 9: aparatos de control, supervisión, pesaje, ópticos y otros aparatos | 08/11/2022 |
+| 4494430 | HERIGEM INTELLIGENCE+CLOUD | Mixta | Clase 42: alquiler de servidores, almacenamiento de datos y acceso a software en línea no descargable, entre otros | 16/04/2025 |
+
+*Tabla A.III.10 bis. Detalle de los seis antecedentes seleccionados. Fuente: fichas públicas de las actas del INPI, consultadas el 16/11/2026 a las 15:51, hora de la Argentina.*
+
+HIRIGE y HERIGEM INTELLIGENCE+CLOUD provienen de las consultas con «contiene»; entre las 17 coincidencias vigentes, las consultas 3 y 4 descartan una marca «RIGE» idéntica en las clases 9 o 42. Para las 74 coincidencias sin filtro de vigencia, la constancia registra el total sin un desglose que acredite esa ausencia por clase.
+
+Las consultas 1 a 7 se registran entre las 15:19:36 y las 15:19:51; las consultas 8 y 9, a las 15:35:33. Las cantidades corresponden a las coincidencias que devuelve esa base con los filtros indicados, sin extender el resultado a otras denominaciones o fechas. Los antecedentes seleccionados y su valoración se consignan en VIII.3; la decisión de registro corresponde a VIII.4.
+
+La consulta pública RDAP de NIC Argentina se realiza el 16/11/2026 a las 15:35 para `rige.com.ar` y `rige.ar` (NIC Argentina, s. f.). Ambos responden con código 404, sin registro, y se consideran disponibles a esa fecha. Como control, `google.com.ar` y `mercadolibre.com.ar` responden con código 200.
+
+Las capturas de las consultas 1, 3 y 4 y del buscador de NIC Argentina se incorporan como figuras de este apartado.

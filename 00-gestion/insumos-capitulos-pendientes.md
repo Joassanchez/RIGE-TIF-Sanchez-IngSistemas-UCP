@@ -31,6 +31,27 @@ El Cap. V quedó como plan fechado; la ejecución se cuenta aquí:
 - Licencia MIT de RIGE y código incorporado de OpenCode con atribución (RNF-10; Anexo II, A.II.5).
 - Marca «RIGE»: la constancia de búsqueda en el INPI figura como pendiente en el Anexo III (catálogo de integración marcaria).
 
+## Pendientes de las Conclusiones y el Resumen (borrador del 16/11/2026)
+
+- Revisión final de coherencia: I.3:74 dice que los cinco problemas de E2 se sostienen en la lectura preregistrada; A.I.8 registra seis (suma N-21) más C-6 en E1 y S-3 en E4. VI.5 deja ambigua la plataforma de la cobertura (el LEEME la registra solo en Windows). A.I.11 fecha las tandas «el 14 y el 15/11»: se ejecutan el 14/11 (LEEME §8). VII.3:7 habla del manual «que integra `v1.0.0`»: es el de `v1.0.0+docs.1`.
+- Si la referente da su conformidad o se hace la prueba del manual por un tercero: actualizar la Tabla 61, «Alcance y límites» y el Resumen (el OE-4 sigue no alcanzado por la salvaguarda de E1).
+- `tools/armar.py` ya incluye `informe/conclusiones.md` después del Cap. XIII.
+
+## Pendientes del Cap. XIII (borrador del 16/11/2026): control antes de la carga
+
+El capítulo describe la entrega en su estado de carga. Antes de cargar, comprobar que exista cada elemento que inventaría:
+- **Antes de etiquetar (escritor, ficha):** `src/README.md:503` dice «7 vías» y `src/MANUAL.md:333` «Siete tipos de vía»; RF-04 son ocho (incluye la administrada). Corregir en la rama de la revisión de entrega antes de crear `v1.0.0+docs.1`. `00-gestion/constancia-prueba-manual.md` pide `git checkout v1.0.0`: pasarlo a `v1.0.0+docs.1`.
+- **Autor:** corregir el correo del commit de T7-01, integrar, correr el CI y crear la etiqueta anotada `v1.0.0+docs.1`; agregar la corrida en A.III.9 y el commit en el cuadro de texto de la carga.
+- Existencia de: `informe/cap-12/`, Conclusiones, la planilla `CatalogoRequisitos` en `03-requisitos/`, Instrumentos 38 y 40, plan de implantación y acta de cierre (Portafolio c), los cuatro PDF de carga.
+- **Coherencia con `+docs.1` fuera del XIII** (con los datos del Cap. VI que trae el autor): VI.2 y VI.5 describen el README, el MANUAL y la referencia de `apply_patch` de `v1.0.0` sin decir que `+docs.1` los corrige; VI.5, A.III.9, A.III.4 y XI.4 no recogen el ensayo en Ubuntu del 16/11 (RNF-06, mitad Linux de CA-3); recuentos de pruebas de `+docs.1` (Windows 1665; Ubuntu 1656 o 1658 según la fuente: unificar). `informe/00-resumen.md:13`, VI.1, A.I.11 y A.III.4 llaman a `v1.0.0` «entrega» o «versión final»: alinear en la revisión final.
+
+## Pendientes del Cap. VIII (borrador del 16/11/2026)
+
+- **Capturas (autor):** INPI, consultas 1, 3 y 4 y la ficha del acta 4339206 (RIGEL), y el buscador de NIC Argentina para `rige.com.ar` y `rige.ar`; guardarlas en `01-relevamiento/evidencia/` e incorporarlas como figuras en A.III.10, que ya anuncia que las contiene. Sin ellas la búsqueda no cumple la rúbrica (fecha, criterio, resultado y captura).
+- **Instrumento 38:** redactarlo en la tanda de alineación de los Instrumentos 36, 37 y 39, desde la evidencia `inpi-busqueda-rige_20261116.md` y el Cap. VIII.
+- **ADR-057** dice que la licencia MIT propia está en el repositorio desde `v1`; IX.4 y VIII.1 declaran su ausencia en `v1.0.0` (decisión del autor del 16/11). Modificar el ADR con `/aceptar` o una nota del autor.
+- A.I.11 no registra la constancia de búsqueda marcaria; agregarla en la revisión final.
+
 ## Cap. XI · Oportunidades del proyecto
 
 - Escalabilidad técnica: núcleo independiente con adaptadores (RNF-03); otras herramientas diferidas (III.3, III.4).

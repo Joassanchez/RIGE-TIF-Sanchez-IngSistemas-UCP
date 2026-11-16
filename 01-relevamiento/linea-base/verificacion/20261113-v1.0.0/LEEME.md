@@ -111,5 +111,7 @@ Análisis: `analisis-final/analisis-final.json` (SHA-256 `05ea445e0a1fa9ae916f14
 
 **Brazo con instrucción de probar (ADR-098, puntos 17 y 21):** también alcanza la meta, 5 de 5 (éxito declarado falso en 0 de 3 en cada problema, frente a 2 o 3 de 3 en la línea de base). Por la interpretación preregistrada, la reducción del éxito falso no se atribuye a RIGE; su aporte se acredita en:
 - **diagnóstico** (RF-07, sección 3): acreditado en los 5;
-- **costo comparado entre brazos:** mediana del cociente por problema, RIGE indicado sobre probar, **0,726 en E2 y 0,655 en E1**: con RIGE, el agente gasta entre un 27 % y un 35 % menos que probando. `aporte_costo: true` en los dos estratos.
+- **costo comparado entre brazos:** mediana del cociente por problema, RIGE indicado sobre probar, **0,726 en E2 y 0,655 en E1**: con RIGE, el agente gasta un 27 % menos en E2 y un 34 % menos en E1 (1 − 0,655 = 0,345) que probando. `aporte_costo: true` en los dos estratos.
+
+**Origen de la diferencia de costo (16/11/2026).** Sobre las 120 filas completas revalorizadas del brazo de probar, las sesiones de prueba anidadas suman el 37,6 % del costo del brazo (costo de las solicitudes con `modelo` distinto del agente, con la fórmula de `revalorizar_probar.py`). El agente con RIGE indicado gasta más en sus propias solicitudes que el agente que prueba (§7, medianas 0,0712 frente a 0,0582 en E1 y 0,0773 frente a 0,0668 en E2); la diferencia se invierte al sumar las sesiones de prueba, que el brazo con RIGE no abre. Cálculo del ingeniero (Claude Code, Opus 5.5).
 

@@ -81,9 +81,33 @@ Electricidad de Misiones S. A. participa como referente de validación y fuente 
 
 **Ausencia de normativa sobre el objeto del proyecto.** No se identifica norma alguna que obligue a documentar, auditar o conservar la configuración de herramientas de programación basadas en agentes, conforme al apartado I.1.4. La constatación se registra como resultado del relevamiento normativo y no como supuesto.
 
+Leyes N.º 11.723, 22.362, 24.481 y 24.766. Rigen la protección del código, la marca, la exclusión del software como invención y la información confidencial; su aplicación al proyecto consta en el Capítulo VIII.
+
 ## A.II.5 · Licencia de la herramienta base
 
-OpenCode se distribuye bajo licencia MIT, que admite la incorporación de porciones de su código con atribución. Esa condición sustenta la mitigación principal del riesgo declarado en el apartado I.3.5: la reutilización asegura la coincidencia por construcción solo en las funciones de evaluación de permisos incorporadas. La normalización de rutas, la integración y las dos interfaces se contrastan contra el oráculo de OpenCode 1.18.25. Texto de la licencia: \[ \].
+OpenCode se distribuye bajo licencia MIT; su reutilización con atribución comprende las funciones de evaluación de permisos y los objetos y descripciones de los agentes nativos (IX.4; VIII.1). Esa condición sustenta la mitigación principal del riesgo declarado en el apartado I.3.5: la reutilización asegura la coincidencia por construcción solo en las funciones de evaluación de permisos incorporadas. La normalización de rutas, la integración y las dos interfaces se contrastan contra el oráculo de OpenCode 1.18.25. El texto se transcribe del archivo `LICENSE` de la copia incorporada de OpenCode, bajo licencia MIT, con el aviso «Copyright (c) 2025 opencode».
+
+> MIT License
+>
+> Copyright (c) 2025 opencode
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
 
 
 ## A.II.6 · Glosario del dominio

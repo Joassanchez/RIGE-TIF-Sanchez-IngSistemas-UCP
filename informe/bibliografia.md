@@ -82,6 +82,8 @@ Hipp, D. R. (s. f.). *SQLite copyright*. https://sqlite.org/copyright.html
 
 icysaintdx. (2026). *OpenCode Config Manager (OCCM)* \[Software\]. GitHub. https://github.com/icysaintdx/OpenCode-Config-Manager
 
+Instituto Nacional de la Propiedad Industrial. (s. f.). *Consultas de marcas* [Base de datos]. Recuperado el 16 de noviembre de 2026, de https://portaltramites.inpi.gob.ar/marcasconsultas/busqueda
+
 International Organization for Standardization e International Electrotechnical Commission. (2023). *Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — Product quality model* (ISO/IEC 25010:2023). https://www.iso.org/standard/78176.html
 
 JasonYoung. (2026). *CC Switch* (Versión 3.20.4) [Software]. GitHub. https://github.com/farion1231/cc-switch
@@ -95,6 +97,14 @@ Kilo Org. (2026). *Kilo Code* (Versión 7.8.3) [Software]. GitHub. https://githu
 Larman, C. (2004). *Applying UML and patterns: An introduction to object-oriented analysis and design and iterative development* (3.ª ed.). Prentice Hall.
 
 Leporis14. (2026). *leporis-agentlint* (Versión 0.1.3) [Software]. PyPI. https://pypi.org/project/leporis-agentlint/
+
+Ley N.º 11.723. Régimen Legal de la Propiedad Intelectual. (1933, 30 de septiembre). *Boletín Oficial de la República Argentina*, 11799. https://www.argentina.gob.ar/normativa/nacional/ley-11723-42755/texto
+
+Ley N.º 22.362. Marcas y Designaciones. (1981, 2 de enero). *Boletín Oficial de la República Argentina*, 24577. https://www.argentina.gob.ar/normativa/nacional/18803/texto
+
+Ley N.º 24.481. Patentes de Invención y Modelos de Utilidad. (1995, 20 de septiembre). *Boletín Oficial de la República Argentina*, 28232, 1. https://www.argentina.gob.ar/normativa/nacional/27289/texto
+
+Ley N.º 24.766. Ley de Confidencialidad sobre Información y Productos que estén Legítimamente bajo Control de una Persona y se Divulgue Indebidamente de Manera Contraria a los Usos Comerciales Honestos. (1996, 30 de diciembre). *Boletín Oficial de la República Argentina*, 28553, 3. https://www.argentina.gob.ar/normativa/nacional/ley-24766-41094/texto
 
 Ley N.º 25.326 de Protección de los Datos Personales. (2000, 2 de noviembre). *Boletín Oficial de la República Argentina*. https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/texto
 
@@ -116,6 +126,7 @@ Naciones Unidas. (2015). *Transformar nuestro mundo: la Agenda 2030 para el Desa
 
 Naciones Unidas. (2026). *Marco de indicadores mundiales para los Objetivos de Desarrollo Sostenible y metas de la Agenda 2030 para el Desarrollo Sostenible* (versión con los refinamientos de 2026). https://unstats.un.org/sdgs/indicators/Global-Indicator-Framework-after-2026-refinement_Spa.pdf
 
+NIC Argentina. (s. f.). *Servicio RDAP de dominios .ar* [Base de datos]. Recuperado el 16 de noviembre de 2026, de https://rdap.nic.ar/
 
 nlscott. (2026, 9 de septiembre). *Any read or edit permission rule written as an absolute path (~/.ssh, ~/.aws, /etc/hosts, etc.) silently never matches, including MDM managed rules* (Incidencia n.º 48049) [Incidencia de GitHub]. https://github.com/anomalyco/opencode/issues/48049
 
@@ -143,6 +154,8 @@ OpenCode. (2026). *OpenCode* (Versión 1.18.25) \[Software\]. GitHub. https://gi
 
 OpenQube. (2026). *Encuesta de sueldos 2026.01* [Tablero de datos]. Sysarmy. Recuperado el 15 de octubre de 2026, de https://sueldos.openqube.io/encuesta-sueldos-2026.01/
 
+Organización Mundial de la Propiedad Intelectual. (s. f.). *Clasificación de Niza*. Recuperado el 16 de noviembre de 2026, de https://www.wipo.int/es/web/classification-nice
+
 Osterwalder, A. y Pigneur, Y. (2019). *Generación de modelos de negocio*. Deusto. (Obra original publicada en 2010).
 
 ouyangjian28. (2026, 29 de agosto). *Permission read/edit rules with absolute path patterns are silently ignored (matching appears workspace-relative only)* (Incidencia n.º 46133) [Incidencia de GitHub]. https://github.com/anomalyco/opencode/issues/46133
@@ -158,6 +171,8 @@ Polo IT Chaco. (s. f.). *Polo IT Chaco*. Recuperado el 4 de noviembre de 2026, d
 Polo IT Corrientes. (s. f.). *Portada*. Recuperado el 4 de noviembre de 2026, de https://poloitcorrientes.org.ar/
 
 Porter, M. E. (1980). *Competitive strategy: Techniques for analyzing industries and competitors*. Free Press.
+
+Preston-Werner, T. (s. f.). *Versionado semántico 2.0.0*. Recuperado el 16 de noviembre de 2026, de https://semver.org/lang/es/
 
 Ries, E. (2017). *El método Lean Startup*. Deusto. (Obra original publicada en 2011).
 
