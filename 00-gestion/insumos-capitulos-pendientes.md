@@ -108,3 +108,13 @@ Lo escribe el autor. Hechos que pueden servir: la reorientación desde la atribu
 - Regenerar el `.xlsx` del Libro de trabajo.
 - Crítica final del informe completo con Claude Opus 5.5 vía `agy`.
 - Borrar las figuras reemplazadas (`figura-contexto-rige.png`, `figura-mapeo-competencia.png`, `figura-cronograma-gantt.png`) si no se borraron en los commits.
+
+## Revisión final (16/11/2026, en curso)
+
+- Remisiones de todo el informe: verificadas con un guion, ninguna rota.
+- Lanzados: ficha `.trabajo/fichas-redaccion/20261116-final-1.md` (Codex: marcadores, bibliografía, cifras, remisiones a A.I.11, estilo) y numeración «página X de Y» de los anexos en `tools/armar.py` (Antigravity). Revisar sus resultados con `git diff` antes de commitear.
+- Pendiente: crítica global del informe completo con Claude Opus vía `agy` (no corrió por cuota); renumeración de tablas y figuras; regenerar el `.xlsx`; ADR-057 (licencia MIT «desde v1») a corregir por el autor.
+- Lo hace el autor en Word: índices de capítulos, anexos, tablas y figuras; logo de la UCP en la carátula; exportar a PDF con los nombres `AE4_Sanchez_*.pdf`. Cap. XII.
+- Siguiente tarea de Antigravity, después de la de los anexos: que `tools/informe.lua` asigne estilos distintos a las leyendas de tablas («Leyenda tabla») y de figuras («Leyenda figura»), para que el autor arme en Word un índice de tablas y otro de figuras con «Insertar tabla de ilustraciones» por estilo.
+- Corrección de contenido aplicada por Codex el 16/11 (16 archivos de `informe/`; revisar con `git diff`). Quedan fuera de `informe/` y los corrige el ingeniero o el autor: en `00-gestion/anexo-III.md`, D-58 («siete tipos de entrada» → ocho vías), D-25 (14 Must → aclarar el paso a 18), la tabla de fronteras de ingeniería (ocho frente a diez de III.4 y A.II.1) y leyenda o fuente de las tablas de adaptaciones de Charles y de entregas; en el Libro, `catalogo/RF-04.md` figura Validado pese a R-20 pendiente; en el registro de cambios ante la referente falta un punto para `core.worktree`.
+- Hecho el 16/11: anexos con sección propia y pie «página X de Y» (`armar.py`), estilos «Leyenda tabla» y «Leyenda figura» (`informe.lua`, `reference.docx`); D-58 y D-25 aclarados; RF-04 del Libro en Pendiente (R-20). Falta: la tabla de fronteras de ingeniería de A.III.3 (ocho filas frente a diez en III.4 y A.II.1), leyenda y fuente de las tablas de adaptaciones de Charles y de entregas en `00-gestion/anexo-III.md`, y un punto para `core.worktree` en el registro de cambios ante la referente. En Word, el autor actualiza los campos (F9) para ver «página X de Y» y arma los índices: Tabla de contenido (capítulos y anexos) y dos «Insertar tabla de ilustraciones» por estilo («Leyenda tabla» y «Leyenda figura»); agrega el logo de la UCP.

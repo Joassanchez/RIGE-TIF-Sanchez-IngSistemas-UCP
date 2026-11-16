@@ -6,6 +6,6 @@ RIGE entrega al desarrollador una comprobación fundamentada del efecto de su co
 
 ### IV.2.2 · Derivación de la visión
 
-La ampliación en la programación agéntica prevista en I.2.2 requeriría adaptadores sobre un núcleo común. Los aportes de la comunidad o el patrocinio por hito podrían sostener su desarrollo, según el modelo de ingresos del apartado IV.1.
+La ampliación en la programación agéntica prevista en I.2.2 requiere adaptadores sobre un núcleo común. Los aportes de la comunidad o el patrocinio por hito pueden sostener su desarrollo, según el modelo de ingresos del apartado IV.1.
 
-La ampliación exigiría verificar cada versión publicada de RIGE contra la herramienta correspondiente. La readaptación dependería de ingresos inciertos, que hoy no cubren el costo estimado en X.3. El bloqueo ante otra versión, RF-05, limita el valor a quien usa OpenCode 1.18.25. Sin financiamiento, la expansión a otras herramientas de la visión de I.2.2 queda como capacidad diferida. Se descarta comprometer compatibilidad con cada nueva versión de las herramientas porque el mantenimiento requiere ingresos que cubran su costo (Anexo III, A.III.3).
+La ampliación exige verificar cada versión publicada de RIGE contra la herramienta correspondiente. La readaptación depende de ingresos inciertos, que hoy no cubren el costo estimado en X.3. El bloqueo ante otra versión, RF-05, limita el valor a quien usa OpenCode 1.18.25. Sin financiamiento, la expansión a otras herramientas de la visión de I.2.2 queda como capacidad diferida. Se descarta comprometer compatibilidad con cada nueva versión de las herramientas porque el mantenimiento requiere ingresos que cubran su costo (Anexo III, A.III.3).

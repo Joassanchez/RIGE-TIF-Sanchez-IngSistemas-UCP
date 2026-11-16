@@ -64,13 +64,13 @@ Gauthier, P. (2026). *aider-chat* (Versión 0.86.2) [Software]. PyPI. https://py
 
 GitHub. (s. f.-a). *About GitHub Sponsors*. Recuperado el 2 de octubre de 2026, de https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors
 
-GitHub. (s. f.-b). *GitHub Actions runner images* [Repositorio]. GitHub. Recuperado el 1 de octubre de 2026, de https://github.com/actions/runner-images
-
-GitHub. (s. f.-c). *Setting up GitHub Sponsors for your personal account*. Recuperado el 2 de octubre de 2026, de https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account
+GitHub. (s. f.-e). *checkout* (Versión mayor v5) [Software]. GitHub. Recuperado el 8 de noviembre de 2026, de https://github.com/actions/checkout
 
 GitHub. (s. f.-d). *GitHub Actions billing* [Documentación]. https://docs.github.com/en/billing/concepts/product-billing/github-actions
 
-GitHub. (s. f.-e). *checkout* (Versión mayor v5) [Software]. GitHub. Recuperado el 8 de noviembre de 2026, de https://github.com/actions/checkout
+GitHub. (s. f.-b). *GitHub Actions runner images* [Repositorio]. GitHub. Recuperado el 1 de octubre de 2026, de https://github.com/actions/runner-images
+
+GitHub. (s. f.-c). *Setting up GitHub Sponsors for your personal account*. Recuperado el 2 de octubre de 2026, de https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account
 
 GitHub. (s. f.-f). *setup-node* (Versión mayor v5) [Software]. GitHub. Recuperado el 8 de noviembre de 2026, de https://github.com/actions/setup-node
 
@@ -80,7 +80,7 @@ Highflame AI. (2026). *Ramparts* (Versión 0.8.7) [Software]. GitHub. https://gi
 
 Hipp, D. R. (s. f.). *SQLite copyright*. https://sqlite.org/copyright.html
 
-icysaintdx. (2026). *OpenCode Config Manager (OCCM)* \[Software\]. GitHub. https://github.com/icysaintdx/OpenCode-Config-Manager
+icysaintdx. (2026). *OpenCode Config Manager (OCCM)* [Software]. GitHub. https://github.com/icysaintdx/OpenCode-Config-Manager
 
 Instituto Nacional de la Propiedad Industrial. (s. f.). *Consultas de marcas* [Base de datos]. Recuperado el 16 de noviembre de 2026, de https://portaltramites.inpi.gob.ar/marcasconsultas/busqueda
 
@@ -116,17 +116,19 @@ Matplotlib Development Team. (s. f.). *License agreement* [Documentación de sof
 
 Microsoft. (s. f.-a). *Debug chat interactions* [Documentación de software]. Recuperado el 1 de octubre de 2026, de https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view
 
+Microsoft. (s. f.-d). *jsonc-parser* (Versión 3.3.1) [Software]. GitHub. https://github.com/microsoft/node-jsonc-parser/tree/v3.3.1
+
 Microsoft. (s. f.-b). *TypeScript* [Software]. GitHub. https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt
 
 Microsoft. (s. f.-c). *What is the Windows Subsystem for Linux?* [Documentación]. Microsoft Learn. https://learn.microsoft.com/en-us/windows/wsl/about
-
-Microsoft. (s. f.-d). *jsonc-parser* (Versión 3.3.1) [Software]. GitHub. https://github.com/microsoft/node-jsonc-parser/tree/v3.3.1
 
 Naciones Unidas. (2015). *Transformar nuestro mundo: la Agenda 2030 para el Desarrollo Sostenible* (Resolución A/RES/70/1). Asamblea General de las Naciones Unidas.
 
 Naciones Unidas. (2026). *Marco de indicadores mundiales para los Objetivos de Desarrollo Sostenible y metas de la Agenda 2030 para el Desarrollo Sostenible* (versión con los refinamientos de 2026). https://unstats.un.org/sdgs/indicators/Global-Indicator-Framework-after-2026-refinement_Spa.pdf
 
 NIC Argentina. (s. f.). *Servicio RDAP de dominios .ar* [Base de datos]. Recuperado el 16 de noviembre de 2026, de https://rdap.nic.ar/
+
+NLnet. (2026). *Apply for a grant*. https://nlnet.nl/propose/
 
 nlscott. (2026, 9 de septiembre). *Any read or edit permission rule written as an absolute path (~/.ssh, ~/.aws, /etc/hosts, etc.) silently never matches, including MDM managed rules* (Incidencia n.º 48049) [Incidencia de GitHub]. https://github.com/anomalyco/opencode/issues/48049
 
@@ -140,7 +142,7 @@ ns-calvinwu. (2026, 6 de agosto). *permission.edit patterns are matched against 
 
 Observatorio Permanente de la Industria del Software y Servicios Informáticos. (2025, julio). *Sector de software y servicios informáticos de Argentina: Foco talento*. CESSI. https://cessi.org.ar/wp-content/uploads/2025/08/CESSI-OPSSI-Reporte-de-los-principales-indicadores-de-la-industria-del-Software-con-Foco-en-Talento_Julio-2025.pdf
 
-Onufriichuk, A. (2026). *Claude Code Config Manager* (Versión 0.10.0) \[Extensión de VS Code\]. Visual Studio Marketplace. https://marketplace.visualstudio.com/items?itemName=agnislav.claude-code-config-manager
+Onufriichuk, A. (2026). *Claude Code Config Manager* (Versión 0.10.0) [Extensión de VS Code]. Visual Studio Marketplace. https://marketplace.visualstudio.com/items?itemName=agnislav.claude-code-config-manager
 
 OpenAI. (2026). *Codex* (Versión 0.159.3) [Software]. GitHub. https://github.com/openai/codex/releases/tag/rust-v0.159.3
 
@@ -150,9 +152,13 @@ OpenAI. (s. f.-b). *Pricing* [Página web]. OpenAI API. Recuperado el 1 de octub
 
 openchamber. (2026). *openchamber* (commit fc012ae0029fa2ac8d1d52b4af37040fc536258e) [Software]. GitHub. https://github.com/openchamber/openchamber/tree/fc012ae0029fa2ac8d1d52b4af37040fc536258e/.opencode
 
-OpenCode. (2026). *OpenCode* (Versión 1.18.25) \[Software\]. GitHub. https://github.com/anomalyco/opencode/releases/tag/v1.18.25
+OpenCode. (2026). *OpenCode* (Versión 1.18.25) [Software]. GitHub. https://github.com/anomalyco/opencode/releases/tag/v1.18.25
 
 OpenQube. (2026). *Encuesta de sueldos 2026.01* [Tablero de datos]. Sysarmy. Recuperado el 15 de octubre de 2026, de https://sueldos.openqube.io/encuesta-sueldos-2026.01/
+
+Open Source Collective. (s. f.-a). *Fees*. Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/welcome-and-introduction-to-osc/fees
+
+Open Source Collective. (s. f.-b). *Is OSC right for my project?* Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/interested-in-joining-osc/is-osc-right-for-me
 
 Organización Mundial de la Propiedad Intelectual. (s. f.). *Clasificación de Niza*. Recuperado el 16 de noviembre de 2026, de https://www.wipo.int/es/web/classification-nice
 

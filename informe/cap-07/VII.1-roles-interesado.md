@@ -16,7 +16,7 @@ La Tabla 38 caracteriza los cinco perfiles con el mismo criterio de inclusión. 
 
 *Tabla 38. Caracterización de los roles de interesado y base probatoria. Fuente: elaboración propia sobre la documentación de RIGE y la bitácora individual registradas en el Anexo I, A.I.11; las actas y constancias del Anexo II, A.II.1 y A.II.2.*
 
-Se adoptan los cinco perfiles porque abarcan la decisión de uso, la validación y el financiamiento. Se descarta limitar el análisis al bloque de segmentos de clientes del lienzo (IV.1). Ese bloque omite a quien valida y a quien financiaría (Anexo III, D-73).
+Se adoptan los cinco perfiles porque abarcan la decisión de uso, la validación y el financiamiento. Se descarta limitar el análisis al bloque de segmentos de clientes del lienzo (IV.1). Ese bloque omite a quien valida y a quien financia (Anexo III, D-73).
 
 La cátedra queda excluida: su relación corresponde a la evaluación académica y termina con ella. OpenCode condiciona el producto como proveedor y queda excluido mientras no se active la salida estratégica de IV.1 e IV.3. EMSA queda fuera de la implantación (I.1.2).
 

@@ -8,7 +8,7 @@ Los cuatro PDF de carga tienen nombres fijos. El informe y el Capítulo XII corr
 | Manual de despliegue | `src/MANUAL.md` | `AE4_Sanchez_Manual.pdf` | `v1.0.0+docs.1` |
 | Capítulo XII, individual y firmado | `informe/cap-12/` | `AE4_Sanchez_CapXII.pdf` | Versión de la carga |
 | Bitácora individual | `00-gestion/bitacora.md`, fuera de Git | `AE4_Sanchez_Bitacora.pdf` | Versión de la carga individual |
-| Libro de trabajo | `03-requisitos/libro/` | Planilla `03-requisitos/AAAAMMDD_CatalogoRequisitos_Sanchez_vN.xlsx` | Versión de la carga |
+| Libro de trabajo | `03-requisitos/libro/` | Planilla del catálogo de requisitos, nombre de la exportación no registrado | Versión de la carga |
 | Instrumento 24 de la AE2 | `instrumentos/instrumento-24-presupuesto-horas.md` | `00-gestion/20261016_Instrumento24_Sanchez_v2.docx` | Entregado en la AE2, v2 |
 | Instrumentos 32 y 33 de la AE2 | `instrumentos/instrumento-32-lienzo.md`, `instrumentos/instrumento-33-rivalidad.md` | `02-analisis/20261002_Instrumento32_Sanchez_v3.docx`; `02-analisis/20261016_Instrumento33_Sanchez_v1.docx` | Entregados en la AE2, v3 y v1 |
 | Instrumentos 27 y 34 de la AE2 | `instrumentos/instrumento-27-delimitacion.md`, `instrumentos/instrumento-34-recursos.md` | `03-requisitos/20261002_Instrumento27_Sanchez_v1.docx`; `03-requisitos/20261016_Instrumento34_Sanchez_v1.docx` | Entregados en la AE2, v1 |

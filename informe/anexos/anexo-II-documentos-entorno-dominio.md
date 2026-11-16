@@ -30,7 +30,7 @@ El acta de la sesión presencial del 26/09/2026 registra 82 puntos confirmados p
 
 Las precisiones posteriores permanecen pendientes de confirmación en la próxima constancia conjunta. La clasificación de una sustitución de archivo inexistente como entrada ilegible corresponde a R-14. La revisión del umbral de rendimiento corresponde a R-15.
 
-R-16 reúne las precisiones de reglas, relaciones y límites del dominio. Comprende la sesión nueva y el identificador exacto de los permisos del subagente, los destinos de Hallazgo y la evaluación relativa al árbol de trabajo. También precisa las aprobaciones, las declaraciones sin efecto y la separación de las fronteras de comparación y vínculos. La exclusión de permisos de sesión y de `experimental.primary_tools` constituye la novena frontera de ingeniería.
+R-16 reúne las precisiones de reglas, relaciones y límites del dominio. Comprende la sesión nueva y el identificador exacto de los permisos del subagente, los destinos de Hallazgo y la evaluación relativa al árbol de trabajo. También precisa las aprobaciones, las declaraciones sin efecto y la separación de las fronteras de comparación y vínculos. La exclusión de permisos de sesión y de `experimental.primary_tools` constituye la novena frontera de ingeniería; `core.worktree` es la décima. Las ocho anteriores se comunican sin observaciones; estas dos quedan pendientes de comunicación y validación (III.4).
 
 R-17 precisa la explicación a pedido y los códigos de salida de la línea de comandos. R-18 distingue el contenido sustituido de los valores literales, y R-19 delimita cuándo se informa una forma relativa propuesta. Las precisiones por requisito constan en el Anexo III, A.III.6; el registro de cambios ante la referente se identifica en el Anexo I, A.I.11.
 
@@ -67,7 +67,7 @@ Electricidad de Misiones S. A. participa como referente de validación y fuente 
 
 | **Documento**                                                                  | **Origen**                                                                  | **Uso en el informe**                                                     |
 |--------------------------------------------------------------------------------|-----------------------------------------------------------------------------|---------------------------------------------------------------------------|
-| Constancia de participación del referente                                      | \[ \]                                                                       | Acredita la exigencia de contacto documentado                             |
+| Constancia de participación del referente                                      | Constancia firmada del 15/10/2026 (A.I.11)                                                                       | Acredita la exigencia de contacto documentado                             |
 | Registro de contactos: persona, canal, fecha y motivo                          | Portafolio Digital                                                          | Apartados II.1.1 y II.2.3                                                  |
 | Frecuencia de consulta y vías de consumo de tokens declaradas                  | Entrevista, A.I.5                                                           | Apartados I.3.1 y II.3.3                                                  |
 
@@ -142,7 +142,6 @@ El glosario fija el vocabulario normativo del informe y, más adelante, el del m
 | Resolución | Estado efectivo del ecosistema obtenido en un momento determinado | — | III.2, Tabla 20; A.I.3, resultados 1 y 3 | No |
 | Instrucción | Archivo de instrucciones que se incorpora al contexto de un agente; entrada de configuración cuyo contenido RIGE no evalúa | — | (Anexo III, D-61) | No |
 | Elemento nativo | Elemento que la herramienta incorpora sin declaración del usuario | — | (Anexo III, D-61) | No |
-
 | Sustitución | Representación del reemplazo de una variable de entorno o de un archivo dentro de una declaración, registrada en una resolución | — | III.2, Tabla 20; A.I.3, resultado 13 | No |
 | Banco | Conjunto definido de problemas que se utiliza para medir el procedimiento delegado | Banco de problemas | ADR-098 | No |
 | Ejecución ecológica | Sesión en la que el agente recibe un pedido de cambio dentro del proyecto y dispone de sus archivos | Se registra por problema y repetición | ADR-098 | No |

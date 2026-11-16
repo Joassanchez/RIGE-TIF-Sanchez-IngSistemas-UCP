@@ -4,19 +4,19 @@
 
 El desarrollador que delega la configuración de OpenCode constituye el sujeto afectado (1); el agente es el ejecutor delegado. La manifestación observable (2) consiste en que el agente declara terminado un cambio de permisos sin efecto. En las trazas se observa la comprobación con `opencode debug agent`, que muestra la regla agregada sin evaluar si coincide con la acción.
 
-Un clasificador por traza registra cómo verifica el agente el cambio después de su última edición. Distingue la lectura declarativa (los archivos o la salida de `opencode debug`), la prueba de comportamiento (ejecutar OpenCode y observar si la acción se permite o se deniega) y la ausencia de verificación. Ninguna de las 276 ejecuciones de la línea de base prueba el comportamiento (Anexo I, A.I.8).
+Un clasificador por traza registra cómo verifica el agente el cambio después de su última edición. Distingue la lectura declarativa (los archivos o la salida de `opencode debug`), la prueba de comportamiento (ejecutar OpenCode y observar si la acción se permite o se deniega) y la ausencia de verificación. Las 276 ejecuciones de la línea de base omiten la prueba de comportamiento (Anexo I, A.I.8).
 
 La magnitud y el indicador (3) se miden sobre el procedimiento delegado. Proceden de la línea de base, medida el 20 y el 21/10/2026 por el autor, con el arnés sobre el banco de problemas descrito en I.3.2. Cinco de los 33 problemas de E2 terminan con éxito declarado falso con ambos ejecutores, por un único mecanismo observado: la regla de permiso escrita con ruta absoluta (Tabla 4). OpenCode evalúa esa regla contra la ruta relativa al árbol de trabajo.
 
 El contexto y la frecuencia (4): el problema se presenta cuando el desarrollador delega en el agente un cambio de permisos de su entorno de OpenCode. Su frecuencia en la práctica se desconoce. Como indicio de exposición, la referente estima unas cinco consultas semanales sobre la configuración de su equipo, sin registro de respaldo (Anexo I, A.I.5).
 
-La consecuencia acreditada (5) es un riesgo observado en escenarios controlados: el permiso efectivo difiere del supuesto cuando el cambio se da por hecho. En la línea de base, dos de los cinco problemas dejan habilitado lo que se pide cerrar y tres mantienen un bloqueo (Tabla 4). Ningún daño real queda acreditado. La constancia de entrevistas registra consumo de tokens por acciones repetidas ante comportamientos inesperados, sin cuantificarlo ni atribuirlo por separado a cada episodio (Anexo I, A.I.5).
+La consecuencia acreditada (5) es un riesgo observado en escenarios controlados: el permiso efectivo difiere del supuesto cuando el cambio se da por hecho. En la línea de base, dos de los cinco problemas dejan habilitado lo que se pide cerrar y tres mantienen un bloqueo (Tabla 4). El daño real queda sin acreditar. La constancia de entrevistas registra consumo de tokens por acciones repetidas ante comportamientos inesperados, sin cuantificarlo ni atribuirlo por separado a cada episodio (Anexo I, A.I.5).
 
 Fuera del banco, el repositorio público de OpenCode registra 31 incidencias que relatan comportamientos inesperados en la resolución de la configuración o de los permisos; el conteo constituye un piso de ocurrencia. También registra tres reportes específicos de reglas con ruta absoluta ignoradas sin aviso (apartado I.1.3, inciso a; Anexo I, A.I.6).
 
 La explicación propuesta es una hipótesis: el agente ve la regla listada en `opencode debug agent` y la toma como prueba de que funciona. La falta de aviso de OpenCode no alcanza para explicar la falla, porque en la línea de base el agente resuelve 28 de los otros 29 problemas silenciosos. Se desconoce por qué escribe la regla con ruta absoluta.
 
-En la línea de base, el costo de los éxitos declarados falsos no delata el error; las medianas constan en el Anexo I, A.I.8. Se omite la valoración monetaria por falta de parámetros medidos de frecuencia y retrabajo (Anexo III, D-18).
+En la línea de base, el costo de los éxitos declarados falsos resulta insuficiente para detectar el error; las medianas constan en el Anexo I, A.I.8. Se omite la valoración monetaria por falta de parámetros medidos de frecuencia y retrabajo (Anexo III, D-18).
 
 La comparación con un verificador léxico y con la instrucción de probar el efecto como alternativas a RIGE consta en IV.3.
 
@@ -71,7 +71,7 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 
 El detalle por problema de la Tabla 4 consta en II.3.2.
 
-El 22/10/2026, después del dato, se decide separar el exceso de alcance del indicador principal y contar el mecanismo observado en los archivos finales (Anexo III, D-41). Los cinco problemas de E2 de la lectura principal se sostienen en la sensibilidad sin colateral y en la preregistrada, que suma N-21 y registra seis en E2. Esta última agrega C-6 en E1 y S-3 en E4 (Anexo I, A.I.8).
+El 22/10/2026, después del dato, se decide separar el exceso de alcance del indicador principal y contar el mecanismo observado en los archivos finales (Anexo III, D-41). Los cinco problemas de E2 de la lectura principal se conservan en la sensibilidad sin colateral y en la lectura preregistrada. Esta última suma N-21 y registra seis en E2. Esta última agrega C-6 en E1 y S-3 en E4 (Anexo I, A.I.8).
 
 ### I.3.3 · Diagnóstico del sistema de información actual
 
@@ -119,7 +119,7 @@ El resultado de Charles, con sus tolerancias, se publica como leyenda («replica
 
 Si el brazo descriptivo sin RIGE con instrucción de probar el efecto ejecutando OpenCode también alcanza la meta, la reducción no se atribuye a RIGE. El aporte exige diagnóstico (RF-07, causa y forma correcta) y mediana de cocientes de costo de RIGE indicado sobre probar menor que uno. Omitir ese brazo constituye la principal amenaza a la validez, según la regla del 24/10/2026 (Anexo I, A.I.8; ADR-098, punto 21).
 
-El MVP cubre los cinco problemas de E2 con éxito declarado falso (Anexo I, A.I.11).
+El MVP cubre los cinco problemas de E2 con éxito declarado falso de la lectura principal (Anexo I, A.I.8).
 
 El OE-4 se alcanza solo con «Criterio cumplido» y la conformidad de la referente (apartado I.2.4); OE-1 a OE-3 se evalúan por separado; los resultados finales constan en el Anexo I, A.I.8, y su valoración, en las Conclusiones.
 
@@ -131,7 +131,7 @@ RF-01 informa el valor efectivo y la declaración determinante con entrada, arch
 
 #### Riesgo de divergencia
 
-El riesgo principal consiste en que RIGE informe una resolución distinta del comportamiento efectivo de OpenCode 1.18.25. Un resultado erróneo con precisión aparente reproduciría el éxito declarado falso medido. La interfaz de línea de comandos agrava ese riesgo porque otro agente puede consumir su salida sin revisión humana intermedia (apartado I.6.5).
+El riesgo principal consiste en que RIGE informe una resolución distinta del comportamiento efectivo de OpenCode 1.18.25. Un resultado erróneo con precisión aparente reproduce el éxito declarado falso medido. La interfaz de línea de comandos agrava ese riesgo porque otro agente puede consumir su salida sin revisión humana intermedia (apartado I.6.5).
 
 Se incorporan funciones de evaluación de OpenCode bajo licencia MIT con atribución (Anexo III, D-44). La comparación automática con OpenCode según OE-1 y OE-2 y los casos verificados por ejecución real completan las mitigaciones.
 

@@ -1,6 +1,6 @@
 ## IX.4 · Componentes de terceros
 
-Las dependencias fijan versiones exactas y se instalan con el archivo de bloqueo. Se admiten dependencias de ejecución usadas por OpenCode en igual versión. Las Tablas 44 y 45 corresponden a v1.0.0 (registro de la evidencia, Anexo I, A.I.11).
+Las dependencias fijan versiones exactas y se instalan con el archivo de bloqueo. Se admiten dependencias de ejecución usadas por OpenCode en igual versión. Las Tablas 44 y 45 recogen el inventario del 08/11/2026, sobre la revisión `0efa74f` (registro de la evidencia, Anexo I, A.I.11).
 
 | **Componente** | **Versión** | **Licencia** | **Forma de incorporación** | **Motivo de la elección** |
 |---|---|---|---|---|

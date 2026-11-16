@@ -28,6 +28,6 @@ El campo `version` de `package.json` omite el prefijo `v` de las etiquetas.
 
 El cambio de versión admitida de OpenCode aumenta la MAYOR porque RF-05 rechaza otras versiones. El esquema de salida tiene versión propia, actualmente 2; un cambio incompatible incrementa esa versión y también la MAYOR de RIGE por su efecto sobre las integraciones (IX.1; RNF-08, Anexo III, A.III.6). El esquema del almacén y el formato del documento guardado tienen numeraciones propias, ambas en versión 2; se rechazan las versiones incompatibles y los documentos anteriores requieren repetir el análisis (IX.2).
 
-Las etiquetas publicadas no se mueven; una corrección se publica con una etiqueta nueva.
+Las etiquetas publicadas se conservan fijas; una corrección se publica con una etiqueta nueva.
 
 Los hitos `v1`, `v2` y `v3`, el retiro de la etiqueta de la versión congelada y los datos del etiquetador de `v1.0.0`, con correo de ejemplo, constan en VI.4.
