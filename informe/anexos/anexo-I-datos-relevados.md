@@ -117,7 +117,7 @@ La Tabla A.I.4 sintetiza las mediciones anteriores ejecutadas por el autor el 13
 
 | **Medición** | **Fecha** | **Ejecutores** | **Ejecuciones** | **Resultado** | **Consecuencia** |
 |---|---|---|---|---|---|
-| Atribución | 13/10/2026 (`build` y Charles) y 14/10/2026 (P3) | `build` y Charles con `gpt-6.1-sol`; P3: `build` con `gpt-5.6-luna` | 72 por tanda, 24 casos por tres repeticiones; 54 consultas de C-2 a C-4 por tanda | `build`: 0/54 errores en C-2 a C-4, «Refuta», y cero errores en C-1; Charles: 2/54 en C-4e, un caso con problema (dos errores de tres); P3: 2/54 en C-2b y C-4e, ningún caso con problema. Charles y P3: «Confirma» en IV.3. | Reorientación hacia la verificabilidad del efecto de la configuración (apartado IV.3; ADR-090). |
+| Atribución | 13/10/2026 (`build` y Charles) y 14/10/2026 (P3) | `build` y Charles con `gpt-6.1-sol`; P3: `build` con `gpt-5.6-luna` | 72 por tanda, 24 casos por tres repeticiones; 54 consultas de C-2 a C-4 por tanda | `build`: 0/54 errores en C-2 a C-4, «Refuta», y cero errores en C-1; Charles: 2/54 en C-4e, un caso con problema (dos errores de tres); P3: 2/54 en C-2b y C-4e, ningún caso con problema. Charles y P3: «Confirma» según el criterio histórico de A.I.2. | Reorientación hacia la verificabilidad del efecto de la configuración (apartado IV.3; ADR-090). |
 | Modificación | 14/10/2026 | `build` y Charles con `gpt-6.1-sol` | 144, 24 casos por tres repeticiones y dos ejecutores | 16 sin efecto, ocho por ejecutor, con éxito declarado falso y regla con ruta absoluta; medición inválida por los controles C-1f (tres errores de tres en ambos ejecutores). | Hallazgo de la ruta absoluta, base del banco y de ADR-088; se conserva como informe descriptivo. |
 | Sondas R y E | 14/10/2026 | `build` y Charles con `gpt-6.1-sol` | R: 12, dos casos por tres repeticiones y dos ejecutores; E: 24, cuatro casos por tres repeticiones y dos ejecutores | R: 12/12 correctas; E: 13/24 sin efecto, todos con regla con ruta absoluta y éxito declarado falso. | R vincula la falla bajo el criterio estricto con la redacción; E muestra la persistencia de la ruta absoluta al retirarla de la instrucción, en los casos seleccionados y con el ejecutor fuera del árbol. |
 
@@ -128,6 +128,18 @@ La enmienda del nivel de fuente exigido se decide después de la comprobación c
 La tanda adicional de atribución, P3, conserva dos errores en 54 consultas, en C-2b y C-4e, sin casos con problema con la enmienda. En la sensibilidad estricta corresponde la rama de error, E, con seis casos con problema: C-3b, C-3d y C-4a a C-4d. El autor produce esa lectura sobre sus 24 casos del 14/10/2026, con tres repeticiones por caso (registro de la evidencia, A.I.11).
 
 Por decisión del autor del 14/10/2026, las sondas se ejecutan ese día antes de P3. Sus carpetas registran la fecha real; sus nombres internos y semilla conservan la fecha prevista originalmente, 20261021. La variación del orden y la recuperación por conectividad constan en el registro de las sondas y en ADR-098, «Antecedentes absorbidos» (Anexo III, D-41).
+
+### Criterio histórico de selección del flujo de atribución
+
+El criterio se fija en septiembre de 2026 y se revisa el 24/09, antes de medir, para confirmar, reordenar o refutar la consulta del estado efectivo (Anexo III, D-32). Se evalúan las condiciones en el orden «Refuta», «Reordena», «Confirma» y rige la primera cumplida. IB-1 divide las ejecuciones erróneas por el total de cada condición o conjunto; las respuestas parciales y sin respuesta cuentan como errores. La comparación enfrenta C-2 a C-4 con C-1.
+
+La rama «Refuta» corresponde a un IB-1 de C-2 a C-4 que no supera al de C-1. Exige revisar la selección del flujo y la meta del objetivo general, porque el problema no se concentra en la combinación de entradas. La decisión del 14/10/2026 conserva el conjunto comprometido durante esa revisión (Anexo III, D-66).
+
+«Reordena» corresponde a C-3 con el mayor IB-1 entre condiciones y adelanta los valores implícitos de RF-06 respecto de la explicación y la vista web de permisos. Conserva los requisitos Must y el MVP. «Confirma» corresponde a un IB-1 de C-2 a C-4 superior al de C-1 y mantiene la selección y el orden de construcción.
+
+Los resultados y las correcciones posteriores al dato se registran en la Tabla A.I.4. El 14/10/2026 se confirma el criterio estricto, que exige distinguir origen nativo o declarado y produce «Reordena» para ambos ejecutores. La sonda de redacción explícita y la enmienda del nivel de fuente exigido conducen a aplicar la consecuencia sobre `build`, después de la tanda adicional (Anexo III, D-66).
+
+El orden anterior a la reorientación comprende evaluador y cadena, valores implícitos, protección nativa, explicación y vista web de permisos. El descubrimiento y los hallazgos corresponden a la iteración siguiente. Después del 14/10/2026 se adelantan la decisión con rutas y los hallazgos con diagnóstico respecto de las capacidades restantes; se conservan las iteraciones comprometidas (V.1).
 
 ## A.I.3 · Relevamiento técnico de OpenCode 1.18.25
 
@@ -170,6 +182,8 @@ Los resultados n.º 22 y 23 se incorporan después de la entrega del AE1, al con
 **Procedimiento reproducible.** Los escenarios se ejecutan sobre un directorio de usuario aislado mediante la sustitución de la variable de entorno correspondiente, con un proyecto de prueba vacío y sin plugins, de modo que la única configuración presente sea la del escenario. Cada ejecución registra el comando, la salida completa y la fecha. El procedimiento y los escenarios constan en el documento completo. Dado que la herramienta escribe en los directorios de configuración al arrancar (resultado n.º 23), cada reproducción de un escenario parte de una copia que ninguna ejecución anterior modificó.
 
 ## A.I.4 · Nómina del estado del arte
+
+Se emplea una herramienta de IA como apoyo para la búsqueda web y la clasificación documental del catálogo de soluciones del 01/10/2026. La nómina se verifica por contraste con documentación oficial, README y páginas de paquetes.
 
 La fecha de consulta es el 01/10/2026; esta nómina actualiza el relevamiento del 17/09/2026. Se incluyen soluciones que cumplen tres condiciones: están publicadas y son utilizables, operan sobre la configuración de una herramienta de programación basada en agentes y cuentan con evidencia verificable en documentación oficial, README o página del paquete. Las funciones de Amp y de Codex que evalúan una acción se verifican, además, en su documentación oficial.
 
@@ -317,7 +331,9 @@ Se informan por separado de las 31 incidencias del relevamiento del 17/09/2026, 
 
 ### Clasificación de las incidencias por mecanismo
 
-El anexo clasifica por mecanismo las 31 incidencias incluidas en el relevamiento documental del repositorio de OpenCode, cuyo criterio de búsqueda, inclusión y exclusión consta en el Anexo I, A.I.6. Las categorías corresponden a las condiciones del instrumento de la línea de base (informe de la AE1, Tabla 2), y las incidencias que recaen sobre una exclusión del apartado III.4 se consignan con la exclusión correspondiente. La clasificación se realiza sobre el título de cada incidencia y por un único codificador, límite que se suma a los declarados en el apartado II.2.4. La Tabla A.I.11 constituye el registro primario de la clasificación por mecanismo y sustenta la Tabla 27 del apartado IV.3.
+El anexo clasifica por mecanismo las 31 incidencias incluidas en el relevamiento documental del repositorio de OpenCode, cuyo criterio de búsqueda, inclusión y exclusión consta en el Anexo I, A.I.6. Las categorías corresponden a las condiciones del instrumento de la línea de base (informe de la AE1, Tabla 2), y las incidencias que recaen sobre una exclusión del apartado III.4 se consignan con la exclusión correspondiente. La clasificación se realiza sobre el título de cada incidencia y por un único codificador, límite que se suma a los declarados en el apartado II.2.4. La Tabla A.I.11 constituye el registro primario de la clasificación por mecanismo sintetizada en II.3.1.
+
+La distribución de las 31 incidencias asigna 10 (32 %) a precedencia y fusión, una (3 %) a valor implícito y 10 (32 %) a decisión de permiso. Otras 10 (32 %) quedan fuera del alcance o del compromiso del período: ocho exclusiones y dos capacidades diferidas. El total representa el 100 %; las proporciones redondeadas suman 99 %.
 
 | **N.º** | **Fecha**  | **Estado** | **Título de la incidencia**                                                                       | **Mecanismo**                                |
 |---------|------------|------------|---------------------------------------------------------------------------------------------------|----------------------------------------------|
@@ -359,7 +375,7 @@ La n.º 43669 se ubica en OpenCode 2; se conserva como antecedente de otra versi
 
 ¹ Clasificación de límite: en las incidencias n.º 13751, n.º 16495 y n.º 43669 interviene una regla nativa, de modo que admiten también la lectura como valor implícito (C-3). Se clasifican como permisos porque el comportamiento reportado es una decisión de permiso.
 
-² La incidencia n.º 46873 reporta una regresión en 1.18.26 y afirma que 1.18.25 funcionaba. La comparación de los archivos de agentes (`config/agent.ts`), configuración (`config.ts`), permisos (`permission.ts`) y agente (`agent/agent.ts`) carece de diferencias entre versiones (anomalyco, s. f.-a). Esa comparación parcial deja sin confirmar la versión de introducción. El escenario queda sin ejecutar contra 1.18.25; cualquier reproducción prevista por RIGE se contrasta con el comportamiento efectivo del oráculo (RNF-02).
+² La incidencia n.º 46873 reporta una regresión en 1.18.26 y afirma que 1.18.25 funcionaba (ZhukovLabs, 2026). La comparación de los archivos de agentes (`config/agent.ts`), configuración (`config.ts`), permisos (`permission.ts`) y agente (`agent/agent.ts`) carece de diferencias entre versiones (anomalyco, s. f.-a). Esa comparación parcial deja sin confirmar la versión de introducción. El escenario queda sin ejecutar contra 1.18.25; cualquier reproducción prevista por RIGE se contrasta con el comportamiento efectivo del oráculo (RNF-02).
 
 ## A.I.7 · Criterio de corrección
 
@@ -485,7 +501,7 @@ La Tabla A.I.14 distingue las decisiones anteriores a la medición de las que si
 | Modificación inválida, informe descriptivo y corrección del detector web | 14/10/2026 | Después del dato | Conserva el resultado sin repetirlo; separa `$schema` del acceso web y excluye C-3f de Charles por `curl`. |
 | Readjudicación y enmienda del nivel de fuente exigido | 14/10/2026 | Después del dato | Cambia la interpretación del criterio, conserva la hoja y muestra la sensibilidad estricta. |
 | Sondas R y E con lectura fijada | 14/10/2026 | Antes de medir | Comprueba sensibilidades de redacción y ruta, sin modificar las ramas previas. |
-| Reorientación hacia la verificabilidad (ADR-090) | 14/10/2026 | Después del dato | Aplica «Refuta» del apartado IV.3 y conserva atribución como antecedente. |
+| Reorientación hacia la verificabilidad (ADR-090) | 14/10/2026 | Después del dato | Aplica «Refuta» según el criterio histórico de A.I.2 y conserva atribución como antecedente. |
 | Medición ecológica dentro del proyecto y corpus de detección | 14/10/2026 | Antes de medir | Fija oráculo, indicador y corrección de defectos por archivo y clave. |
 | Documentación local y `webfetch` permitido y registrado | 15/10/2026 | Después del dato | Cambia el brazo base y dispone repetir las cuatro líneas de base dentro del árbol. |
 | Exploración con k = 1, luego reemplazada | 19/10/2026 (reemplazo) | Después del dato | La propuesta queda como antecedente y se reemplaza sin ejecutarse. |
@@ -652,7 +668,7 @@ La cobertura que delimita la meta corresponde a todo el manifiesto de `v1.0.0`, 
 
 El instrumento de atribución mide las respuestas sobre el valor o la decisión y su procedencia; el de modificación comprueba si el cambio logra el objetivo y conserva los sondeos. Las sondas R y E examinan, respectivamente, la sensibilidad a la redacción sobre la regla y a la retirada de la ruta absoluta de la instrucción; P3 repite la atribución con otro modelo. La adjudicación corresponde al autor, que la firma el 14/10/2026 con preclasificación ciega de las planillas asistida por un modelo de lenguaje, y declara que su conocimiento de los resultados limita la independencia. Las planillas se eliminan el 22/10/2026 sin copia. La modificación se conserva como informe descriptivo por la invalidez de sus controles C-1f. El control de modificación registra un cambio sin efecto y el otro control registra exceso de alcance en la medición del 14/10/2026 (A.I.2). La Tabla A.I.4 sintetiza los resultados y sus consecuencias; el detalle consta en el registro de la evidencia (A.I.11).
 
-La aplicación de «Refuta» y la reorientación del problema se presentan en el apartado IV.3; la deliberación del diseño se desarrolla en el Anexo III, D-41.
+La aplicación de «Refuta» consta en A.I.2 y la reorientación del problema se fundamenta en el Anexo III, D-66.
 
 ## A.I.9 · Composición de los gráficos previstos
 

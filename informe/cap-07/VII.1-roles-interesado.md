@@ -1,6 +1,6 @@
 ## VII.1 · Roles de interesado
 
-No se identifica un usuario fuera del autor y EMSA queda fuera de la implantación (apartado IV.1). RIGE se encuentra sin uso externo documentado en la evidencia identificada. La construcción y las mediciones registradas acreditan capacidades del producto; su uso propio requiere el registro indicado en VII.3.
+No se identifica un usuario fuera del autor (apartado IV.1). EMSA queda fuera de la implantación (apartado I.1.2). RIGE se encuentra sin uso externo documentado en la evidencia identificada. La construcción y las mediciones registradas acreditan capacidades del producto; su uso propio requiere el registro indicado en VII.3.
 
 En este capítulo, producto es lo que se ofrece a cada rol, aunque no sea software. Experiencia es el recorrido por los puntos de contacto antes, durante y después del uso. Canal es la vía de contacto, de obtención o de uso. Intercambio es lo que cada parte da y recibe. Una métrica accionable indica qué decisión tomar. Estas definiciones son operativas del capítulo.
 
