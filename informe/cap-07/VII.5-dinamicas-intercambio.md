@@ -12,7 +12,7 @@ El intercambio se sostiene si el resultado sirve para revisar la configuración 
 
 Recibe un contrato estructurado para consultar por encargo del desarrollador. Aporta al procedimiento una invocación y el consumo de su resultado. Ese uso exige interpretar el esquema y respetar los límites de la predicción. El intercambio con el proyecto es indirecto, mediado por el desarrollador, y depende de la fidelidad del contrato; el agente carece de decisión autónoma de adopción o pago.
 
-La capacidad de consulta está disponible. La incorporación espontánea al procedimiento y su efecto práctico permanecen como supuestos, con contraste en el Capítulo XI.
+La capacidad de consulta está disponible. La incorporación espontánea al procedimiento y su efecto práctico permanecen como supuestos, con contraste condicionado a la integración de XI.4.
 
 ### Referente
 
@@ -30,4 +30,4 @@ La continuidad de la relación depende de participación efectiva, todavía supu
 
 Puede aportar una donación recurrente o financiar un desarrollo acordado. Recibe una propuesta de continuidad o un alcance por hito, con sus condiciones de mantenimiento. Los costos y el punto de equilibrio se precisan en X.3. Se desconoce cuánto de la readaptación cubrirían los ingresos; el patrocinio por hito constituye una hipótesis distinta de la cobertura recurrente.
 
-El ingreso recurrente neto se compara con el costo presupuestado de readaptación, bajo el supuesto de costos nulos de cobro, conversión, retiro e impuestos (X.3). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. La escalabilidad del patrocinio, el costo marginal y la prioridad de la readaptación se desarrollan en el Capítulo XI. Allí corresponde examinar la dependencia entre adopción, financiamiento y continuidad.
+El ingreso recurrente neto se compara con el costo presupuestado de readaptación, bajo el supuesto de costos nulos de cobro, conversión, retiro e impuestos (X.3). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. La escalabilidad del patrocinio, el costo marginal y la prioridad de la readaptación se desarrollan en XI.1. Allí corresponde examinar la dependencia entre adopción, financiamiento y continuidad.

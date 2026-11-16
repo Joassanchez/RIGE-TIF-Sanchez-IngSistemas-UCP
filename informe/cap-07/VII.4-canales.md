@@ -10,13 +10,13 @@ El repositorio privado con el docente como colaborador corresponde al acceso aca
 
 El descubrimiento se propone mediante espacios públicos de OpenCode, el repositorio publicado y el contacto directo, limitado a la invitación y sin acompañamiento durante el uso. El repositorio distribuye el código; el manual orienta la instalación y las consultas locales. La comunicación de incidencias en ese repositorio constituye el canal de retroalimentación previsto.
 
-Para evaluar el contacto se requieren registros de invitaciones, alcance, rechazos y causas de inelegibilidad. Esos registros orientan la revisión del canal o del segmento convocado. La instalación, la primera consulta y el evento de valor se registran por separado para localizar la interrupción del recorrido. Ese evento es una consulta ante un cambio de configuración o la corrección de una declaración en el proyecto propio. El protocolo del experimento de adopción se desarrolla en el Capítulo XI.
+Para evaluar el contacto se requieren registros de invitaciones, alcance, rechazos y causas de inelegibilidad. Esos registros orientan la revisión del canal o del segmento convocado. La instalación, la primera consulta y el evento de valor se registran por separado para localizar la interrupción del recorrido. Ese evento es una consulta ante un cambio de configuración o la corrección de una declaración en el proyecto propio. El protocolo del experimento de adopción se desarrolla en XI.2.
 
 ### Agente externo
 
 El desarrollador introduce RIGE en su procedimiento; el acceso y el uso ocurren por línea de comandos. La salida estructurada constituye el punto de contacto técnico. La retroalimentación depende del desarrollador.
 
-Se distingue si consulta la persona o su agente. Para una integración futura, la métrica propuesta es la consulta sin orden sobre oportunidades de uso, cada modificación de configuración delegada en el agente, con umbral previo a su construcción. El resultado orienta la revisión de esa incorporación al procedimiento, cuyo contraste corresponde al Capítulo XI.
+Se distingue si consulta la persona o su agente. Para una integración futura, la métrica propuesta es la consulta sin orden sobre oportunidades de uso, cada modificación de configuración delegada en el agente, con umbral previo a su construcción. El resultado orienta la revisión de esa incorporación al procedimiento, cuyo contraste condicionado corresponde a XI.4.
 
 ### Referente
 
@@ -28,6 +28,6 @@ El descubrimiento previsto ocurre en el repositorio publicado y en los espacios 
 
 ### Patrocinador
 
-GitHub Sponsors es el canal previsto para la donación recurrente; el canal del acuerdo por hito queda sin definir. El ingreso recurrente neto se compara con el costo presupuestado de readaptación, bajo el supuesto de costos nulos de cobro, conversión, retiro e impuestos (X.3). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. Su protocolo de contraste corresponde al Capítulo XI.
+GitHub Sponsors es el canal previsto para la donación recurrente; el canal del acuerdo por hito queda sin definir. El ingreso recurrente neto se compara con el costo presupuestado de readaptación, bajo el supuesto de costos nulos de cobro, conversión, retiro e impuestos (X.3). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. Su protocolo de contraste corresponde a XI.2.
 
 Se descartan estrellas, descargas y clones como prueba de adopción: esos recuentos dejan sin acreditar uso. El origen del contacto se registra de manera descriptiva; un resultado favorable de adopción conserva sin demostrar la eficacia del descubrimiento.

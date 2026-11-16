@@ -84,4 +84,4 @@ La Tabla 42 sintetiza las decisiones de diseño interno y sus alternativas. La s
 
 Los defectos de configuración se representan como hallazgos y los errores de uso, como valores tipados. Las fallas de infraestructura y los defectos internos producen excepciones capturadas en el borde de cada interfaz. Los errores del entorno corregibles mediante una variable y detectables antes de operar se clasifican como errores de uso (Anexo III, A.III.3).
 
-Las explicaciones de permisos y hallazgos se obtienen de plantillas deterministas del adaptador sobre datos y rastros. La incorporación de otra herramienta se concentra en un adaptador escrito contra el contrato del núcleo. Esta separación concentra también la readaptación a otras versiones de OpenCode; las medidas de evolución corresponden al Capítulo XI.
+Las explicaciones de permisos y hallazgos se obtienen de plantillas deterministas del adaptador sobre datos y rastros. La incorporación de otra herramienta se concentra en un adaptador escrito contra el contrato del núcleo. Esta separación concentra también la readaptación a otras versiones de OpenCode; las medidas de evolución corresponden a XI.4.

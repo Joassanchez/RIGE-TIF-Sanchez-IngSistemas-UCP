@@ -16,7 +16,7 @@ El 11/11/2026 se prueba la interfaz anterior al rediseño con proyectos propios.
 
 Antes de consultar, recibe del desarrollador la indicación de usar RIGE. Durante la invocación, consume JSON con `esquema: 2` por tubería o con `--json`. Distingue el rechazo combinando el código 1 con `version-no-soportada` en la salida de errores. Si la versión no se determina, recibe código 0 con la advertencia `version-no-determinada`. Son comportamientos observados del contrato. La interpretación del contrato constituye una comprobación previa al consumo delegado.
 
-Después, utiliza el resultado para orientar la revisión de lo escrito. La consulta instruida de una medición difiere de su incorporación espontánea al procedimiento; esta última sigue como supuesto. El contraste de la integración corresponde al Capítulo XI.
+Después, utiliza el resultado para orientar la revisión de lo escrito. La consulta instruida de una medición difiere de su incorporación espontánea al procedimiento; esta última sigue como supuesto. Las condiciones de integración y su contraste corresponden a XI.4.
 
 ### Referente
 

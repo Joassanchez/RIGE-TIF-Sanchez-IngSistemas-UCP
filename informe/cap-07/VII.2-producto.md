@@ -28,4 +28,4 @@ Tras la aprobación del TIF, recibe código, archivo de lectura, manual, licenci
 
 ### Patrocinador
 
-Dispone de las mismas piezas públicas para examinar la propuesta de continuidad o desarrollo acotado, con alcance y mantenimiento por acordar. Los costos y el punto de equilibrio se remiten a X.3. Otro adaptador exige patrocinio efectivo y condiciones de sostenimiento; su evolución corresponde al Capítulo XI. El financiamiento de esas propuestas sigue como supuesto.
+Dispone de las mismas piezas públicas para examinar la propuesta de continuidad o desarrollo acotado, con alcance y mantenimiento por acordar. Los costos y el punto de equilibrio se remiten a X.3. Otro adaptador exige patrocinio efectivo y condiciones de sostenimiento; su evolución corresponde a XI.4. El financiamiento de esas propuestas sigue como supuesto.

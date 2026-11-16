@@ -19,6 +19,13 @@ El Cap. V quedó como plan fechado; la ejecución se cuenta aquí:
 - **Debilidades del plan que la crítica del 16/11 señaló y que el Cap. V conserva sin reformular** (el plan es el entregado en la AE2): la iteración 1 asigna 35 h sobre 28 h de capacidad (+7 h) y la 2, 60 sobre 59 (+1 h), compensadas con holguras posteriores a sus hitos; el traslado de 7 h supera el umbral de 6 h que activa la contingencia, sin activación registrada; la contingencia calcula el tercio sobre 136 h y deja 18 h sin cubrir respecto de las 190 h (A.III.3). Contar cómo se resolvió en la ejecución.
 - Las capacidades incorporadas más allá del compromiso (comparación, filtro, historial, matriz por sujeto; Should RF-10, RF-11, RF-12, RNF-08) y la decisión que las autorizó.
 
+## Pendientes del Cap. VI (borrador del 16/11/2026)
+
+- **VI.2:** agregar la oración de la prueba por un tercero cuando el autor traiga `00-gestion/constancia-prueba-manual.md` completa (sobre `v1.0.0+docs.1`). Si no se hace, declararla no cumplida.
+- **VI.2 y VI.4:** la revisión de entrega `v1.0.0+docs.1` (T7-01, `d7c9add`, mismo código que `v1.0.0`) corrige el README y el MANUAL (marcadores, «etiqueta prevista», recuento, §2 sobre RNF-06), regenera la referencia de `apply_patch` y elimina el Instrumento 35 del 03/11. Reducir el párrafo de excepciones del README de VI.2 a «corregidas en `v1.0.0+docs.1`», sumar la etiqueta a VI.4 y quitar la salvedad de `apply_patch` de VI.5 (RF-02 y RNF-02 ahora se comparan con el binario en esas consultas). Agregar a A.III.9 la corrida del CI sobre la etiqueta (número que trae el autor).
+- **VI.5:** el ensayo del 16/11 acredita la mitad Linux de RNF-06, CA-3 (`01-relevamiento/evidencia/ensayo-manual-v1.0.0_20261116.md`); Windows con cuenta común sigue pendiente (autor).
+- **VI.4:** si el autor rehízo el commit de T7-01 con su correo, la firma con correo de ejemplo queda solo en `v1.0.0` y en los commits del 10 al 13/11.
+
 ## Cap. VIII · Propiedad intelectual
 
 - Licencia MIT de RIGE y código incorporado de OpenCode con atribución (RNF-10; Anexo II, A.II.5).
@@ -33,13 +40,22 @@ El Cap. V quedó como plan fechado; la ejecución se cuenta aquí:
 - **Evolución técnica, retirada de IX.2 el 16/11:** pivotes de los experimentos E-01 y E-02, optimización mediante índice por agente y sujeto, y escenarios futuros (formato 3 del documento para relaciones, consultas históricas por elemento, varias herramientas).
 - El Instrumento 39 conserva mediciones históricas y pendientes técnicos que difieren de la evidencia de `v1.0.0` (A.I.11): alinearlo antes de volcarlo al Cap. XI.
 
+## Pendientes del Cap. XI (borrador del 16/11/2026)
+
+- **Instrumentos 36, 37 y 39:** alinearlos con el Cap. XI y con `v1.0.0` (decisión del autor: tanda aparte). El capítulo corrige respecto de ellos: mediciones del 15/11; medida para `hallazgos` (perfilado por etapa y optimización de resolución y lectura, o cota declarada; el índice por agente y sujeto no alcanza porque la serie concentra las reglas en un agente y un sujeto); comparación de resoluciones fuera de la hoja de ruta (ya implementada); ciencia de datos descartada; contraste económico de H2 (unas 42 h por año); guía de invocación acotada a permisos en «Próximo»; integración con el agente postergada por la condición de la medición final.
+- **XI.4 y RNF-06:** hoy dice «por acreditar con cuenta común (VI.5)». Cuando VI.5 incorpore el ensayo Linux del 16/11, revisar que XI.4 siga coherente.
+- **Conclusiones:** remiten a XI.4 para la hipótesis de consultar RIGE solo cuando el cambio toca permisos (no repetirla como trabajo futuro).
+- **Cap. XII:** las oportunidades del campo profesional del Ingeniero en Sistemas (contenido 7 de la consigna) van allí, no en el XI.
+- III.3 y III.5 remiten a III.4 por la comparación pendiente de validación, pero III.4 solo lo explicita para la matriz general (detectado por el redactor; corregir en la revisión final).
+- **Datos de la referente:** el Cap. I y el Anexo II publican nombre y rol con la autorización explícita pendiente (II.6.2); si la constancia conjunta no la trae, anonimizar en todo el informe.
+
 ## Cap. XII · Lecciones aprendidas (individual, en primera persona, firmado por el autor)
 
 Lo escribe el autor. Hechos que pueden servir: la reorientación desde la atribución hacia la verificación del efecto (D-66); las decisiones posteriores al dato y su declaración; el límite de costo de E1 que el autor endureció de +25 % a +10 % y que define el veredicto; que la instrucción de probar iguala la meta y el aporte de RIGE queda en diagnóstico y costo.
 
 ## Cap. XIII · Entregables
 
-- Inventario con `v1.0.0` (`606fb04`), manual de despliegue y ubicación de cada artefacto.
+- Inventario con `v1.0.0` (`606fb04`, versión medida) y `v1.0.0+docs.1` (versión entregada: misma versión de producto 1.0.0; SemVer 2.0.0, §10), manual de despliegue y ubicación de cada artefacto.
 - Mediciones de cierre del 15/11/2026 sobre `v1.0.0` (RNF-05, RNF-07, E-01; Anexo I, A.I.11) y RNF-06 sin acreditar en Windows con instalación sin privilegios.
 - Visibilidad del repositorio y acceso de la cátedra (marcador en X.4).
 - `src/README.md` y `src/MANUAL.md` conservan «etiqueta prevista» y «versión congelada», y el README omite el código 3 de `hallazgos --estricto` en la lista de códigos de salida (ficha del escritor).
