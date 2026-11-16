@@ -47,6 +47,13 @@ Lo escribe el autor. Hechos que pueden servir: la reorientación desde la atribu
 - **ODS 8.2:** la productividad no muestra un aumento medible (costo por pedido resuelto 0,98 en E2 y 1,08 en E1); la contribución queda como esperada.
 - Trabajo futuro, como hipótesis: consultar RIGE solo cuando el cambio toca permisos, para bajar el sobrecosto en pedidos comunes.
 
+## Instrumentos de la AE4 (revisión del Cap. X, 16/11)
+
+- Instrumento 36 (hoja de ruta) conserva la etiqueta final como pendiente, menciones a «congelada» y marcadores de etiqueta, fecha, resultado de la medición final y umbrales: alinearlo con `v1.0.0` y con los resultados de A.I.8 antes de entregarlo.
+- Instrumento 24 conserva el marcador del registro de dedicación por iteración: resolverlo junto con la dedicación real del Cap. VI.
+- Las horas de ejecución desatendida de la línea de base y de la medición final quedan fuera de las 190 h (A.III.3): contarlas en el Cap. VI si hay registro.
+- `informe/bibliografia.md` registra Claude Code 2.1.286 sin sus términos de uso; X.4 declara esa ausencia. Completar si se consulta la fuente.
+
 ## Al terminar todos los capítulos
 
 - Renumeración correlativa de tablas y figuras de todo el informe, incluido el glosario del Libro de trabajo.

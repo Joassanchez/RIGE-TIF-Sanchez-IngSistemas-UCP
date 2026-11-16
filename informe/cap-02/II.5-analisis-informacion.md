@@ -65,7 +65,7 @@ Los recursos provienen del sector de Software y Servicios Informáticos de Argen
 
 | **Parámetro** | **Valor** | **Productor, método, universo y período** | **Implicancia decisoria** |
 |---|---|---|---|
-| Hora de desarrollo | $8.876 (USD 5,74); cálculo en X.1 | Sysarmy (2026) y OpenQube (2026): encuesta en línea autoseleccionada, 4939 respuestas analizadas, sin recorte regional; diciembre de 2025 a febrero de 2026 | Valorizar el trabajo en X con referencia nacional como orden de magnitud |
+| Hora de desarrollo | $8.876 (USD 5,74); sueldos no dolarizados, edición 2026.01; cálculo en X.1 | Sysarmy (2026) y OpenQube (2026): encuesta en línea autoseleccionada, 4939 respuestas analizadas, sin recorte regional; diciembre de 2025 a febrero de 2026 | Valorizar el trabajo en X con referencia nacional como orden de magnitud |
 | Perfiles disponibles en Posadas y el Nordeste | Sin recuento acreditado | Cobertura regional delimitada en II.2.4 | Cubrir el perfil único sin contratación; relevar disponibilidad antes de explotar |
 | Formación regional | Más de 5.000 talentos formados en varias disciplinas; 410 inscriptos en Introducción a la Programación; 90 usuarios en Desarrollo Web Full Stack, nivel 2 | Silicon Misiones (2025): memoria institucional provincial de 2025, sin deduplicación ni seguimiento laboral | Conservar como actividad formativa, con disponibilidad laboral sin acreditar |
 | Dificultades empresariales nacionales | Recursos calificados: tercer lugar | Encuesta empresarial nacional; expectativas de 2025. La fuente no informa el universo específico de esta opinión (Observatorio Permanente de la Industria del Software y Servicios Informáticos, 2025) | Relevar disponibilidad antes de una explotación; conservar el límite regional |

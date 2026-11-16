@@ -38,7 +38,7 @@ La planificación se construye sobre las horas semanales declaradas y no sobre l
 
 *Las horas técnicas se asignan a las tareas de los dieciocho requisitos Must (apartado V.4, Tabla 16); los requisitos Should no reciben horas. Margen sin asignar: 0 h.*
 
-Las 190 h se conservan como plan. La estimación de 12 h de precisiones excede las 54 h de reserva, ya repartidas en 14 + 20 + 13 + 7 h. Sin absorción registrada, la previsión asciende a 202 h. El desvío representa $106.512 (USD 68,94), a $8.876 por hora y $1.545 por USD, sin imputar en la Tabla 22 de costos.
+Las 190 h se conservan como plan. La estimación de 12 h de precisiones excede las 54 h de reserva, ya repartidas en 14 + 20 + 13 + 7 h. Sin absorción registrada, la previsión asciende a 202 h. El desvío representa $106.512 (USD 68,94), a $8.876 por hora y $1.545 por USD, sin imputar en la tabla de costos del apartado X.3.
 
 Las iteraciones 1 y 2 exceden su capacidad en 7 h y 1 h. El traslado de 7 h supera el umbral de 6 h de ADR-052, sin activación de contingencia registrada. La cota alta de 23 h de la línea de base supera las 20 h de la Ventana. La dedicación real queda pendiente: [DATO PENDIENTE: registro de dedicación por iteración].
 

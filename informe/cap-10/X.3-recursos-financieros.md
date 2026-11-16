@@ -1,10 +1,14 @@
 ## X.3 · Recursos financieros
 
-El análisis separa el costo económico del desembolso: imputa todo recurso consumido que alguien paga, registra lo gratuito en cero y declara los aportes del grupo familiar en especie. Se valoriza lo que tiene fuente fechada, medición propia o supuesto declarado con su sensibilidad. La clasificación por naturaleza reconoce como CAPEX las 136 h técnicas que construyen RIGE. El OPEX del período comprende las 54 h de reserva documental y de validación, la amortización del equipo, la energía y las suscripciones. La readaptación ante nuevas versiones constituye OPEX posterior. Esta clasificación expresa la naturaleza económica y de gestión de las partidas. El tratamiento contable de activación queda fuera del análisis. La vida útil del activo construido depende de la vigencia de la versión 1.18.25 que reproduce. Los importes se expresan en pesos y dólares con un único factor en ambas direcciones: $1.545 por USD. Corresponde a la cotización institucional minorista del billete vendedor del Banco de la Nación Argentina del 01/10/2026, actualizada a las 17:00 (Banco de la Nación Argentina, s. f.). La adopción del factor consta en el Anexo III, D-62.
+El presupuesto distingue costo económico y desembolso, con aportes en especie declarados. Las 136 h técnicas constituyen CAPEX; las 54 h de reserva, la amortización, la energía y las suscripciones integran el OPEX. La readaptación es OPEX posterior. La clasificación es económica, sin análisis de activación contable. La vida útil depende de la vigencia de la versión fija de OpenCode (1.18.25).
 
-El costo del período comprende las horas planificadas del 21/09 al 14/11/2026 y la amortización y la energía de esas horas. Se incluye la ejecución desatendida de la línea de base, cuya imputación queda por completar. Las suscripciones se imputan por meses calendario completos de septiembre a noviembre, según el servicio, porque se pagan por mes completo.
+Se adopta un factor único de $1.545 por USD en ambas direcciones. Es la cotización institucional minorista del billete vendedor del BNA, publicada el 01/10/2026 a las 17:00, distinta de un promedio del mercado (Banco de la Nación Argentina, s. f.). La elección consta en el Anexo III, D-62.
 
-Las 12 h estimadas de precisiones exceden las 190 h planificadas: sin absorción registrada, la previsión asciende a 202 h. Su costo adicional de $106.512 (USD 68,94) queda sin imputar en la Tabla 48. El total provisorio conserva la base presupuestada y queda sujeto a ese ajuste (apartado V.4).
+El tamaño del recorte junior no dolarizado usado para el valor hora no consta en la evidencia conservada. Convertir el salario de diciembre de 2025 a febrero de 2026 sin actualizarlo, con la cotización del 01/10/2026, subestima el costo laboral en ambas monedas (Anexo III, A.III.3).
+
+Se valorizan las horas planificadas del 21/09 al 14/11/2026 y su consumo físico, con suscripciones por meses completos según el servicio. La dedicación efectiva, las horas desatendidas y la absorción de las precisiones se contrastan en el Capítulo VI.
+
+Las 12 h adicionales estimadas en V.4 representan $106.512 (USD 68,94) y quedan fuera de la Tabla 48. El total conserva la base de 190 h, con la previsión ampliada a 202 h.
 
 | Concepto | Clase | Pesos | USD | Quién lo soporta | Desembolso |
 |---|---|---|---|---|---|
@@ -16,39 +20,28 @@ Las 12 h estimadas de precisiones exceden las 190 h planificadas: sin absorción
 | Claude Pro, septiembre a noviembre | OPEX | $92.700 | 60,00 | Autor | Sí |
 | Espacio, agua y conexión | OPEX | Sin valorizar | Sin valorizar | Grupo familiar, aporte en especie | No para el autor |
 | Tiempo de la referente | Aporte de terceros | Sin valorizar | Sin valorizar | Referente u organización consultada | No para el autor |
-| Repositorio, integración continua, tablero, contenedores y bibliotecas | Gratuitos | $0 | 0,00 | Servicios y herramientas gratuitos; costo cero de integración continua supuesto, sin consumo registrado, apartado X.4 | No |
+| Repositorio, integración continua, tablero, contenedores y bibliotecas | Gratuitos | $0 | 0,00 | Costo cero de Actions supuesto, sin estimación de minutos por corrida; cuota gratuita y consulta en X.4 | No |
 | **Total valorizado, provisorio** | **CAPEX y OPEX** | **$1.925.393 a $1.925.990** | **1.246,22 a 1.246,60** | | |
 | **Del cual, inversión en la construcción** | **CAPEX** | **$1.207.136** | **781,32** | **Autor** | **No** |
 | **Del cual, desembolso** | **OPEX** | **$154.500** | **100,00** | **Autor** | **Sí** |
 
-*Tabla 48. Costo del proyecto y desembolso del período. Fuente: elaboración propia sobre el Instrumento 34, los apartados X.1, X.2 y X.4 y los precios de lista de OpenAI (s. f.-a) y Anthropic (s. f.), consultados el 01/10/2026.*
+*Tabla 48. Costo del proyecto y desembolso del período. Fuente: elaboración propia sobre los apartados X.1, X.2 y X.4 y los precios de lista de OpenAI (s. f.-a) y Anthropic (s. f.), consultados el 01/10/2026.*
 
-*Nota.* Las suscripciones se imputan a los precios de lista de sus proveedores, OpenAI y Anthropic, consultados el 01/10/2026: USD 20 mensuales por suscripción individual con facturación mensual, sin impuestos. El cobro real de ChatGPT Plus del 30/09/2026 asciende a $33.135,34, un 7,2 % sobre la lista convertida al factor único (Anexo III, A.III.3). Los productores, métodos, universos y períodos se detallan en la tabla 34.2 del Instrumento 34. Cada partida en USD se convierte desde pesos y se redondea a dos decimales; el total suma los importes redondeados de esa columna. La amortización y la energía adicionales quedan sujetas a completar [DATO PENDIENTE: horas de ejecución desatendida de la línea de base]. Las demás mediciones pendientes constan en el Anexo III, A.III.3.
+*Nota.* Los proveedores publican USD 20 mensuales por suscripción individual con facturación mensual, sin impuestos; consulta del 01/10/2026 (OpenAI, s. f.-a; Anthropic, s. f.). La amortización y la energía derivan de la oferta individual del equipo y de las mediciones y supuestos sobre el único equipo y suministro del lugar de trabajo. Sus productores, métodos, universos y períodos, junto con el contraste del cobro real y el flujo mensual, constan en el Anexo III, A.III.3. Cada partida en USD se convierte desde pesos y se redondea a dos decimales; el total suma los importes redondeados.
 
-ChatGPT Plus sostiene la medición con agentes desde OpenCode, que admite esa suscripción como proveedor (anomalyco, s. f.-b). La elección consta en el Anexo III, D-48. La suscripción también sostiene el apoyo a la escritura del código con Codex (apartado X.4). Por su naturaleza de servicio recurrente se clasifica como OPEX, igual que Claude Pro, que aporta herramientas de apoyo al contraste, la coherencia y la revisión del código y del texto propios (Anexo III, D-49). La inversión inicial es el CAPEX de construcción de la Tabla 48 y los costos recurrentes del período son sus partidas OPEX.
-
-El flujo mensual aplica precio de lista por suscripción × cantidad de suscripciones del mes; el desembolso en pesos resulta de USD × 1.545. Se conserva el criterio presupuestario de imputación mensual de la Tabla 48.
-
-| Mes de 2026 | ChatGPT Plus, USD | Claude Pro, USD | Desembolso, pesos | Desembolso, USD |
-|---|---|---|---|---|
-| Septiembre | 0,00 | 20,00 | $30.900 | 20,00 |
-| Octubre | 20,00 | 20,00 | $61.800 | 40,00 |
-| Noviembre | 20,00 | 20,00 | $61.800 | 40,00 |
-| Total | 40,00 | 60,00 | $154.500 | 100,00 |
-
-*Tabla 49. Flujo presupuestado de desembolso mensual. Fuente: elaboración propia sobre las suscripciones de la Tabla 48 y los precios de lista de OpenAI (s. f.-a) y Anthropic (s. f.), consultados el 01/10/2026.*
+ChatGPT Plus sostiene la medición con agentes desde OpenCode, que admite esa suscripción como proveedor (anomalyco, s. f.-b). La línea de base y la medición final usan modelos de OpenAI; el consumo se registra en tokens y se valoriza solo como equivalente informativo (Anexo III, D-48). Se descarta la API de costo variable para mantener un desembolso fijo (Anexo III, D-48). Claude Pro sostiene las herramientas auxiliares declaradas en X.4. Su imputación como suscripción del período se fundamenta en el Anexo III, D-49.
 
 La fase de cierre queda aparte del total del período, como en el apartado V.4, con 48 h estimadas que representan $426.048 (USD 275,76). El costo provisorio del proyecto con la fase de cierre es de $2.351.441 a $2.352.038 (USD 1.521,98 a 1.522,36), con la amortización y la energía del cierre sujetas a completar las mediciones del Anexo III, A.III.3.
 
 El desembolso representa el 8 % del costo del período (6,6 % con la fase de cierre); el resto corresponde al costo de oportunidad y a los aportes en especie.
 
-La contingencia se sostiene mediante alcance variable y capacidad fija, sin reserva monetaria, con la reducción del 15 % (34 h) ya descontada en la Tabla 32 del apartado V.4. La cláusula de la Tabla 35 del mismo apartado posterga funciones hasta liberar 45 h adicionales, en un orden decidido de antemano (Anexo III, D-62).
+La contingencia se aplica por alcance, con capacidad fija y sin reserva monetaria, según V.4.
 
-El punto de equilibrio del sostenimiento es el ingreso anual por patrocinio que iguala su costo anual. El patrocinio previsto es incierto (apartado IV.1). Se descarta el cálculo sobre el valor del problema por los motivos del Anexo III, D-18 y D-62. La cadencia de versiones se analiza en el apartado IV.3. El cálculo utiliza 43 versiones con cambios declarados de configuración, permisos o agentes. El conteo propio clasifica las notas del equipo de OpenCode entre el 01/01 y el 30/09/2026, consultadas el 01/10/2026 (anomalyco, s. f.-c; anomalyco, s. f.-d).
+El punto de equilibrio iguala el ingreso anual por patrocinio con el costo de sostenimiento. Se descarta calcularlo sobre el valor del problema (Anexo III, D-18 y D-62). La cadencia consta en IV.3: el conteo propio clasifica notas del equipo de OpenCode del 01/01 al 30/09/2026 e identifica 43 versiones con cambios declarados de configuración, permisos o agentes, consultadas el 01/10/2026 (anomalyco, s. f.-c; anomalyco, s. f.-d).
 
-Se adoptan intervenciones agrupadas trimestralmente con la cota alta provisoria de 22 h del apartado X.5. El punto de equilibrio es de $820.203 a $820.480 por año (USD 530,88 a 531,06), unos $68.360 por mes (USD 44,25). Seguir cada versión con cambio declarado cuesta por año entre 1,07 y 9,02 veces el costo del proyecto del período, con la ventana de enero a septiembre. La cota alta incorpora los casos posibles y se calcula sobre el total alto, según la sensibilidad del Anexo III, A.III.3. Este costo sostiene la versión congelada (L-05). Entre intervenciones, RIGE advierte la diferencia de versión (RF-05). La sensibilidad completa consta en el Anexo III, A.III.3. El cálculo supone una readaptación sin suscripciones pagas; con ChatGPT Plus, el costo anual sube en USD 240.
+Se adoptan cuatro intervenciones trimestrales con la cota alta estimada de 22 h de X.5, que suman 88 h anuales. Con amortización y energía, el punto de equilibrio es de $820.203 a $820.480 por año (USD 530,88 a 531,06), unos $68.360 por mes (USD 44,25). Cada intervención actualiza la versión fija de OpenCode que soporta RIGE; entre cortes, RF-05 advierte a quien actualiza OpenCode. Se supone readaptación sin suscripciones pagas; mantener ChatGPT Plus agrega USD 240 anuales (Anexo III, A.III.3).
 
-El ingreso previsto proviene del patrocinio recurrente mediante GitHub Sponsors. La documentación institucional de GitHub, consultada el 02/10/2026, admite mantenedores residentes en Argentina y establece comisión nula sobre aportes de cuentas personales (GitHub, s. f.-a). El mantenedor fija niveles mensuales en dólares (GitHub, s. f.-c). Los niveles de la Tabla 50 son supuestos del autor. La alternativa descartada consta en el Anexo III, A.III.3.
+El escenario supone patrocinio sin una base de usuarios identificada (apartado IV.1). La documentación institucional de GitHub Sponsors, consultada el 02/10/2026, admite mantenedores residentes en Argentina y comisión nula para aportes de cuentas personales (GitHub, s. f.-a). El mantenedor fija niveles mensuales en dólares (GitHub, s. f.-c). Los niveles de la Tabla 50 son supuestos propios; la alternativa descartada consta en el Anexo III, A.III.3.
 
 | Nivel mensual por patrocinador | Patrocinadores necesarios | Recaudación mensual |
 |---|---|---|
@@ -58,4 +51,4 @@ El ingreso previsto proviene del patrocinio recurrente mediante GitHub Sponsors.
 
 *Tabla 50. Punto de equilibrio mensual en cantidad de patrocinadores de cuentas personales. Fuente: elaboración propia sobre la meta de USD 44,25 por mes y las condiciones de GitHub (s. f.-a; s. f.-c), consultadas el 02/10/2026; la cantidad resulta de dividir la meta por el nivel y redondear hacia arriba.*
 
-El nivel es una decisión del autor y los importes son previos a los costos de cobro, conversión, retiro e impuestos, que dependen de la cuenta y quedan fuera del cálculo. Sin patrocinio, RIGE sigue resolviendo la versión 1.18.25 y advierte la diferencia de versión (RF-05).
+El cálculo supone costos nulos de cobro, conversión, retiro e impuestos; su cuantía real depende de la cuenta. Sin patrocinio, RIGE sigue resolviendo la versión 1.18.25 y advierte la diferencia de versión (RF-05).

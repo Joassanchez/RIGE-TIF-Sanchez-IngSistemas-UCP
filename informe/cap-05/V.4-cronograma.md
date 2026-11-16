@@ -31,7 +31,7 @@ Nota: el reparto de 136 h entre 53 días redondea la cuarta iteración de 15,4 a
 
 Las primeras iteraciones exceden su capacidad en 7 h y 1 h, compensadas por holguras posteriores a sus hitos. El plan prevé el recorrido vertical del v1 en la primera iteración.
 
-La reserva distribuye 14 h para AE2, 20 h para la Ventana de Mejora y Cumplimiento y correcciones de AE1, y 13 h para los Capítulos VI y IX. Asigna 7 h de preparación de la medición final a la iteración 4, según X.1. Otras 3 h de preparación integran el cierre (apartado I.3.4).
+La reserva distribuye 14 h para AE2, 20 h para la Ventana de Mejora y Cumplimiento y correcciones de AE1, y 13 h para los Capítulos VI y IX. Asigna 7 h de preparación de la medición final a la iteración 4, según el Instrumento 24. Otras 3 h de preparación integran el cierre (apartado I.3.4).
 
 La fase de cierre conserva 48 h aparte. Asigna 15 h a la medición final y el análisis, incluida su preparación, y 24 h a los capítulos de la AE4. Destina 5 h a la constancia y la demostración, y 4 h a holgura. Se estiman dos semanas, sujetas a las fechas de AE4.
 
