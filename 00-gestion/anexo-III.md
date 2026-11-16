@@ -190,15 +190,21 @@ Se evalúa como alternativa nombrar las herramientas que se incorporarían en el
 
 La verificación de H-18 condiciona la inclusión de los agentes nativos y precede a RF-16, que necesita identificarlos. Si el resultado es negativo, los agentes nativos salen del alcance de RF-06 y de RF-16, que se limita a los agentes declarados, y se revisa RD-03, sin mover horas. El resultado es positivo: en una sesión con un único agente solicitado y sin declaraciones, la versión 1.18.25 invoca el agente nativo de generación de títulos, e invoca el de compactación cuando la sesión desborda el contexto; ambos carecen de permiso para ejecutar herramientas.
 
-### Denominación de la versión congelada (V.2)
+### Denominación de la versión final (V.2)
 
-La etiqueta de la cuarta iteración se denomina congelada. Se reserva la numeración semántica para la primera publicación posterior al período, para evitar confusiones con las etiquetas v1 a v3 de la cadencia.
+La entrega de la cuarta iteración se planificó con la etiqueta `congelada` (`0df6cb7`, publicada el 03/11/2026). El 13/11/2026 esa etiqueta se retira y la versión final pasa a ser `v1.0.0` (`606fb04`), con numeración semántica; las etiquetas v1 a v3 conservan su nombre de la cadencia.
 
 ### Efecto de la cláusula de contingencia (V.4, D-39 y D-55)
 
 La vista web de permisos y la explicación en lenguaje natural se postergan antes que la detección de hallazgos: la decisión y su regla determinante siguen disponibles por la vía de consulta del apartado V.5, mientras que sin RF-07 el OE-3 queda sin cumplir. La vista web se posterga antes que la explicación porque la explicación del motivo de prevalencia integra RF-02, que concentra el diferencial (apartado IV.3).
 
 Si la cláusula se aplica completa, el OE-2 se conserva por línea de comandos, con la decisión y la regla determinante; el OE-1 se reduce a las entradas de archivo del v1; y el OE-3 queda sin cumplir. Con una caída de 11 h o menos, que cubren los órdenes 1 a 4 de la Tabla 17, se conservan el OE-1 y el OE-3 y la capacidad de consulta por línea de comandos del OE-2; se pierden la explicación en prosa y la paridad con la interfaz web en las decisiones de permiso, de modo que el OE-2 no queda acreditado íntegramente. En el proyecto individual, la redistribución traslada trabajo entre iteraciones: lo postergado vuelve a la iteración siguiente si la capacidad se recupera.
+
+La cláusula de V.4 toma como base las 136 h técnicas: un tercio equivale a 45 h redondeadas y deja 91 h. Sobre las 190 h del presupuesto efectivo, el tercio equivale a 63 h redondeadas. Las postergaciones cubren 45 h; las 18 h restantes quedan sin cobertura definida. La reserva financia entregables de fecha fija y conserva su asignación.
+
+Las primeras iteraciones exceden su capacidad en 7 h y 1 h. El traslado de 7 h a la segunda supera el umbral de 6 h que activa la contingencia, sin activación registrada. La estimación de la línea de base, de 16 a 23 h, se carga a las 20 h de la Ventana. Su cota alta las excede por 3 h, aun antes de las correcciones del informe.
+
+La estimación del 24/10/2026 agrega 12 h de precisiones respecto de las tareas previstas al 02/10. Comprende normalización de rutas, forma que coincide, salida de hallazgos por línea de comandos, representación pública de sustituciones, consulta de decisión medida y regla del sujeto relativo. Su absorción efectiva corresponde al Capítulo VI; el plan conserva 190 h.
 
 ### Memoria de cálculo de los costos (X.2 y X.3, D-62)
 
@@ -293,6 +299,24 @@ Con los puntajes de la primera versión, los índices eran 4,70 frente a 3,65 en
 | Cantidad de commits del autor en el período | 59 |
 
 *Tabla A.III.5. Referencias del repositorio y del tablero. Fuente: elaboración propia.*
+
+### Entregas planificadas y publicaciones efectivas
+
+Las fechas planificadas se conservan como línea de base para contrastar las publicaciones efectivas.
+
+| **Hito** | **Cierre planificado** | **Publicación efectiva** | **Commit** | **Desvío** | **Motivo registrado** |
+|---|---|---|---|---|---|
+| v1 | 01/10/2026 | 15/10/2026 | `a57c26b` | +14 días | Al hito consta el incremento 0; el recorrido vertical se integra el 05/10 y se publica durante la Ventana de Mejora y Cumplimiento |
+| v2 | 24/10/2026 | 30/10/2026 | `be010cf` | +6 días | Sin motivo registrado |
+| v3 | 07/11/2026 | 03/11/2026 | `d8fa23e` | −4 días | Sin motivo registrado |
+| Publicación histórica como versión congelada | 14/11/2026 | 03/11/2026 | `0df6cb7` | −11 días | Sin motivo registrado |
+| Versión final `v1.0.0` | 14/11/2026 | 13/11/2026 | `606fb04` | −1 día | Versión final aceptada el 13/11/2026, con la corrida exitosa n.º 43504990440 |
+
+Se descarta v1.1 porque v1 constituye la primera etiqueta publicada. El desvío del recorrido vertical se absorbe con horas de la segunda iteración. La publicación histórica de `0df6cb7` antecede al inicio planificado de la cuarta iteración, el 09/11/2026. Su etiqueta se retira por decisión del 13/11/2026 y la versión final es `v1.0.0`.
+
+Después del 14/10/2026 se adelantan la decisión con rutas y los hallazgos con diagnóstico respecto de las capacidades restantes, con las iteraciones comprometidas conservadas. La localización de declaraciones se traslada de la segunda a la tercera iteración el 30/10/2026. En la tercera se aceptan la normalización de rutas y la forma que coincide, con escenarios y controles (RF-02, CA-9; RF-07, CA-5). También se acepta la protección nativa de confirmación de RF-09, CA-3. Su cierre incorpora los Should RF-10, RF-11, RF-12 y RNF-08. La verificación de agentes internos se registra el 30/10/2026, después del cierre planificado de la segunda iteración (Anexo I, A.I.11).
+
+RNF-06 permanece sin acreditar: faltan la ejecución real del mismo escenario en Ubuntu 26.04 y Windows 11 y la instalación con cuenta común en ambas plataformas. Las simulaciones en memoria y las corridas de integración continua constituyen comprobaciones parciales.
 
 ## A.III.5 · Declaración de coautoría
 

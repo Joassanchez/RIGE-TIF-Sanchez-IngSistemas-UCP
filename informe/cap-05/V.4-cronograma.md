@@ -2,7 +2,7 @@
 
 ### Presupuesto de horas-persona
 
-El presupuesto se construye sobre las horas semanales declaradas en el Instrumento 24. La capacidad técnica determina los requisitos Must del período y la reserva financia los capítulos, las correcciones y la preparación de las mediciones, con entregables de fecha fija. La reserva se mantiene separada de los requisitos y del margen de contingencia. La reducción prevista del 15 % por exámenes y feriados del período y su distribución proporcional entre las iteraciones constituyen supuestos de planificación, sin registro de fechas que los respalde.
+El presupuesto del Instrumento 24 distingue capacidad técnica para los Must y reserva documental, de validación y preparación de mediciones. La reducción del 15 % por exámenes y feriados es un supuesto.
 
 | **Presupuesto de horas-persona**                 | **Valor declarado**                                                                      |
 |--------------------------------------------------|------------------------------------------------------------------------------------------|
@@ -27,125 +27,91 @@ El presupuesto se construye sobre las horas semanales declaradas en el Instrumen
 
 *Tabla 33. Asignación de las horas técnicas por iteración, con la capacidad efectiva y la diferencia. Fuente: elaboración propia sobre el Instrumento 24.*
 
-Nota: el reparto de 136 h entre los 53 días redondea las 15,4 h de la cuarta iteración a 16 h para conservar el total. El cómputo excluye los domingos 25/10 y 08/11/2026 entre iteraciones.
+Nota: el reparto de 136 h entre 53 días redondea la cuarta iteración de 15,4 a 16 h. Excluye los domingos 25/10 y 08/11/2026 entre iteraciones.
 
-Las iteraciones 1 y 2 exceden su capacidad en 7 h y 1 h, respectivamente. La holgura de las dos últimas compensa las 8 h en el total del período, pero queda después de los primeros hitos. El traslado de 7 h a la segunda iteración supera el umbral de 6 h que activa la contingencia de ADR-052, sin activación registrada. El recorrido vertical del v1 se completa en esa iteración (apartado V.2).
+Las primeras iteraciones exceden su capacidad en 7 h y 1 h, compensadas por holguras posteriores a sus hitos. El plan prevé el recorrido vertical del v1 en la primera iteración.
 
-La dedicación efectiva queda por contrastar con el plan: [DATO PENDIENTE: registro de dedicación por iteración].
+La reserva distribuye 14 h para AE2, 20 h para la Ventana de Mejora y Cumplimiento y correcciones de AE1, y 13 h para los Capítulos VI y IX. Asigna 7 h de preparación de la medición final a la iteración 4, según X.1. Otras 3 h de preparación integran el cierre (apartado I.3.4).
 
-La reserva efectiva asigna 14 h a la AE2 y 20 h a la Ventana de Mejora y Cumplimiento y las correcciones del informe de la AE1. Se destinan 13 h a los Capítulos VI y IX; el resto de la reserva cubre la preparación de la medición final, detallada debajo. La estimación de la línea de base, de 16 a 23 h, se carga a la Ventana (Anexo III, D-41). Su cota alta excede por 3 h las 20 h de esa reserva, aun antes de las correcciones del informe.
+La fase de cierre conserva 48 h aparte. Asigna 15 h a la medición final y el análisis, incluida su preparación, y 24 h a los capítulos de la AE4. Destina 5 h a la constancia y la demostración, y 4 h a holgura. Se estiman dos semanas, sujetas a las fechas de AE4.
 
-Las 54 h de reserva tienen asignación completa. La estimación del 24/10/2026 agrega 12 h de precisiones que quedan fuera de ese reparto. El plan conserva 190 h; sin absorción registrada, la previsión asciende a 202 h. El desvío agrega $106.512 (USD 68,94), todavía sin imputar en la Tabla 48 de costos de X.3; allí constan el valor horario y el factor de conversión.
-
-La preparación de la medición final se estima en 10 h: 7 h de reserva entre el 26/10 y el 14/11/2026 y 3 h de la fase de cierre desde el 15/11. La Figura 6 representa del 26/10 al 07/11 la preparación de escenarios y remuestreo, y del 09/11 al 14/11 la fijación del texto de la instrucción. La preparación del cierre integra la barra de medición final y análisis.
-
-Antes del corte del 07/11/2026, la preparación comprende:
-
-- Admisión nativa, readmisión y ensayo del conjunto reservado.
-
-- Corrección de las formas de referencia defectuosas, con readmisión y ensayo; los casos se identifican en el Anexo I, A.I.8.
-
-- Remuestreo de las condiciones de no regresión.
-
-- Incorporación al manifiesto de los escenarios de CA-9 de RF-02 y del defecto de RF-07, CA-5.
-
-El texto de la instrucción del brazo con instrucción de probar se fija antes del congelamiento planificado del 14/11/2026 (Anexo III, D-41).
-
-La fase de cierre se estima en dos semanas según la correspondencia de clases de la consigna. Sus 48 h se desglosan en 15 h para la medición final y su análisis, incluida la preparación, y 24 h para los capítulos de la AE4. Se asignan 5 h a la constancia de la referente y la demostración, y 4 h a holgura. Este presupuesto queda sujeto a la confirmación de las fechas de la cuarta actividad de evaluación; un cambio de fechas altera esa línea y mantiene el alcance comprometido.
+Las 12 h de precisiones del 24/10/2026 exceden las 190 h y elevan la previsión a 202 h, sin imputación en costos. Estas horas se omiten en la Figura 6; su cálculo consta en el Anexo III, A.III.3. Su valorización usa el valor horario de X.1 y el factor de conversión de X.3. La absorción efectiva corresponde al Capítulo VI.
 
 ### Estimación por tareas
 
-La estimación descompone cada iteración en tareas y les asigna horas por juicio del autor, sobre la base de su experiencia en desarrollo de software (Cohn, 2005). La Tabla 34 asigna las 136 h técnicas a los requisitos Must y a la estabilización prevista en la Tabla 29 del apartado V.1. La estimación precede a la adopción, el 30/09/2026, de una herramienta de inteligencia artificial como apoyo a la escritura del código sobre fichas del autor (Anexo III). Las horas cubren la especificación, la revisión y la verificación de cada tarea. Su suficiencia se controla mediante el registro de horas de la segunda iteración.
+Se estima por experiencia de desarrollo (Cohn, 2005), con horas de especificación, construcción, revisión y verificación.
 
 | **Iteración** | **Tarea**                                                                           | **Requisitos**                              | **Horas** |
 |---------------|-------------------------------------------------------------------------------------|---------------------------------------------|-----------|
-| 1 | Incremento 0 · Esqueleto: repositorio, canal de integración continua y entorno | Condición (a) de la definición de terminado; RNF-03, RNF-09 | 8 |
-| 1 | Incremento 1 · Núcleo: resolución con procedencia conforme a RD-01 | RF-01, RNF-03 | 6 |
-| 1 | Incremento 2 · Adaptador: lectura de tres entradas de archivo con su posición, y primeros resultados de referencia | RF-01 | 8 |
-| 1 | Incremento 3 · Almacén propio: esquema, escritura y lectura de la resolución | RF-17, RNF-01 | 4 |
+| 1 | Incremento 0 · Repositorio, integración continua y entorno | Condición (a) de la definición de terminado; RNF-03, RNF-09 | 8 |
+| 1 | Incremento 1 · Núcleo: resolución con procedencia (RD-01) | RF-01, RNF-03 | 6 |
+| 1 | Incremento 2 · Adaptador: tres entradas, posiciones y primeras referencias | RF-01 | 8 |
+| 1 | Incremento 3 · Almacén: esquema, escritura y lectura | RF-17, RNF-01 | 4 |
 | 1 | Incremento 4 · Interfaz web y recorrido de punta a punta | RF-01, RF-17 | 5 |
 | 1 | Incremento 5 · Archivo de lectura, prueba de clonado y etiqueta v1 | Condición de aceptación del v1 (apartado V.2) | 4 |
 |               | **Subtotal de la iteración 1**                                                      |                                             | **35**    |
-| 2             | Incorporación del evaluador de permisos de OpenCode, con atribución                 | RF-02, RNF-10                               | 10        |
-| 2             | Cadena ordenada de reglas y reglas propias de los subagentes conforme a RD-03 y RD-05      | RF-02                                       | 10        |
+| 2             | Evaluador de OpenCode, con atribución                 | RF-02, RNF-10                               | 10        |
+| 2             | Cadena ordenada y reglas de subagentes (RD-03, RD-05)      | RF-02                                       | 10        |
 | 2             | Valores implícitos y reglas nativas                                                 | RF-06                                       | 6         |
 | 2             | Comando compuesto y protección nativa desactivada                                   | RF-08, RF-09                                | 8         |
 | 2             | Explicación mediante plantillas deterministas                                       | RF-02                                       | 5         |
 | 2             | Vista web de consulta de permiso                                                    | RF-02                                       | 4         |
-| 2             | Salida por línea de comandos: valores y decisiones de permiso, con esquema versionado y explicación a pedido | RF-03                              | 10        |
-| 2             | Verificación de H-18 y trabajo de oráculo, incluida la regeneración automática de los resultados de referencia | RNF-02                   | 4         |
-| 2             | Listado de los agentes declarados y nativos, por ambas interfaces                   | RF-16                                       | 3         |
+| 2             | Línea de comandos: valores, permisos, esquema versionado y explicación a pedido | RF-03                              | 10        |
+| 2             | H-18 y oráculo, con regeneración automática de referencias | RNF-02                   | 4         |
+| 2             | Agentes declarados y nativos en ambas interfaces                   | RF-16                                       | 3         |
 |               | **Subtotal de la iteración 2**                                                      |                                             | **60**    |
-| 3             | Descubrimiento de las entradas aplicables y de su legibilidad                       | RF-04                                       | 8         |
+| 3             | Descubrimiento y legibilidad de entradas                       | RF-04                                       | 8         |
 | 3             | Advertencia ante una versión distinta                                               | RF-05                                       | 2         |
 | 3             | Seis tipos de hallazgo con su explicación                                           | RF-07                                       | 12        |
-| 3             | Conjunto completo de escenarios y verificaciones de seguridad                       | RNF-02, RNF-04, RNF-05                      | 4         |
+| 3             | Escenarios completos y verificaciones de seguridad                       | RNF-02, RNF-04, RNF-05                      | 4         |
 | 3             | Vista web y salida por línea de comandos de los hallazgos                           | RF-07                                       | 4         |
 |               | **Subtotal de la iteración 3**                                                      |                                             | **30**    |
-| 4             | Corrección de defectos, regresión completa, prueba de clonado y archivo de lectura; acreditación de RNF-06 y RNF-07 | Requisitos Must; RNF-06 y RNF-07 | 11        |
+| 4             | Defectos, regresión completa, clonado, archivo de lectura y acreditación de RNF-06 y RNF-07 | Requisitos Must; RNF-06 y RNF-07 | 11        |
 |               | **Total de la capacidad técnica efectiva**                                          |                                             | **136**   |
 
 *Tabla 34. Estimación de horas por tarea e iteración. Fuente: elaboración propia.*
 
-Nota: la estimación del 24/10/2026 agrega las siguientes tareas a las previstas al 02/10:
-
-- Precisiones de la normalización de rutas y de la forma que coincide, verificadas contra el binario (RF-02, CA-9; RF-07, CA-5).
-
-- Salida de hallazgos por línea de comandos, representación pública de sustituciones, consulta de decisión medida y regla del sujeto relativo (RF-03, RNF-04, RNF-07 y RD-08). Junto con las anteriores, se estiman en 12 h adicionales al presupuesto.
-
-- Preparación de la medición final, según las tareas y la distribución de horas indicadas antes de la tabla.
-
-Los seis requisitos Should se financian con las horas que quedan libres al cierre de cada iteración o con las acreditaciones previstas dentro de la estabilización. Los cambios de iteración, la precisión de rutas y la verificación de agentes internos se detallan en V.1, con evidencia en el Anexo I, A.I.11.
-
-Las comprobaciones de RNF-06 y RNF-07 se planifican dentro de las 11 h de estabilización y se postergan primero si esta se reduce. Su resultado registrado consta en V.2.
+Los Should de la iteración 3 se ejecutan solo si los Must liberan horas respecto de su estimación. RNF-06 y RNF-07 integran sus 11 h y se postergan primero si estas se reducen.
 
 ### Cronograma y dependencias
 
-![Cronograma del proyecto](../figuras/cap-05/figura-cronograma-gantt.png){width="6.2in"}
+![Cronograma del proyecto](../figuras/cap-05/figura-cronograma-gantt-v5.png){width="6.2in"}
 
-*Figura 6. Cronograma del proyecto con dependencias entre tareas consecutivas y los hitos de la cadencia, según las tareas de la Tabla 34. La iteración 1 se presenta por los incrementos con que se construye el v1. Las barras rayadas corresponden a la fase de cierre, cuya duración se estima. Fuente: elaboración propia sobre la Tabla 34.*
+*Figura 6. Cronograma con dependencias entre tareas consecutivas e hitos de la cadencia, según la Tabla 34. La iteración 1 muestra los incrementos previstos del v1. Las barras rayadas representan la fase de cierre estimada. Fuente: elaboración propia sobre la Tabla 34.*
 
-La ruta crítica enlaza las tareas de cada iteración:
+La ruta crítica enlaza los incrementos 0 a 5 en la primera iteración. En la segunda comprende evaluador, cadena, RF-06/RF-08/RF-09, explicación, vista web, línea de comandos, H-18 y oráculo, y agentes. La tercera enlaza descubrimiento y versión, hallazgos y escenarios completos; la cuarta comprende la estabilización.
 
-- Primera: incrementos 0 a 5.
-
-- Segunda: evaluador, cadena de reglas, línea de comandos, H-18, RF-16 y capacidades restantes de permisos.
-
-- Tercera: descubrimiento y versión, hallazgos y escenarios completos.
-
-- Cuarta: estabilización.
-
-La figura omite tres dependencias no consecutivas: núcleo → hallazgos, cadena de reglas → hallazgos y cadena de reglas → RF-06. El orden de construcción derivado de la línea de base y la ejecución de esta se describen en el apartado V.1.
+La figura omite dos dependencias no consecutivas: núcleo → hallazgos y cadena de reglas → hallazgos. El orden técnico se fundamenta en V.1.
 
 ### Cláusula de contingencia
 
-La cláusula de contingencia toma como base las 136 h técnicas: un tercio equivale a 45 h redondeadas y deja 91 h. La Tabla 35 libera esas 45 h mediante postergaciones en el orden indicado. La exigencia (vii) de la consigna se refiere a un tercio del presupuesto: sobre las 190 h serían 63 h redondeadas. Las 18 h restantes quedan sin cobertura definida. La reserva financia entregables de fecha fija y conserva su asignación (Anexo III, D-38 a D-40).
+La Tabla 35 posterga tareas hasta liberar 45 h de capacidad técnica y conservar 91 h. El cálculo respecto del presupuesto total consta en el Anexo III, A.III.3.
 
 | **Orden** | **Qué se posterga**                                                                                                       | **Horas liberadas** | **Acumulado** |
 |-----------|---------------------------------------------------------------------------------------------------------------------------|---------------------|---------------|
-| 1         | Requisitos Should RF-10, RF-11, RF-12 y RNF-08, sin horas propias. Acreditaciones de RNF-06 en Windows 11 y de RNF-07, incluidas en las 11 h de estabilización. Su reducción se computa en el orden 7 | 0 | 0 |
-| 2         | Regeneración automática de los resultados de referencia, sustituida por una regeneración manual registrada en la bitácora | 2                   | 2             |
-| 3         | Vista web de consulta de permiso. La decisión se conserva por línea de comandos. Se incumple la parte de RF-02 y RF-03 que exige coincidencia con la interfaz web | 4                   | 6             |
-| 4         | Explicación en lenguaje natural de las decisiones de permiso, mediante plantillas de RF-02 y explicación a pedido         | 5                   | 11            |
+| 1         | Should RF-10, RF-11, RF-12 y RNF-08, sin horas propias; acreditaciones de RNF-06 en Windows 11 y RNF-07, incluidas en estabilización y computadas en el orden 7 | 0 | 0 |
+| 2         | Regeneración automática de referencias; se conserva la manual registrada en bitácora | 2                   | 2             |
+| 3         | Vista web de permisos; se conserva la decisión por línea de comandos, con incumplimiento de la paridad de RF-02 y RF-03 | 4                   | 6             |
+| 4         | Explicación de permisos mediante plantillas y a pedido (RF-02)         | 5                   | 11            |
 | 5         | RF-04 · descubrimiento completo, que sale del MVP; se conservan las entradas de archivo del v1 | 8 | 19 |
-| 6         | RF-07 · hallazgos, con su vista web y su salida por línea de comandos (CU-04). Sale del MVP y deja incompleto el flujo de verificación | 16 | 35 |
+| 6         | RF-07 · hallazgos en ambas interfaces (CU-04); sale del MVP y deja incompleta la verificación | 16 | 35 |
 | 7         | Estabilización, reducida de 11 h a 1 h                                                                                    | 10                  | 45            |
 
 *Tabla 35. Cláusula de contingencia ante una caída de un tercio de la capacidad técnica. Fuente: elaboración propia sobre la Tabla 34.*
 
-Se postergan primero las capacidades ajenas a la medición final y a la mitigación del riesgo principal. Entre ellas, se difiere antes la que menos debilita un objetivo específico. Al activarse la contingencia, se redefine el MVP y se actualiza el catálogo: los Must postergados salen del conjunto comprometido. Las postergaciones constan en la bitácora y el tablero. El efecto de cada orden sobre los objetivos específicos consta en el Anexo III, A.III.3.
+Se posterga primero lo ajeno a la medición y al riesgo principal. Entre esas capacidades, se difiere antes la que menos debilita un objetivo específico. Se redefine el MVP y se actualiza el catálogo: los Must postergados salen del compromiso. La redistribución traslada trabajo a otra iteración si se recupera capacidad. Cada postergación se registra en bitácora y tablero; su efecto consta en el Anexo III, A.III.3.
 
-El orden 6 retira RF-07 del MVP y deja incompleto el flujo de verificación: conserva la consulta de decisión y pierde el diagnóstico de la regla sin efecto. Su postergación deja sin acreditar OE-3 y sin evaluar la condición de detección. La cobertura de los problemas se revisa antes del corte del 07/11/2026; con menos de tres cubiertos se activa la rama de respaldo, según sus condiciones de detección y falsos positivos (Anexo I, A.I.8).
+El orden 6 conserva la consulta de decisión y pierde el diagnóstico de la regla sin efecto: deja OE-3 sin acreditar y la detección sin evaluar. La cobertura se evalúa según I.3.4.
 
 Se conservan en todos los órdenes:
 
-- La trazabilidad del catálogo y la ejecutabilidad de cada etiqueta, condiciones de cómputo de la cátedra.
+- Trazabilidad del catálogo y ejecutabilidad de cada etiqueta, condiciones de cómputo.
 
-- La fidelidad respecto de OpenCode 1.18.25 (RNF-02), que mitiga el riesgo principal.
+- Fidelidad respecto de OpenCode 1.18.25 (RNF-02), mitigación del riesgo principal.
 
 - La seguridad de RNF-01, RNF-04 y RNF-05.
 
-- Los casos mínimos de análisis con advertencia de versión, consulta de valores y consulta de permisos definidos en la Tabla 36 (apartado V.5).
+- Análisis mínimo con advertencia de versión, consulta de valores y permisos (apartado V.5, Tabla 36).
 
 - La decisión de RF-02, incluido CA-9, con RF-06, RF-08 y RF-09; su explicación en prosa queda sujeta al orden 4.
 

@@ -295,13 +295,13 @@ La verificación se practica en doble vía. Hacia atrás, cada requisito remite 
 | F3 · Relaciones del ecosistema | Vínculos entre los elementos del ecosistema | RF-13 (Could) | Diferida |
 | F4 · Explicación de permisos | Decisión de permiso con la cadena de reglas, la regla determinante y su explicación, para comandos simples y acciones sobre archivos y directorios según CA-9 | RF-02 | Comprometida |
 | F4 · Explicación de permisos | Advertencia ante un comando de terminal compuesto | RF-08 | Comprometida |
-| F4 · Explicación de permisos | Oferta de la herramienta de acción al modelo junto con la decisión | RF-10 (Should) | Condicionada a las horas |
+| F4 · Explicación de permisos | Oferta de la herramienta de acción al modelo junto con la decisión | RF-10 (Should) | Incorporada en `v1.0.0` |
 | F4 · Explicación de permisos | Matriz de agentes por tipo de permiso y consulta inversa | RF-15 (Won't) | Diferida |
 | F5 · Verificación y resumen | Verificación de los seis tipos de hallazgo | RF-07 | Comprometida |
 | F5 · Verificación y resumen | Advertencia ante la desactivación de una regla nativa de protección | RF-09 | Comprometida |
 | F5 · Verificación y resumen | Resumen del ecosistema | RF-11 (Should) | Incorporada en `v1.0.0` |
 | F6 · Exploración y exportación | Listado de los agentes del proyecto | RF-16 | Comprometida |
-| F6 · Exploración y exportación | Localización en formato ruta:línea:columna | RF-12 (Should) | Condicionada a las horas |
+| F6 · Exploración y exportación | Localización en formato ruta:línea:columna | RF-12 (Should) | Incorporada en `v1.0.0` |
 | F6 · Exploración y exportación | Estado resuelto completo por línea de comandos | RF-14 (Could) | Diferida |
 | Persistencia de la resolución | Conservación y recuperación de la resolución con su fecha | RF-17 | Comprometida |
 
@@ -344,6 +344,8 @@ El anexo registra las corridas del canal de construcción del repositorio, defin
 Las tres corridas fallidas del 29 y el 30/09/2026 preceden a la primera corrida exitosa del 01/10/2026. El 30/10 se corrigen otros dos fallos de Windows mediante T2-19: la raíz de la unidad sin repositorio y la guarda del caché con nombres cortos 8.3. Los resultados exitosos se circunscriben a las corridas listadas.
 
 La corrida n.º 41720793417 corresponde a `893a309`, corrección T3-12 posterior a la etiqueta v3, que apunta a `d8fa23e`. Esa etiqueta carece de corrida exitosa propia registrada. La corrida n.º 41743288096, sobre la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026, resulta exitosa en Ubuntu y Windows en los trabajos de verificación y referencia nativa. La n.º 41743284212 acredita esa revisión en `main`. La versión final `v1.0.0`, commit `606fb04`, registra la corrida exitosa n.º 43504990440 del 13/11/2026 (Anexo I, A.I.11).
+
+RNF-06 permanece sin acreditar: faltan la ejecución real del mismo escenario en Ubuntu 26.04 y Windows 11 y la instalación con cuenta común en ambas plataformas. Las simulaciones en memoria y las corridas de integración continua constituyen comprobaciones parciales.
 
 ## A.III.10 · Constancia de la búsqueda marcaria
 

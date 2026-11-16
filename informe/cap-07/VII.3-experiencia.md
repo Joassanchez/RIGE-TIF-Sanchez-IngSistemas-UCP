@@ -1,6 +1,6 @@
 ## VII.3 · Experiencia
 
-Se elige el autoservicio con explicaciones mediante plantillas deterministas, conforme a L-13 (apartado I.6.2). Las pruebas de explicación de permisos comprueban regla determinante, posición, origen y causa; las pruebas de aceptación verifican consultas y presentación web sobre la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026 (Anexo III, A.III.9). De esa evidencia se deriva la disponibilidad de los puntos de consulta; su suficiencia para interpretar y corregir sin soporte sigue como supuesto. Las mediciones del 04/11/2026 acreditan invocaciones completas por línea de comandos en el contenedor, con los límites detallados en V.2. Los informes y la revisión medida constan en el registro de evidencia (Anexo I, A.I.11).
+Se elige el autoservicio con explicaciones mediante plantillas deterministas, conforme a L-13 (apartado I.6.2). Las pruebas de explicación de permisos comprueban regla determinante, posición, origen y causa; las pruebas de aceptación verifican consultas y presentación web sobre la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026 (Anexo III, A.III.9). De esa evidencia se deriva la disponibilidad de los puntos de consulta; su suficiencia para interpretar y corregir sin soporte sigue como supuesto. Las mediciones del 04/11/2026 acreditan invocaciones completas por línea de comandos en el contenedor, con los límites de sus informes registrados en el Anexo I, A.I.11. Los informes y la revisión medida constan en el registro de evidencia (Anexo I, A.I.11).
 
 El recorrido del desarrollador distingue la capacidad comprobada de las fricciones de adopción:
 
@@ -17,7 +17,7 @@ El recorrido del desarrollador distingue la capacidad comprobada de las friccion
 
 - Vuelve o abandona: el comportamiento sigue como supuesto. El evento de valor y los registros para distinguir falta de oportunidad, abandono y corrección se definen en VII.4.
 
-El manual es una pieza de adopción, además de un entregable, porque conecta la instalación con la interpretación del resultado y sus límites. Se elige ese recorrido documentado frente al acompañamiento directo, por el fundamento de VII.4. RNF-06 requiere una comprobación propia en Ubuntu 26.04 y Windows 11 (apartado V.2).
+El manual es una pieza de adopción, además de un entregable, porque conecta la instalación con la interpretación del resultado y sus límites. Se elige ese recorrido documentado frente al acompañamiento directo, por el fundamento de VII.4. RNF-06 requiere una comprobación propia en Ubuntu 26.04 y Windows 11 (Anexo III, A.III.9).
 
 El autor construye RIGE, pero todavía no lo usa en un proyecto propio. [DATO PENDIENTE: uso propio del autor en un proyecto real, con fecha, versión, consultas y fricciones].
 

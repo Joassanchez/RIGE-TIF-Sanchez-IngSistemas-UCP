@@ -1,0 +1,55 @@
+# Insumos para los capítulos pendientes
+
+Lo que la revisión de los capítulos escritos (desde el 15/11/2026) sacó de ellos o dejó remitido, y lo que hay que validar antes de redactar. Se completa al cerrar la revisión de cada capítulo. Capítulos pendientes de la AE4: VI, VIII, XI, XII, XIII y Conclusiones (Consigna AE4, `catedra/AE4/00_Consigna_Oficial_AE4_v02.pdf`).
+
+## Antes de redactar cualquiera (validar)
+
+- **Constancia conjunta con la referente, antes de la defensa (19 o 20/11/2026):** problema reformulado y criterios del 22/10; cambios R-01 a R-22 del registro (`01-relevamiento/validacion/registro-cambios-referente.md`), incluidos la vía administrada (R-20), la comparación, el filtro y el historial (R-21) y el código 3 de RF-03 (R-22); anterioridad de Charles; pedido de lectura de la configuración real del equipo; autorización para publicar nombre y rol; conformidad con `v1.0.0` y el resultado de la medición final (lo exige el OE-4). Sin esa conformidad, el OE-4 queda no alcanzado.
+- **Datos que no se tienen** y no deben reaparecer como marcadores: canal y fecha de creación de Charles; canal del pedido del 09/10.
+- **El informe no menciona al «ingeniero» ni la estructura de agentes;** la IA se declara en la bitácora y en el README (herramienta, función, archivo o commit, fecha y verificación).
+
+## Cap. VI · Metodologías de gestión (marco efectivamente aplicado)
+
+El Cap. V quedó como plan fechado; la ejecución se cuenta aquí:
+- Fechas efectivas frente al plan: v1 publicado el 15/10 (el plan preveía el recorrido vertical en la iteración 1, cerrada el 01/10), v2 y v3 con sus desvíos y **motivos** (hoy sin dato), versión congelada `0df6cb7` del 03/11 retirada el 13/11 y `v1.0.0` (`606fb04`, 13/11/2026) como versión final.
+- **Dedicación real por iteración** (no hay registro: decidir si se reconstruye o se declara como límite) y cómo se absorbieron las 12 h de precisiones posteriores a la línea de base (202 h frente a 190 h; X.1 y X.3 las dejan sin imputar).
+- **Prueba de clonado** por un tercero: quién, en qué equipo y con qué resultado (condición de aceptación de V.2).
+- **Registro de riesgos**, al que remiten I.1.4 e I.3.5: obsolescencia por la cadencia de versiones de OpenCode (II.3.4), divergencia entre RIGE y OpenCode, corrección nativa que reduzca el diferencial (I.1.5).
+- **Estrategia de pruebas:** el conjunto de aceptación versionado sin retiros (ADR-080), las referencias regeneradas con OpenCode 1.18.25 (ADR-029) y el canal de CI.
+- **Debilidades del plan que la crítica del 16/11 señaló y que el Cap. V conserva sin reformular** (el plan es el entregado en la AE2): la iteración 1 asigna 35 h sobre 28 h de capacidad (+7 h) y la 2, 60 sobre 59 (+1 h), compensadas con holguras posteriores a sus hitos; el traslado de 7 h supera el umbral de 6 h que activa la contingencia, sin activación registrada; la contingencia calcula el tercio sobre 136 h y deja 18 h sin cubrir respecto de las 190 h (A.III.3). Contar cómo se resolvió en la ejecución.
+- Las capacidades incorporadas más allá del compromiso (comparación, filtro, historial, matriz por sujeto; Should RF-10, RF-11, RF-12, RNF-08) y la decisión que las autorizó.
+
+## Cap. VIII · Propiedad intelectual
+
+- Licencia MIT de RIGE y código incorporado de OpenCode con atribución (RNF-10; Anexo II, A.II.5).
+- Marca «RIGE»: la constancia de búsqueda en el INPI figura como pendiente en el Anexo III (catálogo de integración marcaria).
+
+## Cap. XI · Oportunidades del proyecto
+
+- Escalabilidad técnica: núcleo independiente con adaptadores (RNF-03); otras herramientas diferidas (III.3, III.4).
+- Escalabilidad de negocio: sostenimiento sin financiamiento (IV.1, IV.2.2), punto de equilibrio (X.3), amenaza de corrección nativa o regla léxica (I.1.5, FODA de II.5.4, IV.3).
+
+## Cap. XII · Lecciones aprendidas (individual, en primera persona, firmado por el autor)
+
+Lo escribe el autor. Hechos que pueden servir: la reorientación desde la atribución hacia la verificación del efecto (D-66); las decisiones posteriores al dato y su declaración; el límite de costo de E1 que el autor endureció de +25 % a +10 % y que define el veredicto; que la instrucción de probar iguala la meta y el aporte de RIGE queda en diagnóstico y costo.
+
+## Cap. XIII · Entregables
+
+- Inventario con `v1.0.0` (`606fb04`), manual de despliegue y ubicación de cada artefacto.
+- Mediciones de cierre del 15/11/2026 sobre `v1.0.0` (RNF-05, RNF-07, E-01; Anexo I, A.I.11) y RNF-06 sin acreditar en Windows con instalación sin privilegios.
+- Visibilidad del repositorio y acceso de la cátedra (marcador en X.4).
+- `src/README.md` conserva «etiqueta prevista» y «versión congelada» (ficha del escritor).
+
+## Conclusiones
+
+- **Estado de cada objetivo** (I.2 e I.3.4 remiten aquí): OE-1 a OE-3 según la verificación sobre `v1.0.0`; **OE-4 no alcanzado** con el criterio de ADR-098, punto 27: la meta se cumple (5 de 5, cuatro atribuibles, sin regresión) pero la salvaguarda de E1 se excede (1,153 frente a 1,10), y la conformidad de la referente está pendiente.
+- **Aporte frente a la alternativa de probar:** el brazo con instrucción de probar también alcanza la meta; el aporte de RIGE se acredita en diagnóstico y costo (cocientes 0,726 en E2 y 0,655 en E1). Sin réplica con Charles (cuota).
+- **ODS 8.2:** la productividad no muestra un aumento medible (costo por pedido resuelto 0,98 en E2 y 1,08 en E1); la contribución queda como esperada.
+- Trabajo futuro, como hipótesis: consultar RIGE solo cuando el cambio toca permisos, para bajar el sobrecosto en pedidos comunes.
+
+## Al terminar todos los capítulos
+
+- Renumeración correlativa de tablas y figuras de todo el informe, incluido el glosario del Libro de trabajo.
+- Regenerar el `.xlsx` del Libro de trabajo.
+- Crítica final del informe completo con Claude Opus 5.5 vía `agy`.
+- Borrar las figuras reemplazadas (`figura-contexto-rige.png`, `figura-mapeo-competencia.png`, `figura-cronograma-gantt.png`) si no se borraron en los commits.

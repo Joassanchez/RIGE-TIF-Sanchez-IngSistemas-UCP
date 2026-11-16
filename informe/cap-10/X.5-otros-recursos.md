@@ -14,6 +14,6 @@ RIGE es de solo lectura: consulta las entradas de configuración en su lugar y s
 
 ### Soporte posterior al período
 
-Las cotas de readaptación ante nuevas versiones de OpenCode son supuestos provisorios hasta medir la dedicación de la iteración 2. Se basan en las tareas de la Tabla 34 del apartado V.4. La cota baja corresponde a «Verificación de H-18 y trabajo de oráculo» (4 h). La alta suma esa tarea, el adaptador de tres entradas (8 h) y la incorporación del evaluador de permisos (10 h), hasta 22 h. Ese trabajo se clasifica como OPEX posterior. Sus importes y el punto de equilibrio se presentan en el apartado X.3.
+Las cotas de readaptación ante nuevas versiones de OpenCode son supuestos provisorios hasta medir la dedicación de la iteración 2. Se basan en las tareas de la Tabla 34 del apartado V.4. La cota baja corresponde a «H-18 y oráculo, con regeneración automática de referencias» (4 h). La alta suma esa tarea, el adaptador de tres entradas (8 h) y la incorporación del evaluador de permisos (10 h), hasta 22 h. Ese trabajo se clasifica como OPEX posterior. Sus importes y el punto de equilibrio se presentan en el apartado X.3.
 
 El presupuesto coincide con el Capítulo V: 190 h, distribuidas en 136 técnicas y 54 de reserva documental y de validación, con las 48 h de la fase de cierre aparte (apartado V.4, Tabla 32).
