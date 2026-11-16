@@ -338,12 +338,17 @@ El anexo registra las corridas del canal de construcción del repositorio, defin
 | 41743284212 | 03/11/2026 | main · `0df6cb7` | Exitosa |
 | 41743288096 | 03/11/2026 | Revisión `0df6cb7`, publicada como versión congelada el 03/11/2026 | Exitosa |
 | 43504990440 | 13/11/2026 | `v1.0.0` · `606fb04` | Exitosa |
+| 43952943950 | 16/11/2026 20:44 UTC | v1.0.0-docs · `4b014df` | Exitosa |
+| 43952943935 | 16/11/2026 20:44 UTC | main · `82c4cc0` | Exitosa |
+| 43955620014 | 16/11/2026 21:00 UTC | `v1.0.0+docs.1` · `4b014df` | Exitosa |
 
 *Tabla A.III.9. Registro de las corridas del canal de construcción del repositorio. Fuente: elaboración propia.*
 
 Las tres corridas fallidas del 29 y el 30/09/2026 preceden a la primera corrida exitosa del 01/10/2026. El 30/10 se corrigen otros dos fallos de Windows mediante T2-19: la raíz de la unidad sin repositorio y la guarda del caché con nombres cortos 8.3. Los resultados exitosos se circunscriben a las corridas listadas.
 
 La corrida n.º 41720793417 corresponde a `893a309`, corrección T3-12 posterior a la etiqueta v3, que apunta a `d8fa23e`. Esa etiqueta carece de corrida exitosa propia registrada. La corrida n.º 41743288096, sobre la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026, resulta exitosa en Ubuntu y Windows en los trabajos de verificación y referencia nativa. La n.º 41743284212 acredita esa revisión en `main`. La versión final `v1.0.0`, commit `606fb04`, registra la corrida exitosa n.º 43504990440 del 13/11/2026 (Anexo I, A.I.11).
+
+La versión entregada `v1.0.0+docs.1` (`4b014df`), con el mismo código que `v1.0.0`, registra corridas exitosas del 16/11/2026: n.º 43955620014 sobre la etiqueta y n.º 43952943950 sobre el mismo commit en su rama (XIII.1).
 
 RNF-06 permanece sin acreditar: faltan la ejecución real del mismo escenario en Ubuntu 26.04 y Windows 11 y la instalación con cuenta común en ambas plataformas. Las simulaciones en memoria y las corridas de integración continua constituyen comprobaciones parciales.
 

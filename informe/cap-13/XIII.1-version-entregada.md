@@ -1,6 +1,6 @@
 ## XIII.1 · Versión entregada y criterio de versionado
 
-El código y la documentación versionada se reúnen en el [repositorio de RIGE](https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP). Durante el período, el acceso es privado, con el docente como colaborador (IV.1). La etiqueta de entrega `v1.0.0+docs.1` es anotada sobre el commit de la revisión de entrega, integrado en la rama principal antes del vencimiento de la carga. Su commit se consigna en el cuadro de texto de la carga.
+El código y la documentación versionada se reúnen en el [repositorio de RIGE](https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP). Durante el período, el acceso es privado, con el docente como colaborador (IV.1). La etiqueta de entrega `v1.0.0+docs.1` es anotada sobre el commit de la revisión de entrega, integrado en la rama principal antes del vencimiento de la carga. La etiqueta anotada `v1.0.0+docs.1` apunta al commit `4b014df` de la rama principal, creada el 16/11/2026, con corrida exitosa del canal sobre la etiqueta (Anexo III, A.III.9).
 
 Se distinguen dos referencias:
 

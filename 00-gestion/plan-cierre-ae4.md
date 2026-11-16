@@ -76,7 +76,7 @@ Va sin agentes reales: no gasta cuota de medición. Da validez al resultado: la 
 - [x] CI en verde sobre el commit final: corrida `43504990440` sobre `606fb04`.
 - [x] **Autor:** etiqueta anotada `v1.0.0` sobre `606fb04` (13/11/2026); `congelada` retirada por decisión del autor (ADR-080 y ADR-098, punto 50).
 - [x] Repetir RNF-05, RNF-07 y `--escala` sobre la etiqueta (VER-02, VER-04), 15/11/2026: RNF-05 sin diferencias en 266 subcomandos y 0 conexiones; RNF-07 peor caso 87,41 ms; E-01 cociente 2,02 (`01-relevamiento/evidencia/*_20261115.md`). Pendiente: `sin-red --strace` con códigos esperados distintos de 0 (ficha del escritor).
-- [~] Revisión de entrega `v1.0.0+docs.1` (T7-01, 16/11/2026): README y MANUAL corregidos tras el ensayo del manual, referencia de `apply_patch` regenerada, `paquetes/` sin cambios; Windows 1665/0 y Ubuntu 1658/0. **Autor:** amend con su correo, unión, CI, etiqueta y número de corrida.
+- [x] Revisión de entrega `v1.0.0+docs.1` (T7-01 y T7-02, 16/11/2026): README y MANUAL corregidos tras el ensayo del manual y vías de RF-04 precisadas, referencia de `apply_patch` regenerada, `paquetes/` sin cambios; Windows 1665/0. Etiqueta anotada `v1.0.0+docs.1` (`61bf4da`) sobre `4b014df`, publicada el 16/11/2026; CI exitoso sobre la rama (43952943950), `main` (43952943935) y la etiqueta (43955620014). El commit de T7-01 ya llevaba el correo del autor: sin amend.
 - [ ] Capítulo XIII con el inventario real (AE4-06).
 - [ ] Instrumento 40 y grabación de la corrida completa, sobre esa etiqueta (AE4-13).
 
