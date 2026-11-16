@@ -1,6 +1,6 @@
 ## IV.4 · Mapeo de competencia
 
-El mapa compara alternativas relevadas, denominadas «competidores», sin presión competitiva verificada (apartado I.1.4). Los ejes se eligen después del relevamiento y expresan el diferencial provisorio de decisión con regla determinante y procedencia por declaración (Anexo III, D-59). Se descarta situar el diferencial solo en explicar la decisión porque Amp y Codex ya ofrecen esa función (apartado II.6.1, resultado 7).
+El mapa compara alternativas relevadas, denominadas «competidores», sin presión competitiva verificada (apartado I.1.4). Los ejes se eligen después del relevamiento y expresan el diferencial provisorio de decisión con regla determinante y procedencia por declaración (Anexo III, D-59). Se descarta situar el diferencial solo en explicar la decisión porque Amp y Codex ya ofrecen esa función (Anexo I, A.I.4).
 
 El eje horizontal (H) mide la profundidad de la explicación en cuatro niveles:
 

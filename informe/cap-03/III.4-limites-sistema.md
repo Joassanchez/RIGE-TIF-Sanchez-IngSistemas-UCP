@@ -52,4 +52,4 @@ El resumen del ecosistema (RF-11, Should, validado) queda condicionado a las hor
 
 La Tabla 23 reúne veintitrés filas para veintiuna decisiones: catorce filas corresponden a doce decisiones de la referente y nueve a decisiones de ingeniería. Las decisiones de la referente constan en el acta, con la reformulación de L-07 pendiente de revalidación (Anexo II, A.II.1). L-07 distingue la consulta de la decisión resultante de la detección de declaraciones sin efecto. Las dos filas de L-09 separan la comparación entre estados de la validación completa del esquema.
 
-La reformulación de L-07 y las precisiones de límites requieren confirmación de la referente; el alcance de la constancia y su registro se detallan en II.6.2.
+La reformulación de L-07 y las precisiones de límites requieren confirmación de la referente; su estado consta en el registro de cambios ante la referente (Anexo I, A.I.11).

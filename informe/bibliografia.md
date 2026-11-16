@@ -34,8 +34,6 @@ broker4develop. (s. f.). *Claude Code Navigator* [Extensión de VS Code]. Visual
 
 Charmbracelet. (2026). *Crush* (Versión 0.97.1) [Software]. GitHub. https://github.com/charmbracelet/crush/releases/tag/v0.97.1
 
-Chatlatanagulchai, W., Li, H., Kashiwa, Y., Reid, B., Thonglek, K., Leelaprute, P., Rungsawang, A., Manaskasemsak, B., Adams, B., Hassan, A. E., e Iida, H. (2025). *Agent READMEs: An empirical study of context files for agentic coding*. arXiv. https://doi.org/10.48550/arXiv.2511.12884
-
 Clegg, D., y Barker, R. (1994). *Case method fast-track: A RAD approach*. Addison-Wesley.
 
 Cline. (s. f.). *MCP overview* [Documentación de software]. Recuperado el 1 de octubre de 2026, de https://docs.cline.bot/mcp/mcp-overview

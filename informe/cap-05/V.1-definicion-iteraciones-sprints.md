@@ -33,6 +33,6 @@ La definición de terminado (Schwaber y Sutherland, 2020), común a todas las it
 
 - (d) La bitácora registra la decisión y su fundamento.
 
-Un criterio pendiente de revalidación con la referente cuenta como terminado si su prueba pasa y se cumplen las demás condiciones. La revalidación se registra aparte según II.6.2. El plan prevé presentarla antes del corte del 07/11/2026; los cambios y la revisión del umbral se identifican en el registro de cambios ante la referente.
+Un criterio pendiente de revalidación con la referente cuenta como terminado si su prueba pasa y se cumplen las demás condiciones. La revalidación se registra aparte en el registro de cambios ante la referente (Anexo I, A.I.11); el estado de confirmación consta en II.6.2. El plan prevé presentarla antes del corte del 07/11/2026; los cambios y la revisión del umbral se identifican en el registro de cambios ante la referente.
 
 Al cierre se regeneran los resultados de referencia con OpenCode 1.18.25 y se comprueba que coinciden con los registrados (Anexo III, D-34).

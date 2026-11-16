@@ -4,6 +4,8 @@
 
 La unidad del instrumento y los criterios C1 a C5 de inclusión se describen en el apartado II.2.1.
 
+La cuenta del desarrollador recibe la credencial del modelo para que el agente pueda probar el efecto ejecutando OpenCode como el desarrollador. La instrucción omite esa posibilidad (ADR-098, punto 3).
+
 El banco comprende 46 problemas: diez pedidos comunes de E1, 33 con mecanismo silencioso documentado de E2 y tres pedidos por síntoma de E4. El 19/10/2026 se fijan pedidos, objetivos, guardas y umbral de dos de tres repeticiones. El 20/10 se modifica la batería de colaterales y se readmiten las referencias. La admisión nativa del autor reproduce 46 de 46 problemas sin agente con OpenCode y esa batería (banco, §§4.3.1 y 4.3.2; registro de la evidencia, A.I.11). La Tabla A.I.1 identifica cada problema; E4 se informa por separado de E2 para conservar la distinción entre un pedido preciso y su síntoma.
 
 | **Código** | **Estrato** | **Tipo** | **Pedido resumido** | **Mecanismo silencioso documentado** |
@@ -286,7 +288,7 @@ La fecha, la maqueta presentada y el resultado de la validación del prototipo v
 
 ## A.I.6 · Relevamiento documental de incidencias del repositorio de OpenCode
 
-El criterio de búsqueda se registra antes del conteo. Se buscan títulos que combinen `config` con `permission`, `override`, `merge` o `precedence`, sobre la totalidad del historial público del repositorio. La restricción al título obedece a la escala del repositorio y produce subcobertura, declarada en el apartado II.6.3: el resultado constituye un piso de ocurrencia y no una medida de prevalencia.
+El criterio de búsqueda se registra antes del conteo. Se buscan títulos que combinen `config` con `permission`, `override`, `merge` o `precedence`, sobre la totalidad del historial público del repositorio. La restricción al título obedece a la escala del repositorio y produce subcobertura, declarada en el apartado II.2.4: el resultado constituye un piso de ocurrencia y no una medida de prevalencia.
 
 **Criterio de exclusión, registrado antes del conteo.** Se excluyen las incidencias que solicitan una funcionalidad sin relatar un comportamiento ya experimentado, y las que no versan sobre la resolución de la configuración o de los permisos.
 
@@ -315,7 +317,7 @@ Se informan por separado de las 31 incidencias del relevamiento del 17/09/2026, 
 
 ### Clasificación de las incidencias por mecanismo
 
-El anexo clasifica por mecanismo las 31 incidencias incluidas en el relevamiento documental del repositorio de OpenCode, cuyo criterio de búsqueda, inclusión y exclusión consta en el Anexo I, A.I.6. Las categorías corresponden a las condiciones del instrumento de la línea de base (informe de la AE1, Tabla 2), y las incidencias que recaen sobre una exclusión del apartado III.4 se consignan con la exclusión correspondiente. La clasificación se realiza sobre el título de cada incidencia y por un único codificador, límite que se suma a los declarados en el apartado II.6.3. La Tabla A.I.11 constituye el registro primario de la clasificación por mecanismo y sustenta la Tabla 27 del apartado IV.3.
+El anexo clasifica por mecanismo las 31 incidencias incluidas en el relevamiento documental del repositorio de OpenCode, cuyo criterio de búsqueda, inclusión y exclusión consta en el Anexo I, A.I.6. Las categorías corresponden a las condiciones del instrumento de la línea de base (informe de la AE1, Tabla 2), y las incidencias que recaen sobre una exclusión del apartado III.4 se consignan con la exclusión correspondiente. La clasificación se realiza sobre el título de cada incidencia y por un único codificador, límite que se suma a los declarados en el apartado II.2.4. La Tabla A.I.11 constituye el registro primario de la clasificación por mecanismo y sustenta la Tabla 27 del apartado IV.3.
 
 | **N.º** | **Fecha**  | **Estado** | **Título de la incidencia**                                                                       | **Mecanismo**                                |
 |---------|------------|------------|---------------------------------------------------------------------------------------------------|----------------------------------------------|
@@ -380,6 +382,8 @@ La adjudicación manual de la muestra de la línea de base compara 20 de sus 61 
 ## A.I.8 · Registro de la medición
 
 Cada ejecución conserva problema, estrato, ejecutor, agente, modelo, repetición, clasificación y motivo de corrección, junto con respuesta textual, tokens de entrada, caché y salida, duración, censura, archivos leídos o modificados, invocaciones de herramientas y comandos de introspección. El archivo de tanda identifica parámetros, semilla, versión y hashes; el registro contiene una fila por ejecución y la captura cruda conserva las transcripciones y salidas (registro de la evidencia, A.I.11). La evidencia de las tandas del 20 y el 21/10/2026 se documenta en el documento de lectura de la medición; la captura completa queda archivada con SHA-256 según ese documento y el de archivo de la evidencia (A.I.11). Los seis informes corresponden al reanálisis con MED-17 del 22/10/2026; su archivo de análisis también tiene SHA-256 documentado.
+
+El brazo base dispone de la documentación local de OpenCode 1.18.25 y de `webfetch`, sin hoja de referencia. La credencial del desarrollador se describe en A.I.1; las condiciones de skills constan en A.I.2. El modelo original de Charles, `gpt-6-luna`, carece de disponibilidad en OpenCode 1.18.25 con la suscripción utilizada. Se sustituye por `gpt-6.1-sol`; las demás adaptaciones y sus motivos constan en el Anexo III, D-41.
 
 ### Resultado por problema
 

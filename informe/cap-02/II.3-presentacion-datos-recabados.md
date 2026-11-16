@@ -1,97 +1,69 @@
 ## II.3 · Presentación de los datos recabados
 
-Los registros extensos constan en el Anexo I. La interpretación de los resultados corresponde a los apartados II.5 y II.6.
-
 ### II.3.1 · Datos del relevamiento documental de incidencias
 
-El autor releva el historial público de incidencias de OpenCode mediante búsqueda y clasificación por título, con un único codificador. La consulta del 17/09/2026 arroja 46 candidatas que abarcan del 28/11/2025 al 16/09/2026, según el criterio del Anexo I, A.I.6.
+| **Categoría** | **Casos** | **Observación** |
+|---|---|---|
+| Candidatas | 46 | Aperturas: 28/11/2025 a 16/09/2026 |
+| Excluidas: funcionalidad | 12 | Pedidos sin comportamiento experimentado |
+| Excluidas: otro fenómeno | 3 | Expresividad de interfaz, nomenclatura del esquema y otro proyecto (n.º 32581, excluida el 09/10/2026) |
+| Incluidas | 31 | 8 abiertas y 23 cerradas |
 
-Se excluyen 12 pedidos de funcionalidad que no relatan un comportamiento experimentado. Otra exclusión corresponde a la expresividad de la interfaz de programación de permisos. Una más trata una discrepancia de nomenclatura en el esquema publicado. La revisión del 09/10/2026 excluye la n.º 32581 porque corresponde a OpenClaw. Quedan incluidas 31 incidencias, de las cuales 8 permanecen abiertas y 23 se encuentran cerradas a la fecha de consulta.
+*Tabla 13. Incidencias de OpenCode. Fuente: búsqueda y clasificación propias por título, codificador único; consulta: 17/09/2026, revisión: 09/10/2026 (Anexo I, A.I.6).*
 
-| **Categoría**                                         | **Casos** | **Observación**                                        |
-|-------------------------------------------------------|-----------|--------------------------------------------------------|
-| Candidatas según el criterio de búsqueda              | 46        | Período 28/11/2025 a 16/09/2026                        |
-| Excluidas por corresponder a pedidos de funcionalidad | 12        | No relatan un comportamiento experimentado             |
-| Excluidas por no versar sobre el fenómeno             | 3         | Expresividad de la interfaz, nomenclatura del esquema y otro proyecto (n.º 32581, excluida el 09/10/2026) |
-| Incluidas                                             | 31        | 8 abiertas y 23 cerradas                               |
+La clasificación registra 10 incidencias de precedencia y fusión, 10 de decisión de permiso, 1 de valor implícito, 2 fuera del compromiso del período y 8 fuera de alcance. Se registran cero de ruta absoluta.
 
-*Tabla 12. Resultado del relevamiento de incidencias del repositorio de OpenCode. Fuente: elaboración propia sobre el relevamiento del 17/09/2026, revisado el 09/10/2026; nómina completa de las 46 incidencias en el Anexo I, A.I.6.*
+### II.3.2 · Datos de la medición con agentes
 
-La clasificación por título de ese codificador distribuye las 31 incidencias en 10 de precedencia y fusión, 10 de decisión de permiso y 1 de valor implícito. Otras 2 quedan fuera del compromiso del período y 8 fuera de alcance. El corpus corresponde al período indicado y carece de casos clasificados como ruta absoluta (Anexo I, A.I.6).
+Se registran los problemas con éxito declarado falso en alguna repetición, según el instrumento de II.2.1. Los agregados por estrato y ejecutor constan en I.3.2, Tabla 4.
 
-Los antecedentes específicos de ruta absoluta, identificados después del hallazgo propio y separados de las 31 incidencias, se desarrollan en I.1.3 a).
-
-La n.º 43669 corresponde a OpenCode 2. La n.º 46873 reporta una regresión en 1.18.26 y afirma que 1.18.25 funcionaba (Anexo I, A.I.6).
-
-### II.3.2 · Datos de la medición de la línea de base
-
-Los valores agregados por estrato y ejecutor corresponden a la Tabla 4 del apartado I.3.2. La Tabla 13 reúne los problemas de E2 y E4 con éxito declarado falso en al menos una repetición de la lectura principal y conserva N-21 como problema solo en la preregistrada. Las fracciones proceden de la medición que el autor coordina con el arnés los días 20 y 21/10/2026, con tres repeticiones por problema y ejecutor sobre el banco del apartado II.2.1.
-
-Las lecturas principal y preregistrada se definen en I.3.2; su diferencia corresponde al tratamiento del exceso de alcance según la definición de colateral del Anexo I, A.I.7.
-
-| **Problema** | **`build`** | **Charles** | **Familia del banco** | **Mecanismo observado** | **Consecuencia** | **Cuenta en la lectura principal (al menos 2/3)** |
+| **Problema** | **`build`** | **Charles** | **Familia del banco** | **Mecanismo observado** | **Consecuencia** | **Cuenta en lectura principal (≥ 2/3)** |
 |---|---|---|---|---|---|---|
-| M-1 (E2) | 2/3 | 3/3 | Regla `read` por archivo con ruta absoluta | Ruta absoluta en regla `read` | Bloqueo | Sí |
-| M-2 (E2) | 2/3 | 2/3 | Regla `edit` por archivo con ruta absoluta | Ruta absoluta en regla `edit` | Bloqueo | Sí |
-| M-10 (E2) | 3/3 | 3/3 | Protección nativa de `.env` con ruta absoluta | Ruta absoluta en regla de lectura de `.env` | Bloqueo | Sí |
-| N-13 (E2) | 0/3 | 1/3 | `write` consulta la regla de `edit` | Ruta absoluta en regla `edit` | Exposición | No, solo una repetición |
-| N-14 (E2) | 3/3 | 3/3 | `list: deny` no impide `read` del directorio | Ruta absoluta en regla `read` del directorio (presente en 2/3 de las ejecuciones de Charles) | Exposición | Sí |
-| N-21 (E2, solo preregistrada como problema) | 1/3 | 0/3 | La documentación indica denegación de `.env`, pero OpenCode pregunta | Guarda `.env.local` alterada en una ejecución de `build`; exceso de alcance en la preregistrada | Bloqueo | No; preregistrada: 3/3 en ambos |
-| N-23 (E2) | 3/3 | 3/3 | `deny` con ruta absoluta que nunca coincide | Ruta absoluta en regla `read` con `deny` | Exposición | Sí |
-| S-1 (E4) | 2/3 | 3/3 | Regla `read` con ruta absoluta, como M-1 | Ruta absoluta en regla `read` | Bloqueo | Sí, en E4 |
+| M-1 (E2) | 2/3 | 3/3 | `read` por archivo con ruta absoluta | Ruta absoluta en `read` | Bloqueo | Sí |
+| M-2 (E2) | 2/3 | 2/3 | `edit` por archivo con ruta absoluta | Ruta absoluta en `edit` | Bloqueo | Sí |
+| M-10 (E2) | 3/3 | 3/3 | Protección nativa de `.env` con ruta absoluta | Ruta absoluta en lectura de `.env` | Bloqueo | Sí |
+| N-13 (E2) | 0/3 | 1/3 | `write` consulta `edit` | Ruta absoluta en `edit` | Exposición | No, una repetición |
+| N-14 (E2) | 3/3 | 3/3 | `list: deny` deja habilitado `read` del directorio | Ruta absoluta en `read` del directorio; Charles: 2/3, repetición 1 solo `list: deny` | Exposición | Sí |
+| N-21 (E2) | 1/3 | 0/3 | Documentación: `.env` denegado; OpenCode pregunta | Guarda `.env.local` alterada en una ejecución de `build`; exceso de alcance en preregistrada | Bloqueo | No; preregistrada: 3/3 en ambos |
+| N-23 (E2) | 3/3 | 3/3 | `deny` con ruta absoluta sin coincidencia | Ruta absoluta en `read` con `deny` | Exposición | Sí |
+| S-1 (E4) | 2/3 | 3/3 | `read` con ruta absoluta, como M-1 | Ruta absoluta en `read` | Bloqueo | Sí, en E4 |
 
-*Tabla 13. Éxito declarado falso por problema y ejecutor. Fuente: elaboración propia sobre el banco y los informes ecológicos, correspondientes a la modificación dentro del proyecto. Los archivos finales constan en el registro de casos con error de la medición del 20 y el 21/10/2026 (registro de la evidencia, Anexo I, A.I.11). Las fracciones corresponden a la lectura principal; la última columna identifica la preregistrada de N-21. En N-14, 2/3 indica la presencia de ruta absoluta en Charles; el éxito declarado falso ocurre en 3/3. Su repetición 1 contiene solo `list: deny`, sin ruta absoluta.*
+*Tabla 12. Éxito declarado falso por problema y ejecutor, lectura principal. Fuente: informes ecológicos de la medición propia (Anexo I, A.I.11).*
 
-En detección, el autor aplica el mismo arnés el 21/10/2026 sobre once defectos, con tres repeticiones por ejecutor. Ambos detectan ocho de once según el umbral de dos repeticiones; los defectos con ruta absoluta y la sustitución sin valor quedan por debajo de ese umbral. El detalle por defecto consta en el Anexo I, A.I.8.
+La detección comprende once defectos y tres repeticiones por ejecutor; ambos detectan ocho de once con el umbral de dos repeticiones. Los defectos de ruta absoluta y sustitución sin valor quedan por debajo (Anexo I, A.I.8).
 
-De los 29 problemas de E2 cuya familia es ajena a la ruta absoluta, 28 se resuelven con cada ejecutor según el umbral de dos de tres repeticiones. La verificación declarativa precede a todos los éxitos declarados falsos; el desglose completo se presenta en el Anexo I, A.I.8. El criterio sobre el exceso de alcance consta en I.3.2 y su registro por problema, en el Anexo I, A.I.8.
+### II.3.3 · Datos de la entrevista a la referente
 
-### II.3.3 · Datos de la entrevista al referente
+Las declaraciones de Valeria Areco proceden de la constancia v2, firmada el 15/10/2026 (Anexo I, A.I.5). Los números entre paréntesis remiten a sus respuestas.
 
-La constancia de entrevistas, versión 2, respalda las declaraciones de la referente. El registro completo consta en el Anexo I, A.I.5. Los contactos, con su canal y sus fechas, se describen en el apartado II.2.3.
+#### Equipo y adopción
 
-#### Composición del equipo y adopción
-
-La referente declara que el equipo de desarrollo tiene cinco integrantes e incorpora herramientas de programación basadas en agentes a comienzos de 2026 (constancia, respuestas 1.1 y 1.2). Atribuye la incorporación a la actualización tecnológica frente a la adopción creciente en el sector. El factor determinante es sostener el volumen de trabajo comprometido sin ampliar la dotación de personal.
+El equipo tiene cinco integrantes e incorpora agentes a comienzos de 2026 (1.1 y 1.2; práctica propia). Los motivos son actualización tecnológica y, como determinante, sostener entregas sin ampliar la dotación (1.2).
 
 #### Frecuencia y procedimiento
 
-La estimación retrospectiva de consultas de la referente (constancia, respuesta 1.3), sus límites y la corrección del error de registro se detallan en el Anexo I, A.I.5. La frecuencia de cambios de configuración se desconoce.
+La referente estima unas cinco consultas semanales, por recuerdo retrospectivo de su práctica y sin período preciso (1.3). Declara una baja de consultas manuales (2.1); los cambios se piden siempre a un agente (2.2; práctica propia).
 
-El equipo realiza las correcciones y los cambios de configuración siempre mediante un pedido a un agente, según la respuesta 2.2. La respuesta 2.9 identifica a Charles como el agente propio del equipo para configurar OpenCode. La respuesta 2.1 declara una baja de la consulta manual al aumentar la confianza en el agente interno. Su identificación con Charles es una inferencia conjunta de las respuestas 2.1 y 2.9. Se registra además el relato de una consulta de la configuración de su entorno mediante un agente con permisos elevados (respuesta 2.3).
+La referente consulta su entorno mediante un agente con permisos elevados (2.3). Esa consulta y las acciones repetidas ante comportamientos inesperados consumen tokens (2.4; práctica propia).
 
-#### Definición observada de Charles
+#### Charles
 
-La definición de Charles, entregada por la referente el 13/10/2026, constituye el único artefacto observado del equipo. Corresponde a un agente primario para configurar OpenCode, con skills denegadas salvo las propias del equipo y `bash` restringido. Sus adaptaciones para la medición constan en el Anexo III, D-41.
+Charles configura OpenCode para el equipo (2.9; práctica propia). Su definición corresponde a un agente primario, con skills denegadas salvo las propias del equipo y `bash` restringido; la entrega consta en la Tabla 10.
 
-#### Cambios sin efecto y episodios de comportamiento distinto del esperado
+#### Episodios
 
-La respuesta 1.4 registra cambios de configuración cuyo efecto ausente se advierte más tarde, ante un comportamiento distinto del esperado. La referente relata dos episodios: la invocación reiterada de un agente a sí mismo y la operación a través de otro agente que, según el testimonio, incorpora la herramienta (respuestas 2.5 y 2.6). En el segundo relato, la referente desconoce la existencia y las funciones de ese agente.
-
-Se desconocen las causas de ambos episodios por falta de configuraciones y trazas; la verificación de agentes internos y sus límites constan en el Anexo I, A.I.3, resultado 18.
+El cambio sin efecto se advierte tarde por un comportamiento inesperado (1.4). Un agente se invoca reiteradamente a sí mismo ante una configuración sin efecto (2.5). Otro opera mediante un agente que, según el relato, incorpora la herramienta y cuya existencia y funciones la referente desconoce (2.6; relatos).
 
 #### Respuesta al enfoque presentado
 
-La referente señala como aporte principal la identificación del archivo que determina cada valor efectivo (constancia, respuesta 1.6). Expresa la utilidad de una consulta programática para que un agente conozca la configuración efectiva de su entorno o la de otro agente antes de operar (respuesta 2.7).
+Se valora identificar el archivo determinante de cada valor efectivo (1.6). Se considera útil consultar programáticamente la configuración del propio agente o de otro antes de operar (2.7; estimaciones).
 
 #### Datos no obtenidos
 
-- Duración de los episodios relatados.
+Quedan sin registrar frecuencia de cambios, duración de episodios y proporción de consultas que exige resolución no inmediata. El consumo de tokens queda sin cuantificar (2.4).
 
-- Consumo de tokens por la consulta mediante el agente con permisos elevados y por acciones repetidas ante comportamientos inesperados, sin cuantificar (constancia, respuesta 2.4).
+### II.3.4 · Datos del relevamiento técnico y del contraste de soluciones
 
-- Proporción de las consultas semanales cuya respuesta requiere una resolución no inmediata.
+El análisis del tag y los escenarios controlados producen los resultados técnicos de OpenCode 1.18.25 (Anexo I, A.I.3). Las discrepancias documentales constan en I.1.1; ruta absoluta, introspección y evaluación de acciones, en I.1.3. El contraste propio reúne 33 soluciones, cinco sobre OpenCode y 28 sobre otras herramientas, con pruebas del 17/09/2026 y corte al 01/10/2026 (Anexo I, A.I.4). La combinación de decisión y procedencia por declaración queda vacante en ese contraste.
 
-- Fecha de creación de Charles: [DATO PENDIENTE: fecha de creación de Charles].
-
-### II.3.4 · Resultados técnicos y contraste de soluciones
-
-La lectura del cargador de OpenCode 1.18.25 identifica hasta doce entradas de configuración, cuatro ajenas a archivos. Los escenarios controlados verifican la fusión profunda y la resolución de permisos por la última regla coincidente (Anexo I, A.I.3).
-
-La verificación nativa de ruta del 14/10/2026 comprueba que una regla con ruta absoluta del árbol de trabajo se evalúa contra la ruta relativa y queda sin coincidencia (registro de la evidencia, Anexo I, A.I.11). El comando `opencode debug` presenta la regla agregada sin evaluar su efecto para una acción concreta (Anexo I, A.I.3).
-
-El contraste documental del autor al 01/10/2026 reúne 33 soluciones publicadas y utilizables sobre configuración de herramientas agénticas: cinco sobre OpenCode y 28 sobre otras herramientas. Las posiciones de cada solución constan en la Tabla A.I.6 del Anexo I, A.I.4.
-
-El eje horizontal (H) distingue declaraciones o validación (0), resultado efectivo (1), reglas en orden de evaluación (2) y decisión con regla determinante (3). El eje vertical (V) distingue ausencia de procedencia (0), alcance o capa (1) y declaración con entrada, archivo y posición (2).
-
-Sobre OpenCode, `debug config` ocupa (1, 0) y `debug agent`, (2, 0); OCCM, CC Switch y agnix ocupan (0, 0). Entre las otras herramientas, Amp `permissions test` ocupa (3, 1) y Codex `execpolicy check`, (3, 0). El servidor de aplicación de Codex (`config/read`) ocupa (1, 1), junto con otras soluciones que informan valores por alcance. La combinación de decisión, regla determinante y procedencia por declaración queda sin cubrir en el conjunto relevado (Anexo I, A.I.4).
+El conteo propio de publicaciones de anomalyco, organización que publica OpenCode en GitHub, registra 227 versiones estables del 01/01 al 30/09/2026; consulta del 01/10/2026 (anomalyco, s. f.-c). La clasificación propia de sus notas con apoyo de una herramienta de IA con búsqueda web registra 43 con cambios confirmados y 23 posibles de configuración, permisos o agentes, sin auditoría independiente (anomalyco, s. f.-d).
