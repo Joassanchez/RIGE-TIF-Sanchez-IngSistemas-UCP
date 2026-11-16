@@ -28,6 +28,9 @@ El Cap. V quedó como plan fechado; la ejecución se cuenta aquí:
 
 - Escalabilidad técnica: núcleo independiente con adaptadores (RNF-03); otras herramientas diferidas (III.3, III.4).
 - Escalabilidad de negocio: sostenimiento sin financiamiento (IV.1, IV.2.2), punto de equilibrio (X.3), amenaza de corrección nativa o regla léxica (I.1.5, FODA de II.5.4, IV.3).
+- **Experimento de adopción E-03, retirado del Cap. VII el 16/11** (consta en el Instrumento 39): ventana de 14 días, reclutamiento y elegibilidad, umbrales y repetición, plazo de nueve meses, tratamiento de causas y salida conservadora, condiciones de integración con el agente externo, protocolo de cobertura recurrente. VII.4 conserva solo la métrica del canal y remite aquí.
+- **Escalabilidad del patrocinio, retirada de VII.5:** costo marginal de infraestructura nulo frente al mantenimiento periódico, la readaptación como primera restricción y la dependencia circular entre adopción y financiamiento.
+- El Instrumento 39 conserva mediciones históricas y pendientes técnicos que difieren de la evidencia de `v1.0.0` (A.I.11): alinearlo antes de volcarlo al Cap. XI.
 
 ## Cap. XII · Lecciones aprendidas (individual, en primera persona, firmado por el autor)
 

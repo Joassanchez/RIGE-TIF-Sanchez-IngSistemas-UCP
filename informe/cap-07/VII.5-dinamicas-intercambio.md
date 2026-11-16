@@ -1,13 +1,33 @@
 ## VII.5 · Dinámicas de intercambio
 
-Las incidencias que comunica el desarrollador orientan correcciones; su recepción requiere distinguir el defecto de la falta de comprensión del resultado. El circuito de validación de la referente exige solicitar conformidad sobre la versión final `v1.0.0` y el resultado de la medición final; la conformidad que el OE-4 exige sigue pendiente (apartado I.2.4).
+Los intercambios distinguen el acceso al producto de los aportes voluntarios y de la validación. Las relaciones posteriores a la publicación siguen como supuestos. El modelo de sostenimiento que las encuadra consta en IV.1.
 
-La comunidad puede aportar incidencias o código por decisión voluntaria. Se entrega el código bajo MIT sin exigir esos aportes; su motivación se supone y requiere contraste. Si llegan aportes, su incorporación exige revisar la fidelidad y mantener la atribución correspondiente, incluida la del código reutilizado de OpenCode (apartado IV.1, Tabla 25).
+### Desarrollador
 
-El patrocinador necesita conocer qué costo financiaría antes de decidir el aporte. La estimación propia de sostenimiento trimestral toma como referencia USD 44,25 por mes: requiere 45, 9 o 5 patrocinadores con niveles de USD 1, 5 o 10, supuestos por el autor. La cantidad resulta de dividir la meta por cada nivel y redondear hacia arriba, con las condiciones de GitHub consultadas el 02/10/2026 (apartado X.3, Tabla 50). Es una proyección posterior al período, antes de costos de cobro y sin suscripciones pagas.
+Recibe consultas y explicaciones sin costo de uso. Puede devolver incidencias o una donación voluntaria; el acceso conserva independencia de esa contraprestación. Las incidencias orientan correcciones y requieren distinguir un defecto del producto de una dificultad para comprender el resultado.
 
-Se desconoce cuánto de la readaptación cubrirían los ingresos, y nada la asegura (apartado IV.1). El supuesto de cobertura recurrente, S-10, se contrasta mediante E-05; el patrocinio por hito es una hipótesis aparte (Anexo III, D-73). Su desarrollo corresponde al Capítulo XI. La atención de incidencias es un costo sin estimar: X.3 no la presupuesta y las cotas de X.5 corresponden a la readaptación.
+El intercambio se sostiene si el resultado sirve para revisar la configuración dentro de los límites declarados. El uso externo y su continuidad requieren contraste. La atención de incidencias representa un costo sin estimar: X.3 no la presupuesta y las cotas de X.5 corresponden a la readaptación.
 
-La ejecución individual y local de L-04 y la ausencia de conexiones salientes de RNF-05 dejan en cero el costo adicional de infraestructura por un usuario más. Ese costo marginal no sostiene por sí mismo la continuidad y el retorno queda sin registrar en el producto (Instrumento 39). La versión fija de RF-05 y la cadencia del proveedor determinan el segmento y el costo: lo primero que cede es la readaptación, según el mismo instrumento.
+### Agente externo
 
-Desde la explotación hacia las decisiones de producto, la adopción y el financiamiento condicionan qué versión se sostiene. Existe una dependencia circular: E-03 espera una readaptación aún sin financiar y E-05 pide financiar una continuidad cuya adopción queda por acreditar (Anexo III, D-73).
+Recibe un contrato estructurado para consultar por encargo del desarrollador. Aporta al procedimiento una invocación y el consumo de su resultado. Ese uso exige interpretar el esquema y respetar los límites de la predicción. El intercambio con el proyecto es indirecto, mediado por el desarrollador, y depende de la fidelidad del contrato; el agente carece de decisión autónoma de adopción o pago.
+
+La capacidad de consulta está disponible. La incorporación espontánea al procedimiento y su efecto práctico permanecen como supuestos, con contraste en el Capítulo XI.
+
+### Referente
+
+Recibe una explicación del alcance y de sus cambios; devuelve observaciones y confirmaciones que condicionan el contenido. Las constancias firmadas son evidencia observada de las confirmaciones sobre lo presentado, con el alcance de cada instancia (Anexo II, A.II.1). Su motivación para sostener este intercambio no consta.
+
+El cierre requiere presentar la versión final y el resultado de la medición para solicitar la conformidad de la referente. Esa conformidad sigue pendiente, conforme al objetivo que la exige (I.2.4). La disposición a validar conserva un alcance distinto de la utilidad para el equipo o de su decisión de adoptar.
+
+### Comunidad
+
+Recibe el código bajo MIT tras la aprobación y puede aportar incidencias o modificaciones por decisión voluntaria. La entrega del código conserva independencia de esos aportes. La incorporación de una contribución exige revisar su fidelidad y mantener la atribución correspondiente, incluida la del código reutilizado de OpenCode (IV.1).
+
+La continuidad de la relación depende de participación efectiva, todavía supuesta. El acceso al repositorio, por sí solo, deja sin acreditar motivación o contribuciones.
+
+### Patrocinador
+
+Puede aportar una donación recurrente o financiar un desarrollo acordado. Recibe una propuesta de continuidad o un alcance por hito, con sus condiciones de mantenimiento. Los costos y el punto de equilibrio se precisan en X.3. Se desconoce cuánto de la readaptación cubrirían los ingresos; el patrocinio por hito constituye una hipótesis distinta de la cobertura recurrente.
+
+El ingreso recurrente neto se compara con el costo presupuestado de readaptación, bajo el supuesto de costos nulos de cobro, conversión, retiro e impuestos (X.3). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. La escalabilidad del patrocinio, el costo marginal y la prioridad de la readaptación se desarrollan en el Capítulo XI. Allí corresponde examinar la dependencia entre adopción, financiamiento y continuidad.

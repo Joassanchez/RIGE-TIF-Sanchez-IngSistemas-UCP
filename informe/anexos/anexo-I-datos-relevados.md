@@ -702,6 +702,7 @@ La evidencia consta en el repositorio entregado, en la revisión [DATO PENDIENTE
 | Constancia de entrevistas, v2 | Ratificación de las entrevistas y de la primera extensión, y confirmación de los once cambios de la segunda extensión, con firma del 15/10/2026. | `01-relevamiento/validacion/20261015_ConstanciaEntrevistas_Sanchez_v2.md` |
 | Definición de Charles | Definición del agente «[AUX] Charles» entregada por la referente el 13/10/2026, con consentimiento de uso; contenido privado. [DATO PENDIENTE: canal de entrega]. | `01-relevamiento/evidencia/PRIV/agente-referente-charles_20261013.md` |
 | Documentación de RIGE `v1.0.0` | Ocho vías observadas, comparación de resoluciones, filtro, navegación, historial, resumen del ecosistema y matriz general por sujeto (por agente). | `src/README.md` |
+| Uso propio de la interfaz | Entrada del 11/11/2026 de la bitácora individual: prueba con proyectos propios y fricciones de identificación, búsqueda y presentación. | `00-gestion/bitacora.md`, entrada del 11/11/2026 |
 | Registro de cambios ante la referente | Cambios de requisitos, reglas, dominio y límites que requieren confirmación conjunta. | `01-relevamiento/validacion/registro-cambios-referente.md` |
 | Registro de estado del proyecto | Publicaciones e integración de las iteraciones, incluidas la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026, y la versión final `v1.0.0` del 13/11/2026. | `00-gestion/estado.md` |
 | Banco ecológico | Problemas admitidos, estratos y admisión nativa. | `01-relevamiento/linea-base/ecologica/banco.md` |

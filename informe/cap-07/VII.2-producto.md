@@ -1,15 +1,31 @@
 ## VII.2 · Producto
 
-La situación que motiva elegir RIGE es verificar qué decisión produce un cambio de configuración delegado en un agente externo antes de darlo por hecho. El autor mide la línea de base el 20 y el 21/10/2026 mediante el arnés, sobre el banco, y comprueba el efecto ejecutando OpenCode. En esa medición, cinco de los 33 problemas de E2 presentan éxito declarado falso, todos por la regla escrita con ruta absoluta: cuatro de esa familia y uno de los 29 restantes (apartados I.3.1 y I.3.2).
+La oferta comprende las capacidades observadas en `v1.0.0` y las piezas que recibe cada interesado para decidir su participación. La construcción de los Must y los Should del cierre consta en la documentación de la versión (Anexo I, A.I.11). La comparación, el historial y el filtro son ampliaciones incorporadas pendientes de confirmación de la referente (III.4). La portabilidad, RNF-06, sigue sin acreditar en ejecución real (Anexo III, A.III.9).
 
-La referente señala como aporte principal identificar el archivo que determina cada valor y valora la consulta programática (apartado II.3.3, respuestas 1.6 y 2.7). Ese beneficio relevado difiere del problema medido, el cambio delegado que no produce efecto. Para el desarrollador, esa diferencia obliga a evaluar la utilidad de la procedencia por separado de la reducción del éxito declarado falso.
+RIGE se publica con cualquier veredicto, con la oferta limitada a lo verificado y a las afirmaciones que admite ese veredicto (Anexo III, D-73).
 
-Adoptar RIGE exige fijar la versión soportada, instalarlo e instruir al agente externo. Los sustitutos exigen agregar una indicación al pedido, una regla léxica o la instrucción de probar el efecto; su costo comparado se desconoce (apartado IV.3). Si una instrucción de rutas relativas o un verificador léxico iguala el diagnóstico con costo igual o menor, se abandona la propuesta para ese mecanismo. Una corrección o un aviso nativo de OpenCode exige reformularla (apartado IV.3).
+### Desarrollador
 
-El arnés del autor, con comprobación por ejecución de OpenCode sobre el banco del 20 y el 21/10/2026, resuelve sin RIGE 28 de los 29 problemas ajenos a esa familia. La comparación vale para ese banco, con el alcance de I.3.2. Si desaparece el mecanismo, queda el testimonio sobre la procedencia, que carece de línea de base propia; los demás tipos de RF-07 y la decisión de RF-02 requieren esa comprobación.
+Recibe consultas de valores efectivos y su procedencia, permisos con su regla determinante, reglas y hallazgos con causa, por línea de comandos y web local. El diagnóstico señala declaraciones sin efecto y su causa. Las ubicaciones se ofrecen como enlaces al editor. La comparación y el historial muestran cambios entre resoluciones; el filtro acota la lectura. Estas capacidades son observadas; su utilidad para revisar la configuración es inferida (I.6).
 
-RIGE se publica con cualquier veredicto de la medición final tras la aprobación del TIF y ofrece solo lo verificado: consulta y diagnóstico, este último retirado si la contingencia posterga RF-07 (Anexo III, D-73). «Criterio cumplido» respalda la verificación con alcance de `build`; los otros veredictos exigen informar atribución insuficiente, costo excedido, hallazgo negativo o experimento pendiente con su causa, y retirar la afirmación correspondiente sobre la mejora (Anexo I, A.I.8). La rama de respaldo informa producto verificado con hallazgo negativo o con cobertura y detección; la integración con el agente externo se descarta con cualquier veredicto distinto de «Criterio cumplido» (Anexo III, D-73).
+La propuesta consiste en contar con un fundamento rastreable al revisar la configuración. El problema y su línea de base se desarrollan en I.3. Adoptar RIGE exige instalarlo y mantener la versión soportada de OpenCode; el costo comparado con los sustitutos sigue sin determinarse (IV.3). El tamaño del segmento que acepta esas condiciones se desconoce.
 
-El segmento efectivo comprende a quien fija la versión soportada y delega la configuración en un agente externo; su tamaño se desconoce. La restricción de versión de RF-05 reduce ese grupo porque rechaza las demás versiones (apartado V.5). El conteo propio de las notas de OpenCode registra 227 versiones estables entre el 01/01 y el 30/09/2026, nueve meses (Anexo III, A.III.3). Por esa cadencia, la readaptación de E-04 precede al piloto de adopción E-03; el criterio de elegibilidad se precisa en VII.4.
+### Agente externo
 
-El contrato estructurado exige comprobar que el agente externo interpreta la salida antes de delegarle su consumo (apartado III.1, Tabla 19). Los adaptadores adicionales se consideran solo con patrocinio efectivo, alcance acordado y mantenimiento, porque cada herramienta agrega trabajo recurrente (Instrumento 36).
+Recibe resultados estructurados con un esquema versionado. El contrato delimita qué información puede consumir por encargo del desarrollador, sin depender de la presentación visual. Esa capacidad existe en el producto; su incorporación espontánea al procedimiento sigue como supuesto. El consumo programático y la elección de interfaces se fundamentan en I.6.2.
+
+El beneficio inferido es disponer de una respuesta explícita sobre la configuración escrita antes de cerrar el cambio delegado. La predicción estática conserva los límites de III.4. Se requiere comprobar que el consumidor interpreta el contrato antes de delegarle la consulta.
+
+### Referente
+
+Recibe explicaciones de los cambios del catálogo, del dominio y de las reglas para contrastarlos con la práctica relevada. Las constancias firmadas constituyen evidencia observada de esa validación, con el alcance de cada sesión (Anexo II, A.II.1). El aporte que valora sobre la procedencia y la consulta programática consta en II.3.3.
+
+La propuesta para este perfil es una explicación verificable del alcance que se solicita confirmar. Las constancias acreditan confirmaciones sobre lo presentado y dejan sin documentar el uso del producto. La conformidad del cierre se trata como una instancia distinta de la adopción por su equipo.
+
+### Comunidad
+
+Tras la aprobación del TIF, recibe código, archivo de lectura, manual, licencia MIT, escenarios y pruebas, piezas observadas en la versión. El régimen de publicación se precisa en IV.1. La propuesta comprende acceso y posibilidad de contribución, con participación supuesta. El valor de esa apertura para una comunidad concreta requiere contacto efectivo.
+
+### Patrocinador
+
+Dispone de las mismas piezas públicas para examinar la propuesta de continuidad o desarrollo acotado, con alcance y mantenimiento por acordar. Los costos y el punto de equilibrio se remiten a X.3. Otro adaptador exige patrocinio efectivo y condiciones de sostenimiento; su evolución corresponde al Capítulo XI. El financiamiento de esas propuestas sigue como supuesto.

@@ -1,28 +1,33 @@
 ## VII.3 · Experiencia
 
-Se elige el autoservicio con explicaciones mediante plantillas deterministas, conforme a L-13 (apartado I.6.2). Las pruebas de explicación de permisos comprueban regla determinante, posición, origen y causa; las pruebas de aceptación verifican consultas y presentación web sobre la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026 (Anexo III, A.III.9). De esa evidencia se deriva la disponibilidad de los puntos de consulta; su suficiencia para interpretar y corregir sin soporte sigue como supuesto. Las mediciones del 04/11/2026 acreditan invocaciones completas por línea de comandos en el contenedor, con los límites de sus informes registrados en el Anexo I, A.I.11. Los informes y la revisión medida constan en el registro de evidencia (Anexo I, A.I.11).
+Se distingue el recorrido disponible de la experiencia documentada de cada perfil. Las interfaces y sus explicaciones están construidas; la comprensión autónoma y la repetición del uso requieren contraste. La evidencia de comprobación técnica se concentra en el Anexo III, A.III.9.
 
-El recorrido del desarrollador distingue la capacidad comprobada de las fricciones de adopción:
+### Desarrollador
 
+Antes del uso, descubre la propuesta y consulta el manual de despliegue que integra `v1.0.0`. La prueba del manual por un tercero en máquina limpia y la acreditación de portabilidad, RNF-06, siguen pendientes. En Windows, los lanzadores de pnpm o bun pueden impedir determinar la versión de OpenCode. Esta instancia separa la existencia de instrucciones de su suficiencia para instalar sin acompañamiento.
 
-- Descubre: el primer contacto posterior a la publicación es supuesto. Los canales y su contraste se tratan en VII.4.
+Durante el uso, selecciona el proyecto y consulta valores, permisos o hallazgos. Las explicaciones mediante plantillas deterministas acompañan el resultado; su fundamento consta en I.6.2. Ante otra versión de OpenCode, la línea de comandos termina con código 1 y la web responde 422. Fijar la versión soportada constituye una fricción de acceso.
 
-- Instala: la instalación con cuenta común en ambas plataformas tiene pendiente la acreditación de RNF-06. Esa falta es una barrera para el equipo de la referente, que programa en Windows, conforme a L-11 (Instrumento 36).
+Después, la edición corresponde al desarrollador o al agente externo, conforme a la frontera de solo lectura (III.4). La comparación y el historial ofrecen puntos de consulta para revisar el cambio. La dificultad de convertir una explicación en una corrección y el comportamiento de retorno o abandono siguen sin contraste externo.
 
-- Realiza la primera consulta: la ejecución está comprobada en pruebas y mediciones, según las evidencias del párrafo inicial. Con otra versión de OpenCode, RIGE advierte, entrega salida vacía y termina con código 1 por línea de comandos (apartado V.5).
+El 11/11/2026 se prueba la interfaz anterior al rediseño con proyectos propios. El registro constituye evidencia observada de dificultad para identificar resoluciones por número, semejanza entre «Buscar clave» y «Consulta exacta», y problemas de orden del texto, tipografía y colores. La bitácora omite el detalle de las consultas (Anexo I, A.I.11). En `v1.0.0`, las resoluciones se nombran por proyecto y fecha y queda un único buscador; la comprensión autónoma de estos cambios sigue sin contraste.
 
-- Interpreta: las plantillas están construidas y probadas; la comprensión autónoma del resultado requiere contraste. El manual de despliegue integra `v1.0.0` (Instrumento 36).
+### Agente externo
 
-- Corrige: la edición corresponde al desarrollador o al agente externo; RIGE presenta la localización y la causa, conforme a su frontera de solo lectura (apartado III.4). La fricción para convertir esa información en una corrección real se desconoce.
+Antes de consultar, recibe del desarrollador la indicación de usar RIGE. Durante la invocación, consume JSON con `esquema: 2` por tubería o con `--json`. Distingue el rechazo combinando el código 1 con `version-no-soportada` en la salida de errores. Si la versión no se determina, recibe código 0 con la advertencia `version-no-determinada`. Son comportamientos observados del contrato. La interpretación del contrato constituye una comprobación previa al consumo delegado.
 
-- Vuelve o abandona: el comportamiento sigue como supuesto. El evento de valor y los registros para distinguir falta de oportunidad, abandono y corrección se definen en VII.4.
+Después, utiliza el resultado para orientar la revisión de lo escrito. La consulta instruida de una medición difiere de su incorporación espontánea al procedimiento; esta última sigue como supuesto. El contraste de la integración corresponde al Capítulo XI.
 
-El manual es una pieza de adopción, además de un entregable, porque conecta la instalación con la interpretación del resultado y sus límites. Se elige ese recorrido documentado frente al acompañamiento directo, por el fundamento de VII.4. RNF-06 requiere una comprobación propia en Ubuntu 26.04 y Windows 11 (Anexo III, A.III.9).
+### Referente
 
-El autor construye RIGE, pero todavía no lo usa en un proyecto propio. [DATO PENDIENTE: uso propio del autor en un proyecto real, con fecha, versión, consultas y fricciones].
+Antes de la validación, recibe la explicación del alcance que se somete a contraste. Durante la sesión del 26/09/2026 recorre el flujo de consulta de la maqueta (Anexo II, A.II.2). Después, las constancias registran sus confirmaciones y delimitan los cambios pendientes de presentación (Anexo II, A.II.1).
 
-En el equipo de la referente, los cambios de configuración se delegan en un agente externo (apartado II.3.3). La consulta instruida de la medición es una condición experimental; su incorporación espontánea al procedimiento se contrasta por separado (Anexo I, A.I.8; Anexo III, D-41).
+La fricción es la distancia entre el alcance presentado y las ampliaciones del cierre. Su motivación personal para validar carece de registro. Las ampliaciones se fundan en III.4 y III.5; las confirmaciones firmadas son observadas y la conformidad con `v1.0.0` sigue pendiente.
 
-La referente valida el flujo de consulta de la maqueta el 26/09/2026 (Anexo II, A.II.2). La reorientación hacia la verificación del efecto es posterior (Anexo III, D-66). La segunda extensión del 15/10/2026 cubre RF-02 CA-9 y RF-07, con el alcance de A.II.1. El problema reformulado y los cambios posteriores a esa fecha siguen pendientes de presentación a la referente (R-08 y siguientes). La motivación de la referente no consta; la conformidad de la referente no reemplaza la validación de utilidad para su equipo (Anexo I, A.I.8).
+### Comunidad
 
-Las experiencias de lectura y aportes de la comunidad y de relación con el mantenedor del patrocinador son supuestas. Su contraste depende de la publicación y de la participación efectiva, según los intercambios de VII.5.
+Antes de participar, accede al repositorio después de su publicación. Durante la lectura, examina el archivo de lectura, el manual, la licencia MIT, los escenarios y las pruebas; después puede comunicar una incidencia o proponer código. El recorrido es supuesto. La fricción inferida es conservar la fidelidad con OpenCode 1.18.25; comprensión y motivación requieren contraste.
+
+### Patrocinador
+
+Antes de aportar, examina las piezas públicas, el costo y el alcance propuesto. Durante el acuerdo, decide entre donación recurrente o patrocinio por hito; después mantiene una relación con el mantenedor. Este recorrido es supuesto y puede ocurrir sin usar RIGE. La fricción inferida es la incertidumbre sobre la continuidad financiable, que exige transparencia sobre ingresos y cobertura (IV.1).

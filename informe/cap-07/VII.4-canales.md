@@ -1,15 +1,33 @@
 ## VII.4 · Canales
 
-Durante el período, el régimen de acceso establece un repositorio privado con el docente como colaborador, conforme a ADR-057 (apartado IV.1, Tabla 25). Este canal académico queda fuera del análisis de mercado y no corresponde a un rol de VII.1. Las sesiones y constancias sostienen el contacto con la referente (Anexo II, A.II.1).
+La captura de uso se propone por autoinforme con evidencia voluntaria, sin telemetría, porque RIGE opera sin conexiones salientes.
 
-La evidencia impone límites: falta identificar un usuario fuera del autor, existe un solo mantenedor y EMSA queda fuera de la implantación. La integración con el agente externo carece de construcción y de medición. Se elige el autoservicio descrito en VII.3 porque esos límites impiden fundar un compromiso de acompañamiento o integración; su costo es que la adopción queda sin acreditar (Anexo III, D-73).
+Se elige el autoservicio con el manual tras la publicación, porque el proyecto carece de uso externo documentado y cuenta con un solo mantenedor. Se descartan el acompañamiento por el equipo de la referente y el compromiso inmediato de integración con el agente externo (Anexo III, D-73).
 
-Se descarta comprometer ahora la integración y organizar la adopción acompañada por el equipo de la referente por esos motivos. La decisión fija el mecanismo vigente y deja la consulta sin instrucción como supuesto. Se reabre ante un usuario identificado fuera del autor o una decisión de adoptar del equipo de la referente (Anexo III, D-73).
+El repositorio privado con el docente como colaborador corresponde al acceso académico durante el período (IV.1). Después de la aprobación del TIF, los canales de difusión tienen eficacia supuesta. Los espacios públicos de OpenCode siguen sin identificar ni verificar respecto de la difusión de terceros. Se descarta una nómina amplia de comunidades sin evidencia que la sostenga (Anexo III, D-73).
 
-Tras la aprobación del TIF, se propone el descubrimiento en espacios públicos de OpenCode y en el repositorio publicado, con distribución bajo MIT. Los espacios están sin identificar ni verificar: se desconoce cuáles existen y si admiten difusión de terceros. Se descarta una nómina amplia de comunidades porque falta evidencia que la sostenga (Anexo III, D-73). El desarrollador introduce al agente externo; el repositorio recibe los aportes de la comunidad y GitHub Sponsors o un acuerdo por hito canalizan el patrocinio (apartado IV.1). La eficacia de estos canales es supuesta.
+### Desarrollador
 
-El piloto de adopción E-03 contrasta que un desarrollador ajeno al proyecto incorpore RIGE sin una instrucción externa (S-09a). Queda sin ejecutar: corre después de E-04 y hasta nueve meses desde la publicación, con participantes que tienen proyecto propio, agentes configurados y la versión soportada; si E-04 falta, con quienes fijan deliberadamente OpenCode 1.18.25. El autor prevé invitar a cinco, por contacto directo y en espacios públicos de OpenCode. La invitación establece el contacto y el uso sigue por autoservicio con el manual, sin otra indicación del autor. E-03 deja sin medir el descubrimiento y el efecto de esa invitación.
+El descubrimiento se propone mediante espacios públicos de OpenCode, el repositorio publicado y el contacto directo, limitado a la invitación y sin acompañamiento durante el uso. El repositorio distribuye el código; el manual orienta la instalación y las consultas locales. La comunicación de incidencias en ese repositorio constituye el canal de retroalimentación previsto.
 
-La métrica es el participante con un evento de valor en los 14 días desde su primera consulta: una consulta ante un cambio de configuración o la corrección de una declaración en su proyecto. Se incluye a quien corrige y no vuelve a consultar porque alcanza el resultado buscado. La fuente es el autoinforme con evidencia voluntaria, porque RNF-05 impide registrarlo desde el producto; también se registran oportunidad de uso, abandono y fricción. Se persevera con 4 o 5 de 5, o con 6 o más de 10 tras repetir; esos cortes son juicio, sin dato de partida. Se descartan descargas, estrellas y clones porque no acreditan uso.
+Para evaluar el contacto se requieren registros de invitaciones, alcance, rechazos y causas de inelegibilidad. Esos registros orientan la revisión del canal o del segmento convocado. La instalación, la primera consulta y el evento de valor se registran por separado para localizar la interrupción del recorrido. Ese evento es una consulta ante un cambio de configuración o la corrección de una declaración en el proyecto propio. El protocolo del experimento de adopción se desarrolla en el Capítulo XI.
 
-Con resultado desfavorable se actúa sobre la causa acreditada. Con causa desconocida, o sin cinco elegibles a los nueve meses, rige la salida conservadora: RIGE queda en la última versión soportada y se detiene su ampliación. La integración con el agente externo exige resultado desfavorable, causa acreditada en la incorporación al procedimiento y «Criterio cumplido» en la medición final; hasta entonces, su consulta espontánea, S-09b, carece de contraste. Las reglas completas constan en el Instrumento 39 y se desarrollan en el Capítulo XI.
+### Agente externo
+
+El desarrollador introduce RIGE en su procedimiento; el acceso y el uso ocurren por línea de comandos. La salida estructurada constituye el punto de contacto técnico. La retroalimentación depende del desarrollador.
+
+Se distingue si consulta la persona o su agente. Para una integración futura, la métrica propuesta es la consulta sin orden sobre oportunidades de uso, cada modificación de configuración delegada en el agente, con umbral previo a su construcción. El resultado orienta la revisión de esa incorporación al procedimiento, cuyo contraste corresponde al Capítulo XI.
+
+### Referente
+
+El contacto observado se sostiene mediante sesiones y constancias. Se accede al alcance por la explicación y la maqueta; las confirmaciones firmadas devuelven la validación (Anexo II, A.II.1). Se registra la cantidad de cambios pendientes de confirmación y el estado de conformidad con `v1.0.0` para decidir qué requiere otra sesión (I.2.4).
+
+### Comunidad
+
+El descubrimiento previsto ocurre en el repositorio publicado y en los espacios de difusión por verificar. Código y documentación constituyen el acceso; incidencias y propuestas de código, la retroalimentación. Se separan las incidencias válidas de las contribuciones de código. Para estas, se distingue entre incorporadas y rechazadas por fidelidad o alcance. Esa lectura orienta correcciones o revisión documental, con eficacia supuesta.
+
+### Patrocinador
+
+GitHub Sponsors es el canal previsto para la donación recurrente; el canal del acuerdo por hito queda sin definir. El ingreso recurrente neto se compara con el costo presupuestado de readaptación, bajo el supuesto de costos nulos de cobro, conversión, retiro e impuestos (X.3). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. Su protocolo de contraste corresponde al Capítulo XI.
+
+Se descartan estrellas, descargas y clones como prueba de adopción: esos recuentos dejan sin acreditar uso. El origen del contacto se registra de manera descriptiva; un resultado favorable de adopción conserva sin demostrar la eficacia del descubrimiento.
