@@ -2,7 +2,7 @@
 
 ## 1. Propósito y versión
 
-RIGE resuelve y explica la configuración efectiva y su procedencia para **OpenCode 1.18.25**. Es local y de solo lectura sobre las entradas: únicamente guarda resoluciones en su almacén SQLite propio. Esta entrega declara RIGE **1.0.0**, etiqueta prevista **`v1.0.0`**. La etiqueta la publica el autor después de revisar el candidato; este manual no acredita su publicación.
+RIGE resuelve y explica la configuración efectiva y su procedencia para **OpenCode 1.18.25**. Es local y de solo lectura sobre las entradas: únicamente guarda resoluciones en su almacén SQLite propio. La etiqueta de entrega `v1.0.0+docs.1` corrige la documentación y una referencia de prueba de `v1.0.0`, con el mismo código y la misma versión de producto, RIGE **1.0.0**. La medición final se realizó sobre `v1.0.0`.
 
 ## 2. Requisitos previos
 
@@ -10,7 +10,9 @@ Plataformas: **Windows 11** y **Ubuntu 26.04**, esta última de referencia. Runt
 
 Instalar Git y mantenerlo en `PATH`: RIGE busca su ejecutable y descubre el árbol leyendo `.git`, sin ejecutar Git. Su ausencia cambia el descubrimiento y declara `git-no-encontrado`. La instalación de OpenCode 1.18.25 es opcional para usar las referencias nativas; las demostraciones siguientes anteponen una instalación ficticia identificada como tal, que RIGE solo lee y nunca ejecuta. Sin OpenCode detectable, el producto advierte `version-no-determinada`.
 
-En Ubuntu, instalar antes `curl` y `unzip`:
+Los requisitos del sistema los instala un administrador: `curl`, `unzip` y `git` con `sudo` en Ubuntu, y Git para Windows. Bun se instala en el espacio del usuario; la instalación de RIGE y su ejecución no requieren privilegios administrativos. En Ubuntu 26.04, la instalación y la ejecución se comprobaron con una cuenta sin privilegios administrativos (ensayo del 16/11/2026); en Windows 11 esa comprobación está pendiente (RNF-06).
+
+En Ubuntu, el administrador instala primero los requisitos; luego el usuario instala Bun sin `sudo`:
 
 ```bash
 sudo apt-get update
@@ -18,7 +20,7 @@ sudo apt-get install -y curl unzip git
 curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.14"
 ```
 
-En Windows 11, instalar Git para Windows y Bun en el espacio del usuario, desde PowerShell:
+En Windows 11, un administrador instala Git para Windows; luego el usuario instala Bun en su propio espacio, desde PowerShell:
 
 ```powershell
 iex "& {$(irm https://bun.sh/install.ps1)} -Version 1.3.14"
@@ -36,17 +38,19 @@ Se espera una versión de Git instalada, `1.3.14` y `3.53.0`, respectivamente. L
 
 ## 3. Obtención del código
 
-Desde una carpeta del usuario, en Bash o PowerShell:
+Desde una carpeta del usuario, en Bash o PowerShell.
+
+Mientras el repositorio sea privado, el clonado requiere una cuenta con acceso. En Windows, clonar en una carpeta de ruta corta, como `C:\Users\<usuario>\Documents`, o ejecutar antes `git config --global core.longpaths true`: el repositorio contiene rutas de hasta 168 caracteres.
 
 ```bash
 git clone https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP.git
 cd RIGE-TIF-Sanchez-IngSistemas-UCP
-git checkout v1.0.0
+git checkout v1.0.0+docs.1
 cd src
 bun install --frozen-lockfile
 ```
 
-Cada comando termina con código **0**. Si la etiqueta aún no existe, el candidato no está publicado: no sustituirla por otra revisión para acreditar la entrega. Los pasos restantes parten de `src/`.
+Cada comando termina con código **0**. Los pasos restantes parten de `src/`.
 
 ## 4. Configuración
 
@@ -139,6 +143,8 @@ Las consultas de la CLI no escriben la base. Para cargar resoluciones de demostr
 
 ## 6. Ejecución
 
+Ejecutar `bun run servir` en la misma terminal del §5 para conservar `RIGE_ALMACEN`, o ejecutar antes `bun run esquema` con la configuración vigente.
+
 `reglas --todo` comienza en el índice 1, igual que su JSON. Extracto de la cadena:
 
 ```text
@@ -225,7 +231,7 @@ El resumen usa el nombre del proyecto y fecha local absoluta. Si no se puede obt
 
 La web usa superficies blancas sobre fondo neutro claro, tema oscuro carbón automático y un acento índigo. La tipografía del sistema parte de 16 px; las tablas pasan a tarjetas en móvil. El encabezado muestra **RIGE** y migas de proyecto, agente y vista. El pie dice «Local · solo lectura · sin red · RIGE 1.0.0».
 
-Inicio pregunta «¿Qué configuración rige en este proyecto?», pide **Carpeta del proyecto** y ofrece **Analizar**. Toda la tarjeta de **Proyectos recientes** abre la última foto; **Analizar de nuevo** relee las entradas. Las fotos se nombran «proyecto · fecha», con fecha local absoluta `dd/mm/aaaa hh:mm` en las vistas guardadas para que el HTML siga estable al reiniciar. Si una consulta de Agentes, Permisos o Reglas no puede obtener el sobre por valores pendientes o sin declaraciones, conserva su respuesta y avisa **Fecha no disponible** sin inventar metadatos; en Permisos y Reglas se conserva también el código técnico. Solo Inicio usa «hoy hh:mm» o «ayer hh:mm»; para otras fechas usa la absoluta. Los identificadores quedan en las direcciones y en el JSON. La ayuda larga está en **¿Qué significa?**, cerrado. Un proyecto inexistente sugiere revisar que la ruta corresponda a esta máquina. Los rechazos de origen o método no muestran migas, ruta ni versión; los errores internos mantienen un mensaje fijo.
+Inicio pregunta «¿Qué configuración rige en tu proyecto?», pide **Carpeta del proyecto** y ofrece **Analizar**. Toda la tarjeta de **Proyectos recientes** abre la última foto; **Analizar de nuevo** relee las entradas. Las fotos se nombran «proyecto · fecha», con fecha local absoluta `dd/mm/aaaa hh:mm` en las vistas guardadas para que el HTML siga estable al reiniciar. Si una consulta de Agentes, Permisos o Reglas no puede obtener el sobre por valores pendientes o sin declaraciones, conserva su respuesta y avisa **Fecha no disponible** sin inventar metadatos; en Permisos y Reglas se conserva también el código técnico. Solo Inicio usa «hoy hh:mm» o «ayer hh:mm»; para otras fechas usa la absoluta. Los identificadores quedan en las direcciones y en el JSON. La ayuda larga está en **¿Qué significa?**, cerrado. Un proyecto inexistente sugiere revisar que la ruta corresponda a esta máquina. Los rechazos de origen o método no muestran migas, ruta ni versión; los errores internos mantienen un mensaje fijo.
 
 
 Capacidades adicionales **comparar y recientes** (ADR-112, T5-14, ampliadas en T6-19; fuera de los 18 Must y de la medición ADR-098):
@@ -262,7 +268,7 @@ Para el uso local con la configuración de §4 y el almacén de §5:
 bun run servir
 ```
 
-Debe informar `{"esquema":2,"direccion":"http://127.0.0.1:4747"}`. Abrir esa dirección: el inicio muestra **RIGE** y «¿Qué configuración rige en este proyecto?». Completar **Carpeta del proyecto** y pulsar **Analizar**. Se guarda el proyecto entero y se abre el **Resumen del proyecto**, incluso sin agentes activos. El pie dice «Local · solo lectura · sin red · RIGE 1.0.0». `RIGE_PUERTO` cambia el puerto; si se modifica, abrir `http://127.0.0.1:<puerto>`. Detener con **Ctrl+C**. Las respuestas incorporan cabeceras de aislamiento `Cross-Origin-Resource-Policy: same-origin` y `Cross-Origin-Opener-Policy: same-origin`.
+Debe informar `{"esquema":2,"direccion":"http://127.0.0.1:4747"}`. Abrir esa dirección: el inicio muestra **RIGE** y «¿Qué configuración rige en tu proyecto?». Completar **Carpeta del proyecto** y pulsar **Analizar**. Se guarda el proyecto entero y se abre el **Resumen del proyecto**, incluso sin agentes activos. El pie dice «Local · solo lectura · sin red · RIGE 1.0.0». `RIGE_PUERTO` cambia el puerto; si se modifica, abrir `http://127.0.0.1:<puerto>`. Detener con **Ctrl+C**. Las respuestas incorporan cabeceras de aislamiento `Cross-Origin-Resource-Policy: same-origin` y `Cross-Origin-Opener-Policy: same-origin`.
 
 El **Resumen del proyecto** (`/resoluciones/<id>`) presenta cifras, agentes de la foto, hallazgos actuales y **Archivos y cambios**. **Archivos leídos** y **Historial** son plegables cerrados. Archivos y hallazgos indican «Estado actual de los archivos»: se releen y pueden cambiar aunque la foto sea la misma. Solo los archivos locales observados entran en el conteo; las variables y las vías no observadas quedan fuera. Una legibilidad desconocida se informa «sin dato».
 
@@ -362,11 +368,13 @@ bun test
 bun run cobertura
 ```
 
-Todos terminan con código **0**. Última verificación del **10/11/2026**: Windows, **1364 aprobadas, 2 omitidas, 15 pendientes y 0 fallidas**; Ubuntu, **1358 aprobadas**. Las pendientes son comparaciones que deben correr en su plataforma; las omitidas corresponden a strace y al enlace npm exclusivo de POSIX. Este recuento no sustituye la corrida Ubuntu ni las referencias contra el binario real. `cobertura` informa la trazabilidad de requisitos, escenarios, CA y oráculos, con cero errores; no es porcentaje de líneas.
+Verificación del **16/11/2026**, RIGE **1.0.0**, revisión de entrega `v1.0.0+docs.1`: Claude Code ejecutó `bun test` en Windows 11 sobre estos cambios y registró **1665 aprobadas, 2 omitidas, 15 pendientes y 0 fallidas** (1682 pruebas, 160 archivos). Las dos pruebas adicionales comparan las consultas de `apply_patch` con el binario. `bun run verificar` terminó con código 0, `bun run cobertura` informó `errores: []` y `bun run decisiones` no encontró diferencias. El ensayo en Ubuntu 26.04 del 16/11/2026 sobre `v1.0.0` registró **1656 aprobadas, 2 omitidas, 23 pendientes y 0 fallidas**. Las omitidas y pendientes varían con la plataforma y con la presencia de `.git`. La medición final se realizó sobre `v1.0.0`. `cobertura` informa la trazabilidad de requisitos, escenarios, CA y oráculos; no es porcentaje de líneas.
 
-Consultar la [corrida de CI del candidato](https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP/actions/workflows/ci.yml), verificar que corresponda al commit que se etiquetará y que ambos sistemas terminen en verde. No se declara aquí una corrida remota nueva: la publicación de la etiqueta y su respaldo en CI son pasos del autor. El canal usa Bun 1.3.14, instalación congelada, verificar y pruebas. El README §6 documenta también referencias nativas, prueba lenta y arneses de red y latencia.
+Consultar la [corrida de CI](https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP/actions/workflows/ci.yml) sobre la etiqueta publicada `v1.0.0+docs.1` y comprobar que ambos sistemas terminen en verde. El canal usa Bun 1.3.14, instalación desde el lock, verificar y pruebas. El README §6 documenta también referencias nativas, prueba lenta y arneses de red y latencia.
 
 ## 10. Problemas frecuentes
+
+Mientras el repositorio sea privado, el clonado requiere una cuenta con acceso. En Windows, clonar en una carpeta de ruta corta, como `C:\Users\<usuario>\Documents`, o ejecutar antes `git config --global core.longpaths true`: el repositorio contiene rutas de hasta 168 caracteres.
 
 - **Puerto ocupado:** detener el servidor anterior con Ctrl+C o cambiar RIGE_PUERTO en consola/rige.env; en la utilidad usar `--puerto 4848` antes de `--`. Abrir la nueva dirección.
 - **`almacen-sin-esquema`:** comprobar el directorio de RIGE_ALMACEN y ejecutar `bun run esquema` con la misma configuración. Para un formato incompatible, conservar la base anterior como respaldo y seleccionar un directorio nuevo. No se migra ni se reescribe en silencio.
@@ -381,68 +389,20 @@ Consultar la [corrida de CI del candidato](https://github.com/Joassanchez/RIGE-T
 
 ## 11. Terceros e inteligencia artificial
 
-Los componentes de terceros, versiones y licencias se detallan en el **Capítulo IX** del informe. El evaluador de permisos v1 y Wildcard de OpenCode 1.18.25 está incorporado bajo MIT; se incluyen LICENSE, AVISOS.md y PROCEDENCIA.md en `paquetes/opencode/vendor/`. La declaración de IA que sigue reproduce exactamente README §8 y debe conciliarse con la bitácora antes de la entrega.
+Los componentes de terceros, versiones y licencias se detallan en el **Capítulo IX** del informe. El evaluador de permisos v1 y Wildcard de OpenCode 1.18.25 está incorporado bajo MIT; se incluyen LICENSE, AVISOS.md y PROCEDENCIA.md en `paquetes/opencode/vendor/`. La declaración de IA que sigue reproduce exactamente README §8 y resume los usos sobre `src/` registrados en la bitácora.
 
-Las filas siguientes trasladan solo usos respaldados por la declaración de la bitácora (../00-gestion/bitacora.md). Sustituyen atribuciones anteriores que aún no estaban conciliadas.
+La tabla resume el uso de herramientas sobre el código de `src/`.
 
-| Fecha | Herramienta | Para qué | Pieza, archivo o commit | Verificación posterior |
+| Período | Herramienta y modelo | Función | Commits (rango o principales) | Verificación |
 |---|---|---|---|---|
-| 13/11 | Claude Fable 5.2 (subagentes de Claude Code), como crítico | Tres pasadas de crítica externa de `src/` sin ADR (CLI, web y diseño interno): 50 hallazgos, con experimentos contra el binario 1.18.25 | Informe en el chat; fichas T6-01 a T6-20 en `.trabajo/fichas/mejoras/` (material descartable) | Cada hallazgo de fidelidad se reprodujo con el binario; NUC-13 se refutó con el binario y se retiró |
-| 13/11 | Claude Code (`claude-opus-5-5`), como ingeniero | Consolidación de los hallazgos, fichas T6-01 a T6-20, ADR-115 y ADR-116 propuestos, modificación de ADR-113, verificaciones con el binario (P-5, normalización por sujeto, NUC-13), recaptura de instantáneas y revisión de los diff | `00-gestion/decisiones/`, `.trabajo/fichas/mejoras/`, `pruebas/datos/*.json` | Instantáneas recapturadas solo tras comprobar que ningún caso JSON cambió; las 37 referencias nativas en `ok` |
-| 13/11 | Antigravity CLI `agy` (Gemini 4 Hydrogen High), como revisor | Pre-crítica de las fichas T6-01 a T6-20 contra el código | Informe descartable en el chat | Unos 25 bloqueantes incorporados a la sección 9 de cada ficha |
-| 13/11 | Antigravity CLI `agy` (Gemini 4 Hydrogen, esfuerzos bajo a extra alto), como escritor | T6-01 a T6-19: fidelidad con OpenCode, escenarios `v6-*`, vocabulario y roles, procedencia, color, paleta, ayuda, errores, navegación y accesibilidad web, `--estricto` e historial, limpieza interna | `src/` [AUTOR: hash de los commits] | Pruebas y `verificar` corridos por Claude Code tras cada ficha; suite completa en Windows y en Ubuntu |
-| 13/11 | Antigravity CLI `agy` (Gemini 3.8 Flash), como escritor | T6-20: actualización de README y MANUAL con las mejoras de fidelidad, CLI y web, y declaración de IA al día | `src/README.md`, `src/MANUAL.md` | Revisión del diff y verificación de cadenas por Claude Code |
-| 12/11 | Antigravity CLI `agy` 1.5.6 (Gemini 4 Argon High), como escritor | T5-26-c1: README sin el bloque de pruebas de la ficha y nombre del archivo del almacén en una constante del adaptador; solo edición de archivos (el modo sin interfaz no habilitó comandos de git) | `90fb7cd` (commit del autor) | Cambios revisados por Claude Code; misma verificación de T5-26 |
-| 12/11 | Antigravity CLI `agy` 1.5.6 (Gemini 4 Argon High), como escritor | T5-27: títulos de pruebas vigentes tras el rediseño y prueba byte a byte L-2 con un solo camino (ejecutable congelado); solo edición de archivos | [AUTOR: hash del commit de T5-27] (commit del autor) | Diff revisado por Claude Code; Windows 1490 aprobadas en `R:` con TEMP 8.3; Ubuntu 1483 |
-| 12/11 | Claude Code (Claude Opus 5.5), ingeniero | Propuesta del refactor de `src/`, fichas T5-28 a T5-36 y MED-20, revisión de cada diff, regeneración de la referencia nativa de `v5-ruta-absoluta-tapada` con el binario sobre una copia, corridas de la suite en Windows y en Ubuntu (Docker) | `.trabajo/fichas/`, ADR-098 puntos 47 a 49, esta entrada | Suite y `verificar` en las dos plataformas en cada ficha; texto congelado validado contra el renderizador previo |
-| 12/11 | Claude Code, subagentes `critico-codigo` y `revisor-codigo` | Inventario de diseño de `src/`, pre-críticas de MED-20, T5-28 y T5-30, crítica de T5-28 y revisión de cierre | Fichas corregidas y T5-28-c1 | Cada hallazgo, contrastado por Claude Code con el código |
-| 12/11 | Antigravity CLI `agy` (Gemini 4 Argon High), como escritor | T5-28: forma relativa con comodín final, hasta agotar su cuota | `paquetes/opencode/hallazgos.ts`, escenario `v5-ruta-absoluta-tapada` | Pruebas corridas por Claude Code (EPERM del sandbox) |
-| 12/11 | Antigravity CLI `agy` (Gemini 3.8 Flash), como escritor | MED-20, T5-29, T5-28-c1, T5-30 a T5-34 | Arnés de la medición y `src/` | Diff revisado y suites corridas por Claude Code |
-| 12/11 | Antigravity CLI `agy` (Gemini 4 Hydrogen High), como escritor | T5-34-c1, T5-35, correcciones de cierre y T5-36 | `src/` | Diff revisado y suites corridas por Claude Code |
-| 11/11 | Claude Code (`claude-opus-5-5`) | Análisis de la maqueta v0, verificación de agentes con el binario, ADR-113 propuesto, fichas T5-17 a T5-21, revisión de los diff, capturas en ambos temas y a 360 px, proyecto de prueba y ejemplos de demostración fuera del repositorio, y esta entrada | `00-gestion/decisiones/ADR-113-interfaz-web-recorrido-maqueta.md`, `.trabajo/fichas/cierre/`, `bitacora.md` | [AUTOR: lectura y corrección; aceptar o rechazar ADR-113] |
-| 11/11 | Claude Code (`claude-opus-5-5`) | Auditoría automática de maquetación (CDP, 205 páginas), prueba de la CLI subcomando por subcomando, ADR-114 propuesto y fichas T5-22 a T5-24 | `00-gestion/decisiones/ADR-114-cli-salida-legible.md`, `.trabajo/fichas/cierre/` | [AUTOR: aceptar o rechazar ADR-114] |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como revisor | Pre-crítica de las fichas T5-17 a T5-19 | `.trabajo/fichas/cierre/precriticas/T5-17-19.json` (material descartable) | Diez precisiones incorporadas a las fichas por Claude Code |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como revisor | Pre-crítica de la ficha T5-23, con la verificación en el código de OpenCode 1.18.25 de que su herramienta `bash` no usa pseudoterminal | `.trabajo/fichas/cierre/precriticas/T5-23.json` (material descartable) | Nueve precisiones incorporadas por Claude Code; evidencia citada en ADR-114 |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-17: sistema visual, esqueleto, nombres de las resoluciones, inicio y errores (ADR-113) | `564eb00` | 1376 aprobadas en ambas condiciones; capturas revisadas por Claude Code |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-18: resumen del proyecto y página del agente (ADR-113) | `b8d97db` | 1391 aprobadas en ambas condiciones; aserciones de aceptación revisadas por Claude Code |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-19: permiso, hallazgos y vistas secundarias (ADR-113) | `991d43e` | 1400 aprobadas en ambas condiciones; capturas revisadas por Claude Code |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-20: pulido del recorrido nuevo (ADR-113) | `e5fa774` | 1412 aprobadas en ambas condiciones; capturas en tema claro y oscuro revisadas por Claude Code |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo medio), como escritor | T5-21: últimos ajustes del recorrido (ADR-113) | `785af26` | 1420 aprobadas en `R:` con TEMP 8.3; Ubuntu 1414; referencias nativas en ok; capturas revisadas por Claude Code |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-22: textos encimados y mejoras de uso de la web (ADR-113) | `f085d3d` | 1432 aprobadas en ambas condiciones; auditoría automática de Claude Code con Chrome sobre 205 páginas en siete anchos y capturas de los casos dudosos |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-23: CLI con texto legible en consola y JSON intacto por tubería, `--help`, `--version`, `estado`, carpeta actual por defecto y comando instalable (ADR-114) | `382c737` | 1458 aprobadas en ambas condiciones; comparación byte a byte contra `f085d3d` |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-24: pulido de la salida de texto de la CLI (numeración desde 1, avisos generales a `--explicar`, tablas alineadas, fechas legibles y ayuda por subcomando; ADR-114) | `29cfbb6` | 1470 aprobadas en ambas condiciones; prueba byte a byte del JSON sin cambios; salida revisada por Claude Code subcomando por subcomando |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo medio), como escritor | T5-24-c1: etiquetas de procedencia que no se parten en el texto de la CLI, falla detectada solo en Ubuntu | `4aa5e02` | Windows 1472 aprobadas en ambas condiciones; Ubuntu 26.04 en Docker 1465; referencias nativas en ok sobre `29cfbb6` |
-| 11/11 | Codex (`gpt-6.1-sol`, esfuerzo medio), como escritor | T5-25: declaración al día en README §8 y MANUAL §11, aviso de `reglas` sin repetir y ayuda alineada | commit de esta ficha | [completa Claude Code tras la verificación] |
-| 10/11 | Claude Code (`claude-opus-5-5`) | Fichas T5-10 a T5-15, ADR-112 propuesto, lanzamiento de las pre-críticas y del escritor, revisión de los diff, corridas de pruebas en Windows y Ubuntu, capturas de escritorio y móvil, demostración local y esta entrada | `.trabajo/fichas/cierre/`, `00-gestion/decisiones/ADR-112-comparar-resoluciones-recientes.md`, `bitacora.md` | [AUTOR: lectura y corrección; aceptar o rechazar ADR-111 y ADR-112] |
-| 10/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como revisor | Pre-críticas de las fichas T5-11 a T5-14 | `.trabajo/fichas/cierre/precriticas/` (material descartable) | Precisiones incorporadas a las fichas por Claude Code |
-| 10/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-10: responsive sin desbordamiento horizontal | `6eef1f4` | Windows 1281 aprobadas; emulación móvil a 360 px sin desbordamiento |
-| 10/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-11: panel único del proyecto (pestañas, selector, buscador, regla en una línea, comando equivalente) | `41b215c` | Windows 1296 aprobadas en `R:` con TEMP 8.3; capturas revisadas por Claude Code |
-| 10/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | Corrección del tiempo límite de la prueba de RNF-05 con `strace` (T5-05-c1) | `4118a09` | Ubuntu sin fallas |
-| 10/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-12: mapa completo de vías (ADR-111, propuesto) y corrección por TEMP 8.3 | `cc36c18`, `87c2eda` | Referencias nativas en ok en Windows y Linux |
-| 10/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-13: consulta `reglas` y matriz de permisos (ADR-111, propuesto) y corrección de la falla interna con `R:` | `fafbb28`, `d814418` | Windows 1331 aprobadas; Ubuntu 1325 |
-| 10/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-14: comparar resoluciones y proyectos recientes, en la web y en la CLI (ADR-112, propuesto) | `8136e4e` | Windows 1351 aprobadas en `R:` con TEMP 8.3; Ubuntu 1345; referencias nativas en ok; capturas revisadas por Claude Code |
-| 10/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-15: pulido visual final de la interfaz (un solo campo de clave visible, orden del panel, insignias, matriz, mapa de vías agrupado, comparación y plurales) | `641d220` | Windows 1364 aprobadas en `R:` con TEMP 8.3; Ubuntu 1358; capturas de escritorio y emulación móvil a 360 px sin desbordamiento, revisadas por Claude Code |
-| 10/11 | Codex (`gpt-6.1-sol`, esfuerzo medio), como escritor | T5-16: traslado de las filas del 10/11 a README §8 y MANUAL §11, y README sin referencias a roles del proceso | `d9324ef` | 1364 aprobadas; diff revisado por Claude Code. Esta fila se traslada en la próxima sincronización |
-| 09/11 | Claude Code (`claude-opus-5-5`) | Resumen de `src/`, planteo de las decisiones de PIL-B, fichas T5-02 a T5-07 y del redactor, registro de D-75 a D-77 y R-17 a R-19, revisión de los diff, corridas de pruebas y esta entrada | `.trabajo/fichas/cierre/`, `00-gestion/anexo-III.md`, `registro-cambios-referente.md`, `pendientes.md`, `bitacora.md` | Pruebas en Windows (local y `R:` con TEMP 8.3) y en Ubuntu 26.04 en Docker. [AUTOR: lectura y corrección] |
-| 09/11 | Claude Code (`claude-opus-5-5`) | Captura de diez salidas de RIGE en `ee7cbf5`, ejecutado desde un temporal | `src/pruebas/datos/salidas-ee7cbf5.json` (incorporado por el escritor en `99f8762`) | Esquema 2 en las diez y sin rutas locales; copia idéntica comprobada con `cmp` |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto) | Pre-crítica de las fichas T5-02 a T5-07, solo lectura | Fichas de `.trabajo/fichas/cierre/` | Hallazgos aplicados por Claude Code; un bloqueante de T5-02 descartado con evidencia |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo medio), como escritor | T5-02: conductas de RF-03, RF-05 y RF-07 | `d0ec131` | 1042 aprobadas, 2 omitidas; también en `R:` con TEMP 8.3; diff revisado por Claude Code |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-03: oráculos de RNF-08, RNF-04, RF-07, RF-01, RF-11 y RF-12 | `99f8762` | 1074 aprobadas, 2 omitidas, en ambas condiciones; cobertura sin errores |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-04: declaración de oráculos y cobertura de 24 requisitos y 70 CA; corrección por ruta 8.3 | `d29069b`, `acf8793` | 1085 aprobadas, 2 omitidas, en ambas condiciones |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-05: recuento de RNF-05, política de `strace` y paso de CI | `2882354` | Windows 1185 aprobadas; Ubuntu en Docker con `strace` y `CI=true` 1179 aprobadas y 6 pendientes de captura Linux |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-06a: arnés de decisiones nativas por plataforma, modelo y topología Git | `7f0fe72` | Windows 1196 aprobadas; `referencias` contra el binario real en ok; Ubuntu 1190 aprobadas |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-06b: matriz del árbol de trabajo, con captura del binario OpenCode 1.18.25 en win32-x64 | `e2e00f2` | 12 capturas coincidentes con RIGE; 1224 aprobadas en ambas condiciones de Windows |
-| 09/11 | Claude Code (`claude-opus-5-5`) | Captura de las decisiones linux-x64 de T5-06b y T5-06c en el contenedor `rige-medicion:congelada` (OpenCode 1.18.25, hash `d91e0d33…`) sobre copias de `src/` | `.trabajo/fichas/cierre/datos/`; incorporadas por el escritor en `30f8408` y siguiente | Capturas de Windows conservadas; sin rutas del contenedor; suite en Ubuntu sin fallas |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | Incorporación de las capturas linux-x64 (T5-06b-c1) y caracterización de `core.worktree` y `core.bare` (T5-06c) | `30f8408`, `8620aff` | 1233 aprobadas en Windows; divergencia de `core.worktree` fijada como límite de ADR-101 por decisión de Claude Code con delegación del autor |
-| 05/11 | Codex (`gpt-6.1-sol`, esfuerzo medio), como escritor | Modo `--escala` de la medición (T5-01) | `c9b6746` | 1021 pruebas aprobadas, 2 omitidas; `verificar` en verde, según su informe; diff revisado por Claude Code; corrida en contenedor |
-| 03/11 | Codex (`gpt-6.1-sol`) y Gemini en Antigravity [AUTOR: modelo] | T3-06 a T3-11, TDD en dos modelos | `6f98774`, `f5905c0`, `ce83d8a`, `28eb7ad`, `0fc2b0e`, `32c6e79` | Revisor conforme; crítico sin bloqueantes; CI `41720793417` |
-| 03/11 | [AUTOR: herramienta y modelo] | T3-12 y T4-01 a T4-04 | `893a309`, `5735544`, `4ab181a`, `5efb7b3`, `5dfa325` | 1014 pruebas; CI `41743284212` y `41743288096` |
-| 30/10 | Codex (`gpt-6.1-sol`) con respaldo de Claude | T2-19 y T3-01 a T3-05 | `8862069`, `5007e4c`, `bf1daae`, `f4629c5`, `ac89ccf`, `03e02cd`, `a436ac0`, `59f18f4`, `77bd4d0`, `a8f3e64` | Suites y revisores en `.trabajo/fichas/it3/INDICE.md` |
-| 25/10 | Codex (`gpt-6.1-sol`), orquestado por Claude Code | T2-01 a T2-18 | `197fc08` a `3ae11e1` | CI sobre `be010cf`; [AUTOR: revisión del diff] |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | Incorporación de las capturas linux-x64 de `core.worktree` y `core.bare` (T5-06c-c1) | `340d095` | Capturas tomadas por Claude Code en el contenedor; copias idénticas; Ubuntu 1234 aprobadas, 0 fallidas |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-08: diseño visual y de uso de la interfaz web (ADR-110, propuesto) y corrección de lectura de rutas, reglas y hallazgos | `ab65bd9`, `c82a749` | Windows 1266 aprobadas en ambas condiciones; Ubuntu 1260; revisión visual de Claude Code con capturas de Chrome en tema claro y oscuro y a 390 px. [AUTOR: recorrido de la interfaz] |
-| 09/11 | Claude Code (`claude-opus-5-5`) | ADR-110 propuesto, ficha T5-08, revisión visual con capturas y demostración en Docker con un reenvío de puerto en el temporal de la sesión (fuera del repositorio) | `00-gestion/decisiones/ADR-110-interfaz-web-diseno-estilos.md`, `.trabajo/fichas/cierre/T5-08.md` | [AUTOR: aceptar o rechazar ADR-110] |
-| 09/11 | Codex (`gpt-6.1-sol`, esfuerzo alto), como escritor | T5-07: versión 1.0.0, manual de despliegue (`src/MANUAL.md`), `rige.env.example`, utilidad de demostración y README | `c54067a` | Windows 1240 aprobadas en ambas condiciones; Ubuntu con `strace` y `CI=true` 1234 aprobadas; prueba de humo del manual seguida por Claude Code sobre una copia limpia con `git archive`: código 0, `0.3` en `opencode.jsonc:6:7` y desplazadas `0.1` y `0.2`. [AUTOR: lectura del manual] |
+| Iteración 1 · V1-01 a V1-12 | Codex (`gpt-6.1-sol`), orquestado por Claude Code | Escritura del recorrido vertical, pruebas y referencia nativa | `1b684d5` a `7233fd0` | Suite y referencia nativa contra OpenCode 1.18.25 en CI; revisión del diff |
+| Iteración 2 · T2-01 a T2-19 | Codex (`gpt-6.1-sol`), orquestado por Claude Code | Escritura del núcleo, adaptador, consultas y pruebas | `197fc08` a `8862069`; corrección `5007e4c` | CI sobre `be010cf`; suites y revisión de los diff |
+| Iteraciones 3 y 4 · T3-01 a T4-04 | Codex (`gpt-6.1-sol`); T3-06 a T3-11: también Gemini 4 Hydrogen en Antigravity; T3-12 y T4-01 a T4-04: Codex (`gpt-6.1-sol`) | Escritura de detección de versión, hallazgos, interfaces y arneses | `bf1daae`, `6f98774`, `32c6e79`, `893a309`, `5dfa325` | Revisores conformes, crítica sin bloqueantes; 1014 pruebas; CI `41720793417`, `41743284212` y `41743288096` |
+| Cierre · T5-01 a T5-37 | Codex (`gpt-6.1-sol`); Antigravity CLI `agy` (Gemini 4 Argon High, Gemini 3.8 Flash y Gemini 4 Hydrogen High); Claude Code (`claude-opus-5-5`) | Escritura y revisión del código, oráculos, CLI, web y refactorización | `c9b6746`, `382c737`, `90fb7cd`, `c260ea6` | Revisión de cada diff por Claude Code; suites en Windows y Ubuntu, `verificar`, referencias nativas y comparación byte a byte de la CLI |
+| Mejoras · T6-01 a T6-24 | Antigravity CLI `agy` (Gemini 4 Hydrogen y Gemini 3.8 Flash); Claude Code (`claude-opus-5-5`) y Claude Fable 5.2 | Escritura, crítica y revisión de fidelidad, CLI, web y documentación | `afce507` a `30362b0` | Diff y pruebas revisados por Claude Code; suites en Windows y Ubuntu, `verificar`, 37 referencias nativas en `ok`; capturas revisadas por Claude Code y el autor |
+| Revisión de entrega · T7-01 | Codex (`gpt-6.1-sol`) | Corrección de README y MANUAL y regeneración de la referencia de `apply_patch` | rama `v1.0.0-docs` (T7-01) | Suite en Windows 11: 1665 aprobadas y 0 fallidas, `verificar`, `cobertura` y `decisiones` sin diferencias, ejecutados por Claude Code porque el sandbox del escritor no resolvía las dependencias del workspace; revisión del diff por Claude Code |
+
+El detalle por sesión, la revisión de cada diff y el uso de herramientas en documentación y gestión constan en la bitácora individual.
 
 El diseño, los requisitos y las decisiones (ADR) son del autor; las herramientas escriben y revisan código bajo esas decisiones.
 
