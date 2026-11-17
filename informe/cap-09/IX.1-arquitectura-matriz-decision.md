@@ -8,38 +8,34 @@ RIGE v1.0.0 adopta puertos y adaptadores en tres paquetes aislados: `nucleo`, `o
 
 *Figura 7. Arquitectura de RIGE: puertos y adaptadores en tres paquetes aislados. Las flechas discontinuas son dependencias de compilación permitidas. Fuente: elaboración propia.*
 
-Los conceptos sobre los que opera el núcleo corresponden al modelo del dominio (III.2, Figura 4). Cada parte cumple las siguientes funciones:
+Los conceptos sobre los que opera el núcleo corresponden al modelo del dominio (III.2, Figura 4). Las partes se distribuyen según la decisión que toman o la restricción que protegen.
 
-- Núcleo: ejecuta la resolución genérica, con fusión, representación de sustituciones, proyección por Agente y rastro de valor. Obtiene la decisión de permiso, su regla determinante y su rastro; detecta hallazgos como datos puros. Define el contrato del adaptador y el puerto de lectura del entorno, conforme a RNF-03.
+| **Parte** | **Paquete** | **Qué decide o protege en RIGE** |
+|---|---|---|
+| Núcleo | `nucleo` | Ejecuta la resolución genérica y obtiene la decisión de permiso con su regla determinante y su rastro; representa los hallazgos como datos. No conoce OpenCode ni el disco (RNF-03). |
+| Adaptador de OpenCode | `opencode` | Declara el orden y la estrategia de cada aplicación de OpenCode 1.18.25, ubica y lee las entradas y detecta la versión sin ejecutar OpenCode (RF-05). Contiene la copia atribuida del evaluador en `vendor/`. |
+| Aplicación | `rige` | Coordina los casos de uso comunes a la CLI y a la web, que sostienen la paridad entre interfaces (I.2.4). |
+| Adaptadores de sistema y del almacén | `rige` | Leen el entorno y `rige.env`, consultan el reloj y gestionan SQLite. |
+| Interfaces | `rige` | La CLI y la web presentan las respuestas de aplicación. |
 
-- Adaptador de OpenCode: declara la secuencia de aplicaciones y sus estrategias, ubica y lee Entradas a través del puerto y detecta la versión instalada sin ejecutarla. Aporta la política de permisos de OpenCode 1.18.25. El evaluador, los objetos nativos y las descripciones se extraen con aviso MIT y SHA-256 en `vendor/`; los metadatos se transcriben en `valores-implicitos.ts`.
-
-- Aplicación: coordina análisis, consultas de valores, permisos, reglas, agentes, entradas y hallazgos. Gestiona preparación y estado del almacén, guardado y recuperación de Resoluciones, comparación y proyectos recientes. Las interfaces comparten estos casos de uso para sostener la paridad exigida por los objetivos (I.2.4).
-
-- Adaptador del almacén (SQLite): implementa la persistencia propia.
-
-- Adaptadores de sistema: implementan lectura del entorno, configuración propia y reloj.
-
-- Interfaces y presentación: la CLI y la web transforman las respuestas de aplicación para sus canales. La web genera HTML en el servidor; sus controles y despliegue constan en IX.3.
-
-La CLI entrega texto con tablas en consola y JSON con esquema 2 por tubería o con `--json`; `--texto` fuerza texto. Las consultas de proyecto son `valores`, `permiso`, `reglas`, `agentes`, `entradas` y `hallazgos`. Se completan con `comparar`, `recientes`, `estado`, `esquema` y `servir`, además de ayuda y versión. Los códigos de salida son 0 (respuesta válida), 1 (error de uso), 2 (argumentos inválidos), 3 (hallazgos con `--estricto`) y 70 (falla interna).
-
-El puerto del entorno ofrece operaciones de lectura sobre las Entradas. La representación de una Sustitución expone tipo, origen, condición de definido y posición, sin propiedad de contenido. Las dependencias prohibidas entre paquetes fallan en compilación; las guardas comprueban las dependencias restantes y la ausencia de clientes de red. Las pruebas de restricciones se complementan con el adaptador ficticio que comprueba la frontera de RNF-03. La frontera corresponde a I.6.4. El alcance funcional se delimita en I.6.5 y se precisa en III.3 y III.4. La decisión de solo lectura y sin red se fundamenta en el Anexo III, A.III.3.
+La Sustitución se representa mediante tipo, origen, condición de definido y posición, sin contenido. Las dependencias prohibidas entre paquetes no compilan. Las guardas controlan las importaciones de módulos de archivos y de base del entorno de ejecución dentro del núcleo y la ausencia de clientes de red. El adaptador ficticio comprueba la frontera de RNF-03.
 
 ### IX.1.2 · Matriz de decisión ponderada
 
-Las matrices formalizan posteriormente las elecciones del entorno de ejecución y de arquitectura. La escala favorable va de 1 a 5; gana el índice mayor y un 1 en fidelidad veta la alternativa. El índice suma los productos de pesos y puntajes y divide por 100. Los criterios de la Tabla 39 se corresponden con las características de calidad de la edición 2023 (International Organization for Standardization e International Electrotechnical Commission, 2023).
+La formalización es posterior: el ganador se conoce al fijar los pesos, criterios y puntajes se registran el mismo día y los puntajes pueden heredar el análisis cualitativo previo; por eso se informan fuentes y sensibilidad (Anexo III, A.III.3). La escala favorable va de 1 a 5; gana el índice mayor y un 1 en fidelidad veta la alternativa. El índice suma los productos de pesos y puntajes y divide por 100. Los criterios de la Tabla 39 se corresponden con las características de calidad de la edición 2023 (International Organization for Standardization e International Electrotechnical Commission, 2023).
 
 | **Criterio** | **Peso (%)** | **Qué se evalúa** | **Origen** | **Característica (ISO/IEC 25010:2023)** |
 |---|---|---|---|---|
-| C1 Fidelidad a OpenCode 1.18.25 | 30 | Coincidencia con la herramienta sin reimplementar su semántica | OE-1; riesgo principal (I.3.5) | Adecuación funcional (corrección funcional) |
+| C1 Fidelidad a OpenCode 1.18.25 | 30 | El evaluador de permisos se usa sin portarlo ni adaptarlo; la fusión y la precedencia, reimplementadas, se verifican contra el oráculo | OE-1; riesgo principal (I.3.5) | Adecuación funcional (corrección funcional) |
 | C2 Aislamiento del núcleo | 20 | Independencia del núcleo respecto del adaptador y de la infraestructura, con detección automática de la violación por compilación o pruebas | RNF-03 | Mantenibilidad (modularidad y modificabilidad) |
 | C3 Ejecutabilidad en una máquina ajena | 20 | Prerrequisitos para instalar, construir y ejecutar | Guía de comprobación | Flexibilidad (instalabilidad) |
 | C4 Solo lectura y sin red por construcción | 15 | Garantía por la forma del código y pruebas | RNF-01, RNF-04, RNF-05 | Seguridad (confidencialidad e integridad) |
 | C5 Costo en horas | 10 | Esfuerzo relativo de construcción y mantenimiento | Comparación ordinal | Sin característica propia |
-| C6 Madurez del ecosistema | 5 | Riesgo de fallas o comportamiento mal documentado | Conocimiento general | Fiabilidad (ausencia de defectos) |
+| C6 Madurez del ecosistema | 5 | Riesgo de fallas o comportamiento mal documentado | Superficie mínima del entorno: archivos, SQLite integrado y servidor HTTP local, con una sola dependencia de ejecución externa | Fiabilidad (ausencia de defectos) |
 
 *Tabla 39. Criterios y pesos de las matrices de decisión, registrados antes de puntuar según el registro de decisión. Fuente: elaboración propia.*
+
+En RIGE, el aislamiento (C2) concentra la readaptación a una nueva versión de OpenCode en el adaptador, el costo que cede primero del lado del negocio (XI.1.3).
 
 | **Criterio (peso)** | **Bun 1.3.14** | **Node.js 24.21.0** |
 |---|---|---|
@@ -53,35 +49,49 @@ Las matrices formalizan posteriormente las elecciones del entorno de ejecución 
 
 *Tabla 40. Matriz de decisión del entorno de ejecución. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
 
-| **Criterio (peso)** | **Capas sin capa de aplicación, un paquete** | **Puertos y adaptadores, un paquete** | **Puertos y adaptadores, dos paquetes** | **Puertos y adaptadores, tres paquetes** |
-|---|---|---|---|---|
-| C1 Fidelidad a OpenCode 1.18.25 (30) | 5 | 5 | 5 | 5 |
-| C2 Aislamiento del núcleo (20) | 3 | 3 | 5 | 5 |
-| C3 Ejecutabilidad en una máquina ajena (20) | 5 | 5 | 5 | 5 |
-| C4 Solo lectura y sin red por construcción (15) | 4 | 4 | 4 | 4 |
-| C5 Costo en horas (10) | 3 | 5 | 4 | 4 |
-| C6 Madurez del ecosistema (5) | 5 | 5 | 3 | 3 |
-| Índice | 4,25 | 4,45 | 4,65 | 4,65 |
+En el entorno de ejecución solo distinguen C1 y C6. Bun gana por 0,20: OpenCode se compila con Bun 1.3.14 y usar ese motor para la copia del evaluador elimina una fuente de divergencia de Node.js, aunque carece de un caso demostrado. El peso 5 de la madurez responde a la superficie mínima que RIGE usa del entorno. Con un punto más de Node.js en fidelidad o con la madurez en 14, gana Node.js. Pasar 10 puntos de fidelidad a madurez también da ganador a Node.js; es una elección del equipo con margen estrecho (Anexo III, A.III.3).
 
-*Tabla 41. Matriz de decisión del estilo de arquitectura y del empaquetado. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
+| **Criterio (peso)** | **Capas con servicios compartidos, un paquete** | **Puertos y adaptadores, un paquete** | **Puertos y adaptadores, tres paquetes** |
+|---|---|---|---|
+| C1 Fidelidad a OpenCode 1.18.25 (30) | 5 | 5 | 5 |
+| C2 Aislamiento del núcleo (20) | 2 | 3 | 5 |
+| C3 Ejecutabilidad en una máquina ajena (20) | 5 | 5 | 5 |
+| C4 Solo lectura y sin red por construcción (15) | 4 | 4 | 4 |
+| C5 Costo en horas (10) | 5 | 5 | 4 |
+| C6 Madurez del ecosistema (5) | 5 | 5 | 3 |
+| Índice | 4,25 | 4,45 | 4,65 |
 
-Bun supera a Node.js por 0,20: se prefiere compartir el motor de la herramienta frente a la mayor madurez del ecosistema alternativo. La divergencia del evaluador en Node.js constituye un riesgo sin caso demostrado; con un punto adicional en fidelidad o con el peso de madurez en 14, Node.js gana. Es una preferencia de diseño con margen estrecho (Anexo III, A.III.3).
+*Tabla 41. Matriz de decisión del estilo de arquitectura y del empaquetado, alternativas revisadas el 16/11/2026. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
 
-Puertos y adaptadores supera o iguala a las capas evaluadas en todos los criterios. Tres paquetes superan a uno por 0,20 y empatan con dos, que agrupan el núcleo por separado y el resto junto. El desempate usa un criterio externo a la ponderación: aislar el adaptador para que compile solo contra el contrato del núcleo. El aislamiento vale 5 cuando la dependencia prohibida no compila; solo lectura vale 4 porque también depende de pruebas. Con el peso de aislamiento en 11 o el de madurez en 14 gana un paquete. La fuente de los puntajes, el orden de registro, las correcciones y la sensibilidad constan en la deliberación (Anexo III, A.III.3).
+C2 vale 2 cuando la dependencia hacia la infraestructura existe por diseño, 3 cuando está invertida y la controla una prueba, y 5 cuando la dependencia prohibida no compila. C4 vale 4 en todas porque el uso de los módulos de archivos, base y red del entorno se controla con pruebas; la compilación carece de ese control.
 
-Las capas con servicios compartidos quedan fuera de la evaluación; igualan el costo y se distinguen por la dependencia hacia la infraestructura. Bun 1.4.2 se descarta sin ponderar porque cambia el motor respecto del oráculo. Estas alternativas delimitan el alcance de las matrices.
+Otro lenguaje se veta porque obliga a portar el evaluador, y Deno comparte con Node.js el motor V8 (Anexo III, A.III.3).
+
+En la arquitectura solo distinguen C2, C5 y C6. Puertos y adaptadores con un paquete domina a capas con servicios compartidos: iguala los demás criterios y gana en aislamiento. En capas, los servicios acceden directamente al almacén y al entorno; RNF-03 se cumpliría para OpenCode pero no para la infraestructura. Ningún juego de pesos con aislamiento positivo invierte ese orden (Anexo III, A.III.3).
+
+Tres paquetes superan a uno por 0,20 porque la dependencia prohibida no compila. Con el aislamiento en 11 o la madurez en 14 gana un paquete. Un punto más de un paquete en aislamiento empata; pasar 10 puntos de aislamiento a costo o a madurez da ganador a un paquete. Dos paquetes empatan con tres en 4,65. Se prefieren tres porque extienden al adaptador de OpenCode la exigencia que RNF-03 CA-3 plantea para el adaptador de prueba: compilar solo contra el contrato del núcleo, sin acceso a la aplicación ni a la infraestructura. La prueba de RNF-03 no distingue dos de tres paquetes. Ese desempate queda fuera de la ponderación (Anexo III, A.III.3).
+
+La estructura inicial de capas sin capa de aplicación duplica el recorrido en cada interfaz y queda dominada por puertos y adaptadores con un paquete. Bun 1.4.2 se descarta sin ponderar porque cambia el motor respecto del oráculo (Anexo III, A.III.3).
 
 ### IX.1.3 · Decisiones sin matriz
 
-La Tabla 42 sintetiza las decisiones de diseño interno y sus alternativas. La selección de SQLite, la incorporación del evaluador, GitHub Actions y la web local se fundamentan en X.4.
+Llevan matriz solo los dos ejes donde las alternativas compiten; en los de la Tabla 42, la alternativa contradice un requisito o una restricción y se descarta sin ponderar.
 
-| **Decisión** | **Adoptada** | **Descartada** | **Criterio de descarte** |
+La Tabla 42 sintetiza las decisiones de diseño sin matriz, con su alternativa real; la licencia, el costo y la versión de cada tecnología constan en X.4.
+
+| **Decisión** | **Adoptada** | **Alternativa real** | **Por qué se descarta** |
 |---|---|---|---|
-| Política de OpenCode | En el adaptador | En el núcleo | El orden de reglas y la herencia de denegaciones son semántica de la herramienta; incorporarlos al núcleo contradice RNF-03. |
-| Manejo de errores | Por categorías | Excepciones con un manejador global | El manejador global confunde hallazgos con fallas y arriesga convertir una excepción en un valor plausible del dominio. |
+| Incorporación del evaluador | Copia atribuida de seis funciones en `vendor/` | Ejecutar el binario de OpenCode; paquete publicado | El binario convierte al producto y al oráculo en la misma ejecución; OpenCode escribe en las entradas y lanza instalaciones al leer la configuración. El paquete publicado no expone una interfaz interna estable para esos módulos. Por eso resulta frágil importar rutas internas. |
+| Resto de la resolución (descubrimiento, fusión, precedencia, sustituciones) | Reimplementada y verificada contra el oráculo | Copiar el cargador de configuración y la definición de agentes de OpenCode | El cargador de configuración de OpenCode escribe en las entradas y lanza instalaciones al leerlas; ese comportamiento contradice RNF-01. La resolución de solicitudes vive dentro de un servicio que consulta la sesión de ejecución. La definición de agentes depende de más de 30 módulos. Por eso en `vendor/` se copian solo las funciones puras del evaluador y los objetos y descripciones de los agentes nativos. Sus metadatos implícitos se transcriben y el resto de la resolución se reimplementa y se verifica contra el oráculo. |
+| Contrato del adaptador | Secuencia de aplicaciones con estrategias que el núcleo ejecuta | Descriptor declarativo | No expresa condiciones, derivaciones y eliminaciones sin convertirse en un lenguaje propio que solo entiende el adaptador. |
+| Manejo de errores | Por categorías | Manejador global de excepciones | Confunde hallazgos con fallas y arriesga convertir una excepción en un valor plausible. |
+| Configuración propia | `rige.env` leído en forma explícita | `.env` | Bun carga `.env` en el proceso, también en las pruebas, y RIGE lee las variables `OPENCODE_*` de su propio proceso como entradas. |
+| Interfaz web | HTML generado en el servidor, sin JavaScript en el cliente, con escape automático de los valores en las plantillas del servidor | Página que pide JSON a una ruta interna | Agrega superficie expuesta y código de cliente que probar. |
 
 *Tabla 42. Decisiones de diseño sin matriz ponderada, con la alternativa descartada y su criterio. Fuente: elaboración propia sobre los registros de decisión.*
 
-Los defectos de configuración se representan como hallazgos y los errores de uso, como valores tipados. Las fallas de infraestructura y los defectos internos producen excepciones capturadas en el borde de cada interfaz. Los errores del entorno corregibles mediante una variable y detectables antes de operar se clasifican como errores de uso (Anexo III, A.III.3).
+Se adopta SQLite embebido frente a archivos sin esquema y a un motor cliente-servidor: la guía de comprobación exige un esquema creado por guion en un motor real, y un servidor de base agrega un servicio y credenciales. El servidor web escucha en `127.0.0.1`, con las demás interfaces excluidas, porque la operación es local y sin exposición externa (RNF-05, RNF-09). GitHub Actions se elige frente a otro servicio porque el repositorio ya está en GitHub; licencia, costo y versión constan en X.4.
 
-Las explicaciones de permisos y hallazgos se obtienen de plantillas deterministas del adaptador sobre datos y rastros. La incorporación de otra herramienta se concentra en un adaptador escrito contra el contrato del núcleo. Esta separación concentra también la readaptación a otras versiones de OpenCode; las medidas de evolución corresponden a XI.4.
+Los defectos de configuración son hallazgos; los errores de uso son valores tipados, incluidos los del entorno corregibles mediante variables antes de operar; las fallas de infraestructura y los defectos internos producen excepciones capturadas por interfaz (Anexo III, A.III.3).
+
+Los errores del entorno corregibles antes de operar se informan como error de uso con el nombre de la variable. Se descarta tratarlos como falla interna porque un agente interpretaría un defecto de RIGE donde corresponde un arreglo del usuario (Anexo III, A.III.3).

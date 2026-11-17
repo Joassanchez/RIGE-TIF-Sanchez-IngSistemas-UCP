@@ -34,23 +34,23 @@ Los guiones establecen las siguientes restricciones (registro de la evidencia, A
 
 - La clave de Entrada leída combina Resolución y orden. Su vía es obligatoria y distinta del texto vacío; la referencia es obligatoria.
 
-- La condición admite `observada`, `no_observada`, `definida` o `no_definida`; el tipo de ejecución emite las tres primeras. El resumen individual admite un valor solo para `observada`.
+- La condición admite `observada`, `no_observada`, `definida` o `no_definida`; la resolución en ejecución emite solo las tres primeras. El resumen individual admite un valor solo para `observada`.
 
 Los índices ordenan por Proyecto e instante y por resumen de Entradas. Los disparadores rechazan actualizaciones de Resoluciones y Entradas leídas. Estas últimas registran su condición, mientras las consultas recuperan las entradas del documento JSON.
 
 ### IX.2.2 · Ciclo de vida y versionado
 
-La web analiza las Entradas actuales y reutiliza la última Resolución del Proyecto si coinciden el resumen y la serialización canónica del documento completo. En otro caso guarda una nueva. La comparación canónica conserva el orden de arreglos y prescinde del orden de propiedades de objetos.
+Solo la web guarda Resoluciones al analizar; `comparar` y `recientes` leen las guardadas. La web analiza las Entradas actuales y reutiliza la última Resolución del Proyecto si coinciden el resumen y la serialización canónica del documento completo. En otro caso guarda una nueva. Comparar el documento completo contempla cambios en la instalación de OpenCode detectada con las mismas entradas. Por ejemplo, si OpenCode deja de estar en el `PATH`, la versión pasa a no determinada. La comparación canónica conserva el orden de arreglos y prescinde del orden de propiedades de objetos.
 
 La retención conserva las últimas 20 Resoluciones por Proyecto. En la transacción de guardado se eliminan las restantes, ordenadas por instante y, ante empate, por identificador, de mayor a menor. La comparación entre dos Resoluciones guardadas del mismo Proyecto informa cambios de valor y procedencia por Agente y clave.
 
-Las variables que ubican una vía inciden a través de las Entradas de archivo halladas. `OPENCODE_CONFIG_CONTENT` y `OPENCODE_PERMISSION` constituyen Entradas: aportan la huella de su contenido al resumen conjunto, con resumen individual nulo. Las sustituciones aportan tipo, origen y condición, sin contenido.
+Las variables que ubican una vía inciden a través de las Entradas de archivo halladas. `OPENCODE_CONFIG_CONTENT` y `OPENCODE_PERMISSION` constituyen Entradas: aportan la huella de su contenido al resumen conjunto, con resumen individual nulo. Las sustituciones aportan tipo, origen y condición, sin contenido, al documento y al resumen conjunto.
 
-El esquema del almacén y el formato del documento tienen versión 2, con numeraciones independientes de RIGE y del esquema de salida. `bun run esquema` aplica los guiones explícitamente y es idempotente. Los documentos anteriores requieren repetir el análisis.
+El esquema del almacén y el formato del documento tienen versión 2, con numeraciones independientes de RIGE y del esquema de salida. Se descarta un número de versión único para que un cambio interno del almacén no altere el contrato de salida que consumen los agentes (Anexo III, A.III.3). `bun run esquema` aplica los guiones explícitamente y es idempotente. Los documentos anteriores requieren repetir el análisis.
 
-`servir`, `comparar` y `recientes` abren y verifican el almacén; ante un esquema ausente o incompatible devuelven `almacen-sin-esquema`. La lectura también rechaza documentos de formato incompatible. `estado` consulta existencia y esquema sin crear la base; si falta el esquema informa `versionEsquema: null` y termina con código 0.
+Las operaciones que usan el almacén son `servir`, `comparar`, `recientes` y `estado`. Las tres primeras abren y verifican el almacén; ante un esquema ausente o incompatible devuelven `almacen-sin-esquema`. La lectura también rechaza documentos de formato incompatible. `estado` por CLI consulta existencia y esquema sin crear la base; si falta el esquema informa `versionEsquema: null` y termina con código 0.
 
-Las seis consultas de proyecto por CLI resuelven en memoria, sin abrir ni verificar el almacén. La ayuda y la versión tampoco leen configuración. SQLite activa claves foráneas, escritura anticipada y `secure_delete = ON`; este último sobrescribe con ceros los datos eliminados como defensa adicional al resguardo descrito en IX.1.1.
+Las seis consultas de proyecto por CLI resuelven en memoria, sin abrir ni verificar el almacén. SQLite activa claves foráneas, escritura anticipada y `secure_delete = ON`; este último sobrescribe con ceros los datos eliminados como defensa adicional al resguardo descrito en IX.1.1.
 
 ### IX.2.3 · Alternativas descartadas
 

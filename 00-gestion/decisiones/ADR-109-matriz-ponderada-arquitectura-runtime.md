@@ -1,6 +1,6 @@
 # ADR-109 — Matriz de decisión ponderada de la arquitectura y del runtime (formalización posterior de ADR-058 y ADR-032)
 
-- Estado: aceptado (08/11/2026)
+- Estado: aceptado (08/11/2026), con la modificación del 16/11/2026 aceptada el 16/11/2026
 - Fecha: 08/11/2026
 - Capítulos afectados: Cap. IX (IX.1); `04-diseno/README.md` §1; Anexo III (deliberación)
 - Origen: sesión del 08/11/2026. El autor acepta la propuesta de dos matrices, seis criterios con sus pesos, declaración como formalización posterior y análisis de sensibilidad. Revisado el mismo día en dos pasadas
@@ -197,9 +197,39 @@ Van a una tabla corta en IX.1, con la alternativa descartada y su criterio de de
 | Almacén (ADR-032, ADR-023 y ADR-061) | SQLite embebido con esquema por guion | Persistencia en archivos: la Guía de comprobación exige un esquema creado por guion en un motor real (ADR-032, precisiones del 28/09/2026) |
 | Ejes 3 a 8 de ADR-058 | U-2, G-2, M-2, I-1, V-2, E-B | Según el análisis de cada eje en ADR-058 |
 
+### Modificación aceptada (16/11/2026)
+
+Origen: revisión final del Capítulo IX con la lente «lo que pide la consigna, específico de RIGE» (`00-gestion/metodologia-revision-final.md`). El autor observó que algunas alternativas no eran las que importan y que los motivos eran genéricos, y pidió dejar en la matriz solo las alternativas reales (16/11/2026). **Los criterios, los pesos, la regla de decisión y los puntajes ya asignados no cambian**: cambiarlos después de puntuar es el error que este ADR evita.
+
+1. **Matriz 2 con tres alternativas reales.**
+   - **Entra A-1′, capas con servicios compartidos en un paquete.** Es el rival que un revisor opone a puertos y adaptadores: una capa de aplicación común a la CLI y a la web (sin duplicar el recorrido) que accede directamente al almacén y a los módulos del entorno. Hasta ahora se descartaba en una línea fuera de la matriz («igualan el costo y se distinguen por la dependencia hacia la infraestructura»).
+   - **Sale de la tabla A-1**, capas sin capa de aplicación (la lista de carpetas de ADR-032). Fue la estructura inicial, pero su desventaja la fija la duplicación del recorrido en cada interfaz, que ningún diseño posterior propondría; P-1 la domina (ver «Sensibilidad»). Se nombra en una oración en IX.1 como estructura inicial dominada.
+   - **Sale de la tabla P-2′**, dos paquetes. Empata con P-2 en 4,65 y se desempata con el criterio externo ya declarado; IX.1 lo dice en una oración, sin esconder el empate.
+2. **Puntajes de A-1′** (los únicos nuevos; fuente entre corchetes):
+
+   | Criterio (peso) | A-1′ | Fuente |
+   |---|---|---|
+   | C1 Fidelidad (30) | 5 | [NoD] el evaluador se usa igual |
+   | C2 Aislamiento (20) | 2 | [ADR-058, Alternativas, A-1, segunda observación] en capas, el almacén y la aplicación dependen de SQLite directamente: «RNF-03 se cumpliría para OpenCode pero no para la infraestructura, y nada se puede probar sin disco». C2 exige que el núcleo no dependa tampoco de la infraestructura; con una capa de servicios que llama al almacén, la dependencia existe por diseño, no solo por falta de un control |
+   | C3 Ejecutabilidad (20) | 5 | [NoD] |
+   | C4 Solo lectura y sin red (15) | 4 | [NoD] eje independiente del estilo (ADR-058, eje 4) |
+   | C5 Costo (10) | 5 | [ADR-109, contexto de IX.1] igual costo que P-1: el recorrido se escribe una vez |
+   | C6 Madurez (5) | 5 | [NoD frente a P-1] un paquete, sin workspaces |
+   | **Índice** | **4,25** | |
+
+   Matriz 2 resultante: A-1′ 4,25; A-2 + P-1 4,45; A-2 + P-2 4,65. P-1 domina a A-1′ (mejor en C2, igual en el resto): el estilo lo impone la evidencia, como antes. La sensibilidad del empaquetado (P-1 frente a P-2) no cambia: con C2 en 11 o C6 en 14 gana P-1.
+3. **Precisiones de lectura, sin cambiar definiciones ni pesos.**
+   - **C1 en el informe.** El resumen de IX.1 («sin reimplementar su semántica») contradice lo construido: RIGE reimplementa la fusión y la precedencia y las verifica contra el oráculo. El informe usa la definición de este ADR: el evaluador de permisos se usa sin portarlo ni adaptarlo.
+   - **Qué protege C2 en RIGE.** El aislamiento es lo que concentra la readaptación a una nueva versión de OpenCode en el adaptador, el costo que el Capítulo XI identifica como el primero que cede del lado del negocio (XI.1.3). Es una lectura del criterio, no una definición nueva.
+   - **Por qué C6 pesa 5.** El producto usa una superficie mínima del entorno de ejecución: archivos, SQLite integrado y un servidor HTTP local, con una sola dependencia de ejecución externa (`jsonc-parser`). La madurez del ecosistema de terceros afecta poco a esa superficie. La sensibilidad ya informa que con C6 en 14 gana Node.js.
+   - **Criterios que no distinguen.** IX.1 declara que en la matriz 1 solo distinguen C1 y C6, y en la matriz 2, C2, C5 y C6.
+4. **Tabla corta de IX.1 (consecuencia no cumplida del 08/11).** IX.1 incorpora las decisiones sin matriz con su alternativa real, en lugar de remitirlas a X.4: incorporación del evaluador (copia atribuida frente a invocar el binario y frente al paquete publicado), frontera entre lo copiado y lo reimplementado (el cargador de configuración de OpenCode escribe en las entradas y lanza instalaciones al leerlas, ADR-060, lo que contradice RNF-01; la resolución de solicitudes vive dentro de un servicio de Effect que consulta la sesión, y las reglas nativas dependen de más de 30 módulos, ADR-032, por lo que se copia solo la lógica pura y las reglas se transcriben), contrato del adaptador (ADR-060), manejo de errores (ADR-058) y configuración propia (`rige.env` frente a `.env`, ADR-062). SQLite, la web local y GitHub Actions se nombran con su motivo de diseño en una oración; X.4 conserva licencia, costo y versión.
+
 ### Decisión del autor
 
 Aceptado por el autor el 08/11/2026, sin comentarios, en la versión revisada en tres pasadas: veto solo por C1, sin margen de indiferencia, puntajes corregidos registrados y lectura final (runtime y empaquetado, elecciones del equipo con márgenes estrechos; estilo, impuesto por la evidencia).
+
+Modificación del 16/11/2026 aceptada por el autor el 16/11/2026, sin comentarios.
 
 ### Consecuencias
 
