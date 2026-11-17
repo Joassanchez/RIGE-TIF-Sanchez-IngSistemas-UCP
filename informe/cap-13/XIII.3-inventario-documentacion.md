@@ -1,31 +1,36 @@
 ## XIII.3 · Inventario de la documentación y del cierre
 
-Los cuatro PDF de carga tienen nombres fijos. El informe y el Capítulo XII corresponden a la versión de la carga, con sus fuentes en la rama principal; la bitácora se mantiene fuera de Git. El manual reproduce el archivo de la etiqueta de entrega. La Tabla 60 distingue esos destinos del repositorio y del Portafolio Digital.
+La carga en el aula virtual comprende cuatro PDF con nombre fijo y un cuadro de texto; la evidencia de proceso va al Portafolio Digital.
 
-| Elemento | Fuente en el repositorio | Entrega | Versión o etiqueta |
+| Archivo | Contenido | Fuente en el repositorio | Versión |
 |---|---|---|---|
-| Informe final, trece capítulos, resumen, conclusiones, bibliografía y anexos | `informe/` y `00-gestion/anexo-III.md` (A.III.1 a A.III.5) | `AE4_Sanchez_Informe.pdf` | Versión de la carga; fuente en la rama principal |
-| Manual de despliegue | `src/MANUAL.md` | `AE4_Sanchez_Manual.pdf` | `v1.0.0+docs.1` |
-| Capítulo XII, individual y firmado | `informe/cap-12/` | `AE4_Sanchez_CapXII.pdf` | Versión de la carga |
-| Bitácora individual | `00-gestion/bitacora.md`, fuera de Git | `AE4_Sanchez_Bitacora.pdf` | Versión de la carga individual |
-| Libro de trabajo | `03-requisitos/libro/` | Planilla del catálogo de requisitos, nombre de la exportación no registrado | Versión de la carga |
-| Instrumento 24 de la AE2 | `instrumentos/instrumento-24-presupuesto-horas.md` | `00-gestion/20261016_Instrumento24_Sanchez_v2.docx` | Entregado en la AE2, v2 |
-| Instrumentos 32 y 33 de la AE2 | `instrumentos/instrumento-32-lienzo.md`, `instrumentos/instrumento-33-rivalidad.md` | `02-analisis/20261002_Instrumento32_Sanchez_v3.docx`; `02-analisis/20261016_Instrumento33_Sanchez_v1.docx` | Entregados en la AE2, v3 y v1 |
-| Instrumentos 27 y 34 de la AE2 | `instrumentos/instrumento-27-delimitacion.md`, `instrumentos/instrumento-34-recursos.md` | `03-requisitos/20261002_Instrumento27_Sanchez_v1.docx`; `03-requisitos/20261016_Instrumento34_Sanchez_v1.docx` | Entregados en la AE2, v1 |
-| Instrumento 35 de la AE2, ficha del prototipo `v1` | `instrumentos/instrumento-35-ficha-v1.md` | `src/20261015_Instrumento35_Sanchez_v1.docx`; `src/20261015_Instrumento35_Sanchez_v2.docx` | Entregados en la AE2, v1 y v2 |
-| Instrumentos 36 a 40 de la AE4 | `instrumentos/` | Portafolio Digital, puntos (a) y (g) | Versión de la carga |
-| Evidencia del CI | Anexo III, A.III.9 | Portafolio Digital, punto (d) | Corridas de `v1.0.0` y `v1.0.0+docs.1` |
-| Constancia de la prueba del manual | `00-gestion/constancia-prueba-manual.md` | Portafolio Digital, punto (d) | Sobre `v1.0.0+docs.1`; pendiente de ejecución por un tercero (VI.2) |
-| Actas de revisión y retrospectiva | `00-gestion/actas-revision-retrospectiva.md` | Portafolio Digital, punto (b) | Rama principal |
-| Plan de implantación y acta de cierre | Portafolio | Portafolio Digital, punto (c) | Versión de la carga |
-| Versiones sucesivas del informe | `05-entregas/20261002_InformeAE2_Sanchez_v1.docx` | Portafolio Digital, punto (e) | Entrega anterior de la AE2, v1 |
-| Devoluciones docentes y constancia de correcciones | `catedra/originales/DEV-AE2_14_2026_Sanchez.pdf`, `catedra/AE2/DEV-AE2_14_2026_Sanchez_SegundaRevision.pdf`; constancia de correcciones en el Portafolio | Portafolio Digital, punto (f) | Devoluciones de la AE2 y constancia de la carga |
-| Evidencia del relevamiento, línea de base y medición | `01-relevamiento/`; ubicaciones en el registro de la evidencia del Anexo I, A.I.11 | Repositorio y capturas de gran tamaño para el Portafolio Digital | Versiones y fechas identificadas en A.I.11 |
-| Decisiones de arquitectura y diseño | `04-diseno/README.md`, `00-gestion/decisiones/` | Repositorio | Rama principal |
-| Tablero de gestión | Enlace del Anexo III, A.III.4 | Tablero en línea | Estado de la entrega |
+| `AE4_Sanchez_Informe.pdf` | Informe final con trece capítulos, resumen, conclusiones, bibliografía y anexos | `informe/` y `00-gestion/anexo-III.md` (A.III.1 a A.III.5) | Versión de la carga |
+| `AE4_Sanchez_Manual.pdf` | Manual de despliegue, copia exacta del archivo de la etiqueta | `src/MANUAL.md` | `v1.0.0+docs.1` |
+| `AE4_Sanchez_CapXII.pdf` | Capítulo XII, individual y firmado | `informe/cap-12/` | Versión de la carga |
+| `AE4_Sanchez_Bitacora.pdf` | Bitácora individual | `00-gestion/bitacora.md`, fuera de Git | Versión de la carga |
 
-*Tabla 60. Inventario de la documentación y del cierre. Fuente: elaboración propia sobre las fuentes y los destinos de la consigna AE4.*
+*Tabla 60. Carga en el aula virtual. Fuente: elaboración propia sobre la consigna AE4.*
 
-Los documentos `.docx` de los instrumentos 24, 27 y 32 a 35 son los entregados en la AE2; sus fuentes vigentes se conservan en `instrumentos/`.
+El cuadro de texto reúne enlaces al repositorio (`v1.0.0+docs.1`, `4b014df`), corrida n.º 43955620014, tablero (Anexo III, A.III.4) y Portafolio, protocolo de contingencia (Instrumento 40) y declaración de IA (sección 8 del archivo de lectura y bitácora).
 
-Los resultados de pruebas y el estado de RNF-06 constan en VI.5; la prueba del manual por un tercero, en VI.2. Las mediciones se registran en A.I.11, y la medición final se interpreta en las Conclusiones. El alcance comprometido frente al entregado se contrasta en VI.1 y VI.5. El cuadro de texto de la carga consigna el enlace al repositorio, la etiqueta y su commit, la última corrida del CI, el tablero, el Portafolio, el protocolo de contingencia y la declaración de IA.
+| Punto | Contenido | Fuente en el repositorio | Versión o etiqueta |
+|---|---|---|---|
+| (a) | Instrumentos 36 a 39 | `instrumentos/` (fuentes en Markdown; los documentos se generan para el Portafolio) | Versión de la carga |
+| (b) | Actas de revisión y retrospectiva de las tres iteraciones | `00-gestion/actas-revision-retrospectiva.md` | Rama principal |
+| (c) | Plan de implantación y acta de cierre | Alojado en el Portafolio Digital | Versión de la carga |
+| (d) | Corridas del CI con resultado y fecha, y constancia de la prueba del manual | Anexo III, A.III.9, y `00-gestion/constancia-prueba-manual.md` | Corridas de `v1.0.0` y `v1.0.0+docs.1`; constancia sobre `v1.0.0+docs.1` |
+| (e) | Versiones sucesivas del informe | `05-entregas/20261002_InformeAE2_Sanchez_v1.docx` y el informe entregado (`AE4_Sanchez_Informe.pdf`) | `v1` de la AE2 y versión de la carga |
+| (f) | Devoluciones docentes y constancia de correcciones | `catedra/originales/DEV-AE2_14_2026_Sanchez.pdf` y `catedra/AE2/DEV-AE2_14_2026_Sanchez_SegundaRevision.pdf`; constancia: Alojado en el Portafolio Digital | Devoluciones de la AE2 y constancia de la carga |
+| (g) | Guion de la demostración y protocolo de contingencia (Instrumento 40) | `instrumentos/` | Versión de la carga |
+
+*Tabla 60 bis. Portafolio Digital. Fuente: elaboración propia sobre los puntos (a) a (g) de la consigna AE4.*
+
+| Elemento | Ubicación | Versión o etiqueta |
+|---|---|---|
+| Libro de trabajo | `03-requisitos/libro/` y la planilla `CatalogoRequisitos` (.xlsx) en `03-requisitos/` | Versión de la carga |
+| Instrumentos entregados en la AE2 (24, 27 y 32 a 35) | 24 en `00-gestion/`; 32 y 33 en `02-analisis/`; 27 y 34 en `03-requisitos/`; 35 (v1 y v2) en `src/`; fuentes en `instrumentos/` | Documentos entregados en la AE2 y fuentes en la rama principal |
+| Evidencia del relevamiento, la línea de base y la medición | `01-relevamiento/`, con ubicaciones en el Anexo I, A.I.11 | Fechas identificadas en A.I.11 |
+| Decisiones de arquitectura y diseño | `04-diseno/README.md` y `00-gestion/decisiones/` | Rama principal |
+| Tablero de gestión, con el alcance comprometido y el entregado | Enlace en el Anexo III, A.III.4 | Estado a la entrega |
+
+*Tabla 60 ter. Otros elementos en el repositorio. Fuente: elaboración propia.*
