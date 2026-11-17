@@ -30,4 +30,4 @@ El cambio de versión admitida de OpenCode aumenta la MAYOR porque RF-05 rechaza
 
 Las etiquetas publicadas se conservan fijas; una corrección se publica con una etiqueta nueva.
 
-Los hitos `v1`, `v2` y `v3`, el retiro de la etiqueta de la versión congelada y los datos del etiquetador de `v1.0.0`, con correo de ejemplo, constan en VI.4.
+Los hitos `v1`, `v2` y `v3` y el retiro de la etiqueta de la versión congelada constan en VI.1; los datos del etiquetador de `v1.0.0`, con correo de ejemplo, constan en VI.4.

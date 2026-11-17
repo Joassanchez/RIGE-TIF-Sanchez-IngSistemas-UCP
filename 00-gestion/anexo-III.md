@@ -318,21 +318,21 @@ Al decidir, Node.js 24.21.0 era la versión de soporte prolongado activa (Node.j
 
 ### Entregas planificadas y publicaciones efectivas
 
-Las fechas planificadas se conservan como línea de base para contrastar las publicaciones efectivas.
+Las fechas planificadas, las publicaciones efectivas, sus desvíos y motivos constan en VI.1. La tabla identifica el commit de cada hito.
 
-| **Hito** | **Cierre planificado** | **Publicación efectiva** | **Commit** | **Desvío** | **Motivo registrado** |
-|---|---|---|---|---|---|
-| v1 | 01/10/2026 | 15/10/2026 | `a57c26b` | +14 días | Al hito consta el incremento 0; el recorrido vertical se integra el 05/10 y se publica durante la Ventana de Mejora y Cumplimiento |
-| v2 | 24/10/2026 | 30/10/2026 | `be010cf` | +6 días | Fecha ajustada a otras evaluaciones del cursado, sin motivo técnico |
-| v3 | 07/11/2026 | 03/11/2026 | `d8fa23e` | −4 días | Fecha ajustada a otras evaluaciones del cursado, sin motivo técnico |
-| Publicación histórica como versión congelada | 14/11/2026 | 03/11/2026 | `0df6cb7` | −11 días | Fecha ajustada a otras evaluaciones del cursado, sin motivo técnico |
-| Versión final `v1.0.0` | 14/11/2026 | 13/11/2026 | `606fb04` | −1 día | El autor no da por satisfactoria la versión congelada y amplía la cuarta iteración; versión final aceptada el 13/11/2026, con la corrida exitosa n.º 43504990440 |
+| **Hito** | **Commit** |
+|---|---|
+| v1 | `a57c26b` |
+| v2 | `be010cf` |
+| v3 | `d8fa23e` |
+| Publicación histórica como versión congelada | `0df6cb7` |
+| Versión final `v1.0.0` | `606fb04`, con la corrida exitosa n.º 43504990440 del 13/11/2026 |
 
 Se descarta v1.1 porque v1 constituye la primera etiqueta publicada. El desvío del recorrido vertical se absorbe con horas de la segunda iteración. La publicación histórica de `0df6cb7` antecede al inicio planificado de la cuarta iteración, el 09/11/2026. Su etiqueta se retira por decisión del 13/11/2026 y la versión final es `v1.0.0`.
 
 Después del 14/10/2026 se adelantan la decisión con rutas y los hallazgos con diagnóstico respecto de las capacidades restantes, con las iteraciones comprometidas conservadas. La localización de declaraciones se traslada de la segunda a la tercera iteración el 30/10/2026. En la tercera se aceptan la normalización de rutas y la forma que coincide, con escenarios y controles (RF-02, CA-9; RF-07, CA-5). También se acepta la protección nativa de confirmación de RF-09, CA-3. Su cierre incorpora los Should RF-10, RF-11, RF-12 y RNF-08. La verificación de agentes internos se registra el 30/10/2026, después del cierre planificado de la segunda iteración (Anexo I, A.I.11).
 
-RNF-06 acredita la mitad Linux de CA-3 mediante el ensayo del manual del 16/11/2026 en Ubuntu 26.04: instalación de Bun y RIGE, ejecución y suite con cuenta sin privilegios administrativos. Quedan pendientes CA-3 en Windows 11 con cuenta común y el contraste del mismo escenario entre plataformas de CA-1. CA-2 conserva su comprobación automatizada.
+El estado de RNF-06 consta en VI.5.
 
 ## A.III.5 · Declaración de coautoría
 
