@@ -10,7 +10,7 @@ Se declara un único objetivo. Se descarta la asociación con el ODS 9 porque la
 
 La adopción de herramientas de programación basadas en agentes constituye una modernización tecnológica del desarrollo de software (apartado I.1.1); la delegación de la configuración eleva la productividad solo si su resultado es confiable. Con RIGE, el agente verifica el efecto del cambio antes de darlo por hecho para aumentar los pedidos resueltos con efecto por unidad de costo. Ese mecanismo específico hace que la meta 8.2 sea diferencial para este proyecto. El ahorro de tiempo humano constituye un beneficio esperado, pendiente de medición (apartado II.2.4).
 
-### I.4.3 · Indicador que haría verificable la contribución
+### I.4.3 · Indicador de contribución verificable
 
 El indicador oficial de la meta, la tasa de crecimiento anual del PIB real por persona empleada (8.2.1), opera a escala macroeconómica y queda fuera del alcance de influencia del proyecto (Naciones Unidas, 2026).
 

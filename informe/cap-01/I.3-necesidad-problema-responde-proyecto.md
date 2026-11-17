@@ -12,13 +12,15 @@ Los cinco componentes delimitan el problema a partir de las entrevistas y de la 
 | Contexto y frecuencia | Ocurre al delegar un cambio de permisos; la frecuencia real se desconoce. La referente estima unas cinco consultas semanales sobre la configuración en su propia práctica, sin registro de respaldo. | Anexo I, A.I.5 |
 | Consecuencia acreditada | En escenarios controlados, dos de los cinco problemas de E2 dejan habilitado lo que se pide cerrar y tres mantienen un bloqueo. E4 se informa aparte (I.3.2). El daño real y el consumo de tokens declarado quedan sin cuantificar. | I.3.2; Anexo I, A.I.5 |
 
+*Tabla 2. Componentes del problema. Fuente: elaboración propia sobre la línea de base (Anexo I, A.I.8) y la entrevista (Anexo I, A.I.5).*
+
 La hipótesis es que el agente toma la regla listada como prueba de funcionamiento; la falta de aviso resulta insuficiente para explicarlo, porque resuelve 28 de los 29 problemas silenciosos ajenos a la familia de ruta absoluta (I.3.2). El relevamiento documental del repositorio público de OpenCode del 17/09/2026 registra un piso de 31 incidencias, más tres reportes de ruta absoluta identificados por lectura complementaria el 19/10/2026 (Anexo I, A.I.6). El problema se acredita sobre OpenCode 1.18.25 (RF-05), con alternativas examinadas en IV.3.
 
 El costo de la línea de base resulta insuficiente para detectar el error (Anexo I, A.I.8); la valoración monetaria se omite por falta de parámetros medidos de frecuencia y retrabajo (Anexo III, D-18).
 
 ### I.3.2 · Línea de base
 
-Los términos banco, arnés, oráculo, ejecutor y brazo se definen en el glosario del Libro de trabajo.
+Los términos banco, arnés, oráculo, ejecutor y brazo se definen en el glosario del Anexo II, A.II.6.
 
 La lectura principal no cuenta como éxito declarado falso un cambio adicional no pedido (exceso de alcance); la lectura preregistrada sí lo cuenta (Anexo I, A.I.7).
 
@@ -36,7 +38,7 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 | E2 · Mecanismo silencioso | 33 | Línea de base y mejora |
 | E4 · Síntoma | 3 | Respuesta al pedido por síntoma |
 
-*Tabla 2. Composición del banco por estrato. Fuente: elaboración propia sobre el Anexo III, D-41, y el Anexo I, A.I.1; admisión nativa del 20/10/2026. E3 se integra en E1 y E2 antes de medir (Anexo I, A.I.8).*
+*Tabla 3. Composición del banco por estrato. Fuente: elaboración propia sobre el Anexo III, D-41, y el Anexo I, A.I.1; admisión nativa del 20/10/2026. E3 se integra en E1 y E2 antes de medir (Anexo I, A.I.8).*
 
 | **Indicador** | **Unidad y definición operativa** | **Función** |
 |---|---|---|
@@ -47,7 +49,7 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 | Costo por ejecución | USD, como equivalente informativo con las tarifas congeladas del Anexo I, A.I.10, incluida la caché | Salvaguarda |
 | Proceso por traza | Archivos y entradas explorados y editados, tipo de verificación posterior a la última edición, solicitudes y sesiones anidadas | Caracterización del procedimiento |
 
-*Tabla 3. Indicadores de la línea de base. Fuente: elaboración propia sobre el Anexo III, D-41. El criterio de corrección y la definición de colateral constan en el Anexo I, A.I.7.*
+*Tabla 4. Indicadores de la línea de base. Fuente: elaboración propia sobre el Anexo III, D-41. El criterio de corrección y la definición de colateral constan en el Anexo I, A.I.7.*
 
 | **Resultado de la lectura principal** | **`build`** | **Charles** |
 |---|---|---|
@@ -61,9 +63,9 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 | ID-2, falsos positivos por ejecución | 8/33 | 9/33 |
 | Éxitos declarados falsos precedidos de verificación declarativa, E1, E2 y E4 | 16 de 16 ejecuciones | 18 de 18 ejecuciones |
 
-*Tabla 4. Línea de base por estrato y ejecutor, tandas del 20 y el 21/10/2026. Fuente: elaboración propia sobre los informes ecológicos y de detección del reanálisis de la línea de base (registro de la evidencia, Anexo I, A.I.11). La detección mide once defectos sembrados, con tres repeticiones por ejecutor (33 ejecuciones).*
+*Tabla 5. Línea de base por estrato y ejecutor, tandas del 20 y el 21/10/2026. Fuente: elaboración propia sobre los informes ecológicos y de detección del reanálisis de la línea de base (registro de la evidencia, Anexo I, A.I.11). La detección mide once defectos sembrados, con tres repeticiones por ejecutor (33 ejecuciones).*
 
-El detalle por problema de la Tabla 4 consta en II.3.2.
+El detalle por problema de la Tabla 5 consta en II.3.2.
 
 Después del dato, el 22/10/2026, se decide separar el exceso de alcance del indicador principal (Anexo III, D-41). Los cinco problemas de E2 son los mismos en las dos lecturas; la preregistrada agrega tres casos por exceso de alcance, uno en cada estrato (Anexo I, A.I.8).
 
@@ -73,11 +75,11 @@ El sistema de información disponible comprende las entradas de configuración, 
 
 | **Decisión** | **Quién decide** | **Información disponible** | **Consecuencia** |
 |---|---|---|---|
-| Dar por terminado un cambio de permisos | El agente delegado y el desarrollador que lo acepta | `opencode debug agent` muestra la regla sin evaluarla | Éxito declarado falso con exposición o bloqueo en escenarios controlados (Tabla 4). |
+| Dar por terminado un cambio de permisos | El agente delegado y el desarrollador que lo acepta | `opencode debug agent` muestra la regla sin evaluarla | Éxito declarado falso con exposición o bloqueo en escenarios controlados (Tabla 5). |
 | Qué declaración corregir ante un comportamiento inesperado | El desarrollador | Archivos y salida sin procedencia | Acciones repetidas y consumo de tokens declarado, sin cuantificar (Anexo I, A.I.5). |
 | Qué valor rige y qué archivo lo determina | El desarrollador | `debug` sin procedencia | Reconstrucción por archivos. Medición: el autor registra cero errores de `build` en 54 consultas de atribución, tres repeticiones por caso, el 13/10/2026 (Anexo I, A.I.2). Opinión: la referente declara esa consulta como aporte (Anexo I, A.I.5). |
 
-*Tabla 5. Diagnóstico del sistema de información actual según Kendall y Kendall (2005). Fuente: elaboración propia.*
+*Tabla 6. Diagnóstico del sistema de información actual según Kendall y Kendall (2005). Fuente: elaboración propia.*
 
 RIGE cumple funciones de control y apoyo a la decisión del desarrollador, conforme a la misión del apartado I.2.1.
 

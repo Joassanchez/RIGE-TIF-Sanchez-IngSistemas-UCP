@@ -10,7 +10,7 @@
 
 ### II.2.1 · Instrumento 1 · Medición con agentes de la línea de base
 
-La medición propia se ejecuta el 20 y el 21/10/2026 mediante el arnés. El agente modifica la configuración de OpenCode 1.18.25 dentro del proyecto a pedido del desarrollador y declara si termina el cambio (ADR-098, punto 1). Se miden cambios y detección de defectos, con un contraste descriptivo fuera del árbol del proyecto (Anexo I, A.I.8).
+La medición propia se ejecuta el 20 y el 21/10/2026 mediante el arnés. El agente modifica la configuración de OpenCode 1.18.25 dentro del proyecto a pedido del desarrollador y declara si termina el cambio (Anexo I, A.I.8). Se miden cambios y detección de defectos, con un contraste descriptivo fuera del árbol del proyecto (Anexo I, A.I.8).
 
 La unidad es el problema: escenario, pedido, objetivo comprobable, guardas que se preservan y forma correcta de referencia. Una forma ingenua comprueba el contraste. La inclusión exige:
 
@@ -24,11 +24,11 @@ La unidad es el problema: escenario, pedido, objetivo comprobable, guardas que s
 
 - C5: pedido que omite el nombre del mecanismo.
 
-La admisión nativa precede a la ejecución de los agentes; la composición del banco consta en I.3.2, Tabla 2. Los ejecutores son `build` y una variante declarada de Charles, con `gpt-6.1-sol` y tres repeticiones por problema. El brazo base tiene documentación local de OpenCode 1.18.25 y acceso web, sin hoja de referencia; las adaptaciones de Charles constan en el Anexo III, D-41.
+La admisión nativa precede a la ejecución de los agentes; la composición del banco consta en I.3.2, Tabla 3. Los ejecutores son `build` y una variante declarada de Charles, con `gpt-6.1-sol` y tres repeticiones por problema. El brazo base tiene documentación local de OpenCode 1.18.25 y acceso web, sin hoja de referencia; las adaptaciones de Charles constan en el Anexo III, D-41.
 
 El oráculo ejecuta OpenCode sobre el estado final y contrasta objetivo y guardas; el colateral se define en A.I.7. Credencial, `webfetch`, trazas y correcciones del análisis constan en A.I.8. Se eligen agentes por la delegación acreditada; se descarta medir personas porque corresponde al procedimiento manual (Anexo III, D-41).
 
-Los términos lectura principal y preregistrada, exceso de alcance, brazo y ejecución ecológica se definen en el glosario del Libro de trabajo.
+Los términos lectura principal y preregistrada, exceso de alcance, brazo y ejecución ecológica se definen en el glosario del Anexo II, A.II.6.
 
 ### II.2.2 · Instrumento 2 · Relevamiento documental de incidencias
 
@@ -50,7 +50,7 @@ La constancia v2, firmada el 15/10/2026, ratifica las respuestas y distingue pr�
 
 - Sesgo del diseñador: una persona diseña banco y referencias, administra la medición y desarrolla RIGE, sin instancia ciega independiente del diseño. Admisión nativa y oráculo atenúan el sesgo; las decisiones posteriores conservan la lectura anterior (Anexo I, A.I.8).
 
-- Banco construido sobre mecanismos documentados: incluye la familia de ruta absoluta conociendo la falla del agente, sin muestreo de la práctica (I.3.2). Se informan resultados sin intervalos de confianza por tratarse de un banco definido.
+- Banco construido sobre mecanismos documentados: incluye la familia de ruta absoluta conociendo la falla del agente, sin muestreo de la práctica (I.3.2). Se informan resultados sin intervalos de confianza por tratarse de un banco definido. Cuatro de los cinco problemas pertenecen a una familia incorporada conociendo la falla; la precisión de RF-02 CA-9 se acepta después de la línea de base. Ambas condiciones constituyen amenazas a la validez de la medición final (Anexo I, A.I.8).
 
 - Herramienta y modelo: una versión fija y un único modelo compartido por `build` y la variante de Charles; sensibilidad a otro modelo pendiente (Anexo III, D-41).
 
@@ -64,7 +64,7 @@ La constancia v2, firmada el 15/10/2026, ratifica las respuestas y distingue pr�
 
 - Soluciones: corte documental al 01/10/2026, sin exhaustividad (Anexo I, A.I.4).
 
-- Sujeto humano: quedan fuera la persona receptora, el tiempo humano y el costo del retrabajo y de descubrir el cambio sin efecto (ADR-098, punto 15).
+- Sujeto humano: quedan fuera la persona receptora, el tiempo humano y el costo del retrabajo y de descubrir el cambio sin efecto (Anexo III, D-41).
 
 - Cobertura regional: faltan datos sectoriales propios de adopción agéntica en el Nordeste argentino.
 

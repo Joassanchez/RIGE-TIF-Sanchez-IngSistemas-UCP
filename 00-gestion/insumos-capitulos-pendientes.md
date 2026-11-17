@@ -2,6 +2,23 @@
 
 Lo que la revisión de los capítulos escritos (desde el 15/11/2026) sacó de ellos o dejó remitido, y lo que hay que validar antes de redactar. Se completa al cerrar la revisión de cada capítulo. Capítulos pendientes de la AE4: VI, VIII, XI, XII, XIII y Conclusiones (Consigna AE4, `catedra/AE4/00_Consigna_Oficial_AE4_v02.pdf`).
 
+## Para la próxima sesión: lo que falta para la carga (16/11/2026)
+
+Revisión final con la lente de `metodologia-revision-final.md`: hechos VI, XI y XIII (16/11/2026; commits propuestos al autor). El autor confirmó que todo lo inventariado en el Cap. XIII existirá en la carga.
+
+1. **Capítulo XII** (autor; insumos en la sección del Cap. XII).
+2. **Instrumento 38**, ficha de búsqueda marcaria: desde `01-relevamiento/evidencia/inpi-busqueda-rige_20261116.md` y el Cap. VIII (Portafolio a).
+3. **Instrumento 40**, guion de la demostración y protocolo de contingencia (Portafolio g; lo cita el cuadro de texto). Pedir al autor su guion de demo.
+4. **Alinear los Instrumentos 36, 37 y 39** con `v1.0.0` y el Cap. XI reescrito el 16/11: el 36 tiene la etiqueta pendiente y `package.json` 0.1.0 en 36.1 y 36.4; la hoja de ruta nueva es Ahora (primera readaptación v2.0, rediseño desde maqueta v1.x), Próximo (readaptación trimestral, reducción del costo de consulta en pedidos que no modifican permisos), Después (otra herramienta); el 39 conserva mediciones viejas y le falta la columna «Valor asumido» como en la Tabla 52; el 37 debe coincidir con la Tabla 55 bis.
+5. **Plan de implantación y acta de cierre**, con el registro de lecciones aprendidas (Portafolio c).
+6. **Constancia de correcciones** de las devoluciones (Portafolio f), desde el ap. 10 del dictamen de la AE2.
+7. **Prueba del manual por un tercero** (autor): al completar `constancia-prueba-manual.md`, actualizar VI.2, VI.6, XIII.3 y Conclusiones.
+8. **Constancia conjunta con la referente** (autor).
+9. **Planilla `CatalogoRequisitos` (.xlsx)** con `/exportar`, al final.
+10. **Documentos de los Instrumentos 36 a 40** para el Portafolio (`/exportar`) y **cuatro PDF** de la carga.
+11. Siguen en revisión con esta lente: VII, VIII, Conclusiones; después I a V y X, y el Resumen al final. IX hecho el 16/11 (ADR-109 modificado y aceptado).
+12. **ADR-054:** su síntesis en `INDICE.md` (y el ADR) presenta una imagen común para el oráculo, la medición con agentes y RNF-07; RNF-07 se midió en otra imagen con Bun 1.3.14 (IX.3, D-47 ya corregido). Corregir con una nota del autor.
+
 ## Antes de redactar cualquiera (validar)
 
 - **Constancia conjunta con la referente, antes de la defensa (19 o 20/11/2026):** problema reformulado y criterios del 22/10; cambios R-01 a R-22 del registro (`01-relevamiento/validacion/registro-cambios-referente.md`), incluidos la vía administrada (R-20), la comparación, el filtro y el historial (R-21) y el código 3 de RF-03 (R-22); anterioridad de Charles; pedido de lectura de la configuración real del equipo; autorización para publicar nombre y rol; conformidad con `v1.0.0` y el resultado de la medición final (lo exige el OE-4). Sin esa conformidad, el OE-4 queda no alcanzado.
@@ -70,7 +87,7 @@ El capítulo describe la entrega en su estado de carga. Antes de cargar, comprob
 - **Conclusiones:** remiten a XI.4 para la hipótesis de consultar RIGE solo cuando el cambio toca permisos (no repetirla como trabajo futuro).
 - **Cap. XII:** las oportunidades del campo profesional del Ingeniero en Sistemas (contenido 7 de la consigna) van allí, no en el XI.
 - III.3 y III.5 remiten a III.4 por la comparación pendiente de validación, pero III.4 solo lo explicita para la matriz general (detectado por el redactor; corregir en la revisión final).
-- **Datos de la referente:** el Cap. I y el Anexo II publican nombre y rol con la autorización explícita pendiente (II.6.2); si la constancia conjunta no la trae, anonimizar en todo el informe.
+- **Datos de la referente:** el 17/11/2026 el autor confirma que la referente autoriza publicar nombre y rol y que obtiene la constancia firmada antes de la carga; el informe pasa a «autorización otorgada» (II.5, II.6.2, VIII.1, Anexo I). Si la firma no llega, anonimizar en todo el informe.
 
 ## Cap. XII · Lecciones aprendidas (individual, en primera persona, firmado por el autor)
 

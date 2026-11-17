@@ -2,7 +2,7 @@
 
 «RIGE» es la sigla de «Resolución e Inspección de Gobernanza Efectiva». Se elige una marca denominativa, formada solo por la palabra, en cualquier grafía. La protección se centra en el nombre con el que se busca, se instala y se invoca la herramienta mediante el comando y el repositorio. La elección conserva la independencia de la tipografía; el proyecto carece de un logotipo diseñado.
 
-La Tabla 39 distingue los activos propios, el código incorporado de terceros y los materiales sujetos a reserva. La forma de protección responde al uso de cada activo en `v1.0.0` y a la publicación prevista en el modelo de negocio (IV.1).
+La Tabla 48 distingue los activos propios, el código incorporado de terceros y los materiales sujetos a reserva. La forma de protección responde al uso de cada activo en `v1.0.0` y a la publicación prevista en el modelo de negocio (IV.1).
 
 | Activo | Forma de protección | Organismo o instrumento | ¿Se tramita? |
 |---|---|---|---|
@@ -14,10 +14,10 @@ La Tabla 39 distingue los activos propios, el código incorporado de terceros y 
 | Nombres de dominio `rige.com.ar` y `rige.ar` | Registro del dominio | NIC Argentina | Se prescinde del registro: la distribución se realiza desde el repositorio (VII.4). La disponibilidad consta en VIII.4. |
 | Información confidencial | Protección de información secreta con valor comercial (Ley N.º 24.766) | Confidencialidad y acuerdos | RIGE carece de secretos comerciales porque el código se publica con licencia abierta. Durante el período, el acceso al repositorio es restringido: es privado, con el docente como colaborador (IV.1). Las credenciales del usuario quedan protegidas de la exposición conforme a RNF-04 (XI.5.1). |
 
-*Tabla 39. Activos, instrumentos de protección y decisión de trámite. Fuente: elaboración propia sobre las leyes N.º 11.723, 22.362 y 24.766 y la documentación del proyecto.*
+*Tabla 48. Activos, instrumentos de protección y decisión de trámite. Fuente: elaboración propia sobre las leyes N.º 11.723, 22.362 y 24.766 y la documentación del proyecto.*
 
 La licencia abierta ejerce el derecho de autor mediante una autorización que otorga su titular, quien conserva ese derecho. MIT autoriza a terceros a usar, copiar, modificar y redistribuir el código, incluso con fines comerciales, con el aviso de autoría y sin garantía. La licencia MIT propia se incorpora al publicar (IV.1; IX.4; Anexo III, D-31).
 
-El material entregado por la referente con consentimiento de uso, como la definición de Charles, se conserva fuera del repositorio (II.1). El tratamiento de datos personales bajo la Ley N.º 25.326 y las autorizaciones pendientes se documentan en II.6.2 y el Anexo II, A.II.4.
+El material entregado por la referente con consentimiento de uso, como la definición de Charles, se conserva fuera del repositorio (II.1). La referente autoriza la publicación de su nombre y rol (constancia conjunta). El tratamiento de datos personales bajo la Ley N.º 25.326 se documenta en II.6.2 y el Anexo II, A.II.4.
 
 Los programas de computación quedan excluidos de las invenciones (Ley N.º 24.481, art. 6, inc. c). El software se protege por derecho de autor y el nombre, mediante el registro marcario.

@@ -11,11 +11,11 @@
 | Definición de Charles | Artefacto del equipo de Sistemas de EMSA | Entrega por la referente, con consentimiento de uso | 13/10/2026 | Observar el agente de configuración y evaluar su incorporación como ejecutor |
 | Agentes ejecutores | Sujetos de medición | Arnés en contenedor de referencia | II.2.1 | Medir el éxito declarado falso del procedimiento delegado |
 
-*Tabla 10. Fuentes primarias. Fuente: elaboración propia.*
+*Tabla 11. Fuentes primarias. Fuente: elaboración propia.*
 
 ### II.1.2 · Fuentes secundarias
 
-Las fuentes del sector de los recursos se caracterizan en la Tabla 17 y el registro de versiones de OpenCode, en II.3.4.
+Las fuentes del sector de los recursos se caracterizan en la Tabla 18 y el registro de versiones de OpenCode, en II.3.4.
 
 | **Fuente** | **Productor y propósito** | **Método y universo** | **Período de referencia** |
 |---|---|---|---|
@@ -23,4 +23,4 @@ Las fuentes del sector de los recursos se caracterizan en la Tabla 17 y el regis
 | Galster, Mohsenimofidi, Böhme et al. (2026), *A dataset of agentic AI coding tool configurations* | Mismo equipo y congreso, pista de conjuntos de datos; publicación de datos abiertos | Filtro por metadatos: 40 585 repositorios; clasificación con una herramienta de IA: 36 710 proyectos de software; detección de configuraciones: 4 738 | Extracción: 28 a 30/03/2026 |
 | Winning (2026), *Expose effective config provenance from the CLI*, incidencia n.º 26255 de OpenAI Codex | Usuario sin vínculo declarado con el proveedor; interés funcional propio. Etiquetado automático, sin intervención de mantenedores al corte | Reporte individual con siete incidencias enlazadas; sin muestreo sistemático | Apertura: 03/06/2026; consulta: 01/10/2026 |
 
-*Tabla 11. Fuentes secundarias: productor, método, universo y período. Fuente: elaboración propia.*
+*Tabla 12. Fuentes secundarias: productor, método, universo y período. Fuente: elaboración propia.*

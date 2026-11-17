@@ -6,9 +6,9 @@ Se adopta un factor único de $1.545 por USD en ambas direcciones. Es la cotizac
 
 El tamaño del recorte junior no dolarizado usado para el valor hora no consta en la evidencia conservada. Convertir el salario de diciembre de 2025 a febrero de 2026 sin actualizarlo, con la cotización del 01/10/2026, subestima el costo laboral en ambas monedas (Anexo III, A.III.3).
 
-Se valorizan las horas planificadas del 21/09 al 14/11/2026 y su consumo físico, con suscripciones por meses completos según el servicio. La dedicación efectiva, las horas desatendidas y la absorción de las precisiones se contrastan en el Capítulo VI.
+Se valorizan las horas planificadas del 21/09 al 14/11/2026 y su consumo físico, con suscripciones por meses completos según el servicio. La dedicación efectiva y la absorción de las precisiones quedan sin contrastar por falta de registro horario; el tratamiento de las horas desatendidas consta en VI.1.
 
-Las 12 h adicionales estimadas en V.4 representan $106.512 (USD 68,94) y quedan fuera de la Tabla 48. El total conserva la base de 190 h, con la previsión ampliada a 202 h.
+Las 12 h adicionales estimadas en V.4 representan $106.512 (USD 68,94) y quedan fuera de la Tabla 61. El total conserva la base de 190 h, con la previsión ampliada a 202 h.
 
 | Concepto | Clase | Pesos | USD | Quién lo soporta | Desembolso |
 |---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Las 12 h adicionales estimadas en V.4 representan $106.512 (USD 68,94) y quedan 
 | **Del cual, inversión en la construcción** | **CAPEX** | **$1.207.136** | **781,32** | **Autor** | **No** |
 | **Del cual, desembolso** | **OPEX** | **$154.500** | **100,00** | **Autor** | **Sí** |
 
-*Tabla 48. Costo del proyecto y desembolso del período. Fuente: elaboración propia sobre los apartados X.1, X.2 y X.4 y los precios de lista de OpenAI (s. f.-a) y Anthropic (s. f.), consultados el 01/10/2026.*
+*Tabla 61. Costo del proyecto y desembolso del período. Fuente: elaboración propia sobre los apartados X.1, X.2 y X.4 y los precios de lista de OpenAI (s. f.-a) y Anthropic (s. f.), consultados el 01/10/2026.*
 
 *Nota.* Los proveedores publican USD 20 mensuales por suscripción individual con facturación mensual, sin impuestos; consulta del 01/10/2026 (OpenAI, s. f.-a; Anthropic, s. f.). La amortización y la energía derivan de la oferta individual del equipo y de las mediciones y supuestos sobre el único equipo y suministro del lugar de trabajo. Sus productores, métodos, universos y períodos, junto con el contraste del cobro real y el flujo mensual, constan en el Anexo III, A.III.3. Cada partida en USD se convierte desde pesos y se redondea a dos decimales; el total suma los importes redondeados.
 
@@ -41,7 +41,7 @@ El punto de equilibrio iguala el ingreso anual por patrocinio con el costo de so
 
 Se adoptan cuatro intervenciones trimestrales con la cota alta estimada de 22 h de X.5, que suman 88 h anuales. Con amortización y energía, el punto de equilibrio es de $820.203 a $820.480 por año (USD 530,88 a 531,06), unos $68.360 por mes (USD 44,25). Cada intervención actualiza la versión fija de OpenCode que soporta RIGE; entre cortes, RF-05 advierte a quien actualiza OpenCode. Se supone readaptación sin suscripciones pagas; mantener ChatGPT Plus agrega USD 240 anuales (Anexo III, A.III.3).
 
-El escenario supone patrocinio sin una base de usuarios identificada (apartado IV.1). La documentación institucional de GitHub Sponsors, consultada el 02/10/2026, admite mantenedores residentes en Argentina y comisión nula para aportes de cuentas personales (GitHub, s. f.-a). El mantenedor fija niveles mensuales en dólares (GitHub, s. f.-c). Los niveles de la Tabla 50 son supuestos propios; la alternativa descartada consta en el Anexo III, A.III.3.
+El escenario supone patrocinio sin una base de usuarios identificada (apartado IV.1). La documentación institucional de GitHub Sponsors, consultada el 02/10/2026, admite mantenedores residentes en Argentina y comisión nula para aportes de cuentas personales (GitHub, s. f.-a). El mantenedor fija niveles mensuales en dólares (GitHub, s. f.-e). Los niveles de la Tabla 62 son supuestos propios; la alternativa descartada consta en el Anexo III, A.III.3.
 
 | Nivel mensual por patrocinador | Patrocinadores necesarios | Recaudación mensual |
 |---|---|---|
@@ -49,6 +49,6 @@ El escenario supone patrocinio sin una base de usuarios identificada (apartado I
 | USD 5 | 9 | USD 45 |
 | USD 10 | 5 | USD 50 |
 
-*Tabla 50. Punto de equilibrio mensual en cantidad de patrocinadores de cuentas personales. Fuente: elaboración propia sobre la meta de USD 44,25 por mes y las condiciones de GitHub (s. f.-a; s. f.-c), consultadas el 02/10/2026; la cantidad resulta de dividir la meta por el nivel y redondear hacia arriba.*
+*Tabla 62. Punto de equilibrio mensual en cantidad de patrocinadores de cuentas personales. Fuente: elaboración propia sobre la meta de USD 44,25 por mes y las condiciones de GitHub (s. f.-a; s. f.-e), consultadas el 02/10/2026; la cantidad resulta de dividir la meta por el nivel y redondear hacia arriba.*
 
 El cálculo supone costos nulos de cobro, conversión, retiro e impuestos; su cuantía real depende de la cuenta. Sin patrocinio, RIGE sigue resolviendo la versión 1.18.25 y advierte la diferencia de versión (RF-05).

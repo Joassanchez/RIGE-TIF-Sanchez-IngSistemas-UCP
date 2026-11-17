@@ -1,6 +1,6 @@
 ## IV.1 · Definición de negocios
 
-RIGE `v1.0.0` entrega al desarrollador que configura su entorno en OpenCode 1.18.25 una comprobación local del efecto de lo escrito, con fundamento rastreable. No se identifica un usuario fuera del autor. Las capacidades constan en I.5. Su especificación y criterios de aceptación constan en III.5.
+RIGE `v1.0.0` entrega al desarrollador que configura su entorno en OpenCode 1.18.25 una comprobación local del efecto de lo escrito, con fundamento rastreable. El único usuario identificado corresponde al uso propio del desarrollo. Las capacidades constan en I.5. Su especificación y criterios de aceptación constan en III.5.
 
 El acceso es sin costo de uso, bajo licencia MIT y mediante autoservicio. El sostenimiento es académico hasta la defensa, con la dedicación presupuestada en V.4. La continuidad posterior depende de aportes voluntarios, cuya cobertura del mantenimiento se desconoce. La reutilización del evaluador conserva la atribución exigida por la licencia de OpenCode (Anexo III, D-06 y D-44).
 
@@ -10,7 +10,7 @@ Se descartan el núcleo abierto con funciones pagas, el servicio alojado y la li
 
 El proyecto carece de persona jurídica beneficiaria y de explotación comercial para aplicar la Ley N.º 27.506 (II.5.5).
 
-La Tabla 25 vincula los bloques del lienzo con el alcance comprometido (Osterwalder y Pigneur, 2019).
+La Tabla 28 vincula los bloques del lienzo con el alcance comprometido (Osterwalder y Pigneur, 2019).
 
 | **Bloque del lienzo**       | **Contenido**                                                                                                                                                                                                                                                                                                                        | **Implicancia sobre el alcance comprometido**                                                                                                 |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
@@ -24,6 +24,6 @@ La Tabla 25 vincula los bloques del lienzo con el alcance comprometido (Osterwal
 | Socios clave | Proyecto OpenCode, como fuente del esquema y del código reutilizado; referente de EMSA, solo como referente de validación; comunidades de desarrolladores, como ámbito de difusión y posibles aportes de adaptadores | EMSA queda fuera de la implantación (I.1.2). La licencia de RIGE conserva la atribución que exige la licencia MIT de OpenCode (VIII.1; IX.4) |
 | Estructura de costos | Estimación del período y desembolsos en suscripciones, con readaptación anual por intervenciones trimestrales. Los importes, el método y los supuestos constan en X.3 | Cada herramienta adicional agrega mantenimiento recurrente, cuyo punto de equilibrio y sensibilidad constan en el Anexo III, A.III.3 |
 
-*Tabla 25. Lienzo de modelo de negocio de RIGE, con la implicancia de cada bloque sobre el alcance comprometido. Fuente: elaboración propia sobre Osterwalder y Pigneur (2019).*
+*Tabla 28. Lienzo de modelo de negocio de RIGE, con la implicancia de cada bloque sobre el alcance comprometido. Fuente: elaboración propia sobre Osterwalder y Pigneur (2019).*
 
 Antes del contraste de la propuesta de valor con las fuerzas, RF-02 exige procedencia sin un criterio que la verifique. Se incorpora CA-8 y se reescribe el motivo de prioridad Must para fundarlo en la combinación vacante de decisión y procedencia por declaración (Anexo III, D-59). El mismo contraste orienta el descarte comercial hacia MIT y autoservicio por la falta de exclusividad, los ingresos inciertos y el mantenimiento recurrente (Anexo III, D-31).

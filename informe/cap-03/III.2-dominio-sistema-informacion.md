@@ -4,11 +4,11 @@
 
 El dominio representa el recorte del mundo sobre cuyo estado responde el sistema. La frontera aplica una prueba: si RIGE controla el estado de un objeto o lo padece. El archivo original pertenece al entorno; su representación resuelta, al dominio.
 
-El agente configurado pertenece al dominio y el agente externo, al entorno. Entrada, Declaración, Sustitución y Regla de permiso se registran por resolución. Los hallazgos se calculan sobre las entradas actuales y no se guardan ni se ofrecen sobre resoluciones recuperadas (Anexo III, D-61).
+El agente configurado pertenece al dominio y el agente externo, al entorno. Entrada, Declaración, Sustitución y Regla de permiso se registran por resolución. Los hallazgos se calculan exclusivamente en vivo sobre las entradas actuales y quedan fuera de las resoluciones guardadas (Anexo III, D-61).
 
 ### III.2.2 · Entidades del dominio
 
-El modelado identifica sustantivos del esquema, el código y la documentación de OpenCode 1.18.25 (Larman, 2004), con el contraste del vocabulario con la referente (Evans, 2003). El vocabulario procede de la herramienta porque el proyecto carece de implantación organizacional. Cada candidata ingresa si tiene identidad, datos y reglas propios y pertenece al recorte. Hallazgo tiene identidad, datos y reglas propios sobre las entradas vigentes, aunque se calcula en vivo y no se guarda. La Consulta de permiso se descarta como resultado transitorio sin identidad propia. Los atributos y el registro completo de descartes constan en el Anexo II, A.II.8.
+El modelado identifica sustantivos del esquema, el código y la documentación de OpenCode 1.18.25 (Larman, 2004), con el contraste del vocabulario con la referente (Evans, 2003). El vocabulario procede de la herramienta porque el proyecto carece de implantación organizacional. Cada candidata ingresa si tiene identidad, datos y reglas propios y pertenece al recorte. Hallazgo tiene identidad, datos y reglas propios sobre las entradas vigentes, con cálculo exclusivamente en vivo. La Consulta de permiso se descarta como resultado transitorio sin identidad propia. Los atributos y el registro completo de descartes constan en el Anexo II, A.II.8.
 
 | **Entidad**              | **Definición operativa**                                                                             | **Fuente que la acredita**       | **Relaciones principales**                                                      |
 |--------------------------|------------------------------------------------------------------------------------------------------|----------------------------------|---------------------------------------------------------------------------------|
@@ -17,13 +17,13 @@ El modelado identifica sustantivos del esquema, el código y la documentación d
 | Entrada de configuración | Representación de una vía de incorporación de configuración, registrada por resolución, sea o no un archivo | A.I.3, resultado 1               | Contiene declaraciones |
 | Declaración              | Representación de una asignación escrita dentro de una entrada, registrada en una resolución                                                    | A.I.3, resultados 3 y 6          | Compone elementos; desplaza declaraciones, contiene sustituciones y origina reglas de permiso |
 | Sustitución              | Representación del reemplazo de una variable de entorno o de un archivo dentro de una declaración, registrada en una resolución                       | A.I.3, resultado 13              | Pertenece a una declaración; recibe hallazgos |
-| Elemento                 | Unidad identificable de configuración, como un agente, un comando o una skill, que RIGE resuelve y relaciona                | A.I.3, resultado 1; I.6.1, Tabla 6 | Se compone de declaraciones y se relaciona con elementos |
+| Elemento                 | Unidad identificable de configuración, como un agente, un comando o una skill, que RIGE resuelve y relaciona                | A.I.3, resultado 1; I.6.1, Tabla 7 | Se compone de declaraciones y se relaciona con elementos |
 | Agente                   | Especialización de Elemento sobre la cual se manifiesta el efecto de toda la configuración           | A.I.3, resultados 5 y 12         | Evalúa reglas y lanza subagentes mediante `task` |
 | Regla de permiso         | Representación registrada en una resolución de una regla nativa o declarada que produce una decisión de permiso | A.I.3, resultados 5, 7 y 8 | Rige sobre agentes; procede de una declaración si es declarada |
 | Hallazgo                 | Defecto detectado en el ecosistema, con su localización                                              | A.I.3, resultados 3, 5, 13 y 14      | Recae sobre objetos del estado actual; ampliación pendiente de revalidación |
 
 
-*Tabla 20. Entidades del dominio, con su fuente y sus relaciones principales. Fuente: elaboración propia sobre el relevamiento técnico del Anexo I, A.I.3.*
+*Tabla 23. Entidades del dominio, con su fuente y sus relaciones principales. Fuente: elaboración propia sobre el relevamiento técnico del Anexo I, A.I.3.*
 
 Agente es la única especialización de Elemento por su comportamiento propio. Se descartan entidades separadas para los restantes tipos porque comparten el tratamiento de resolución y relación (Anexo III, D-19).
 
@@ -34,7 +34,7 @@ Agente es la única especialización de Elemento por su comportamiento propio. S
 | Consulta de permiso | Producto del sistema | Resultado transitorio con acción y decisión de permiso |
 | Acción y Decisión de permiso | Atributo de otra entidad | Atributos de la Consulta de permiso, sin identidad conservada |
 
-*Tabla 21. Candidatas descartadas centrales. Registro completo en el Anexo II, A.II.8. Fuente: elaboración propia.*
+*Tabla 24. Candidatas descartadas centrales. Registro completo en el Anexo II, A.II.8. Fuente: elaboración propia.*
 
 ### III.2.3 · Modelo del dominio
 
@@ -54,7 +54,7 @@ El registro comprende catorce reglas: ocho de derivación, tres de restricción 
 | RR-01 | Restricción | La escritura se limita al almacén propio | Acta, L-01 | Validada | RNF-01 |
 | RE-03 | Existencia | Un elemento declarado se marca sin uso si ninguna declaración de agente o comando lo nombra | I.6.3; acta y extensiones | Validada | RF-07 |
 
-*Tabla 22. Ejemplos de los tres tipos de reglas de negocio. Registro completo en el Anexo II, A.II.7. Fuente: elaboración propia.*
+*Tabla 25. Ejemplos de los tres tipos de reglas de negocio. Registro completo en el Anexo II, A.II.7. Fuente: elaboración propia.*
 
 El glosario fija los términos del informe (Anexo II, A.II.6).
 Con la referente se adopta «entrada de configuración» frente a *source*, capa, alcance, nivel y fuente.

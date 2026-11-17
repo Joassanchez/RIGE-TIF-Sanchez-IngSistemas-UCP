@@ -6,7 +6,7 @@ La validación corresponde a las redacciones de esas instancias. El catálogo de
 
 La prioridad sigue MoSCoW (Clegg y Barker, 1994): 18 Must, 6 Should, 2 Could y 1 Won't. Los Must coinciden con el producto mínimo viable de V.5; las capacidades diferidas se incluyen como Should, Could o Won't.
 
-La comparación, el filtro, el historial y la matriz general por sujeto de `v1.0.0` quedan fuera del catálogo como capacidades incorporadas más allá del compromiso original, pendientes de validación (III.4). Los pendientes se resuelven en la próxima constancia conjunta, antes de la defensa.
+La comparación, el filtro, el historial y la matriz general por sujeto de `v1.0.0` quedan fuera del catálogo como capacidades incorporadas más allá del compromiso original, pendientes de validación (III.4). Los pendientes se resuelven en la próxima constancia conjunta, pendiente a la fecha de esta versión.
 
 Las fichas y la matriz de trazabilidad en doble vía constan en el Anexo III.
 
@@ -40,4 +40,4 @@ Las fichas y la matriz de trazabilidad en doble vía constan en el Anexo III.
 | RNF-09   | Atención exclusiva de solicitudes dirigidas a la dirección local por la interfaz web           | Seguridad      | Must          |
 | RNF-10   | Conservación del aviso y la licencia del código incorporado                                    | Cumplimiento normativo | Must          |
 
-*Tabla 24. Síntesis del catálogo de requisitos. Fichas completas en el Anexo III. Fuente: elaboración propia.*
+*Tabla 27. Síntesis del catálogo de requisitos. Fichas completas en el Anexo III. Fuente: elaboración propia.*

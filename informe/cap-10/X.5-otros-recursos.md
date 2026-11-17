@@ -14,4 +14,4 @@ RIGE consulta las entradas de configuración en su lugar y conserva solo sus res
 
 ### Soporte posterior al período
 
-La readaptación es OPEX posterior: sus cotas de 4 a 22 h por intervención son estimaciones sobre la planificación de V.4. El Capítulo VI contrasta la construcción; la readaptación futura conserva el carácter de supuesto. La cota baja regenera y verifica el oráculo (4 h); la alta suma adaptador (8 h) y evaluador (10 h), con valorización y punto de equilibrio en X.3. Las 22 h se limitan a esos componentes porque se supone que los cambios de OpenCode conservan los contratos de las interfaces y del almacén.
+La readaptación es OPEX posterior: sus cotas de 4 a 22 h por intervención son estimaciones sobre la planificación de V.4. La construcción queda sin contraste horario por falta de registro (VI.1); la readaptación futura conserva el carácter de supuesto. La cota baja regenera y verifica el oráculo (4 h); la alta suma adaptador (8 h) y evaluador (10 h), con valorización y punto de equilibrio en X.3. Las 22 h se limitan a esos componentes porque se supone que los cambios de OpenCode conservan los contratos de las interfaces y del almacén.

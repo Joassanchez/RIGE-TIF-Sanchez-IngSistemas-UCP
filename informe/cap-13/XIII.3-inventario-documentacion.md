@@ -9,7 +9,7 @@ La carga en el aula virtual comprende cuatro PDF con nombre fijo y un cuadro de 
 | `AE4_Sanchez_CapXII.pdf` | Capítulo XII, individual y firmado | `informe/cap-12/` | Versión de la carga |
 | `AE4_Sanchez_Bitacora.pdf` | Bitácora individual | `00-gestion/bitacora.md`, fuera de Git | Versión de la carga |
 
-*Tabla 60. Carga en el aula virtual. Fuente: elaboración propia sobre la consigna AE4.*
+*Tabla 73. Carga en el aula virtual. Fuente: elaboración propia sobre la consigna AE4.*
 
 El cuadro de texto reúne enlaces al repositorio (`v1.0.0+docs.1`, `4b014df`), corrida n.º 43955620014, tablero (Anexo III, A.III.4) y Portafolio, protocolo de contingencia (Instrumento 40) y declaración de IA (sección 8 del archivo de lectura y bitácora).
 
@@ -18,12 +18,12 @@ El cuadro de texto reúne enlaces al repositorio (`v1.0.0+docs.1`, `4b014df`), c
 | (a) | Instrumentos 36 a 39 | `instrumentos/` (fuentes en Markdown; los documentos se generan para el Portafolio) | Versión de la carga |
 | (b) | Actas de revisión y retrospectiva de las tres iteraciones | `00-gestion/actas-revision-retrospectiva.md` | Rama principal |
 | (c) | Plan de implantación y acta de cierre | Alojado en el Portafolio Digital | Versión de la carga |
-| (d) | Corridas del CI con resultado y fecha, y constancia de la prueba del manual | Anexo III, A.III.9, y `00-gestion/constancia-prueba-manual.md` | Corridas de `v1.0.0` y `v1.0.0+docs.1`; constancia sobre `v1.0.0+docs.1` |
+| (d) | Corridas del CI con resultado y fecha, y constancia de la prueba del manual | Anexo III, A.III.9, y `00-gestion/constancia-prueba-manual.md` | Corridas de `v1.0.0` y `v1.0.0+docs.1`; constancia sobre `v1.0.0+docs.1`, pendiente de ejecución a la fecha de esta versión |
 | (e) | Versiones sucesivas del informe | `05-entregas/20261002_InformeAE2_Sanchez_v1.docx` y el informe entregado (`AE4_Sanchez_Informe.pdf`) | `v1` de la AE2 y versión de la carga |
 | (f) | Devoluciones docentes y constancia de correcciones | `catedra/originales/DEV-AE2_14_2026_Sanchez.pdf` y `catedra/AE2/DEV-AE2_14_2026_Sanchez_SegundaRevision.pdf`; constancia: Alojado en el Portafolio Digital | Devoluciones de la AE2 y constancia de la carga |
 | (g) | Guion de la demostración y protocolo de contingencia (Instrumento 40) | `instrumentos/` | Versión de la carga |
 
-*Tabla 60 bis. Portafolio Digital. Fuente: elaboración propia sobre los puntos (a) a (g) de la consigna AE4.*
+*Tabla 74. Portafolio Digital. Fuente: elaboración propia sobre los puntos (a) a (g) de la consigna AE4.*
 
 | Elemento | Ubicación | Versión o etiqueta |
 |---|---|---|
@@ -33,4 +33,4 @@ El cuadro de texto reúne enlaces al repositorio (`v1.0.0+docs.1`, `4b014df`), c
 | Decisiones de arquitectura y diseño | `04-diseno/README.md` y `00-gestion/decisiones/` | Rama principal |
 | Tablero de gestión, con el alcance comprometido y el entregado | Enlace en el Anexo III, A.III.4 | Estado a la entrega |
 
-*Tabla 60 ter. Otros elementos en el repositorio. Fuente: elaboración propia.*
+*Tabla 75. Otros elementos en el repositorio. Fuente: elaboración propia.*

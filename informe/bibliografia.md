@@ -64,13 +64,13 @@ Gauthier, P. (2026). *aider-chat* (Versión 0.86.2) [Software]. PyPI. https://py
 
 GitHub. (s. f.-a). *About GitHub Sponsors*. Recuperado el 2 de octubre de 2026, de https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors
 
-GitHub. (s. f.-e). *checkout* (Versión mayor v5) [Software]. GitHub. Recuperado el 8 de noviembre de 2026, de https://github.com/actions/checkout
+GitHub. (s. f.-b). *checkout* (Versión mayor v5) [Software]. GitHub. Recuperado el 8 de noviembre de 2026, de https://github.com/actions/checkout
 
-GitHub. (s. f.-d). *GitHub Actions billing* [Documentación]. https://docs.github.com/en/billing/concepts/product-billing/github-actions
+GitHub. (s. f.-c). *GitHub Actions billing* [Documentación]. https://docs.github.com/en/billing/concepts/product-billing/github-actions
 
-GitHub. (s. f.-b). *GitHub Actions runner images* [Repositorio]. GitHub. Recuperado el 1 de octubre de 2026, de https://github.com/actions/runner-images
+GitHub. (s. f.-d). *GitHub Actions runner images* [Repositorio]. GitHub. Recuperado el 1 de octubre de 2026, de https://github.com/actions/runner-images
 
-GitHub. (s. f.-c). *Setting up GitHub Sponsors for your personal account*. Recuperado el 2 de octubre de 2026, de https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account
+GitHub. (s. f.-e). *Setting up GitHub Sponsors for your personal account*. Recuperado el 2 de octubre de 2026, de https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account
 
 GitHub. (s. f.-f). *setup-node* (Versión mayor v5) [Software]. GitHub. Recuperado el 8 de noviembre de 2026, de https://github.com/actions/setup-node
 
@@ -116,11 +116,11 @@ Matplotlib Development Team. (s. f.). *License agreement* [Documentación de sof
 
 Microsoft. (s. f.-a). *Debug chat interactions* [Documentación de software]. Recuperado el 1 de octubre de 2026, de https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view
 
-Microsoft. (s. f.-d). *jsonc-parser* (Versión 3.3.1) [Software]. GitHub. https://github.com/microsoft/node-jsonc-parser/tree/v3.3.1
+Microsoft. (s. f.-b). *jsonc-parser* (Versión 3.3.1) [Software]. GitHub. https://github.com/microsoft/node-jsonc-parser/tree/v3.3.1
 
-Microsoft. (s. f.-b). *TypeScript* [Software]. GitHub. https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt
+Microsoft. (s. f.-c). *TypeScript* [Software]. GitHub. https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt
 
-Microsoft. (s. f.-c). *What is the Windows Subsystem for Linux?* [Documentación]. Microsoft Learn. https://learn.microsoft.com/en-us/windows/wsl/about
+Microsoft. (s. f.-d). *What is the Windows Subsystem for Linux?* [Documentación]. Microsoft Learn. https://learn.microsoft.com/en-us/windows/wsl/about
 
 Naciones Unidas. (2015). *Transformar nuestro mundo: la Agenda 2030 para el Desarrollo Sostenible* (Resolución A/RES/70/1). Asamblea General de las Naciones Unidas.
 
@@ -154,11 +154,11 @@ openchamber. (2026). *openchamber* (commit fc012ae0029fa2ac8d1d52b4af37040fc5362
 
 OpenCode. (2026). *OpenCode* (Versión 1.18.25) [Software]. GitHub. https://github.com/anomalyco/opencode/releases/tag/v1.18.25
 
-OpenQube. (2026). *Encuesta de sueldos 2026.01* [Tablero de datos]. Sysarmy. Recuperado el 15 de octubre de 2026, de https://sueldos.openqube.io/encuesta-sueldos-2026.01/
-
 Open Source Collective. (s. f.-a). *Fees*. Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/welcome-and-introduction-to-osc/fees
 
 Open Source Collective. (s. f.-b). *Is OSC right for my project?* Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/interested-in-joining-osc/is-osc-right-for-me
+
+OpenQube. (2026). *Encuesta de sueldos 2026.01* [Tablero de datos]. Sysarmy. Recuperado el 15 de octubre de 2026, de https://sueldos.openqube.io/encuesta-sueldos-2026.01/
 
 Organización Mundial de la Propiedad Intelectual. (s. f.). *Clasificación de Niza*. Recuperado el 16 de noviembre de 2026, de https://www.wipo.int/es/web/classification-nice
 
@@ -187,7 +187,6 @@ Roo Code Inc. (2026). *Roo Code* (Versión 3.54.0) [Software]. GitHub. https://g
 Saad, W. (2026). *agent-bom* (Versión 0.107.0) [Software]. PyPI. https://pypi.org/project/agent-bom/
 
 samilozturk. (s. f.). *AgentLint* (Versión 0.8.1) [Software]. npm. Recuperado el 1 de octubre de 2026, de https://www.npmjs.com/package/@agent-lint/cli
-
 
 Schwaber, K. y Sutherland, J. (2020). *La Guía de Scrum*. https://scrumguides.org
 

@@ -29,7 +29,7 @@ El catálogo registra 18 requisitos validados y nueve pendientes, siete de ellos
 | Enunciado              | RIGE expone por línea de comandos, dado un proyecto y un agente, los valores efectivos con su procedencia y posición, identificada por archivo y línea. La columna corresponde a RF-12. Dada una acción, informa la decisión de permiso con su regla determinante; también expone los hallazgos de RF-07. Cada salida es estructurada, determinista y se ajusta a un esquema publicado que declara su versión; a pedido, incluye la explicación. |
 | Tipo                   | Funcional                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | Prioridad y criterio   | Must. Atiende la consulta programática que declara la referente (Anexo I, A.I.5). Es el canal por el que el agente consulta RIGE para verificar el efecto de la configuración en la medición final (apartado I.3.4). |
-| Criterio de aceptación | CA-1: Ejecutada dos veces consecutivas sobre el mismo proyecto sin cambios en las entradas, cada consulta produce una salida idéntica. Se comprueban la decisión para un agente y una acción y los hallazgos de RF-07, con la opción `--explicar` y sin ella. La consulta de valores para un agente se comprueba sin esa opción, que no admite. Su salida ya informa la procedencia y las declaraciones desplazadas. CA-2: Cada salida de valores, decisiones y hallazgos valida contra el esquema publicado en el repositorio y declara la versión del esquema. CA-3: Cada valor incluye ruta absoluta y línea, y cada decisión, la regla determinante con su procedencia. CA-4: Sobre los mismos escenarios, los valores y las decisiones que informa coinciden en su totalidad con los que presenta la interfaz web local, conforme exigen los indicadores de los objetivos OE-1 y OE-2 del informe de la AE1. CA-5: Las consultas de valores, decisiones y hallazgos comparten los códigos de salida generales. Con `hallazgos --estricto`, el código es 3 si se detecta al menos un hallazgo. En los demás casos, el código es 0 cuando la consulta se resuelve, aun sin resultado (agente sin la clave consultada, acción compuesta o ausencia de hallazgos), con el motivo en la salida. Ante un error de uso o de configuración (proyecto inexistente, `configuracion-invalida`), el código es 1; ante un error interno, es 70. Un argumento inválido (subcomando desconocido, opción no admitida por la consulta u opción obligatoria ausente o vacía) termina con código 2. Los errores se emiten exclusivamente por el canal de error |
+| Criterio de aceptación | CA-1: Ejecutada dos veces consecutivas sobre el mismo proyecto sin cambios en las entradas, cada consulta produce una salida idéntica. Se comprueban la decisión para un agente y una acción y los hallazgos de RF-07, con la opción `--explicar` y sin ella. La consulta de valores para un agente se comprueba sin esa opción, que no admite. Su salida ya informa la procedencia y las declaraciones desplazadas. CA-2: Cada salida de valores, decisiones y hallazgos valida contra el esquema publicado en el repositorio y declara la versión del esquema. CA-3: Cada valor incluye ruta absoluta y línea, y cada decisión, la regla determinante con su procedencia. CA-4: Sobre los mismos escenarios, los valores y las decisiones que informa coinciden en su totalidad con los que presenta la interfaz web local, conforme exigen los indicadores de los objetivos OE-1 y OE-2 (I.2.4). CA-5: Las consultas de valores, decisiones y hallazgos comparten los códigos de salida generales. Con `hallazgos --estricto`, el código es 3 si se detecta al menos un hallazgo. En los demás casos, el código es 0 cuando la consulta se resuelve, aun sin resultado (agente sin la clave consultada, acción compuesta o ausencia de hallazgos), con el motivo en la salida. Ante un error de uso o de configuración (proyecto inexistente, `configuracion-invalida`), el código es 1; ante un error interno, es 70. Un argumento inválido (subcomando desconocido, opción no admitida por la consulta u opción obligatoria ausente o vacía) termina con código 2. Los errores se emiten exclusivamente por el canal de error |
 | Trazabilidad           | Estado de validación: Pendiente. HA-5; acta del 26/09/2026, decisiones L-06 y L-10 y acuerdo E-01. Redacción validada el 26/09/2026; precisión del 24/10/2026 pendiente de revalidación (R-11); precisión del 09/11/2026 pendiente de revalidación (R-17); código de salida 3 pendiente de confirmación (R-22, 15/11/2026) |
 
 *Tabla. Ficha de RF-03. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
@@ -50,7 +50,7 @@ El catálogo registra 18 requisitos validados y nueve pendientes, siete de ellos
 | Tipo                   | Funcional                                                                                                                                                                                                                                                    |
 | Prioridad y criterio   | Must. Las reglas de precedencia y de fusión se modifican entre versiones                                                                                                                            |
 | Criterio de aceptación | CA-1: Con una versión distinta instalada, el sistema muestra la advertencia con la versión esperada y la detectada, con cero resultados de análisis. CA-2: Por línea de comandos, la salida estándar queda vacía, la advertencia se emite por el canal de error y el código de salida es 1 (error de uso o de configuración, RF-03, CA-5). |
-| Trazabilidad           | Amenaza A2 de la Tabla 16 del informe de la AE1; acta del 26/09/2026, E-01 y decisión L-05 |
+| Trazabilidad           | Amenaza A1 de obsolescencia de la Tabla 17 (II.5.4); acta del 26/09/2026, E-01 y decisión L-05 |
 
 *Tabla. Ficha de RF-05. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -88,9 +88,9 @@ El catálogo registra 18 requisitos validados y nueve pendientes, siete de ellos
 |------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Enunciado              | RIGE advierte cuando una declaración del usuario desactiva o debilita una regla nativa de protección, de denegación o de confirmación |
 | Tipo                   | Funcional                                                                                                                                                                                                                                                                                                                                                                         |
-| Prioridad y criterio   | Must. Corresponde al efecto de seguridad más grave acreditado en el apartado I.1.3 del informe de la AE1: una sola línea de permiso amplio anula, sin advertencia alguna de la herramienta, la restricción que define el comportamiento de un agente |
+| Prioridad y criterio   | Must. Corresponde al efecto de seguridad más grave acreditado en el apartado I.1.3: una sola línea de permiso amplio anula, sin advertencia alguna de la herramienta, la restricción que define el comportamiento de un agente |
 | Criterio de aceptación | CA-1: Dado un agente cuyas reglas nativas deniegan la edición y una declaración global del usuario que la permite, el sistema informa la decisión resultante y, además, advierte que esa declaración desactiva una protección nativa, identificando la regla anulada y la declaración que la anula con su archivo y su línea. CA-2: Sobre un agente sin esa situación no se emite advertencia. CA-3: Dado el agente `build` con la regla nativa de lectura `*.env` → `ask` y una declaración global del usuario `read` → `allow`, se consulta la lectura de `.env`. La consulta informa la decisión «permitida» y advierte que la declaración debilita la protección nativa. Identifica la regla nativa y la declaración que la anula, con su archivo y su línea |
-| Trazabilidad           | Estado de validación: Pendiente. H-07; AE1, I.1.3. Redacción validada el 26/09/2026. Precisión del 30/10/2026 (enunciado y CA-3, ADR-103) pendiente de revalidación (R-12) |
+| Trazabilidad           | Estado de validación: Pendiente. H-07; I.1.3. Redacción validada el 26/09/2026. Precisión del 30/10/2026 (enunciado y CA-3, ADR-103) pendiente de revalidación (R-12) |
 
 *Tabla. Ficha de RF-09. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -110,7 +110,7 @@ El catálogo registra 18 requisitos validados y nueve pendientes, siete de ellos
 | Tipo                   | Funcional                                                                                                                                                                                                                                               |
 | Prioridad y criterio   | Should. Constituye el punto de entrada de la exploración para quien se incorpora a un proyecto ajeno, pero ninguna consulta depende de él: los datos que resume ya se obtienen por RF-04 y RF-07                                                        |
 | Criterio de aceptación | CA-1: Resuelto un proyecto del entorno controlado, el sistema informa la cantidad de elementos de cada tipo y la cantidad de hallazgos de cada tipo, y ambas cifras coinciden con las que arrojan el descubrimiento y la verificación sobre el mismo proyecto |
-| Trazabilidad           | apartado I.6.5, Tabla 9                                                                                                                                                                                                                                  |
+| Trazabilidad           | apartado I.6.5, Tabla 10                                                                                                                                                                                                                                  |
 
 *Tabla. Ficha de RF-11. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -120,7 +120,7 @@ El catálogo registra 18 requisitos validados y nueve pendientes, siete de ellos
 | Tipo                   | Funcional                                                                                                                                                                                                                     |
 | Prioridad y criterio   | Should. El formato ruta:línea:columna abre la declaración desde el editor o la terminal, sin integración con un editor externo. Se prioriza como Should porque la consulta conserva archivo y línea sin él, y la columna no interviene en la medición final ni mitiga el riesgo principal. |
 | Criterio de aceptación | CA-1: Sobre los escenarios del entorno controlado, cada localización de una declaración que informan la línea de comandos y la interfaz web local sigue el formato ruta:línea:columna, con ruta absoluta, y la línea y la columna corresponden a la declaración. CA-2: La misma declaración se informa con la misma localización por ambas interfaces |
-| Trazabilidad           | H-06; apartado I.6.4, Tabla 8; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026) |
+| Trazabilidad           | H-06; apartado I.6.4, Tabla 9; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026) |
 
 *Tabla. Ficha de RF-12. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -128,7 +128,7 @@ El catálogo registra 18 requisitos validados y nueve pendientes, siete de ellos
 |------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Enunciado              | RIGE representa los vínculos entre los elementos del ecosistema: el modelo que utiliza cada agente, el agente que invoca cada comando, las herramientas que aporta cada servidor MCP y las skills disponibles para cada agente              |
 | Tipo                   | Funcional                                                                                                                                                                                                                                   |
-| Prioridad y criterio   | Could. Corresponde a la función F3 del informe de la AE1 y pertenece al alcance del sistema, pero queda fuera del período comprometido conforme al apartado III.3: ninguna de las cuatro consultas que originan el problema depende de ella |
+| Prioridad y criterio   | Could. Corresponde a la función F3 (I.6.1) y pertenece al alcance del sistema, pero queda fuera del período comprometido conforme al apartado III.3: ninguna de las cuatro consultas que originan el problema depende de ella |
 | Criterio de aceptación | CA-1: Resuelto un proyecto del entorno controlado, el sistema informa para cada agente los elementos con los que se relaciona y el tipo de cada relación, y el conjunto coincide con las declaraciones verificadas del escenario                  |
 | Trazabilidad           | apartado I.6.2, función F3; acta del 26/09/2026, decisión L-12 |
 
@@ -138,9 +138,9 @@ El catálogo registra 18 requisitos validados y nueve pendientes, siete de ellos
 |------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Enunciado              | RIGE informa por línea de comandos el estado resuelto completo de un proyecto: sus elementos, los valores efectivos con su procedencia y los hallazgos |
 | Tipo                   | Funcional                                                                                                                                                                                                                                   |
-| Prioridad y criterio   | Could. Corresponde a la función F6 del informe de la AE1. Reúne en una sola consulta lo que las demás informan por separado, y su salida redirigida a un archivo constituye la exportación; ninguna evidencia del relevamiento la exige de manera directa |
+| Prioridad y criterio   | Could. Corresponde a la función F6 (I.6.1). Reúne en una sola consulta lo que las demás informan por separado, y su salida redirigida a un archivo constituye la exportación; ninguna evidencia del relevamiento la exige de manera directa |
 | Criterio de aceptación | CA-1: Resuelto un proyecto del entorno controlado, la consulta del estado completo por línea de comandos informa sus elementos, los valores efectivos con su procedencia y los hallazgos, y valida contra el esquema publicado. CA-2: Su contenido coincide con el que informan las consultas de valores y de hallazgos sobre el mismo proyecto |
-| Trazabilidad           | apartado I.6.5, Tabla 9; extensión del acta del 01/10/2026; acta del 26/09/2026, decisión L-06 |
+| Trazabilidad           | apartado I.6.5, Tabla 10; extensión del acta del 01/10/2026; acta del 26/09/2026, decisión L-06 |
 
 *Tabla. Ficha de RF-14. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -148,9 +148,9 @@ El catálogo registra 18 requisitos validados y nueve pendientes, siete de ellos
 |------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Enunciado              | RIGE presenta la matriz de agentes por tipo de permiso y responde la consulta inversa de los agentes que pueden realizar una acción determinada                                                                                                                                                                                                    |
 | Tipo                   | Funcional                                                                                                                                                                                                                                                                                                                                          |
-| Prioridad y criterio   | Won't. Corresponde a dos de los tres modos de evaluación de la función F4 del informe de la AE1. Se posterga durante este período porque exige resolver la cadena de reglas de permiso de todos los agentes y un diseño de presentación propio, sin que ninguna consulta relevada lo requiera; se reevalúa una vez ejecutada la medición final |
+| Prioridad y criterio   | Won't. Corresponde a dos de los tres modos de evaluación de la función F4 (I.6.1). Se posterga durante este período porque exige resolver la cadena de reglas de permiso de todos los agentes y un diseño de presentación propio, sin que ninguna consulta relevada lo requiera; se reevalúa una vez ejecutada la medición final |
 | Criterio de aceptación | CA-1: Dado un proyecto con tres agentes cuyas reglas permiten, preguntan y deniegan `git push`, respectivamente, la consulta inversa de esa acción lista exactamente el agente cuya decisión es «permitida». CA-2: Dado un proyecto con tres agentes, sus reglas generales de `read`, `edit` y `bash` producen, respectivamente por agente, «permitida», «sujeta a confirmación» y «denegada». Al consultar la matriz, se presenta una fila por agente y una columna por tipo de permiso. Cada celda informa la decisión correspondiente y coincide con el resultado de referencia del escenario. |
-| Trazabilidad           | Estado de validación: Pendiente. Apartado I.6.5, Tabla 9. Redacción validada el 26/09/2026; precisión del 16/10/2026 pendiente de revalidación (R-01); precisión del 24/10/2026 pendiente de revalidación (R-11) |
+| Trazabilidad           | Estado de validación: Pendiente. Apartado I.6.5, Tabla 10. Redacción validada el 26/09/2026; precisión del 16/10/2026 pendiente de revalidación (R-01); precisión del 24/10/2026 pendiente de revalidación (R-11) |
 
 *Tabla. Ficha de RF-15. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -158,9 +158,9 @@ El catálogo registra 18 requisitos validados y nueve pendientes, siete de ellos
 |------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Enunciado              | RIGE lista los agentes del proyecto, declarados por el usuario e incorporados por la herramienta, e identifica cada uno como tal, por ambas interfaces |
 | Tipo                   | Funcional |
-| Prioridad y criterio   | Must. Toda consulta parte de un agente determinado, y los agentes que la herramienta incorpora sin declaración son los que el usuario puede desconocer, conforme al apartado I.6.1 del informe de la AE1. Sin listado, el agente externo debe conocer de antemano el nombre que consulta |
+| Prioridad y criterio   | Must. Toda consulta parte de un agente determinado, y los agentes que la herramienta incorpora sin declaración son los que el usuario puede desconocer, conforme al apartado I.6.1. Sin listado, el agente externo debe conocer de antemano el nombre que consulta |
 | Criterio de aceptación | CA-1: Dado un escenario con agentes declarados y agentes que la herramienta incorpora sin declaración, el sistema lista todos e identifica cada uno como declarado o nativo. CA-2: El conjunto coincide con los agentes que reconoce OpenCode 1.18.25 según el comando nativo `opencode agent list` de la versión 1.18.25. CA-3: La línea de comandos y la interfaz web local informan el mismo conjunto |
-| Trazabilidad           | H-18; AE1, I.6.1 e I.1.3; acta del 26/09/2026, decisión L-06; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026); segunda extensión del acta del 15/10/2026 |
+| Trazabilidad           | H-18; I.6.1 e I.1.3; acta del 26/09/2026, decisión L-06; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026); segunda extensión del acta del 15/10/2026 |
 
 *Tabla. Ficha de RF-16. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -262,9 +262,9 @@ Nota de RNF-08: El requisito se clasifica en mantenibilidad porque expresa una p
 |------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Enunciado              | La interfaz web local atiende únicamente solicitudes dirigidas a la dirección local del equipo y no permite que otro origen lea sus respuestas |
 | Tipo                   | No funcional — seguridad |
-| Prioridad y criterio   | Must. La escucha en la dirección local no impide que una página abierta en el navegador dirija solicitudes al puerto y lea sus respuestas, que contienen rutas, permisos y nombres de variables. Sin este control se burla la frontera declarada en el apartado I.6.4 del informe de la AE1 |
+| Prioridad y criterio   | Must. La escucha en la dirección local no impide que una página abierta en el navegador dirija solicitudes al puerto y lea sus respuestas, que contienen rutas, permisos y nombres de variables. Sin este control se burla la frontera declarada en el apartado I.6.4 |
 | Criterio de aceptación | CA-1: Una solicitud con cabecera Host distinta de 127.0.0.1:<puerto> o localhost:<puerto> se rechaza con cero datos devueltos. CA-2: Una solicitud con método distinto de GET se rechaza, con cero solicitudes aceptadas bajo esa condición. CA-3: El conteo de cabeceras que habilitan el acceso desde otro origen es cero en todas las respuestas |
-| Trazabilidad           | AE1, I.6.4; acta del 26/09/2026, decisión L-04; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026) |
+| Trazabilidad           | I.6.4; acta del 26/09/2026, decisión L-04; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026) |
 
 *Tabla. Ficha de RNF-09. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -280,7 +280,7 @@ Nota de RNF-08: El requisito se clasifica en mantenibilidad porque expresa una p
 
 ## A.III.7 · Matriz de trazabilidad
 
-La verificación se practica en doble vía. Hacia atrás, cada requisito remite a un resultado del relevamiento, a un resultado del análisis o a un acuerdo del acta. Hacia adelante, cada resultado remite a un requisito o a la justificación expresa de su falta de derivación. La matriz incorpora las funciones declaradas en el informe de la AE1 y los acuerdos del acta de validación del 26/09/2026 y sus extensiones. Los resultados del análisis remiten a los datos de II.3 y a las conclusiones de II.6.1; H-24 incorpora la verificación de rutas. Doce requisitos se trazan a resultados del relevamiento técnico y nueve a resultados del análisis. Dieciocho remiten a acuerdos del acta de validación y sus extensiones, y diez a funciones o apartados del informe de la AE1. Varios concurren a más de un origen. Las decisiones del Anexo III documentan el método y el diseño, con cero trazas de origen a ellas.
+La verificación se practica en doble vía. Hacia atrás, cada requisito remite a un resultado del relevamiento, a un resultado del análisis o a un acuerdo del acta. Hacia adelante, cada resultado remite a un requisito o a la justificación expresa de su falta de derivación. La matriz incorpora las funciones declaradas en I.6.1 y los acuerdos del acta de validación del 26/09/2026 y sus extensiones. Los resultados del análisis remiten a los datos de II.3 y a las conclusiones de II.6.1; H-24 incorpora la verificación de rutas. Doce requisitos se trazan a resultados del relevamiento técnico y nueve a resultados del análisis. Dieciocho remiten a acuerdos del acta de validación y sus extensiones, y diez a funciones o apartados de I.1 e I.6. Varios concurren a más de un origen. Las decisiones del Anexo III documentan el método y el diseño, con cero trazas de origen a ellas.
 
 | **Cód.** | **Resultado, hallazgo o acuerdo** | **Fuente** | **Requisitos derivados** | **Si no deriva: justificación** |
 |---|---|---|---|---|
@@ -315,10 +315,10 @@ La verificación se practica en doble vía. Hacia atrás, cada requisito remite 
 | HA-5 | El equipo declara la necesidad y aporta un artefacto de configuración | II.6.1, resultado 5 | RF-01, RF-03, RNF-07, RNF-08 | — |
 | HA-6 | La demanda de procedencia también aparece en otra herramienta | II.6.1, resultado 6 | RNF-03 | — |
 | HA-7 | El diferencial combina decisión y procedencia por declaración | II.6.1, resultado 7 | RF-02, RF-06 | — |
-| F3 | Relaciones del ecosistema: capacidad de la función F3 declarada en el apartado I.6.2 que ninguna consulta relevada exige de manera directa | Apartado I.6.2 del informe de la AE1 | RF-13 | — |
-| F4 | Explicación de permisos, matriz y consulta inversa: capacidad diferida en el apartado I.6.5, Tabla 9 que ninguna consulta relevada exige de manera directa | Apartado I.6.5, Tabla 9 | RF-15 | — |
-| F5 | Resumen del ecosistema: capacidad condicionada en el apartado I.6.5, Tabla 9 que ninguna consulta relevada exige de manera directa | Apartado I.6.5, Tabla 9 | RF-11 | — |
-| F6 | Localización y estado completo: capacidad delimitada en los apartados I.6.4 e I.6.5, Tablas 8 y 9 que ninguna consulta relevada exige de manera directa | Apartados I.6.4 e I.6.5, Tablas 8 y 9 | RF-12, RF-14 | — |
+| F3 | Relaciones del ecosistema: capacidad de la función F3 declarada en el apartado I.6.1 que ninguna consulta relevada exige de manera directa | Apartado I.6.1 | RF-13 | — |
+| F4 | Explicación de permisos, matriz y consulta inversa: capacidad diferida en el apartado I.6.5, Tabla 10 que ninguna consulta relevada exige de manera directa | Apartado I.6.5, Tabla 10 | RF-15 | — |
+| F5 | Resumen del ecosistema: capacidad condicionada en el apartado I.6.5, Tabla 10 que ninguna consulta relevada exige de manera directa | Apartado I.6.5, Tabla 10 | RF-11 | — |
+| F6 | Localización y estado completo: capacidad delimitada en los apartados I.6.4 e I.6.5, Tablas 9 y 10 que ninguna consulta relevada exige de manera directa | Apartados I.6.4 e I.6.5, Tablas 9 y 10 | RF-12, RF-14 | — |
 | E-01 | Acuerdo del acta: el agente de programación es un sistema vecino que consume una salida estructurada, determinista y legible por máquina, con ruta y posición exactas, esquema versionado y códigos de salida que distinguen el error de la ausencia de resultado | Acta del 26/09/2026, E-01 | RF-03 (CA-5), RF-05, RF-08, RNF-08 | — |
 | E-02 | Acuerdo del acta: cada resultado declara sobre qué estado de las entradas se obtuvo, identificado por un resumen del conjunto leído | Acta del 26/09/2026, E-02 | RF-17 | — (Anexo III, D-58) |
 | L-01 | Acuerdo del acta: RIGE no edita los archivos de configuración | Acta del 26/09/2026, L-01 | RNF-01 | — |
@@ -336,7 +336,7 @@ La verificación se practica en doble vía. Hacia atrás, cada requisito remite 
 | L-13 | Acuerdo del acta: la explicación se genera con plantillas deterministas, sin modelo de lenguaje | Acta del 26/09/2026, L-13 | RF-02, RF-07 | — |
 | Punto 3.7 de la constancia del 15/10/2026 | Acuerdo de validación de la conservación del aviso de copyright y de la licencia del código incorporado | Extensión del acta del 01/10/2026, punto 3.7 de la constancia del 15/10/2026 | RNF-10 | — |
 
-*Tabla A.III.6. Matriz de trazabilidad en doble vía. Fuente: elaboración propia.*
+*Tabla A.III.8. Matriz de trazabilidad en doble vía. Fuente: elaboración propia.*
 
 ## A.III.8 · Correspondencia entre funciones y requisitos
 
@@ -359,7 +359,7 @@ La verificación se practica en doble vía. Hacia atrás, cada requisito remite 
 | F6 · Exploración y exportación | Estado resuelto completo por línea de comandos | RF-14 (Could) | Diferida |
 | Persistencia de la resolución | Conservación y recuperación de la resolución con su fecha | RF-17 | Comprometida |
 
-*Tabla A.III.7. Correspondencia entre las funciones declaradas en el apartado I.6.2, sus capacidades y el alcance comprometido. Fuente: elaboración propia.*
+*Tabla A.III.9. Correspondencia entre las funciones declaradas en el apartado I.6.2, sus capacidades y el alcance comprometido. Fuente: elaboración propia.*
 
 ## A.III.9 · Evidencia de integración continua
 
@@ -396,7 +396,7 @@ El anexo registra las corridas del canal de construcción del repositorio, defin
 | 43952943935 | 16/11/2026 20:44 UTC | main · `82c4cc0` | Exitosa |
 | 43955620014 | 16/11/2026 21:00 UTC | `v1.0.0+docs.1` · `4b014df` | Exitosa |
 
-*Tabla A.III.9. Registro de las corridas del canal de construcción del repositorio. Fuente: elaboración propia.*
+*Tabla A.III.10. Registro de las corridas del canal de construcción del repositorio. Fuente: elaboración propia.*
 
 Las tres corridas fallidas del 29 y el 30/09/2026 preceden a la primera corrida exitosa del 01/10/2026. El 30/10 se corrigen otros dos fallos de Windows mediante T2-19: la raíz de la unidad sin repositorio y la guarda del caché con nombres cortos 8.3. Los resultados exitosos se circunscriben a las corridas listadas.
 
@@ -408,7 +408,7 @@ El estado de RNF-06 consta en VI.5.
 
 ## A.III.10 · Constancia de la búsqueda marcaria
 
-La consulta de «RIGE», signo denominativo, se realiza el 16/11/2026 entre las 15:19 y las 15:35, hora de la Argentina, en el buscador público avanzado del INPI (Instituto Nacional de la Propiedad Industrial, s. f.). Se aplican los modos «empieza con» y «contiene», con todas las resoluciones y sin filtros de titular ni de fechas. La Tabla A.III.10 reproduce los resultados de las once consultas documentadas en la constancia de búsqueda de esa fecha, incluidas las dos consultas sin filtro de vigencia de las 18:27 a las 18:29.
+La consulta de «RIGE», signo denominativo, se realiza el 16/11/2026 entre las 15:19 y las 15:35, hora de la Argentina, en el buscador público avanzado del INPI (Instituto Nacional de la Propiedad Industrial, s. f.). Se aplican los modos «empieza con» y «contiene», con todas las resoluciones y sin filtros de titular ni de fechas. La Tabla A.III.11 reproduce los resultados de las once consultas documentadas en la constancia de búsqueda de esa fecha, incluidas las dos consultas sin filtro de vigencia de las 18:27 a las 18:29.
 
 | Consulta | Denominación | Modo | Clase | Solo vigentes | Resultado |
 |---|---|---|---|---|---|
@@ -424,9 +424,9 @@ La consulta de «RIGE», signo denominativo, se realiza el 16/11/2026 entre las 
 | 10 | RIGE | Empieza con | 9 | No | 3: RIGELLO, RIGE LIGHTING AND AUDIO EQUIPMENT y RIGEL |
 | 11 | RIGE | Empieza con | 42 | No | 2: RIGE 2000 y RIGECIN LABORATORIOS |
 
-*Tabla A.III.10. Consultas por denominación, clase y vigencia. Fuente: consulta al buscador público avanzado del INPI del 16/11/2026, entre las 15:19 y las 15:35 y entre las 18:27 y las 18:29, hora de la Argentina.*
+*Tabla A.III.11. Consultas por denominación, clase y vigencia. Fuente: consulta al buscador público avanzado del INPI del 16/11/2026, entre las 15:19 y las 15:35 y entre las 18:27 y las 18:29, hora de la Argentina.*
 
-El detalle de las actas se consulta el 16/11/2026 a las 15:51, hora de la Argentina. La Tabla A.III.10 bis reúne los productos y servicios protegidos bajo la modalidad «solamente».
+El detalle de las actas se consulta el 16/11/2026 a las 15:51, hora de la Argentina. La Tabla A.III.12 reúne los productos y servicios protegidos bajo la modalidad «solamente».
 
 | Acta | Denominación | Tipo | Productos protegidos (extracto) | Fecha de ingreso |
 |---|---|---|---|---|
@@ -437,7 +437,7 @@ El detalle de las actas se consulta el 16/11/2026 a las 15:51, hora de la Argent
 | 4186943 | HIRIGE | Mixta | Clase 9: aparatos de control, supervisión, pesaje, ópticos y otros aparatos | 08/11/2022 |
 | 4494430 | HERIGEM INTELLIGENCE+CLOUD | Mixta | Clase 42: alquiler de servidores, almacenamiento de datos y acceso a software en línea no descargable, entre otros | 16/04/2025 |
 
-*Tabla A.III.10 bis. Detalle de los seis antecedentes seleccionados. Fuente: fichas públicas de las actas del INPI, consultadas el 16/11/2026 a las 15:51, hora de la Argentina.*
+*Tabla A.III.12. Detalle de los seis antecedentes seleccionados. Fuente: fichas públicas de las actas del INPI, consultadas el 16/11/2026 a las 15:51, hora de la Argentina.*
 
 HIRIGE y HERIGEM INTELLIGENCE+CLOUD provienen de las consultas con «contiene»; entre las 17 coincidencias vigentes, las consultas 3 y 4 descartan una marca «RIGE» vigente idéntica en las clases 9 o 42. Las consultas 10 y 11, sin filtro de vigencia, identifican RIGE LIGHTING AND AUDIO EQUIPMENT en la clase 9 y RIGE 2000 en la clase 42, ambas vencidas.
 

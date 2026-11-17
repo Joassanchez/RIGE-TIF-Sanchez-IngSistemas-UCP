@@ -4,7 +4,7 @@ Se aplica el enfoque incremental con corte por fecha y sin ceremonias establecid
 
 ### Ejecución frente al plan
 
-Las publicaciones efectivas se contrastan con las fechas de la Tabla 29, conservadas como línea de base (commits en el Anexo III, A.III.4).
+Las publicaciones efectivas se contrastan con las fechas de la Tabla 30, conservadas como línea de base (commits en el Anexo III, A.III.4).
 
 | Hito | Cierre previsto | Publicación efectiva | Desvío | Motivo |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Las publicaciones efectivas se contrastan con las fechas de la Tabla 29, conserv
 | Hito 4: primera etiqueta (versión congelada, retirada el 13/11) | 14/11/2026 | 03/11/2026 | −11 días | Ajuste a otras evaluaciones del cursado, sin motivo técnico |
 | Hito 4: versión final `v1.0.0` | 14/11/2026 | 13/11/2026 | −1 día | Versión congelada insatisfactoria en el uso propio; se amplía la cuarta iteración |
 
-*Tabla 37 bis. Entregas planificadas y publicaciones efectivas. Fuente: elaboración propia sobre el historial del repositorio y la Tabla 29.*
+*Tabla 39. Entregas planificadas y publicaciones efectivas. Fuente: elaboración propia sobre el historial del repositorio y la Tabla 30.*
 
 La tercera iteración incorpora los cuatro Should condicionados, RF-10, RF-11, RF-12 y RNF-08; la localización de declaraciones, RF-12, se traslada de la segunda a la tercera el 30/10/2026. La condición de V.4, ejecutarlos solo si los Must liberan horas, queda sin constatación por falta de registro horario.
 
@@ -22,4 +22,4 @@ La cuarta iteración, prevista en V.1 como «La iteración estabiliza sin incorp
 
 Se retira la etiqueta congelada y los cambios requieren revalidación con la referente mediante R-17 a R-22 (Anexo II, A.II.1). La constancia conjunta permanece pendiente (Anexo II, A.II.1; apartado II.6.2).
 
-Sin registro horario por iteración, quedan sin contrastar la construcción con la Tabla 34, la absorción de las 12 h de precisiones del 24/10 y el equilibrio por mayor dedicación o compresión de la estabilización. El traslado de 7 h de la primera a la segunda iteración supera el umbral de 6 h de la cláusula de contingencia, que permanece sin activación ni evaluación registrada. La cláusula deja 18 h del presupuesto de 190 h sin cobertura definida (Anexo III, A.III.3). Las ejecuciones desatendidas de la línea de base y de la medición quedan fuera de las 190 h, que X.3 conserva; su duración consta en el Anexo I, A.I.2.
+Sin registro horario por iteración, quedan sin contrastar la construcción con la Tabla 35, la absorción de las 12 h de precisiones del 24/10 y el equilibrio por mayor dedicación o compresión de la estabilización. El traslado de 7 h de la primera a la segunda iteración queda lejos de la caída de un tercio de la capacidad técnica que activa la cláusula de contingencia (V.4). Por eso la cláusula permanece sin activación. La cláusula deja 18 h del presupuesto de 190 h sin cobertura definida (Anexo III, A.III.3). Las ejecuciones desatendidas de la línea de base y de la medición quedan fuera de las 190 h, que X.3 conserva; su duración consta en el Anexo I, A.I.2.

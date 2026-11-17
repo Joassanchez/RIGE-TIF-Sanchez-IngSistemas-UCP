@@ -2,7 +2,7 @@
 
 ### IX.2.1 · Del modelo del dominio al almacén
 
-RF-17 exige recuperar una Resolución fechada con los mismos valores, procedencias y Declaraciones desplazadas. Se adopta un modelo híbrido: Proyecto, Resolución y Entrada de configuración leída ocupan tablas; el resto se representa en el documento JSON. La especialización de Agente corresponde al modelo del dominio (III.2).
+RF-17 exige recuperar una Resolución fechada con los mismos valores, procedencias y Declaraciones desplazadas. Se aplican contenidos de bases de datos en el modelo híbrido, la transacción de guardado y la retención. Se adopta un modelo híbrido: Proyecto, Resolución y Entrada de configuración leída ocupan tablas; el resto se representa en el documento JSON. La especialización de Agente corresponde al modelo del dominio (III.2).
 
 - Proyecto → `proyecto`; Resolución → `resolucion` y su documento.
 

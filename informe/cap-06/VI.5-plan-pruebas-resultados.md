@@ -6,7 +6,7 @@ El manifiesto de `v1.0.0` comprende 51 escenarios y 22 defectos sembrados, sin r
 
 ### Resultados de la verificación de cierre
 
-La verificación propia ejecuta `bun test` y los controles de cierre sobre las revisiones y plataformas de la Tabla 38 ter (Anexo I, A.I.11).
+La verificación propia ejecuta `bun test` y los controles de cierre sobre las revisiones y plataformas de la Tabla 43 (Anexo I, A.I.11).
 
 | Versión | Fecha | Plataforma | Aprobadas | Fallidas | Omitidas | Pendientes |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ La verificación propia ejecuta `bun test` y los controles de cierre sobre las r
 | `v1.0.0+docs.1` (`4b014df`) | 16/11/2026 | Windows 11 desde una unidad alternativa con temporales 8.3 | 1665 | 0 | 2 | 15 |
 | Revisión documental `4846f44` | 16/11/2026 | Ubuntu 26.04 | 1658 | 0 | — | — |
 
-*Tabla 38 ter. Resultados de la suite en las verificaciones de cierre. Fuente: elaboración propia sobre las verificaciones del 13 y el 16/11/2026. La revisión documental `4846f44` registra solo aprobadas y fallidas en Ubuntu 26.04. Las omitidas dependen de la plataforma o de la ausencia del directorio de Git en las copias extraídas, y las pendientes son comparaciones que exigen la plataforma de sus capturas (Anexo I, A.I.11).*
+*Tabla 43. Resultados de la suite en las verificaciones de cierre. Fuente: elaboración propia sobre las verificaciones del 13 y el 16/11/2026. La revisión documental `4846f44` registra solo aprobadas y fallidas en Ubuntu 26.04. Las omitidas dependen de la plataforma o de la ausencia del directorio de Git en las copias extraídas, y las pendientes son comparaciones que exigen la plataforma de sus capturas (Anexo I, A.I.11).*
 
 `bun run verificar` termina sin errores y las 37 referencias nativas coinciden en ambas plataformas; la corrida n.º 43955620014 del CI sobre la etiqueta `v1.0.0+docs.1` es exitosa en ambas. `bun run cobertura`, ejecutado solo en Windows 11 el 13/11/2026, informa cero errores sobre 70 criterios de 24 requisitos y acredita su vinculación con las pruebas, sin sustituir su ejecución.
 
@@ -42,11 +42,11 @@ Salvo RNF-02 y RNF-05, los Must se verifican mediante pruebas automatizadas del 
 | RNF-09 | CA-1 a CA-3 | Solicitudes HTTP técnicas al servidor local |
 | RNF-10 | CA-1 a CA-3 | Integridad contra los resúmenes registrados, sin autenticación del origen |
 
-*Tabla 38. Verificación de los dieciocho requisitos Must sobre `v1.0.0`. Fuente: elaboración propia sobre el inventario de cobertura, el manifiesto, las pruebas de aceptación y la verificación del 13/11/2026; RNF-05 incorpora el procedimiento del 15/11/2026; la referencia de `apply_patch` incorpora la regeneración de `v1.0.0+docs.1` del 16/11/2026 (Anexo I, A.I.11).*
+*Tabla 44. Verificación de los dieciocho requisitos Must sobre `v1.0.0`. Fuente: elaboración propia sobre el inventario de cobertura, el manifiesto, las pruebas de aceptación y la verificación del 13/11/2026; RNF-05 incorpora el procedimiento del 15/11/2026; la referencia de `apply_patch` incorpora la regeneración de `v1.0.0+docs.1` del 16/11/2026 (Anexo I, A.I.11).*
 
 El contraste con `core.worktree` exige advertir la detección aproximada por su decisión distinta de la nativa.
 
-Los Should implementados y los límites de portabilidad y rendimiento se verifican según la Tabla 38 bis.
+Los Should implementados y los límites de portabilidad y rendimiento se verifican según la Tabla 45.
 
 | Requisito | Verificación | Resultado en `v1.0.0` |
 |---|---|---|
@@ -55,6 +55,6 @@ Los Should implementados y los límites de portabilidad y rendimiento se verific
 | RF-12 | CI automatizada, CA-1 y CA-2 | Aprobado en suite |
 | RNF-08 | CI automatizada, CA-1 y CA-2 | Aprobado en suite |
 | RNF-06 | CA-2 automatizado; CA-3 en Ubuntu 26.04 mediante el ensayo del manual del 16/11/2026 | CA-2 aprobado en suite; mitad Linux de CA-3 acreditada: instalación de Bun y RIGE, ejecución y suite con cuenta sin privilegios; pendientes CA-3 en Windows 11 con cuenta común y el contraste entre plataformas de CA-1 |
-| RNF-07 | Contenedor, diez corridas por consulta sobre `openchamber-doble`, 32 archivos, el 15/11/2026 | Cumple en esa sesión: peor caso de 87,41 ms en `valores` y 79,24 ms en `permiso` frente al umbral de 2000 ms; `hallazgos` y `--explicar` sin medir y carga del anfitrión sin controlar; en revisión con la referente |
+| RNF-07 | Contenedor, diez corridas por consulta sobre `openchamber-doble`, 32 archivos, el 15/11/2026 | Cumple en esa sesión: peor caso de 87,41 ms en `valores` y 79,24 ms en `permiso` frente al umbral de 2000 ms. Las consultas `hallazgos` y `--explicar` fuera de la serie de RNF-07, medidos el mismo día en el ensayo de escala (XI.1.2); carga del anfitrión sin controlar; en revisión con la referente |
 
-*Tabla 38 bis. Verificación de los seis requisitos Should sobre `v1.0.0`. Fuente: elaboración propia sobre el inventario de cobertura, las pruebas de aceptación y la medición de RNF-07 del 15/11/2026 y el ensayo del manual del 16/11/2026 para RNF-06 (Anexo I, A.I.11).*
+*Tabla 45. Verificación de los seis requisitos Should sobre `v1.0.0`. Fuente: elaboración propia sobre el inventario de cobertura, las pruebas de aceptación y la medición de RNF-07 del 15/11/2026 y el ensayo del manual del 16/11/2026 para RNF-06 (Anexo I, A.I.11).*

@@ -11,11 +11,11 @@ El período técnico comprende del 21/09 al 14/11/2026: ocho semanas, cuatro ite
 | 3             | 26/10 al 07/11 | Descubre las ocho vías de configuración, advierte ante otra versión y detecta seis tipos de hallazgo sin falsos positivos, iguales en ambas interfaces. Se aceptan rutas de RF-02, CA-9, y forma que coincide de RF-07, CA-5, con escenarios y defecto sembrado en el manifiesto | RF-04, RF-05, RF-07, RF-09 (CA-3), RNF-02, RNF-04, RNF-05. Condicionados: RF-10, RF-11, RF-12, RNF-08 | Etiqueta v3              |
 | 4             | 09/11 al 14/11 | La versión final satisface los criterios de aceptación de los dieciocho requisitos Must. La iteración estabiliza sin incorporar funcionalidad | Ninguno nuevo; acreditación de RNF-06 y RNF-07 dentro de la estabilización                                                                                    | Versión final       |
 
-*Tabla 29. Iteraciones del período técnico, con su objetivo verificable, sus requisitos comprometidos y su entregable de cierre. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
+*Tabla 30. Iteraciones del período técnico, con su objetivo verificable, sus requisitos comprometidos y su entregable de cierre. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
 
 El orden técnico sitúa primero el esqueleto ejecutable; después, evaluador, cadena de reglas y línea de comandos. La consulta de permisos abre la segunda iteración y concentra el diferencial (apartado IV.3). La prioridad de permisos y hallazgos responde al problema definido en I.3.
 
-El corte es por fecha: el trabajo incompleto vuelve a pendientes. Se replanifica según el catálogo y la contingencia; la fecha se conserva como línea de base (apartado V.4).
+Se aplican contenidos de gestión de proyectos en el corte por fecha y la definición de terminado. El corte es por fecha: el trabajo incompleto vuelve a pendientes. Se replanifica según el catálogo y la contingencia; la fecha se conserva como línea de base (apartado V.4).
 
 La definición de terminado (Schwaber y Sutherland, 2020), común a todas las iteraciones, exige cuatro condiciones verificables por un tercero:
 

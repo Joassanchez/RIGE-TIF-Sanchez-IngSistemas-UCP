@@ -4,7 +4,7 @@ La entrega es la etiqueta anotada `v1.0.0+docs.1` del [repositorio de RIGE](http
 
 Se usa `+docs.1`, un metadato de compilación de SemVer 2.0.0 que conserva la versión 1.0.0 (Preston-Werner, s. f.), porque el código ejecutable no cambia; `v1.0.1` queda reservada para corregir un defecto del producto.
 
-Desde 1.0.0 se aplica el criterio MAYOR.MENOR.CORRECCIÓN del apartado 36.4 del Instrumento 36, hoja de ruta del producto. La Tabla 58 distingue sus incrementos con ejemplos de evolución del producto.
+Desde 1.0.0 se aplica el criterio MAYOR.MENOR.CORRECCIÓN del apartado 36.4 del Instrumento 36, hoja de ruta del producto. La Tabla 71 distingue sus incrementos con ejemplos de evolución del producto.
 
 | Tipo de cambio | Número que aumenta | Ejemplo de aplicación a RIGE |
 |---|---|---|
@@ -13,7 +13,7 @@ Desde 1.0.0 se aplica el criterio MAYOR.MENOR.CORRECCIÓN del apartado 36.4 del 
 | Cambio incompatible en datos, interfaz o integración | MAYOR | v1.1.0 → v2.0.0: retirar un campo obligatorio de la salida |
 | Cambio de la versión admitida de OpenCode | MAYOR | v1.x → v2.0.0: readaptar el producto a otra versión de OpenCode |
 
-*Tabla 58. Criterio de versionado del producto desde 1.0.0. Fuente: elaboración propia sobre el Instrumento 36.4 y SemVer 2.0.0 (Preston-Werner, s. f.).*
+*Tabla 71. Criterio de versionado del producto desde 1.0.0. Fuente: elaboración propia sobre el Instrumento 36.4 y SemVer 2.0.0 (Preston-Werner, s. f.).*
 
 El cambio de la versión admitida de OpenCode aumenta la MAYOR porque RF-05 rechaza otras versiones; un cambio incompatible del esquema de salida también, por su efecto sobre las integraciones (RNF-08).
 

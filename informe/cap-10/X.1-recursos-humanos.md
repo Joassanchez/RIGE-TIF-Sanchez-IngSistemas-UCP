@@ -7,9 +7,9 @@ La autoría individual reúne las 136 h técnicas y las 54 h de reserva document
 | Autor, perfil único de desarrollo: capacidad técnica | 136 | $8.876; USD 5,74 | Sysarmy (2026) y OpenQube (2026); diciembre de 2025 a febrero de 2026 | CAPEX: Must, estabilización y Should sujetos a capacidad (apartado V.4) |
 | Autor: reserva documental y de validación | 54 | $8.876; USD 5,74 | Sysarmy (2026) y OpenQube (2026); diciembre de 2025 a febrero de 2026 | OPEX: informe, línea de base y validación; no se asigna a requisitos (apartado V.4) |
 | Referente técnica de la organización consultada (recurso externo) | — | Costo económico sin valorizar; sin desembolso para el autor | Registros propios de agosto a octubre de 2026 | Validación externa, fuera del cómputo individual; participación en II.2.3 |
-| **Total** | **190** | | | Coincide con el presupuesto efectivo de la Tabla 32 |
+| **Total** | **190** | | | Coincide con el presupuesto efectivo de la Tabla 33 |
 
-*Tabla 46. Recursos humanos del proyecto. Fuente: elaboración propia sobre la planificación de V.4, Sysarmy (2026) y OpenQube (2026).*
+*Tabla 59. Recursos humanos del proyecto. Fuente: elaboración propia sobre la planificación de V.4, Sysarmy (2026) y OpenQube (2026).*
 
 Se adopta un costo de referencia de $8.876 (USD 5,74) por hora, derivado del salario Developer junior; su productor, método, universo y período constan en II.5.5. La elección y las alternativas descartadas se fundamentan en el Anexo III, D-60.
 
@@ -29,7 +29,7 @@ El costo por iteración multiplica las horas planificadas por $8.876. La reserva
 | 4 | 11 | 7 | $97.636 | $62.132 | $159.768 | 103,41 |
 | Total | 136 | 54 | $1.207.136 | $479.304 | $1.686.440 | 1.091,54 |
 
-*Tabla 47. Costo presupuestado de horas por iteración. Fuente: elaboración propia sobre la Tabla 34, los entregables del apartado V.2 y la reserva del apartado V.4.*
+*Tabla 60. Costo presupuestado de horas por iteración. Fuente: elaboración propia sobre la Tabla 35, los entregables del apartado V.2 y la reserva del apartado V.4.*
 
 El CAPEX valoriza las horas técnicas y el OPEX, las de reserva. Cada importe en USD resulta de pesos ÷ 1.545 y se redondea a dos decimales; el total suma las partidas redondeadas, según X.3.
 

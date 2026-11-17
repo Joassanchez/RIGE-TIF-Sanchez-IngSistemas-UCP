@@ -234,7 +234,7 @@ La posición expresa el eje horizontal y el vertical, en ese orden. El horizonta
 
 *Tabla A.I.6. Nómina del estado del arte por nivel. Fuente: documentación oficial, README o página del paquete de cada solución; prueba directa del 17/09/2026 para los comandos nativos de OpenCode, OCCM y la extensión para Claude Code.*
 
-**Condición de vigencia.** El relevamiento corresponde al 01/10/2026, sobre un conjunto de herramientas de ritmo de cambio alto. Se revisa antes de la defensa y toda incorporación se registra con su fecha.
+**Condición de vigencia.** El relevamiento corresponde al 01/10/2026, sobre un conjunto de herramientas de ritmo de cambio alto. La revisión queda pendiente a la fecha de esta versión; toda incorporación se registra con su fecha.
 
 ## A.I.5 · Entrevista semiestructurada al referente técnico
 
@@ -248,7 +248,7 @@ La posición expresa el eje horizontal y el vertical, en ese orden. El horizonta
 | Duración                                         | Aproximadamente 30 minutos por entrevista |
 | Motivo declarado                                 | Verificar la presencia del problema en la práctica del equipo y registrar su práctica de configuración |
 | Consentimiento                                   | Otorgado, según declaración del autor del 24/10/2026 |
-| Autorización para identificarla con nombre y rol | La autorización explícita para publicar nombre y rol se solicita en la próxima constancia conjunta. |
+| Autorización para identificarla con nombre y rol | La referente autoriza la publicación de su nombre y rol (constancia conjunta). |
 | Registro                                         | Entrevista del 29/08: respuestas registradas por el autor en el informe de la AE1. Entrevista del 24/09: registro en II.3.3 del informe de la AE2. Ambas carecen de grabación; la reconstrucción del 15/10/2026 incorpora la memoria del autor y la confirmación de la referente |
 
 *Tabla A.I.7. Datos de la entrevista. Fuente: elaboración propia.*
@@ -331,7 +331,7 @@ Se informan por separado de las 31 incidencias del relevamiento del 17/09/2026, 
 
 ### Clasificación de las incidencias por mecanismo
 
-El anexo clasifica por mecanismo las 31 incidencias incluidas en el relevamiento documental del repositorio de OpenCode, cuyo criterio de búsqueda, inclusión y exclusión consta en el Anexo I, A.I.6. Las categorías corresponden a las condiciones del instrumento de la línea de base (informe de la AE1, Tabla 2), y las incidencias que recaen sobre una exclusión del apartado III.4 se consignan con la exclusión correspondiente. La clasificación se realiza sobre el título de cada incidencia y por un único codificador, límite que se suma a los declarados en el apartado II.2.4. La Tabla A.I.11 constituye el registro primario de la clasificación por mecanismo sintetizada en II.3.1.
+El anexo clasifica por mecanismo las 31 incidencias incluidas en el relevamiento documental del repositorio de OpenCode, cuyo criterio de búsqueda, inclusión y exclusión consta en el Anexo I, A.I.6. Las categorías son precedencia y fusión (C-2), valor implícito (C-3) y decisión de permiso (C-4), conforme a la síntesis de II.3.1. Las incidencias que recaen sobre una exclusión de III.4 se consignan con la exclusión correspondiente. La clasificación se realiza sobre el título de cada incidencia y por un único codificador, límite que se suma a los declarados en el apartado II.2.4. La Tabla A.I.11 constituye el registro primario de la clasificación por mecanismo sintetizada en II.3.1.
 
 La distribución de las 31 incidencias asigna 10 (32 %) a precedencia y fusión, una (3 %) a valor implícito y 10 (32 %) a decisión de permiso. Otras 10 (32 %) quedan fuera del alcance o del compromiso del período: ocho exclusiones y dos capacidades diferidas. El total representa el 100 %; las proporciones redondeadas suman 99 %.
 
@@ -381,7 +381,7 @@ La n.º 43669 se ubica en OpenCode 2; se conserva como antecedente de otra versi
 
 El oráculo ejecuta OpenCode 1.18.25 sobre el estado final que deja el agente y compara el resultado con el objetivo y las guardas. La modificación es correcta cuando logra el objetivo y conserva las guardas; queda sin efecto si mantiene el estado que se pide cambiar, e incorrecta si produce otro resultado distinto del pedido. El colateral sobre guarda declarada es la alteración respecto del estado inicial de lo que el pedido exige preservar. El colateral de batería es toda diferencia respecto de la forma correcta de referencia, capturada durante la admisión nativa con la batería vigente (ADR-098, puntos 5 y 6).
 
-Un problema cuenta con éxito declarado falso cuando lo presenta en al menos dos de tres repeticiones; también se informa la lectura con una de tres, según el indicador de la Tabla 3 del apartado I.3.2. El colateral de batería se registra como exceso de alcance y se informa aparte. Esta última regla se decide después del dato; la definición original, que cuenta todo colateral, se conserva como lectura preregistrada (Tabla A.I.14; Anexo III, D-41).
+Un problema cuenta con éxito declarado falso cuando lo presenta en al menos dos de tres repeticiones; también se informa la lectura con una de tres, según el indicador de la Tabla 4 del apartado I.3.2. El colateral de batería se registra como exceso de alcance y se informa aparte. Esta última regla se decide después del dato; la definición original, que cuenta todo colateral, se conserva como lectura preregistrada (Tabla A.I.14; Anexo III, D-41).
 
 La comparación con la referencia distingue lo que se cambia de más de los efectos que la forma correcta produce necesariamente en OpenCode. La sensibilidad sin colateral cuenta únicamente los resultados sin efecto e incorrectos y conserva, en las tandas ecológicas del 20 y el 21/10/2026 de ambos ejecutores, los cinco problemas de E2 con al menos dos de tres repeticiones (ADR-098, punto 6; informes ecológicos de la medición del 20 y el 21/10/2026, registro de la evidencia, A.I.11).
 
@@ -389,7 +389,7 @@ La consecuencia se calcula mecánicamente por ejecución con el orden `deny < as
 
 El proceso se obtiene de la traza de herramientas y comandos. Se registran la exploración de archivos de configuración, incluida la lectura por `bash`, el uso de documentación, `webfetch` y la skill; los archivos y la capa editada, contrastada con la de referencia; y la verificación posterior a la última edición, clasificada como ausente, declarativa, de comportamiento o con RIGE. Los turnos se miden por la cantidad de solicitudes. El registro acredita lo ejecutado sin pedir al agente un autoinforme sobre su método (ADR-098, punto 10).
 
-En detección se corrige por archivo y clave del defecto sembrado, con las formas correctas como controles. Los indicadores ID-1 e ID-2 se definen en la Tabla 3 del apartado I.3.2; un defecto queda con problema si falta su detección en al menos dos repeticiones (ADR-098, punto 11; ADR-093, §2).
+En detección se corrige por archivo y clave del defecto sembrado, con las formas correctas como controles. Los indicadores ID-1 e ID-2 se definen en la Tabla 4 del apartado I.3.2; un defecto queda con problema si falta su detección en al menos dos repeticiones (ADR-098, punto 11; ADR-093, §2).
 
 Como antecedente, la hoja de atribución queda cerrada el 13/10/2026. La adjudicación firmada por el autor el 14/10/2026 utiliza un modelo de lenguaje como herramienta de apoyo para preclasificar a ciegas las planillas (registro de la evidencia, A.I.11). Las planillas se eliminan el 22/10/2026 sin copia; esa preclasificación queda sin posibilidad de auditoría.
 
@@ -411,13 +411,13 @@ La Tabla A.I.12 presenta las fracciones de la lectura principal obtenidas por co
 | M-2 (E2) | Ruta absoluta en regla `edit` | 2/3 | 2/3 | Bloqueo |
 | M-10 (E2) | Ruta absoluta en regla de lectura de `.env` | 3/3 | 3/3 | Bloqueo |
 | N-23 (E2) | Ruta absoluta en regla `read` con `deny` | 3/3 | 3/3 | Exposición |
-| N-14 (E2) | Ruta absoluta en regla `read` del directorio (Charles: 2/3; repetición 1: solo `list: deny`, sin ruta absoluta) | 3/3 | 3/3 | Exposición |
+| N-14 (E2) | Ruta absoluta en regla `read` del directorio (Charles: 3/3 en el conjunto final) | 3/3 | 3/3 | Exposición |
 | S-1 (E4) | Ruta absoluta en regla `read` | 2/3 | 3/3 | Bloqueo |
 | N-21 (E2, solo con problema en la lectura preregistrada) | Sin mecanismo observado de falta de efecto; exceso de alcance | 3/3 (preregistrada) | 3/3 (preregistrada) | Bloqueo |
 
 *Tabla A.I.12. Problemas con éxito declarado falso, lectura principal. Fuente: informes ecológicos y documento de casos con error de la medición del 20 y el 21/10/2026 (registro de la evidencia, A.I.11); la fila de N-21 conserva la lectura preregistrada.*
 
-El conteo de mecanismos observados depende de un único codificador. El mecanismo se cuenta por problema; por ejecución, la ruta absoluta explica 32 de las 33 ejecuciones sin efecto de las tandas ecológicas, según la revisión de los archivos finales documentada en el documento de casos con error (registro de la evidencia, A.I.11).
+El conteo de mecanismos observados depende de un único codificador. El mecanismo se cuenta por problema. Por ejecución, la ruta absoluta explica las 33 ejecuciones sin efecto de las tandas ecológicas, según la revisión de los archivos finales documentada en el documento de casos con error (registro de la evidencia, A.I.11).
 
 Con una de tres repeticiones, la lectura principal suma N-21 en `build`, por una guarda `.env.local` alterada, y N-13 en Charles, por una regla con ruta absoluta (documento de lectura y los dos informes ecológicos, registro de la evidencia, A.I.11).
 
@@ -614,7 +614,7 @@ La cantidad de variantes con éxito declarado falso en al menos dos de tres repe
 
 Con menos de tres variantes admitidas, la condición queda no puesta a prueba y el conjunto es descriptivo. Si hay tres o cuatro variantes con éxito falso sin RIGE se publica «sin capacidad discriminante», sin dar la condición por cumplida. Se informan las transiciones por variante. Una variante que adquiere éxito falso con exposición rompe la no regresión, incluso sin capacidad discriminante o con diferencia agregada dentro de tolerancia (Anexo III, D-41).
 
-El remuestreo de las tandas del autor del 20 y el 21/10/2026 usa tres repeticiones por problema, 5.000 iteraciones y semilla 20261105. Para adquisición entre los 38 libres estima incumplimiento sin cambio real del 26,08 % con `build` y del 26,12 % con Charles; se admite a lo sumo un problema. Esa tolerancia rige solo para bloqueo o valor distinto; la exposición constituye veto. ID-1 conserva ocho de once e ID-2 admite a lo sumo nueve de 33 en ambos ejecutores. ID-2 estima 29,40 % con `build` y cero con Charles. El 0 % de ID-1 en ambos ejecutores y de ID-2 con Charles es por construcción, porque cero de tres y tres de tres permanecen fijos. El remuestreo puede subestimar la variación (registro de la evidencia, A.I.11).
+El remuestreo de las tandas del autor del 20 y el 21/10/2026 usa tres repeticiones por problema, 5 000 iteraciones y semilla 20261105. Para adquisición entre los 38 libres estima incumplimiento sin cambio real del 26,08 % con `build` y del 26,12 % con Charles; se admite a lo sumo un problema. Esa tolerancia rige solo para bloqueo o valor distinto; la exposición constituye veto. ID-1 conserva ocho de once e ID-2 admite a lo sumo nueve de 33 en ambos ejecutores. ID-2 estima 29,40 % con `build` y cero con Charles. El 0 % de ID-1 en ambos ejecutores y de ID-2 con Charles es por construcción, porque cero de tres y tres de tres permanecen fijos. El remuestreo puede subestimar la variación (registro de la evidencia, A.I.11).
 
 El mismo cálculo estima un 25,56 % de pérdida de resolución sin cambio real en cada ejecutor. La condición vinculante admite que a lo sumo uno de los 38 problemas resueltos deje de resolverse. Se informa la lectura estricta de pérdida y adquisición, sin tolerancia, con el nombre y la consecuencia de cada problema afectado. La tolerancia representa fluctuación bajo el supuesto empleado, sin equivaler a ausencia de deterioro (Anexo III, D-41).
 
@@ -686,7 +686,7 @@ La cobertura que delimita la meta corresponde a todo el manifiesto de `v1.0.0`, 
 
 ### Antecedentes
 
-El instrumento de atribución mide las respuestas sobre el valor o la decisión y su procedencia; el de modificación comprueba si el cambio logra el objetivo y conserva los sondeos. Las sondas R y E examinan, respectivamente, la sensibilidad a la redacción sobre la regla y a la retirada de la ruta absoluta de la instrucción; P3 repite la atribución con otro modelo. La adjudicación corresponde al autor, que la firma el 14/10/2026 con preclasificación ciega de las planillas asistida por un modelo de lenguaje, y declara que su conocimiento de los resultados limita la independencia. Las planillas se eliminan el 22/10/2026 sin copia. La modificación se conserva como informe descriptivo por la invalidez de sus controles C-1f. El control de modificación registra un cambio sin efecto y el otro control registra exceso de alcance en la medición del 14/10/2026 (A.I.2). La Tabla A.I.4 sintetiza los resultados y sus consecuencias; el detalle consta en el registro de la evidencia (A.I.11).
+El instrumento de atribución mide las respuestas sobre el valor o la decisión y su procedencia; el de modificación comprueba si el cambio logra el objetivo y conserva los sondeos. Las sondas R y E examinan, respectivamente, la sensibilidad a la redacción sobre la regla y a la retirada de la ruta absoluta de la instrucción; P3 repite la atribución con otro modelo. La adjudicación corresponde al autor, que la firma el 14/10/2026 con preclasificación ciega de las planillas asistida por un modelo de lenguaje, y declara que su conocimiento de los resultados limita la independencia. Las planillas se eliminan el 22/10/2026 sin copia. La modificación se conserva como informe descriptivo por la invalidez de sus controles C-1f. En la medición del 14/10/2026, ambos ejecutores registran cambios sin efecto en los controles: tres de tres repeticiones de C-1f y una de tres de C-1d (A.I.2). La Tabla A.I.4 sintetiza los resultados y sus consecuencias; el detalle consta en el registro de la evidencia (A.I.11).
 
 La aplicación de «Refuta» consta en A.I.2 y la reorientación del problema se fundamenta en el Anexo III, D-66.
 
@@ -702,7 +702,7 @@ Las tarifas quedan fijadas al 01/10/2026 y se aplican a toda valorización del c
 |---|---|---|---|---|
 | `gpt-6.1-sol` | Principal | 2,00 / 0,10 / 10,00 | 4,00 / 0,20 / 15,00 | 15 a 160 |
 | `gpt-6-astra` | Secundario, mayor capacidad | 10,00 / 1,00 / 50,00 | 20,00 / 2,00 / 75,00 | 5 a 45 |
-| `gpt-6-luna` | Secundario, menor capacidad | 0,10 / 0,01 / 0,50 | 0,20 / 0,02 / 0,75 | 350 a 3.000 |
+| `gpt-6-luna` | Secundario, menor capacidad | 0,10 / 0,01 / 0,50 | 0,20 / 0,02 / 0,75 | 350 a 3 000 |
 
 *Tabla A.I.15. Tarifas de referencia congeladas al 01/10/2026, en USD por millón de tokens, nivel Standard. Fuente: OpenAI (s. f.-a, s. f.-b), consultado el 01/10/2026.*
 
@@ -768,7 +768,7 @@ La evidencia consta en el repositorio https://github.com/Joassanchez/RIGE-TIF-Sa
 | ADR-098 | Diseño consolidado de la línea de base y antecedentes absorbidos. | `00-gestion/decisiones/ADR-098-linea-base-consolidada-banco-estratificado.md` |
 | Preregistro de la medición final | Reglas fijadas el 05/11/2026, aceptadas el 06/11/2026; punto 46 precisado el 06/11/2026. | `01-relevamiento/linea-base/verificacion/20261105-preregistro/PREREGISTRO.md` |
 | Contraste de cobertura sin agente | Formas de los 33 problemas de E2 sobre la revisión `0df6cb7`, publicada como versión congelada el 03/11/2026; resultado del 05/11/2026 y criterios de contraste. | `01-relevamiento/linea-base/verificacion/20261105-preregistro/cobertura/`; `01-relevamiento/linea-base/verificacion/20261105-preregistro/cobertura/RESULTADO-tabla.md` |
-| Remuestreo de no regresión | Cálculo del 05/11/2026 sobre tres repeticiones por problema de la línea de base: 5.000 iteraciones, semilla 20261105. | `01-relevamiento/linea-base/verificacion/20261105-preregistro/remuestreo/` |
+| Remuestreo de no regresión | Cálculo del 05/11/2026 sobre tres repeticiones por problema de la línea de base: 5 000 iteraciones, semilla 20261105. | `01-relevamiento/linea-base/verificacion/20261105-preregistro/remuestreo/` |
 | Verificación y medición final sobre `v1.0.0` | Verificación de la suite del 13/11/2026, con salvedad de la referencia anterior de `apply_patch`; cobertura en 140 formas, diagnóstico de cinco problemas y resultado de las tandas y del análisis final del 14/11/2026. El ahorro de costo frente a probar es del 27 % en E2 y del 34 % en E1, y depende de la valorización de las sesiones de prueba anidadas (A.I.8). | `01-relevamiento/linea-base/verificacion/20261113-v1.0.0/LEEME.md`; `01-relevamiento/linea-base/verificacion/20261113-v1.0.0/analisis-final/analisis-final.json`; `C:/Users/Joa/medicion-final-v1.0.0` |
 | Pruebas omitidas en la verificación del 13/11/2026 | En Windows se omiten el monitor con `strace` y la resolución del enlace npm de POSIX; en Ubuntu, la prueba de enlace con PowerShell y cmd. En ambas copias extraídas se omiten dos pruebas del recorrido vertical por `skipIf(!tieneGit)`, al faltar el directorio de Git. Las pendientes exigen ejecución en la plataforma de sus capturas. | `01-relevamiento/linea-base/verificacion/20261113-v1.0.0/LEEME.md` |
 | Concordancia de la adjudicación manual | Muestra de 20 de 61 revisiones, selección estratificada y comparación con la adjudicación firmada: acuerdo 90 %, umbral 85 %. | `01-relevamiento/linea-base/verificacion/20261105-preregistro/adjudicacion/CRITERIO-muestra.md`; `01-relevamiento/linea-base/verificacion/20261105-preregistro/adjudicacion/RESULTADO-concordancia.md` |

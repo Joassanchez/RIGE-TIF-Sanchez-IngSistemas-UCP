@@ -12,13 +12,13 @@ Los requisitos RF-13, RF-14 y RF-15 quedan fuera desde la delimitación del alca
 | Próximo, 3 a 9 meses | Reducir el costo de consultar RIGE en los pedidos que no modifican permisos | La medición final excede la salvaguarda de costo en los pedidos comunes de E1 (Conclusiones); la hipótesis a probar es consultar RIGE solo cuando el pedido modifica permisos | Agente externo y desarrollador | Definir la regla de consulta acotada y repetir la medición con el protocolo de I.3.4 | Meta y no regresión conservadas, con la salvaguarda de costo de I.3.4 cumplida |
 | Después, 9 a 18 meses | Adaptador de otra herramienta | Núcleo independiente (RNF-03) y separación de la retención por herramienta (XI.1.3) | Desarrollador de otra herramienta y patrocinador | Patrocinio por hito efectivo | Oráculo del adaptador sin diferencias y cero cambios en el núcleo; retención y deduplicación separadas por herramienta |
 
-*Tabla 56. Horizontes de evolución del producto. Fuente: elaboración propia sobre el Instrumento 36, actualizado al alcance y la evidencia de `v1.0.0`.*
+*Tabla 69. Horizontes de evolución del producto. Fuente: elaboración propia sobre el Instrumento 36, actualizado al alcance y la evidencia de `v1.0.0`.*
 
-La integración mediante una habilidad o un servidor MCP local (protocolo de contexto de modelos) permanece postergada. Exige un resultado desfavorable de E-03 atribuido a que los usuarios no incorporan la consulta a su procedimiento. El veredicto «Criterio cumplido» en una medición con el protocolo de I.3.4 constituye otra condición, que la medición final no alcanza (Conclusiones). Integrada, su contraste mide consultas sin orden sobre oportunidades definidas, con umbral fijado antes (VII.4). Se mide la reducción del éxito declarado falso sin instrucción como efecto práctico (VII.5).
+La integración mediante una habilidad o un servidor MCP local (protocolo de contexto de modelos) permanece postergada. Exige un resultado desfavorable de E-03 atribuido a que los usuarios omiten la consulta a su procedimiento. El veredicto «Criterio cumplido» en una medición con el protocolo de I.3.4 constituye otra condición, que la medición final no alcanza (Conclusiones). Integrada, su contraste mide consultas sin orden sobre oportunidades definidas, con umbral fijado antes (VII.4). Se mide la reducción del éxito declarado falso sin instrucción como efecto práctico (VII.5).
 
-La hipótesis de consulta acotada de la Tabla 56 se mide aparte de ese contraste.
+La hipótesis de consulta acotada de la Tabla 69 se mide aparte de ese contraste.
 
-La Tabla 57 registra las evoluciones postergadas y su condición de reapertura (Instrumento 36, Portafolio Digital, punto a).
+La Tabla 70 registra las evoluciones postergadas y su condición de reapertura (Instrumento 36, Portafolio Digital, punto a).
 
 | Evolución | Motivo | Condición de reapertura |
 |---|---|---|
@@ -34,4 +34,4 @@ La Tabla 57 registra las evoluciones postergadas y su condición de reapertura (
 | Integración con el agente | Postergada por la condición de este apartado | E-03 desfavorable por falta de incorporación al procedimiento y veredicto «Criterio cumplido» con el protocolo de I.3.4 |
 | Consultas históricas por elemento | La comparación entre dos estados existe, pendiente de validación (III.5); recorrer la historia exige abrir cada documento | Demanda acreditada de consulta histórica por elemento; para acceso directo en SQL, tabla nueva y migración explícita del esquema |
 
-*Tabla 57. Evoluciones postergadas y condiciones de reapertura. Fuente: elaboración propia sobre los Instrumentos 36 y 37 y los límites de arquitectura y datos de IX.1 y IX.2.*
+*Tabla 70. Evoluciones postergadas y condiciones de reapertura. Fuente: elaboración propia sobre los Instrumentos 36 y 37 y los límites de arquitectura y datos de IX.1 y IX.2.*

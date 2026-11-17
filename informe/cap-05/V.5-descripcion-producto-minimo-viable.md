@@ -1,6 +1,6 @@
 ## V.5 · Descripción del producto mínimo viable
 
-El MVP comprende cuatro objetivos del usuario y una subfunción (Cockburn, 2001). Los casos y requisitos transversales de la Tabla 36 satisfacen los dieciocho Must del catálogo (apartado III.5). CU-01 es la subfunción incluida por los demás casos. El desarrollador opera ambas interfaces; el agente externo consume la línea de comandos.
+El MVP comprende cuatro objetivos del usuario y una subfunción (Cockburn, 2001). Los casos y requisitos transversales de la Tabla 37 satisfacen los dieciocho Must del catálogo (apartado III.5). CU-01 es la subfunción incluida por los demás casos. El desarrollador opera ambas interfaces; el agente externo consume la línea de comandos.
 
 | **Casos de uso que el producto mínimo viable incluye**                                                                                                                                                | **Requisitos que satisface (ID)**      |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------|
@@ -11,7 +11,7 @@ El MVP comprende cuatro objetivos del usuario y una subfunción (Cockburn, 2001)
 | CU-05 · Explorar los agentes del proyecto, declarados y nativos (desarrollador y agente externo)                                                                             | RF-16                                  |
 | Requisitos transversales: salida por línea de comandos estructurada, determinista y versionada; solo lectura y fidelidad; núcleo independiente; contenido de sustituciones protegido; cero conexiones salientes; web local segura; licencia del código incorporado conservada | RF-03, RNF-01, RNF-02, RNF-03, RNF-04, RNF-05, RNF-09, RNF-10 |
 
-*Tabla 36. Casos de uso incluidos en el producto mínimo viable y requisitos que satisfacen. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
+*Tabla 37. Casos de uso incluidos en el producto mínimo viable y requisitos que satisfacen. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
 
 RF-05, RF-08 y RF-09 extienden CU-01 y CU-03. Ante otra versión, CU-01 advierte y entrega salida vacía y código 1 por línea de comandos (RF-05, CA-1 y CA-2). CU-03 advierte y omite la decisión ante comandos compuestos. RF-03 es el canal transversal del agente externo.
 
@@ -25,7 +25,7 @@ RF-05, RF-08 y RF-09 extienden CU-01 y CU-03. Ante otra versión, CU-01 advierte
 | Consultar la matriz de agentes por tipo de permiso y la consulta inversa por acción (RF-15, Won't) | Fuera del período; se reevalúa después de la medición final                      |
 | Listar por línea de comandos los elementos distintos de los agentes (decisión L-06) | Fuera del período |
 
-*Tabla 37. Casos de uso excluidos del producto mínimo viable, con la iteración prevista. Fuente: elaboración propia sobre los apartados III.3 y III.4.*
+*Tabla 38. Casos de uso excluidos del producto mínimo viable, con la iteración prevista. Fuente: elaboración propia sobre los apartados III.3 y III.4.*
 
 Nota: RNF-06 y RNF-07 quedan excluidos del MVP.
 

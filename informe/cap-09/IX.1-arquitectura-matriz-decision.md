@@ -18,11 +18,13 @@ Los conceptos sobre los que opera el núcleo corresponden al modelo del dominio 
 | Adaptadores de sistema y del almacén | `rige` | Leen el entorno y `rige.env`, consultan el reloj y gestionan SQLite. |
 | Interfaces | `rige` | La CLI y la web presentan las respuestas de aplicación. |
 
+*Tabla 51. Partes de la arquitectura y lo que decide o protege cada una. Fuente: elaboración propia.*
+
 La Sustitución se representa mediante tipo, origen, condición de definido y posición, sin contenido. Las dependencias prohibidas entre paquetes no compilan. Las guardas controlan las importaciones de módulos de archivos y de base del entorno de ejecución dentro del núcleo y la ausencia de clientes de red. El adaptador ficticio comprueba la frontera de RNF-03.
 
 ### IX.1.2 · Matriz de decisión ponderada
 
-La formalización es posterior: el ganador se conoce al fijar los pesos, criterios y puntajes se registran el mismo día y los puntajes pueden heredar el análisis cualitativo previo; por eso se informan fuentes y sensibilidad (Anexo III, A.III.3). La escala favorable va de 1 a 5; gana el índice mayor y un 1 en fidelidad veta la alternativa. El índice suma los productos de pesos y puntajes y divide por 100. Los criterios de la Tabla 39 se corresponden con las características de calidad de la edición 2023 (International Organization for Standardization e International Electrotechnical Commission, 2023).
+La formalización es posterior: el ganador se conoce al fijar los pesos, criterios y puntajes se registran el mismo día y los puntajes pueden heredar el análisis cualitativo previo; por eso se informan fuentes y sensibilidad (Anexo III, A.III.3). La escala favorable va de 1 a 5; gana el índice mayor y un 1 en fidelidad veta la alternativa. El índice suma los productos de pesos y puntajes y divide por 100. Los criterios de la Tabla 52 se corresponden con las características de calidad de la edición 2023 (International Organization for Standardization e International Electrotechnical Commission, 2023).
 
 | **Criterio** | **Peso (%)** | **Qué se evalúa** | **Origen** | **Característica (ISO/IEC 25010:2023)** |
 |---|---|---|---|---|
@@ -33,7 +35,7 @@ La formalización es posterior: el ganador se conoce al fijar los pesos, criteri
 | C5 Costo en horas | 10 | Esfuerzo relativo de construcción y mantenimiento | Comparación ordinal | Sin característica propia |
 | C6 Madurez del ecosistema | 5 | Riesgo de fallas o comportamiento mal documentado | Superficie mínima del entorno: archivos, SQLite integrado y servidor HTTP local, con una sola dependencia de ejecución externa | Fiabilidad (ausencia de defectos) |
 
-*Tabla 39. Criterios y pesos de las matrices de decisión, registrados antes de puntuar según el registro de decisión. Fuente: elaboración propia.*
+*Tabla 52. Criterios y pesos de las matrices de decisión, registrados antes de puntuar según el registro de decisión. Fuente: elaboración propia.*
 
 En RIGE, el aislamiento (C2) concentra la readaptación a una nueva versión de OpenCode en el adaptador, el costo que cede primero del lado del negocio (XI.1.3).
 
@@ -47,7 +49,7 @@ En RIGE, el aislamiento (C2) concentra la readaptación a una nueva versión de 
 | C6 Madurez del ecosistema (5) | 2 | 4 |
 | Índice | 4,70 | 4,50 |
 
-*Tabla 40. Matriz de decisión del entorno de ejecución. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
+*Tabla 53. Matriz de decisión del entorno de ejecución. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
 
 En el entorno de ejecución solo distinguen C1 y C6. Bun gana por 0,20: OpenCode se compila con Bun 1.3.14 y usar ese motor para la copia del evaluador elimina una fuente de divergencia de Node.js, aunque carece de un caso demostrado. El peso 5 de la madurez responde a la superficie mínima que RIGE usa del entorno. Con un punto más de Node.js en fidelidad o con la madurez en 14, gana Node.js. Pasar 10 puntos de fidelidad a madurez también da ganador a Node.js; es una elección del equipo con margen estrecho (Anexo III, A.III.3).
 
@@ -61,13 +63,13 @@ En el entorno de ejecución solo distinguen C1 y C6. Bun gana por 0,20: OpenCode
 | C6 Madurez del ecosistema (5) | 5 | 5 | 3 |
 | Índice | 4,25 | 4,45 | 4,65 |
 
-*Tabla 41. Matriz de decisión del estilo de arquitectura y del empaquetado, alternativas revisadas el 16/11/2026. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
+*Tabla 54. Matriz de decisión del estilo de arquitectura y del empaquetado, alternativas revisadas el 16/11/2026. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
 
 C2 vale 2 cuando la dependencia hacia la infraestructura existe por diseño, 3 cuando está invertida y la controla una prueba, y 5 cuando la dependencia prohibida no compila. C4 vale 4 en todas porque el uso de los módulos de archivos, base y red del entorno se controla con pruebas; la compilación carece de ese control.
 
 Otro lenguaje se veta porque obliga a portar el evaluador, y Deno comparte con Node.js el motor V8 (Anexo III, A.III.3).
 
-En la arquitectura solo distinguen C2, C5 y C6. Puertos y adaptadores con un paquete domina a capas con servicios compartidos: iguala los demás criterios y gana en aislamiento. En capas, los servicios acceden directamente al almacén y al entorno; RNF-03 se cumpliría para OpenCode pero no para la infraestructura. Ningún juego de pesos con aislamiento positivo invierte ese orden (Anexo III, A.III.3).
+En la arquitectura solo distinguen C2, C5 y C6. Puertos y adaptadores con un paquete domina a capas con servicios compartidos: iguala los demás criterios y gana en aislamiento. En capas, los servicios acceden directamente al almacén y al entorno; RNF-03 se cumple solo para OpenCode, con la infraestructura fuera de su cobertura. Ningún juego de pesos con aislamiento positivo invierte ese orden (Anexo III, A.III.3).
 
 Tres paquetes superan a uno por 0,20 porque la dependencia prohibida no compila. Con el aislamiento en 11 o la madurez en 14 gana un paquete. Un punto más de un paquete en aislamiento empata; pasar 10 puntos de aislamiento a costo o a madurez da ganador a un paquete. Dos paquetes empatan con tres en 4,65. Se prefieren tres porque extienden al adaptador de OpenCode la exigencia que RNF-03 CA-3 plantea para el adaptador de prueba: compilar solo contra el contrato del núcleo, sin acceso a la aplicación ni a la infraestructura. La prueba de RNF-03 no distingue dos de tres paquetes. Ese desempate queda fuera de la ponderación (Anexo III, A.III.3).
 
@@ -75,9 +77,9 @@ La estructura inicial de capas sin capa de aplicación duplica el recorrido en c
 
 ### IX.1.3 · Decisiones sin matriz
 
-Llevan matriz solo los dos ejes donde las alternativas compiten; en los de la Tabla 42, la alternativa contradice un requisito o una restricción y se descarta sin ponderar.
+Llevan matriz solo los dos ejes donde las alternativas compiten; en los de la Tabla 55, la alternativa contradice un requisito o una restricción y se descarta sin ponderar.
 
-La Tabla 42 sintetiza las decisiones de diseño sin matriz, con su alternativa real; la licencia, el costo y la versión de cada tecnología constan en X.4.
+La Tabla 55 sintetiza las decisiones de diseño sin matriz, con su alternativa real; la licencia, el costo y la versión de cada tecnología constan en X.4.
 
 | **Decisión** | **Adoptada** | **Alternativa real** | **Por qué se descarta** |
 |---|---|---|---|
@@ -88,10 +90,10 @@ La Tabla 42 sintetiza las decisiones de diseño sin matriz, con su alternativa r
 | Configuración propia | `rige.env` leído en forma explícita | `.env` | Bun carga `.env` en el proceso, también en las pruebas, y RIGE lee las variables `OPENCODE_*` de su propio proceso como entradas. |
 | Interfaz web | HTML generado en el servidor, sin JavaScript en el cliente, con escape automático de los valores en las plantillas del servidor | Página que pide JSON a una ruta interna | Agrega superficie expuesta y código de cliente que probar. |
 
-*Tabla 42. Decisiones de diseño sin matriz ponderada, con la alternativa descartada y su criterio. Fuente: elaboración propia sobre los registros de decisión.*
+*Tabla 55. Decisiones de diseño sin matriz ponderada, con la alternativa descartada y su criterio. Fuente: elaboración propia sobre los registros de decisión.*
 
 Se adopta SQLite embebido frente a archivos sin esquema y a un motor cliente-servidor: la guía de comprobación exige un esquema creado por guion en un motor real, y un servidor de base agrega un servicio y credenciales. El servidor web escucha en `127.0.0.1`, con las demás interfaces excluidas, porque la operación es local y sin exposición externa (RNF-05, RNF-09). GitHub Actions se elige frente a otro servicio porque el repositorio ya está en GitHub; licencia, costo y versión constan en X.4.
 
 Los defectos de configuración son hallazgos; los errores de uso son valores tipados, incluidos los del entorno corregibles mediante variables antes de operar; las fallas de infraestructura y los defectos internos producen excepciones capturadas por interfaz (Anexo III, A.III.3).
 
-Los errores del entorno corregibles antes de operar se informan como error de uso con el nombre de la variable. Se descarta tratarlos como falla interna porque un agente interpretaría un defecto de RIGE donde corresponde un arreglo del usuario (Anexo III, A.III.3).
+Los errores del entorno corregibles antes de operar se informan como error de uso con el nombre de la variable. Se descarta tratarlos como falla interna porque un agente interpreta un defecto de RIGE donde corresponde un arreglo del usuario (Anexo III, A.III.3).

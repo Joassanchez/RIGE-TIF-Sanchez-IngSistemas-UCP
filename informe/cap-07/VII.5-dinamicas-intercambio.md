@@ -28,6 +28,6 @@ La continuidad de la relación depende de participación efectiva, todavía supu
 
 ### Patrocinador
 
-Puede aportar una donación recurrente o financiar un desarrollo acordado. Recibe una propuesta de continuidad o un alcance por hito, con sus condiciones de mantenimiento. Los costos y el punto de equilibrio se precisan en X.3. Se desconoce cuánto de la readaptación cubrirían los ingresos; el patrocinio por hito constituye una hipótesis distinta de la cobertura recurrente.
+Puede aportar una donación recurrente o financiar un desarrollo acordado. Recibe una propuesta de continuidad o un alcance por hito, con sus condiciones de mantenimiento. Los costos y el punto de equilibrio se precisan en X.3. Se desconoce cuánto de la readaptación cubren los ingresos previstos; el patrocinio por hito constituye una hipótesis distinta de la cobertura recurrente.
 
 El ingreso recurrente neto se compara con el costo presupuestado de readaptación, bajo el supuesto de costos nulos de cobro, conversión, retiro e impuestos (X.3). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. La escalabilidad del patrocinio, el costo marginal y la prioridad de la readaptación se desarrollan en XI.1. Allí corresponde examinar la dependencia entre adopción, financiamiento y continuidad.

@@ -6,7 +6,7 @@ RIGE abarca los elementos de configuración que determinan el comportamiento de 
 
 El agente es el eje de la representación porque sobre él se manifiesta el efecto de la configuración. Se descarta organizarla por archivo porque este representa una entrada y presupone que quien se incorpora a un proyecto ajeno conoce qué archivos existen (Anexo III, D-08).
 
-La Tabla 6 delimita la información considerada para cada elemento. La resolución comprometida informa valores por agente y clave; la consulta del estado completo de los demás elementos queda diferida (RF-14; apartado III.4). La representación de las relaciones entre elementos queda diferida (RF-13; apartado III.4).
+La Tabla 7 delimita la información considerada para cada elemento. La resolución comprometida informa valores por agente y clave; la consulta del estado completo de los demás elementos queda diferida (RF-14; apartado III.4). La representación de las relaciones entre elementos queda diferida (RF-13; apartado III.4).
 
 | **Elemento** | **Información considerada en la resolución** |
 |--------------|----------------------------------------------|
@@ -20,15 +20,15 @@ La Tabla 6 delimita la información considerada para cada elemento. La resoluci�
 | Servidores LSP | Servidor efectivo por lenguaje, procedencia de la declaración y estado de habilitación |
 | Plugins | Declaración, origen y estado de carga declarado |
 
-*Tabla 6. Elementos del ecosistema e información considerada por RIGE. Fuente: elaboración propia sobre el esquema de configuración de OpenCode 1.18.25, verificado en el Anexo I, A.I.3.*
+*Tabla 7. Elementos del ecosistema e información considerada por RIGE. Fuente: elaboración propia sobre el esquema de configuración de OpenCode 1.18.25, verificado en el Anexo I, A.I.3.*
 
 ### I.6.2 · Componentes funcionales
 
-La Tabla 7 reúne seis funciones que descubren las entradas de configuración, resuelven sus valores y explican los resultados.
+La Tabla 8 reúne seis funciones que descubren las entradas de configuración, resuelven sus valores y explican los resultados.
 
 Las funciones se exponen por dos interfaces sobre las mismas resoluciones. La interfaz de línea de comandos es la interfaz completa: ofrece las consultas comprometidas con salida estructurada para agentes, otras herramientas y desarrolladores que trabajan en la terminal. La interfaz web local se limita a formularios y vistas de consulta para la inspección humana.
 
-Esta distribución responde a la práctica relevada: el equipo consultado ya interroga la configuración mediante un agente con permisos elevados (Anexo I, A.I.5). Se descarta conservar solo la interfaz gráfica porque dejaría sin atender a ese consumidor programático (Anexo III, D-17).
+Esta distribución responde a la práctica relevada: el equipo consultado ya interroga la configuración mediante un agente con permisos elevados (Anexo I, A.I.5). Se descarta conservar solo la interfaz gráfica porque deja sin atender a ese consumidor programático (Anexo III, D-17).
 
 | **Cód.** | **Función** | **Descripción** | **Objetivo** |
 |----------|-------------|-----------------|--------------|
@@ -39,7 +39,7 @@ Esta distribución responde a la práctica relevada: el equipo consultado ya int
 | F5 | Verificación y resumen | Detecta referencias no resueltas, reglas de permiso sin efecto, elementos sin uso, sustituciones sin valor, entradas ilegibles y entradas descartadas sin error visible (RF-07). Advierte cuando una declaración desactiva o debilita una protección nativa (RF-09). Presenta el resumen del ecosistema (RF-11). | OE-3 (seis tipos de hallazgo); OE-2 (aviso de protección nativa) |
 | F6 | Exploración y exportación | Informa la localización de las declaraciones para su apertura desde el editor o la terminal. La consulta del estado completo y su exportación quedan diferidas (RF-14; apartado III.4). | — |
 
-*Tabla 7. Componentes funcionales de RIGE y objetivo que verifica cada uno. Fuente: elaboración propia.*
+*Tabla 8. Componentes funcionales de RIGE y objetivo que verifica cada uno. Fuente: elaboración propia.*
 
 La explicación es determinista, idéntica ante entradas idénticas y sin conexión saliente; se descarta un modelo de lenguaje por exigir esa conexión y agregar variabilidad (Anexo III, D-21).
 
@@ -57,7 +57,7 @@ RIGE opera en el equipo del desarrollador sin conexión con servicios externos y
 
 La interfaz web la sirve el propio proceso de RIGE en la dirección local del equipo, sin aceptar conexiones de otros equipos.
 
-La Tabla 8 sintetiza las entradas y salidas de la frontera y sitúa el almacén dentro de ella. La Figura 1 representa el contexto del sistema.
+La Tabla 9 sintetiza las entradas y salidas de la frontera y sitúa el almacén dentro de ella. La Figura 1 representa el contexto del sistema.
 
 | **Elemento o actor**                                                  | **Relación con la frontera**                                                                                                                                                                                                                 |
 |-----------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -69,7 +69,7 @@ La Tabla 8 sintetiza las entradas y salidas de la frontera y sitúa el almacén 
 | Almacén propio de RIGE                                                 | Dentro de la frontera. RIGE escribe y recupera resoluciones fechadas con el resumen de las entradas leídas, conforme a RF-17. |
 | OpenCode 1.18.25                                                       | Fuera de la frontera. RIGE no lo ejecuta ni lo modifica durante su funcionamiento. Su comportamiento es la referencia para verificar OE-1 y OE-2. |
 
-*Tabla 8. Actores, elementos externos y almacén propio. Fuente: elaboración propia.*
+*Tabla 9. Actores, elementos externos y almacén propio. Fuente: elaboración propia.*
 
 ![Diagrama de contexto de RIGE](../figuras/cap-01/figura-contexto.png)
 
@@ -79,7 +79,7 @@ OpenCode tiene dos motores de permisos; RIGE modela mediante un análisis estát
 
 ### I.6.5 · Alcance y exclusiones declaradas
 
-La Tabla 9 resume las inclusiones y exclusiones necesarias para interpretar las consultas. Las demás exclusiones y las capacidades diferidas constan en III.4.
+La Tabla 10 resume las inclusiones y exclusiones necesarias para interpretar las consultas. Las demás exclusiones y las capacidades diferidas constan en III.4.
 
 | **Se incluye** | **Se excluye** | **Motivo de la exclusión** |
 |----------------|----------------|---------------------------|
@@ -100,8 +100,8 @@ La Tabla 9 resume las inclusiones y exclusiones necesarias para interpretar las 
 | Consulta por agente y acción, vistas web de valores, permisos y hallazgos, filtro, navegación, historial y matriz general por sujeto (por agente) | Relaciones, exploración libre restante, matriz de decisiones para una acción y consulta inversa | Los vínculos requieren desarrollo propio que excede las horas disponibles (RF-13, Could). El filtro, la navegación, el historial y la matriz general por sujeto se incorporan en `v1.0.0` más allá de las vistas comprometidas, con validación pendiente de la referente (apartado III.4). La matriz de decisiones para una acción y la consulta inversa exigen resolver permisos para todos los agentes y diseñar su presentación (RF-15, Won't). El resumen integra `v1.0.0` y agrega recuentos sobre datos ya disponibles mediante las consultas comprometidas (RF-11, Should; apartado III.4). |
 | Uso individual y local | Uso compartido, en servidor o por equipos | La resolución depende de archivos y variables del proceso local, que pueden diferir entre equipos o sesiones. |
 
-*Tabla 9. Inclusiones y exclusiones del alcance. Fuente: elaboración propia.*
+*Tabla 10. Inclusiones y exclusiones del alcance. Fuente: elaboración propia.*
 
 ### I.6.6 · Prototipo v0
 
-El prototipo v0 es una maqueta navegable de baja fidelidad (Anexo III, D-09), reformulada a pedido de la referente y validada con ella el 26/09/2026 (Anexo II, A.II.1 y A.II.2). Se construye en HTML con Claude Design (Anthropic) y se encuentra en <https://drive.google.com/file/d/1kz3OvG5lBim2Yb0Wyem856Li3syry-Px/view?usp=sharing>. Incluye capacidades luego diferidas, cuyo compromiso vigente fija la Tabla 9.
+El prototipo v0 es una maqueta navegable de baja fidelidad (Anexo III, D-09), reformulada a pedido de la referente y validada con ella el 26/09/2026 (Anexo II, A.II.1 y A.II.2). Se construye en HTML con Claude Design (Anthropic) y se encuentra en <https://drive.google.com/file/d/1kz3OvG5lBim2Yb0Wyem856Li3syry-Px/view?usp=sharing>. Incluye capacidades luego diferidas, cuyo compromiso vigente fija la Tabla 10.

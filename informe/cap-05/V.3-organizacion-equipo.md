@@ -1,12 +1,12 @@
 ## V.3 · Organización del equipo
 
-El proyecto es de autoría individual, conforme a la Guía rápida N.º 1. La Tabla 31 declara roles y dedicación, coherentes con el presupuesto de V.4.
+El proyecto es de autoría individual, conforme a la Guía rápida N.º 1. La Tabla 32 declara roles y dedicación, coherentes con el presupuesto de V.4.
 
 | **Integrante** | **Rol y responsabilidades** | **Horas semanales comprometidas** | **Apartados y componentes a cargo** |
 |---|---|---|---|
 | Joaquín Sebastián Sánchez | Técnico: especificación, arquitectura, desarrollo y verificación, incluidas las pruebas, el oráculo y el canal de integración continua; documental y de gestión: redacción del informe, tablero, bitácora y portafolio; investigación: diseño y administración de las mediciones con agentes | 28 h: 20 técnicas y 8 de reserva documental y de validación | Todos los capítulos del informe; repositorio y etiquetas v1, v2, v3 y `v1.0.0`; instrumentos de medición |
 
-*Tabla 31. Declaración de trabajo individual: roles, dedicación y componentes a cargo. Fuente: elaboración propia.*
+*Tabla 32. Declaración de trabajo individual: roles, dedicación y componentes a cargo. Fuente: elaboración propia.*
 
 El doble rol y sus límites constan en II.2.4. Intervienen tres actores externos. Valeria Areco, referente técnica de EMSA, valida las delimitaciones y el catálogo mediante el acta y otorga la constancia de OE-4 en el cierre. La cátedra evalúa los hitos. El plan de medición prevé la participación de `build` y de la variante declarada de Charles como ejecutores del procedimiento delegado (apartado II.2.1).
 

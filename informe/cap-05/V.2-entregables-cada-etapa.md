@@ -10,7 +10,7 @@ Cada artefacto se acepta cuando los requisitos comprometidos cumplen la definici
 | Iteración 4 (cierre 14/11) | Versión final | Entre v3 y la versión final cada cambio corrige un defecto registrado; el conjunto de requisitos cerrados se conserva. Se repite la prueba de clonado definida en la apertura. Consta la acreditación de RNF-06 y RNF-07, o su postergación. | Preparación de la medición final según I.3.4 y el Anexo I, A.I.8. |
 | Fase de cierre (desde el 15/11) | Sin cambios sobre la versión final `v1.0.0` | La medición final se ejecuta completa. Alcanzar OE-4 exige el veredicto «Criterio cumplido» y la conformidad de la referente (apartado I.2.4). El protocolo y sus condiciones de evaluación constan en I.3.4. | Capítulos VII, VIII, XI, XII y XIII, conclusiones, bibliografía y anexos; demostración en vivo |
 
-*Tabla 30. Entregables de cada etapa con su condición de aceptación. Fuente: elaboración propia.*
+*Tabla 31. Entregables de cada etapa con su condición de aceptación. Fuente: elaboración propia.*
 
 
 La ejecución efectiva de las entregas y sus desvíos constan en el Capítulo VI.

@@ -1,6 +1,6 @@
 ## III.1 · Entorno del Sistema de Información
 
-El entorno reúne los elementos que quedan fuera del control de RIGE y condicionan sus decisiones de diseño. Un elemento lo integra solo si su supresión modifica alguna decisión del proyecto. La Tabla 19 organiza las cuatro categorías con su fuente e implicancia de diseño.
+El entorno reúne los elementos que quedan fuera del control de RIGE y condicionan sus decisiones de diseño. Un elemento lo integra solo si su supresión modifica alguna decisión del proyecto. La Tabla 22 organiza las cuatro categorías con su fuente e implicancia de diseño.
 
 | **Categoría** | **Elemento** | **Fuente (Cap. II / acta)** | **Implicancia de diseño declarada** |
 |---|---|---|---|
@@ -17,6 +17,6 @@ El entorno reúne los elementos que quedan fuera del control de RIGE y condicion
 | Infraestructura | Credenciales en variables y archivos sustituidos | Acta, L-03; Anexo III, D-76 | Se excluye el contenido sustituido; un valor literal se informa como cualquier valor declarado (I.6.5). |
 | Infraestructura | Escritura concurrente de las entradas | Acta, E-02 | Cada resultado identifica el conjunto leído y conserva su fecha (RF-17). |
 
-*Tabla 19. Elementos del entorno del sistema, con su fuente y su implicancia de diseño. Fuente: elaboración propia.*
+*Tabla 22. Elementos del entorno del sistema, con su fuente y su implicancia de diseño. Fuente: elaboración propia.*
 
 El agente de programación consumidor de la salida es el elemento más determinante para la arquitectura: exige un resultado estructurado y versionado antes de cualquier presentación (I.6.2). La identificación de las entradas y la recuperación del resultado fechado sostienen ese contrato (Anexo III, D-58).
