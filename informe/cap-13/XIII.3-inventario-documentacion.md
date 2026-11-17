@@ -15,7 +15,7 @@ Los cuatro PDF de carga tienen nombres fijos. El informe y el Capítulo XII corr
 | Instrumento 35 de la AE2, ficha del prototipo `v1` | `instrumentos/instrumento-35-ficha-v1.md` | `src/20261015_Instrumento35_Sanchez_v1.docx`; `src/20261015_Instrumento35_Sanchez_v2.docx` | Entregados en la AE2, v1 y v2 |
 | Instrumentos 36 a 40 de la AE4 | `instrumentos/` | Portafolio Digital, puntos (a) y (g) | Versión de la carga |
 | Evidencia del CI | Anexo III, A.III.9 | Portafolio Digital, punto (d) | Corridas de `v1.0.0` y `v1.0.0+docs.1` |
-| Constancia de la prueba del manual | `00-gestion/constancia-prueba-manual.md` | Portafolio Digital, punto (d) | Sobre `v1.0.0+docs.1` |
+| Constancia de la prueba del manual | `00-gestion/constancia-prueba-manual.md` | Portafolio Digital, punto (d) | Sobre `v1.0.0+docs.1`; pendiente de ejecución por un tercero (VI.2) |
 | Actas de revisión y retrospectiva | `00-gestion/actas-revision-retrospectiva.md` | Portafolio Digital, punto (b) | Rama principal |
 | Plan de implantación y acta de cierre | Portafolio | Portafolio Digital, punto (c) | Versión de la carga |
 | Versiones sucesivas del informe | `05-entregas/20261002_InformeAE2_Sanchez_v1.docx` | Portafolio Digital, punto (e) | Entrega anterior de la AE2, v1 |
@@ -28,4 +28,4 @@ Los cuatro PDF de carga tienen nombres fijos. El informe y el Capítulo XII corr
 
 Los documentos `.docx` de los instrumentos 24, 27 y 32 a 35 son los entregados en la AE2; sus fuentes vigentes se conservan en `instrumentos/`.
 
-Los resultados de pruebas y el estado de RNF-06 constan en VI.5; la prueba del manual por un tercero, en VI.6. Las mediciones se registran en A.I.11, y la medición final se interpreta en las Conclusiones. El alcance comprometido frente al entregado se contrasta en VI.1 y XI.4. El cuadro de texto de la carga consigna el enlace al repositorio, la etiqueta y su commit, la última corrida del CI, el tablero, el Portafolio, el protocolo de contingencia y la declaración de IA.
+Los resultados de pruebas y el estado de RNF-06 constan en VI.5; la prueba del manual por un tercero, en VI.2. Las mediciones se registran en A.I.11, y la medición final se interpreta en las Conclusiones. El alcance comprometido frente al entregado se contrasta en VI.1 y VI.5. El cuadro de texto de la carga consigna el enlace al repositorio, la etiqueta y su commit, la última corrida del CI, el tablero, el Portafolio, el protocolo de contingencia y la declaración de IA.
