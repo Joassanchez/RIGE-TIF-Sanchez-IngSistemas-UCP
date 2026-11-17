@@ -12,8 +12,8 @@ Las consultas carecen de marcas vigentes idénticas «RIGE» en las clases 9 y 4
 | RIGECIN LABORATORIOS | Mixta | 4151026 | 42 | Rigecin Labs S.A. | Concedida, vence el 28/09/2033 | Raíz compartida | Bajo: servicios de laboratorio y conjunto denominativo distinto. |
 | HIRIGE | Mixta | 4186943 | 9 | Zhejiang Huaruijie Technology Co., Ltd. | Concedida, vence el 28/11/2033 | Contiene RIGE | Bajo: el prefijo cambia la lectura. |
 | HERIGEM INTELLIGENCE+CLOUD | Mixta | 4494430 | 42 | Herigem | Concedida, vence el 03/09/2035 | Contiene RIGE dentro de otra palabra | Bajo: el conjunto denominativo se diferencia de la sigla aislada. |
-| RIGE LIGHTING AND AUDIO EQUIPMENT | Mixta | 2830889 | 9 | Sergio Omar Gandolfo | Vencida el 10/06/2019 | Idéntica en el elemento dominante | Bajo: está vencida y no opone un registro anterior. |
-| RIGE 2000 | Denominativa | 2214285 | 42 | Gabriel Miani | Vencida el 08/09/2010 | Idéntica en el elemento dominante | Bajo: está vencida y no opone un registro anterior. |
+| RIGE LIGHTING AND AUDIO EQUIPMENT | Mixta | 2830889 | 9 | Sergio Omar Gandolfo | Vencida el 10/06/2019 | Idéntica en el elemento dominante | Bajo: está vencida y carece de un registro anterior oponible. |
+| RIGE 2000 | Denominativa | 2214285 | 42 | Gabriel Miani | Vencida el 08/09/2010 | Idéntica en el elemento dominante | Bajo: está vencida y carece de un registro anterior oponible. |
 
 *Tabla 50. Antecedentes relevantes y valoración del riesgo de confusión. Fuente: elaboración propia sobre la consulta del 16/11/2026 al buscador del INPI; constancia en el Anexo III, A.III.10.*
 

@@ -5,7 +5,7 @@ La autoría individual reúne las 136 h técnicas y las 54 h de reserva document
 | **Perfil** | **Dedicación (horas)** | **Costo de hora de referencia** | **Fuente y período** | **Justificación de la asignación** |
 |------------|------------------------|---------------------------------|----------------------|------------------------------------|
 | Autor, perfil único de desarrollo: capacidad técnica | 136 | $8.876; USD 5,74 | Sysarmy (2026) y OpenQube (2026); diciembre de 2025 a febrero de 2026 | CAPEX: Must, estabilización y Should sujetos a capacidad (apartado V.4) |
-| Autor: reserva documental y de validación | 54 | $8.876; USD 5,74 | Sysarmy (2026) y OpenQube (2026); diciembre de 2025 a febrero de 2026 | OPEX: informe, línea de base y validación; no se asigna a requisitos (apartado V.4) |
+| Autor: reserva documental y de validación | 54 | $8.876; USD 5,74 | Sysarmy (2026) y OpenQube (2026); diciembre de 2025 a febrero de 2026 | OPEX: informe, línea de base y validación; queda sin asignación a requisitos (apartado V.4) |
 | Referente técnica de la organización consultada (recurso externo) | — | Costo económico sin valorizar; sin desembolso para el autor | Registros propios de agosto a octubre de 2026 | Validación externa, fuera del cómputo individual; participación en II.2.3 |
 | **Total** | **190** | | | Coincide con el presupuesto efectivo de la Tabla 33 |
 

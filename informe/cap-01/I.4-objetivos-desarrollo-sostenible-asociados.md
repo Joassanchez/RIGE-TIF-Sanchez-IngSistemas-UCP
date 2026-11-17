@@ -4,7 +4,7 @@
 
 El proyecto se asocia al Objetivo de Desarrollo Sostenible N.º 8, «Trabajo decente y crecimiento económico». Se selecciona la meta 8.2, que procura elevar la productividad económica mediante la diversificación, la modernización tecnológica y la innovación. La meta atiende a los sectores de mayor valor añadido y uso intensivo de mano de obra (Naciones Unidas, 2015).
 
-Se declara un único objetivo. Se descarta la asociación con el ODS 9 porque la meta 9.5 resulta aplicable de manera general a cualquier proyecto de desarrollo de software y no supera el criterio de diferencialidad (Anexo III, D-07).
+Se declara un único objetivo. Se descarta la asociación con el ODS 9 porque la meta 9.5 resulta aplicable de manera general a cualquier proyecto de desarrollo de software y queda por debajo del criterio de diferencialidad (Anexo III, D-07).
 
 ### I.4.2 · Mecanismo de contribución y atribuibilidad
 

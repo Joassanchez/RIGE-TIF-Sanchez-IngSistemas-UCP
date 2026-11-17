@@ -12,7 +12,7 @@ Los conceptos sobre los que opera el núcleo corresponden al modelo del dominio 
 
 | **Parte** | **Paquete** | **Qué decide o protege en RIGE** |
 |---|---|---|
-| Núcleo | `nucleo` | Ejecuta la resolución genérica y obtiene la decisión de permiso con su regla determinante y su rastro; representa los hallazgos como datos. No conoce OpenCode ni el disco (RNF-03). |
+| Núcleo | `nucleo` | Ejecuta la resolución genérica y obtiene la decisión de permiso con su regla determinante y su rastro; representa los hallazgos como datos. Ignora OpenCode y el disco (RNF-03). |
 | Adaptador de OpenCode | `opencode` | Declara el orden y la estrategia de cada aplicación de OpenCode 1.18.25, ubica y lee las entradas y detecta la versión sin ejecutar OpenCode (RF-05). Contiene la copia atribuida del evaluador en `vendor/`. |
 | Aplicación | `rige` | Coordina los casos de uso comunes a la CLI y a la web, que sostienen la paridad entre interfaces (I.2.4). |
 | Adaptadores de sistema y del almacén | `rige` | Leen el entorno y `rige.env`, consultan el reloj y gestionan SQLite. |
@@ -73,7 +73,7 @@ En la arquitectura solo distinguen C2, C5 y C6. Puertos y adaptadores con un paq
 
 Tres paquetes superan a uno por 0,20 porque la dependencia prohibida no compila. Con el aislamiento en 11 o la madurez en 14 gana un paquete. Un punto más de un paquete en aislamiento empata; pasar 10 puntos de aislamiento a costo o a madurez da ganador a un paquete. Dos paquetes empatan con tres en 4,65. Se prefieren tres porque extienden al adaptador de OpenCode la exigencia que RNF-03 CA-3 plantea para el adaptador de prueba: compilar solo contra el contrato del núcleo, sin acceso a la aplicación ni a la infraestructura. La prueba de RNF-03 no distingue dos de tres paquetes. Ese desempate queda fuera de la ponderación (Anexo III, A.III.3).
 
-La estructura inicial de capas sin capa de aplicación duplica el recorrido en cada interfaz y queda dominada por puertos y adaptadores con un paquete. Bun 1.4.2 se descarta sin ponderar porque cambia el motor respecto del oráculo (Anexo III, A.III.3).
+La estructura inicial de capas sin capa de aplicación duplica el recorrido en cada interfaz y queda dominada por puertos y adaptadores con un paquete. Bun 1.4.2 se descarta sin ponderar porque cambia el motor respecto del oráculo (Anexo III, D-56).
 
 ### IX.1.3 · Decisiones sin matriz
 
@@ -94,6 +94,6 @@ La Tabla 55 sintetiza las decisiones de diseño sin matriz, con su alternativa r
 
 Se adopta SQLite embebido frente a archivos sin esquema y a un motor cliente-servidor: la guía de comprobación exige un esquema creado por guion en un motor real, y un servidor de base agrega un servicio y credenciales. El servidor web escucha en `127.0.0.1`, con las demás interfaces excluidas, porque la operación es local y sin exposición externa (RNF-05, RNF-09). GitHub Actions se elige frente a otro servicio porque el repositorio ya está en GitHub; licencia, costo y versión constan en X.4.
 
-Los defectos de configuración son hallazgos; los errores de uso son valores tipados, incluidos los del entorno corregibles mediante variables antes de operar; las fallas de infraestructura y los defectos internos producen excepciones capturadas por interfaz (Anexo III, A.III.3).
+Los defectos de configuración son hallazgos; los errores de uso son valores tipados, incluidos los del entorno corregibles mediante variables antes de operar; las fallas de infraestructura y los defectos internos producen excepciones capturadas por interfaz.
 
-Los errores del entorno corregibles antes de operar se informan como error de uso con el nombre de la variable. Se descarta tratarlos como falla interna porque un agente interpreta un defecto de RIGE donde corresponde un arreglo del usuario (Anexo III, A.III.3).
+Los errores del entorno corregibles antes de operar se informan como error de uso con el nombre de la variable. Se descarta tratarlos como falla interna porque un agente interpreta un defecto de RIGE donde corresponde un arreglo del usuario.

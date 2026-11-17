@@ -20,7 +20,7 @@ El modelado identifica sustantivos del esquema, el código y la documentación d
 | Elemento                 | Unidad identificable de configuración, como un agente, un comando o una skill, que RIGE resuelve y relaciona                | A.I.3, resultado 1; I.6.1, Tabla 7 | Se compone de declaraciones y se relaciona con elementos |
 | Agente                   | Especialización de Elemento sobre la cual se manifiesta el efecto de toda la configuración           | A.I.3, resultados 5 y 12         | Evalúa reglas y lanza subagentes mediante `task` |
 | Regla de permiso         | Representación registrada en una resolución de una regla nativa o declarada que produce una decisión de permiso | A.I.3, resultados 5, 7 y 8 | Rige sobre agentes; procede de una declaración si es declarada |
-| Hallazgo                 | Defecto detectado en el ecosistema, con su localización                                              | A.I.3, resultados 3, 5, 13 y 14      | Recae sobre objetos del estado actual; ampliación pendiente de revalidación |
+| Hallazgo                 | Defecto detectado en el ecosistema, con su localización                                              | A.I.3, resultados 3, 5, 13 y 14      | Recae sobre objetos del estado actual; ampliación confirmada por delegación el 17/11/2026 (R-11) |
 
 
 *Tabla 23. Entidades del dominio, con su fuente y sus relaciones principales. Fuente: elaboración propia sobre el relevamiento técnico del Anexo I, A.I.3.*
@@ -46,7 +46,7 @@ La figura enlaza entradas y declaraciones con los elementos resueltos; la relaci
 
 ### III.2.4 · Reglas de negocio y glosario
 
-El registro comprende catorce reglas: ocho de derivación, tres de restricción y tres de existencia. La referente valida diez; cuatro quedan pendientes por precisiones posteriores a las instancias de validación (Anexo II, A.II.7). Las derivaciones se verifican mediante escenarios controlados o lectura del código de OpenCode 1.18.25 (Anexo I, A.I.3).
+El registro comprende catorce reglas: ocho de derivación, tres de restricción y tres de existencia. Las catorce quedan validadas. La referente confirma por correo del 17/11/2026 la prevalencia sobre las protecciones nativas y la regla sin efecto para directorios. Las reglas del subagente, la evaluación relativa al árbol de trabajo y las demás precisiones de reglas sin efecto quedan confirmadas por delegación (Anexo II, Tabla A.II.2). Las derivaciones se verifican mediante escenarios controlados o lectura del código de OpenCode 1.18.25 (Anexo I, A.I.3).
 
 | **Cód.** | **Tipo** | **Enunciado verificable** | **Fuente** | **Estado** | **Requisito derivado** |
 |---|---|---|---|---|---|

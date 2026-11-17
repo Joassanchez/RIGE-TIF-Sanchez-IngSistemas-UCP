@@ -2,7 +2,7 @@
 
 *Momento de aplicación: Clase 27, 12/11/2026. Destino: Capítulo XI, tecnologías emergentes evaluadas; Capítulo IX si la tecnología se incorpora. Portafolio AE4, punto (a).*
 
-Proyecto: RIGE. Base de cada afirmación: [D] dato del repositorio; [G] conocimiento general de ingeniería; [S] suposición. La evidencia se identifica en el registro del Anexo I, A.I.11.
+Proyecto: RIGE. Base de cada afirmación: [D] dato del repositorio; [G] conocimiento general de ingeniería; [S] suposición. La evidencia se identifica en el registro del Anexo I, A.I.10.
 
 ## 37.1 · Prueba de necesidad
 

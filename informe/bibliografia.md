@@ -84,7 +84,7 @@ icysaintdx. (2026). *OpenCode Config Manager (OCCM)* [Software]. GitHub. https:/
 
 Instituto Nacional de la Propiedad Industrial. (s. f.). *Consultas de marcas* [Base de datos]. Recuperado el 16 de noviembre de 2026, de https://portaltramites.inpi.gob.ar/marcasconsultas/busqueda
 
-International Organization for Standardization e International Electrotechnical Commission. (2023). *Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — Product quality model* (ISO/IEC 25010:2023). https://www.iso.org/standard/78176.html
+International Organization for Standardization, y International Electrotechnical Commission. (2023). *Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — Product quality model* (ISO/IEC 25010:2023). https://www.iso.org/standard/78176.html
 
 JasonYoung. (2026). *CC Switch* (Versión 3.20.4) [Software]. GitHub. https://github.com/farion1231/cc-switch
 
@@ -162,7 +162,7 @@ OpenQube. (2026). *Encuesta de sueldos 2026.01* [Tablero de datos]. Sysarmy. Rec
 
 Organización Mundial de la Propiedad Intelectual. (s. f.). *Clasificación de Niza*. Recuperado el 16 de noviembre de 2026, de https://www.wipo.int/es/web/classification-nice
 
-Osterwalder, A. y Pigneur, Y. (2019). *Generación de modelos de negocio*. Deusto. (Obra original publicada en 2010).
+Osterwalder, A., y Pigneur, Y. (2019). *Generación de modelos de negocio*. Deusto. (Obra original publicada en 2010).
 
 ouyangjian28. (2026, 29 de agosto). *Permission read/edit rules with absolute path patterns are silently ignored (matching appears workspace-relative only)* (Incidencia n.º 46133) [Incidencia de GitHub]. https://github.com/anomalyco/opencode/issues/46133
 
@@ -188,7 +188,7 @@ Saad, W. (2026). *agent-bom* (Versión 0.107.0) [Software]. PyPI. https://pypi.o
 
 samilozturk. (s. f.). *AgentLint* (Versión 0.8.1) [Software]. npm. Recuperado el 1 de octubre de 2026, de https://www.npmjs.com/package/@agent-lint/cli
 
-Schwaber, K. y Sutherland, J. (2020). *La Guía de Scrum*. https://scrumguides.org
+Schwaber, K., y Sutherland, J. (2020). *La Guía de Scrum*. https://scrumguides.org
 
 Silicon Misiones. (2025). *Anuario 2025: Talento, tecnología e impacto para Misiones*. https://siliconmisiones.gob.ar/wp-content/uploads/2025/12/Anuario-SiMi-2025-1.pdf
 

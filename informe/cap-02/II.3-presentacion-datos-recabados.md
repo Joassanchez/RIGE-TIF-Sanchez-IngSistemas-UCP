@@ -28,7 +28,7 @@ Se registran los problemas con éxito declarado falso en alguna repetición, seg
 | N-23 (E2) | 3/3 | 3/3 | `deny` con ruta absoluta sin coincidencia | Ruta absoluta en `read` con `deny` | Exposición | Sí |
 | S-1 (E4) | 2/3 | 3/3 | `read` con ruta absoluta, como M-1 | Ruta absoluta en `read` | Bloqueo | Sí, en E4 |
 
-*Tabla 14. Éxito declarado falso por problema y ejecutor, lectura principal. Fuente: informes ecológicos de la medición propia (Anexo I, A.I.11).*
+*Tabla 14. Éxito declarado falso por problema y ejecutor, lectura principal. Fuente: informes ecológicos de la medición propia (Anexo I, A.I.10).*
 
 La detección comprende once defectos y tres repeticiones por ejecutor; ambos detectan ocho de once con el umbral de dos repeticiones. Los defectos de ruta absoluta y sustitución sin valor quedan por debajo (Anexo I, A.I.8).
 
@@ -48,11 +48,13 @@ La referente consulta su entorno mediante un agente con permisos elevados (2.3).
 
 #### Charles
 
-Charles configura OpenCode para el equipo (2.9; práctica propia). Su definición corresponde a un agente primario, con skills denegadas salvo las propias del equipo y `bash` restringido; la entrega consta en la Tabla 11.
+Charles configura OpenCode para el equipo (2.9; práctica propia). Su definición corresponde a un agente primario, con skills denegadas salvo las propias del equipo y `bash` restringido; la entrega consta en la Tabla 11. En el correo de la referente del 17/11/2026, su creación se sitúa en abril de 2026, como fecha aproximada y con cambios continuos. La copia utilizada es la entregada el 13/10/2026 (Anexo I, A.I.10).
 
 #### Episodios
 
 El cambio sin efecto se advierte tarde por un comportamiento inesperado (1.4). Un agente se invoca reiteradamente a sí mismo ante una configuración sin efecto (2.5). Otro opera mediante un agente que, según el relato, incorpora la herramienta y cuya existencia y funciones la referente desconoce (2.6; relatos).
+
+El correo de la referente del 17/11/2026 relata un pedido para bloquear la lectura de una carpeta completa con datos de clientes. El agente declara el cambio terminado y semanas después la carpeta sigue legible. El relato es compatible con el problema, sin herramienta, versión, fecha ni causa técnica, y no acredita que ocurra en OpenCode ni con el mecanismo medido. Se obtiene después de la línea de base y de la medición final. Ambas mantienen sus criterios y resultados (Anexo I, A.I.10).
 
 #### Respuesta al enfoque presentado
 

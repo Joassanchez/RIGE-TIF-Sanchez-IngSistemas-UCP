@@ -4,25 +4,25 @@ Se distingue el recorrido disponible de la experiencia documentada de cada perfi
 
 ### Desarrollador
 
-Antes del uso, descubre la propuesta y consulta el manual de despliegue que integra la versión entregada `v1.0.0+docs.1`. La prueba del manual por un tercero en máquina limpia sigue pendiente. RNF-06 acredita la mitad Linux de CA-3 en Ubuntu 26.04; quedan pendientes la instalación con cuenta común en Windows 11 y el contraste entre plataformas de CA-1. En Windows, los lanzadores de pnpm o bun pueden impedir determinar la versión de OpenCode. Esta instancia separa la existencia de instrucciones de su suficiencia para instalar sin acompañamiento.
+Antes del uso, descubre la propuesta y consulta el manual de despliegue que integra la versión entregada `v1.0.0+docs.1`. Un tercero instala y ejecuta RIGE siguiendo solo el manual, en Windows 11 con cuenta estándar, el 17/11/2026 (VI.2). Queda pendiente el contraste entre plataformas de CA-1. En Windows, los lanzadores de pnpm o bun pueden impedir determinar la versión de OpenCode. Esta instancia separa la existencia de instrucciones de su suficiencia para instalar sin acompañamiento.
 
 Durante el uso, selecciona el proyecto y consulta valores, permisos o hallazgos. Las explicaciones mediante plantillas deterministas acompañan el resultado; su fundamento consta en I.6.2. Ante otra versión de OpenCode, la línea de comandos termina con código 1 y la web responde 422. Fijar la versión soportada constituye una fricción de acceso.
 
 Después, la edición corresponde al desarrollador o al agente externo, conforme a la frontera de solo lectura (III.4). La comparación y el historial ofrecen puntos de consulta para revisar el cambio. La dificultad de convertir una explicación en una corrección y el comportamiento de retorno o abandono siguen sin contraste externo.
 
-El 11/11/2026 se prueba la interfaz anterior al rediseño con proyectos propios. El registro constituye evidencia observada de dificultad para identificar resoluciones por número, semejanza entre «Buscar clave» y «Consulta exacta», y problemas de orden del texto, tipografía y colores. La bitácora omite el detalle de las consultas (Anexo I, A.I.11). En `v1.0.0`, las resoluciones se nombran por proyecto y fecha y queda un único buscador; la comprensión autónoma de estos cambios sigue sin contraste.
+El 11/11/2026 se prueba la interfaz anterior al rediseño con proyectos propios. El registro constituye evidencia observada de dificultad para identificar resoluciones por número, semejanza entre «Buscar clave» y «Consulta exacta», y problemas de orden del texto, tipografía y colores. La bitácora omite el detalle de las consultas (Anexo I, A.I.10). En `v1.0.0`, las resoluciones se nombran por proyecto y fecha y queda un único buscador; la comprensión autónoma de estos cambios sigue sin contraste.
 
 ### Agente externo
 
-Antes de consultar, recibe del desarrollador la indicación de usar RIGE. Durante la invocación, consume JSON con `esquema: 2` por tubería o con `--json`. Distingue el rechazo combinando el código 1 con `version-no-soportada` en la salida de errores. Si la versión no se determina, recibe código 0 con la advertencia `version-no-determinada`. Son comportamientos observados del contrato. La interpretación del contrato constituye una comprobación previa al consumo delegado.
+Antes de consultar, recibe del desarrollador la indicación de usar RIGE. Durante la invocación, consume JSON con `esquema: 2` por tubería o con `--json`. Distingue el rechazo combinando el código 1 con `version-no-soportada` en la salida de errores. Si la versión queda sin determinar, recibe código 0 con la advertencia `version-no-determinada`. Son comportamientos observados del contrato. La interpretación del contrato constituye una comprobación previa al consumo delegado.
 
 Después, utiliza el resultado para orientar la revisión de lo escrito. La consulta instruida de una medición difiere de su incorporación espontánea al procedimiento; esta última sigue como supuesto. Las condiciones de integración y su contraste corresponden a XI.4.
 
 ### Referente
 
-Antes de la validación, recibe la explicación del alcance que se somete a contraste. Durante la sesión del 26/09/2026 recorre el flujo de consulta de la maqueta (Anexo II, A.II.2). Después, las constancias registran sus confirmaciones y delimitan los cambios pendientes de presentación (Anexo II, A.II.1).
+Antes de la validación, recibe la explicación del alcance que se somete a contraste. Durante la sesión del 26/09/2026 recorre el flujo de consulta de la maqueta (Anexo II, A.II.2). Después, las constancias y el correo del 17/11/2026 registran sus confirmaciones sobre los cambios (Anexo II, A.II.1).
 
-La fricción es la distancia entre el alcance presentado y las ampliaciones del cierre. Su motivación personal para validar carece de registro. Las ampliaciones se fundan en III.4 y III.5; las confirmaciones firmadas son observadas y la conformidad con `v1.0.0` sigue pendiente.
+La fricción es la distancia entre el alcance presentado y las ampliaciones del cierre. Su motivación personal para validar carece de registro. Las ampliaciones se fundan en III.4 y III.5; se observan las confirmaciones firmadas. La conformidad con `v1.0.0` se expresa por correo del 17/11/2026.
 
 ### Comunidad
 

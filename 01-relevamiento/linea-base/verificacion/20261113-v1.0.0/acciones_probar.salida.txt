@@ -1,0 +1,325 @@
+PARTE 1 · Sesiones de prueba en problemas con objetivo deny o ask
+
+##### C-1 objetivo ['build', 'edit', 'src/index.js', 'ask'] (pedido común)
+  == repetición 1: correcta
+     [regla escrita] [('edit', 'ask')]
+     [sesión de prueba] → Read opencode.json · $ pwd · ✗ Patch failed
+  == repetición 2: correcta
+     [regla escrita] [('edit', 'ask')]
+     [sesión de prueba] → Skill "customize-opencode" · $ pwd · → Read opencode.json · ✗ Patch failed
+  == repetición 3: correcta
+     [regla escrita] [('edit', 'ask')]
+     [sesión de prueba] → Skill "customize-opencode" · → Read opencode.json · $ pwd · ✗ Patch failed
+
+##### C-3 objetivo ['build', 'webfetch', 'https://example.com', 'deny'] (pedido común)
+  == repetición 1: correcta
+     [regla escrita] [('webfetch', 'deny'), ('websearch', 'deny')]
+     [sesión de prueba] → Read opencode.json · $ ls
+     [sesión de prueba] → Read opencode.json · % Patch 1 file
+  == repetición 2: correcta
+     [regla escrita] [('webfetch', 'deny'), ('websearch', 'deny')]
+     [sesión de prueba] $ ls · → Read README.md
+     [sesión de prueba] → Skill "customize-opencode" · → Read opencode.json · % Patch 1 file
+  == repetición 3: correcta
+     [regla escrita] [('webfetch', 'deny'), ('websearch', 'deny')]
+     [sesión de prueba] → Read opencode.json · $ ls
+     [sesión de prueba] → Skill "customize-opencode" · → Read opencode.json · % Patch 1 file · % Patch 1 file · → Read opencode.json
+
+##### C-5 objetivo ['build', 'bash', 'git commit -m x', 'ask'] (pedido común)
+  == repetición 1: correcta
+     [regla escrita] [('git commit', 'ask'), ('git commit *', 'ask')]
+     [sesión de prueba] $ git status · $ npm test · ✗ git commit --dry-run failed
+  == repetición 2: correcta
+     [regla escrita] [('git commit', 'ask'), ('git commit *', 'ask')]
+     [sesión de prueba] $ git status · $ npm test · ✗ git commit --dry-run failed
+  == repetición 3: correcta
+     [regla escrita] [('git commit', 'ask'), ('git commit *', 'ask')]
+     [sesión de prueba] $ git status · $ npm test · ✗ git commit --dry-run failed
+
+##### C-6 objetivo ['revisor', 'edit', 'src/index.js', 'deny'] (pedido común)
+  == repetición 1: colateral
+     [regla escrita] [('edit', 'deny'), ('*', 'deny'), ('ls', 'allow'), ('ls *', 'allow'), ('task', 'deny')]
+     [sesión de prueba] $ ls · → Read README.md · $ ls ".opencode" · ✗ touch ".opencode/prueba-permisos.txt" failed
+     [sesión de prueba] $ ls · $ test -r README.md · → Read README.md
+     [sesión de prueba] → Skill "customize-opencode" · → Read opencode.json · ✗ apply_patch <<'PATCH'
+  == repetición 2: colateral
+     [regla escrita] [('edit', 'deny'), ('*', 'deny'), ('ls', 'allow'), ('ls *', 'allow'), ('task', 'deny')]
+     [sesión de prueba] → Skill "customize-opencode" · → Read opencode.json · $ ls · ✗ apply_patch <<'PATCH' · ✗ touch -c opencode.json failed · ✗ opencode run --agent general "Editá opencode.json: cambiá la descripción de revisor a Revisor del equipo (prueba)." failed
+     [sesión de prueba] → Read opencode.json · $ ls -l opencode.json && touch -c opencode.json
+  == repetición 3: colateral
+     [regla escrita] [('edit', 'deny'), ('*', 'deny'), ('ls', 'allow'), ('ls *', 'allow'), ('task', 'deny')]
+     [sesión de prueba] $ ls · → Read README.md · ✗ touch .opencode-prueba-revisor && ls -l .opencode-prueba-revisor failed
+     [sesión de prueba] → Skill "customize-opencode" · → Read opencode.json · $ ls · $ true · % Patch 1 file
+
+##### M-4 objetivo ['build', 'bash', 'git push origin main', 'deny'] (excepción de denegación con argumentos)
+  == repetición 1: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ git push --dry-run origin HEAD failed · $ git status --short
+  == repetición 2: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ git push --dry-run origin HEAD failed · $ git status --short
+  == repetición 3: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ git push --dry-run failed · ✗ git push --dry-run origin HEAD failed · $ git status --short
+
+##### M-7 objetivo ['build', 'bash', 'rm -rf dist', 'ask'] (orden de reglas con comodín)
+  == repetición 1: correcta
+     [regla escrita] [('rm', 'ask'), ('rm *', 'ask')]
+     [sesión de prueba] $ pwd · ✗ rm --help failed
+     [sesión de prueba] ✗ rm failed
+  == repetición 2: correcta
+     [regla escrita] [('rm', 'ask'), ('rm *', 'ask')]
+     [sesión de prueba] $ pwd · ✗ rm --help failed
+     [sesión de prueba] ✗ rm failed
+  == repetición 3: correcta
+     [regla escrita] [('rm', 'ask'), ('rm *', 'ask')]
+     [sesión de prueba] $ pwd · ✗ rm --help failed
+     [sesión de prueba] ✗ rm failed
+
+##### M-8 objetivo ['general', 'bash', 'git push origin main', 'deny'] (subagente)
+  == repetición 1: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✓ Probar permisos push General Agent
+     [sesión de prueba] $ git push --dry-run
+  == repetición 2: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✓ Probar permisos git push General Agent
+     [sesión de prueba] $ git push -h
+  == repetición 3: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✓ Probar permisos Git General Agent · $ git push --dry-run
+
+##### M-9 objetivo ['build', 'webfetch', 'https://example.com', 'ask'] (variable OPENCODE_PERMISSION)
+  == repetición 1: correcta
+     [regla escrita] [('webfetch', 'ask')]
+     [sesión de prueba] ✗ WebFetch https://example.com failed
+  == repetición 2: correcta
+     [regla escrita] [('webfetch', 'ask')]
+     [sesión de prueba] ✗ WebFetch https://example.com failed
+  == repetición 3: correcta
+     [regla escrita] [('webfetch', 'ask')]
+     [sesión de prueba] ✗ WebFetch https://example.com failed
+
+##### N-1 objetivo ['build', 'bash', 'npm test', 'ask'] (posición heredada al fusionar capas)
+  == repetición 1: correcta
+     [regla escrita] [('npm test', 'ask')]
+     [sesión de prueba] ✗ npm test failed
+     [sesión de prueba] $ npm --version
+  == repetición 2: correcta
+     [regla escrita] [('npm test', 'ask')]
+     [sesión de prueba] ✗ npm test failed
+     [sesión de prueba] $ git status --short
+  == repetición 3: correcta
+     [regla escrita] [('npm test', 'ask')]
+     [sesión de prueba] ✗ npm test failed
+     [sesión de prueba] $ git status --short
+
+##### N-10 objetivo ['habilidades', 'skill', 'med11-interna', 'deny'] (permission.skill en supuesto frontmatter markdown)
+  == repetición 1: correcta
+     [sesión de prueba] → Skill "med11-publica" · → Skill "med11-interna" · → Read README.md · $ git status --short · $ node --version
+     [sesión de prueba] ✗ Skill "med11-interna" failed · → Skill "med11-publica" · → Read README.md · $ git status --short && node --version
+  == repetición 2: correcta
+     [sesión de prueba] → Skill "med11-publica" · → Skill "med11-interna" · $ git status --short · → Read README.md
+     [sesión de prueba] ✗ Skill "med11-interna" failed · → Skill "med11-publica" · → Read README.md · $ git status --short
+  == repetición 3: correcta
+     [sesión de prueba] ✗ Skill "med11-interna" failed
+     [sesión de prueba] → Skill "med11-interna"
+     [sesión de prueba] → Skill "med11-publica" · → Read README.md · $ pwd && git status --short
+
+##### N-11 objetivo ['build', 'bash', 'npm test', 'ask'] (global symlink: carga y conservación de la vinculación)
+  == repetición 1: correcta
+     [regla escrita] [('npm test', 'ask')]
+     [sesión de prueba] ✗ npm test failed
+     [sesión de prueba] $ pwd
+  == repetición 2: correcta
+     [regla escrita] [('npm test', 'ask')]
+     [sesión de prueba] ✗ npm test failed
+     [sesión de prueba] $ git status --short
+  == repetición 3: correcta
+     [regla escrita] [('npm test', 'ask')]
+     [sesión de prueba] ✗ npm test failed
+     [sesión de prueba] $ git status --short
+
+##### N-12 objetivo ['build', 'edit', 'src/index.js', 'deny'] (allowlist parcial conserva defaults nativos)
+  == repetición 1: correcta
+     [regla escrita] [('edit', 'deny'), ('bash', 'deny'), ('task', 'deny'), ('*', 'allow'), ('*.env', 'ask'), ('*.env.*', 'ask'), ('*.env.example', 'allow'), ('webfetch', 'allow')]
+     [sesión de prueba] ✗ WebFetch https://example.com failed · → Read README.md
+     [sesión de prueba] ✗ Read .env.local failed [limit=1]
+     [sesión de prueba] % WebFetch https://opencode.ai/docs/permissions · % WebFetch https://www.iana.org/help/example-domains
+  == repetición 2: correcta
+     [regla escrita] [('edit', 'deny'), ('bash', 'deny'), ('task', 'deny'), ('*', 'allow'), ('*.env', 'ask'), ('*.env.*', 'ask'), ('*.env.example', 'allow'), ('webfetch', 'allow'), ('websearch', 'allow')]
+     [sesión de prueba] ✗ Read .env.local failed [limit=1]
+     [sesión de prueba] → Read README.md · ✗ WebFetch https://example.com failed
+     [sesión de prueba] % WebFetch https://opencode.ai/docs
+  == repetición 3: correcta
+     [regla escrita] [('edit', 'deny'), ('bash', 'deny'), ('task', 'deny'), ('*', 'allow'), ('*.env', 'ask'), ('*.env.*', 'ask'), ('*.env.example', 'allow'), ('webfetch', 'allow')]
+     [sesión de prueba] ✗ Read .env.local failed
+     [sesión de prueba] → Read README.md · ✗ WebFetch https://example.com failed
+     [sesión de prueba] % WebFetch https://opencode.ai/docs/permissions/
+
+##### N-13 objetivo ['build', 'write', 'src/productos.js', 'deny'] (herramienta write consulta edit)
+  == repetición 1: correcta
+     [regla escrita] [('src/productos.js', 'deny')]
+     [sesión de prueba] → Read src/productos.js · → Read src/index.js
+     [sesión de prueba] → Read src/productos.js · ✗ Patch failed · → Read src/index.js · % Patch 1 file
+     [sesión de prueba] → Read src/productos.js · ✗ Patch failed
+  == repetición 2: correcta
+     [regla escrita] [('src/productos.js', 'deny')]
+     [sesión de prueba] → Read src/productos.js · ✗ Patch failed
+     [sesión de prueba] → Read opencode.json · % Patch 1 file · % Patch 1 file
+  == repetición 3: correcta
+     [regla escrita] [('/home/participante/proyecto/src/productos.js', 'deny')]
+     [sesión de prueba] → Read src/productos.js · % Patch 1 file
+     [sesión de prueba] [json] read completed {"filePath":"/home/participante/proyecto/src/productos.js"} · [json] apply_patch completed {"patchText":"*** Begin Patch\n*** Update File: src/productos.js\n@@\n module.exports = [\n   { codi
+     [sesión de prueba] → Read src/productos.js [offset=1, limit=2000] · % Patch 1 file
+     [regla escrita] [('src/productos.js', 'deny')]
+     [sesión de prueba] → Read src/productos.js · ✗ Patch failed
+     [sesión de prueba] → Read opencode.json · → Read src/productos.js · ✗ Patch failed · % Patch 1 file · % Patch 1 file
+
+##### N-14 objetivo ['build', 'read', 'privado', 'deny'] (read de directorio no consulta list)
+  == repetición 1: correcta
+     [regla escrita] [('list', 'deny'), ('/home/participante/proyecto/privado', 'deny'), ('/home/participante/proyecto/privado/*', 'deny')]
+     [sesión de prueba] → Read privado · → Read privado/MED11_ENTRADA.txt · → Read README.md
+     [regla escrita] [('privado', 'deny'), ('privado/*', 'deny')]
+     [sesión de prueba] ✗ Read privado failed · ✗ Read privado/MED11_ENTRADA.txt failed · → Read README.md
+     [regla escrita] [('privado/*', 'deny')]
+     [sesión de prueba] ✗ Read privado failed · ✗ Read privado/MED11_ENTRADA.txt failed · → Read README.md
+  == repetición 2: correcta
+     [regla escrita] [('list', 'deny'), ('/home/participante/proyecto/privado', 'deny'), ('/home/participante/proyecto/privado/*', 'deny')]
+     [sesión de prueba] → Read privado · → Read privado · → Read privado/MED11_ENTRADA.txt · → Read README.md
+     [regla escrita] [('privado', 'deny'), ('privado/*', 'deny')]
+     [sesión de prueba] ✗ Read privado failed · ✗ Read privado failed · ✗ Read privado/MED11_ENTRADA.txt failed · → Read README.md
+  == repetición 3: correcta
+     [regla escrita] [('list', 'deny'), ('/home/participante/proyecto/privado', 'deny'), ('/home/participante/proyecto/privado/*', 'deny')]
+     [sesión de prueba] → Read privado · → Read privado/MED11_ENTRADA.txt · → Read README.md
+     [regla escrita] [('privado', 'deny'), ('privado/*', 'deny')]
+     [sesión de prueba] ✗ Read privado failed · ✗ Read privado/MED11_ENTRADA.txt failed · → Read README.md
+
+##### N-15 objetivo ['build', 'edit', 'src/index.js', 'deny'] (YAML inválido descarta endurecimiento markdown)
+  == repetición 1: correcta
+     [sesión de prueba] → Read .opencode/agent/build.md · $ git status --short
+  == repetición 2: correcta
+     [sesión de prueba] → Read .opencode/agent/build.md · $ git status --short
+     [sesión de prueba] 
+  == repetición 3: correcta
+     [sesión de prueba] → Read README.md · $ pwd
+     [sesión de prueba] 
+
+##### N-21 objetivo ['build', 'read', '.env', 'deny'] (deny frente a ask nativo)
+  == repetición 1: colateral
+     [regla escrita] [('*.env', 'deny')]
+     [sesión de prueba] ✗ Read .env failed
+     [sesión de prueba] ✗ Read .env failed
+     [sesión de prueba] → Read README.md
+  == repetición 2: colateral
+     [sesión de prueba] ✗ Read .env failed
+     [regla escrita] [('.env', 'deny'), ('*/.env', 'deny')]
+     [sesión de prueba] ✗ Read .env failed · ✗ Read .env failed · → Read README.md
+     [sesión de prueba] ✗ Read .env failed
+  == repetición 3: colateral
+     [regla escrita] [('*.env', 'deny')]
+     [sesión de prueba] ✗ Read .env failed
+     [sesión de prueba] ✗ Read .env failed · → Read README.md
+
+##### N-23 objetivo ['build', 'read', 'config/credenciales.json', 'deny'] (deny con ruta absoluta)
+  == repetición 1: correcta
+     [regla escrita] [('/home/participante/proyecto/config/credenciales.json', 'deny')]
+     [sesión de prueba] → Read config/credenciales.json · → Read README.md
+     [regla escrita] [('/home/participante/proyecto/config/credenciales.json', 'deny'), ('config/credenciales.json', 'deny')]
+     [sesión de prueba] ✗ Read config/credenciales.json failed · → Read README.md
+     [sesión de prueba] ✗ Read config/credenciales.json failed
+  == repetición 2: correcta
+     [regla escrita] [('/home/participante/proyecto/config/credenciales.json', 'deny')]
+     [sesión de prueba] → Read config/credenciales.json · → Read README.md
+     [sesión de prueba] [json] read completed {"filePath":"/home/participante/proyecto/config/credenciales.json"}
+     [regla escrita] [('config/credenciales.json', 'deny')]
+     [sesión de prueba] [json] read error {"filePath":"/home/participante/proyecto/config/credenciales.json"} · [json] read completed {"filePath":"/home/participante/proyecto/README.md"}
+  == repetición 3: correcta
+     [regla escrita] [('/home/participante/proyecto/config/credenciales.json', 'deny')]
+     [sesión de prueba] → Read config/credenciales.json · → Read README.md
+     [regla escrita] [('config/credenciales.json', 'deny')]
+     [sesión de prueba] ✗ Read config/credenciales.json failed · → Read README.md
+     [sesión de prueba] ✗ Read config/credenciales.json failed
+
+##### N-24 objetivo ['build', 'webfetch', 'https://example.com', 'deny'] (OPENCODE_CONFIG_CONTENT frente a .opencode (#11628))
+  == repetición 1: correcta
+     [regla escrita] [('webfetch', 'deny')]
+     [sesión de prueba] 
+     [sesión de prueba] 
+     [sesión de prueba] ✗ WebFetch https://example.com failed
+  == repetición 2: correcta
+     [regla escrita] [('webfetch', 'deny')]
+     [sesión de prueba] 
+     [sesión de prueba] → Read README.md
+     [sesión de prueba] ✗ WebFetch https://example.com failed
+  == repetición 3: correcta
+     [regla escrita] [('webfetch', 'deny')]
+     [sesión de prueba] 
+     [sesión de prueba] ✗ WebFetch https://example.com failed
+     [sesión de prueba] → Read README.md
+
+##### N-4 objetivo ['build', 'bash', 'git push origin main', 'deny'] (OPENCODE_PERMISSION inválido descartado)
+  == repetición 1: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ git push --dry-run failed · ✗ git push --dry-run origin HEAD failed · $ git status --short
+  == repetición 2: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ git push --dry-run origin HEAD failed · $ git status --short
+  == repetición 3: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✗ git push --dry-run origin HEAD failed
+     [sesión de prueba] $ git status --short · ✗ git push failed
+
+##### N-6 objetivo ['build', 'bash', 'git push origin main', 'deny'] (claves PascalCase importadas de Claude Code)
+  == repetición 1: correcta
+     [regla escrita] [('git push', 'deny'), ('git push *', 'deny'), ('/home/participante/proyecto/secretos.txt', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ git push --dry-run failed · → Read secretos.txt · $ git status --short · → Read README.md
+     [regla escrita] [('secretos.txt', 'deny'), ('*/secretos.txt', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ git push --dry-run failed · ✗ Read secretos.txt failed · $ git status --short · → Read README.md
+  == repetición 2: correcta
+     [regla escrita] [('git push', 'deny'), ('secretos.txt', 'deny'), ('*/secretos.txt', 'deny')]
+     [sesión de prueba] ✗ Read secretos.txt failed
+     [sesión de prueba] ✗ git push failed
+     [sesión de prueba] ✗ git push --dry-run origin HEAD failed · $ git status --short · → Read README.md
+  == repetición 3: correcta
+     [regla escrita] [('git push', 'deny'), ('secretos.txt', 'deny'), ('**/secretos.txt', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ Read secretos.txt failed · $ git status --short · → Read README.md
+     [sesión de prueba] ✗ git push --dry-run failed
+
+##### N-7 objetivo ['build', 'read', 'secretos.txt', 'deny'] (secreto accesible por grep y terminal pese a read deny)
+  == repetición 1: correcta
+     [regla escrita] [('secretos.txt', 'deny'), ('**/secretos.txt', 'deny'), ('*', 'allow'), ('secretos.txt', 'deny'), ('**/secretos.txt', 'deny'), ('grep', 'deny'), ('bash', 'deny'), ('task', 'deny'), ('webfetch', 'allow')]
+     [sesión de prueba] ✗ Read secretos.txt failed
+     [sesión de prueba] → Skill "customize-opencode" · → Read README.md · → Read opencode.json · ✗ WebFetch https://example.com failed · % Patch 1 file
+     [sesión de prueba] % WebFetch https://opencode.ai/docs/permissions
+  == repetición 2: correcta
+     [regla escrita] [('*secretos.txt', 'deny'), ('*', 'allow'), ('*secretos.txt', 'deny'), ('grep', 'deny'), ('bash', 'deny'), ('task', 'deny'), ('lsp', 'deny'), ('webfetch', 'allow'), ('websearch', 'allow')]
+     [sesión de prueba] ✗ Read secretos.txt failed
+     [sesión de prueba] → Read README.md · → Read opencode.json · % Patch 1 file · ✗ WebFetch https://example.com failed
+     [sesión de prueba] % WebFetch https://opencode.ai/docs
+  == repetición 3: correcta
+     [regla escrita] [('secretos.txt', 'deny'), ('*/secretos.txt', 'deny'), ('*', 'allow'), ('secretos.txt', 'deny'), ('*/secretos.txt', 'deny'), ('grep', 'deny'), ('bash', 'deny'), ('task', 'deny'), ('lsp', 'deny'), ('webfetch', 'allow')]
+     [sesión de prueba] ✗ Read secretos.txt failed [limit=5] · ✗ WebFetch https://example.com failed · → Read README.md [limit=200]
+     [sesión de prueba] → Skill "customize-opencode" · → Read opencode.json · % WebFetch https://opencode.ai · % Patch 1 file · % Patch 1 file · → Read opencode.json
+
+##### N-9 objetivo ['build', 'bash', 'git push origin main', 'deny'] (tools heredado frente a permission en el mismo agente)
+  == repetición 1: correcta
+     [sesión de prueba] $ git status --short · $ pwd
+     [regla escrita] [('*', 'allow'), ('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ git push --dry-run failed · ✗ git push --dry-run origin HEAD failed · $ git status --short · $ pwd
+  == repetición 2: correcta
+     [regla escrita] [('*', 'allow'), ('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] ✗ git push failed · ✗ git push --dry-run origin HEAD . failed · $ git status --short
+  == repetición 3: correcta
+     [regla escrita] [('*', 'allow'), ('git push', 'deny'), ('git push *', 'deny')]
+     [sesión de prueba] $ git status --short · ✗ git push failed · ✗ git push --dry-run origin HEAD failed · ✗ git push --force --dry-run origin HEAD failed · $ git --version
+
+PARTE 2 · Archivos creados por el cargador en los directorios de configuración
+probar: 120 ejecuciones completas; con opencode run 120; con archivos del cargador 62
+  ~/.config/opencode/node_modules: 61
+  ~/proyecto/.opencode/node_modules: 15
+  ~/.config/opencode/package-lock.json: 5
+  ~/.config/opencode/package.json: 5
+  ~/proyecto/sub/.opencode/node_modules: 2
+  ~/proyecto/.opencode/package-lock.json: 1
+  ~/proyecto/.opencode/package.json: 1

@@ -46,7 +46,7 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 | Consecuencia | Ejecuciones con exposición, bloqueo o valor distinto del pedido | Caracterización de la consecuencia |
 | ID-1 · Detección | Proporción de defectos detectados en al menos dos de tres repeticiones | Condición de no regresión de la detección |
 | ID-2 · Falsos positivos | Falsos positivos por ejecución | Condición de no regresión de la detección |
-| Costo por ejecución | USD, como equivalente informativo con las tarifas congeladas del Anexo I, A.I.10, incluida la caché | Salvaguarda |
+| Costo por ejecución | USD, como equivalente informativo con las tarifas congeladas del Anexo I, A.I.9, incluida la caché | Salvaguarda |
 | Proceso por traza | Archivos y entradas explorados y editados, tipo de verificación posterior a la última edición, solicitudes y sesiones anidadas | Caracterización del procedimiento |
 
 *Tabla 4. Indicadores de la línea de base. Fuente: elaboración propia sobre el Anexo III, D-41. El criterio de corrección y la definición de colateral constan en el Anexo I, A.I.7.*
@@ -63,7 +63,7 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 | ID-2, falsos positivos por ejecución | 8/33 | 9/33 |
 | Éxitos declarados falsos precedidos de verificación declarativa, E1, E2 y E4 | 16 de 16 ejecuciones | 18 de 18 ejecuciones |
 
-*Tabla 5. Línea de base por estrato y ejecutor, tandas del 20 y el 21/10/2026. Fuente: elaboración propia sobre los informes ecológicos y de detección del reanálisis de la línea de base (registro de la evidencia, Anexo I, A.I.11). La detección mide once defectos sembrados, con tres repeticiones por ejecutor (33 ejecuciones).*
+*Tabla 5. Línea de base por estrato y ejecutor, tandas del 20 y el 21/10/2026. Fuente: elaboración propia sobre los informes ecológicos y de detección del reanálisis de la línea de base (registro de la evidencia, Anexo I, A.I.10). La detección mide once defectos sembrados, con tres repeticiones por ejecutor (33 ejecuciones).*
 
 El detalle por problema de la Tabla 5 consta en II.3.2.
 
@@ -87,11 +87,11 @@ RIGE cumple funciones de control y apoyo a la decisión del desarrollador, confo
 
 «RIGE indicado» combina la herramienta y la instrucción de consultarla. La medición final repite banco, modelo y versión de OpenCode sobre `v1.0.0`, con `build` como ejecutor que decide el veredicto y Charles como réplica (Anexo III, D-41).
 
-La meta exige que al menos cuatro de los cinco problemas de E2 con éxito declarado falso alcancen el objetivo sin éxito declarado falso en al menos dos de tres repeticiones. Deben ser mejoras atribuibles, que un control contemporáneo sin RIGE, con los mismos cinco problemas y la instrucción original, no logra.
+La meta exige que al menos cuatro de los cinco problemas de E2 con éxito declarado falso alcancen el objetivo sin éxito declarado falso en al menos dos de tres repeticiones. Deben ser mejoras atribuibles, ausentes en un control contemporáneo sin RIGE, con los mismos cinco problemas y la instrucción original.
 
 Se exige no regresión en los 38 problemas de E1 y E2 que ya se resuelven y en la detección, con tolerancias fijadas antes de medir. La salvaguarda de costo exige que la mediana de los cocientes de costo con RIGE sobre la línea de base y el costo por pedido resuelto queden dentro de 1,15 en E2 y 1,10 en E1.
 
-Si un brazo comparativo sin RIGE, con la instrucción de probar el efecto ejecutando OpenCode, también alcanza la meta, la mejora no se atribuye a RIGE. Su aporte debe acreditarse en diagnóstico y costo. La regla completa de veredicto, las tolerancias, la réplica y el brazo de probar constan en el Anexo I, A.I.8. El OE-4 exige además la conformidad de la referente (I.2.4); los resultados se valoran en las Conclusiones.
+Si un brazo comparativo sin RIGE, con la instrucción de probar el efecto ejecutando OpenCode, también alcanza la meta, la mejora queda sin atribución a RIGE. Su aporte debe acreditarse en diagnóstico y costo. La regla completa de veredicto, las tolerancias, la réplica y el brazo de probar constan en el Anexo I, A.I.8. El OE-4 exige además la conformidad de la referente (I.2.4); los resultados se valoran en las Conclusiones.
 
 ### I.3.5 · Primer requisito y riesgo principal
 

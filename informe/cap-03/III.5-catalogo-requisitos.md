@@ -2,11 +2,11 @@
 
 El catálogo se construye a partir del relevamiento técnico, los hallazgos del análisis y los acuerdos con la referente. Comprende 27 requisitos: 17 funcionales y 10 no funcionales de seguridad, fiabilidad, mantenibilidad, portabilidad, rendimiento y cumplimiento normativo. La referente valida 20 en la sesión del 26/09/2026 y 7 en la extensión del 01/10/2026, cuya constancia firma el 15/10/2026. La segunda extensión del 15/10/2026 confirma precisiones posteriores a aquella sesión (Anexo II, A.II.1).
 
-La validación corresponde a las redacciones de esas instancias. El catálogo del informe registra 18 requisitos validados y nueve pendientes, siete de ellos Must. Los compromisos modificados pasan a Pendiente y conservan en Trazabilidad la redacción y la fecha validadas. Las precisiones y sus estados constan en las fichas del Anexo III, A.III.6, y en el registro de validación del Anexo II, A.II.1.
+El catálogo registra 27 requisitos validados, sin pendientes. Los cambios posteriores se confirman por correo de la referente del 17/11/2026, con tres cambios confirmados por delegación (R-11, R-14 y R-16). Las precisiones y sus estados constan en las fichas del Anexo III, A.III.6, y en el registro de validación del Anexo II, A.II.1.
 
 La prioridad sigue MoSCoW (Clegg y Barker, 1994): 18 Must, 6 Should, 2 Could y 1 Won't. Los Must coinciden con el producto mínimo viable de V.5; las capacidades diferidas se incluyen como Should, Could o Won't.
 
-La comparación, el filtro, el historial y la matriz general por sujeto de `v1.0.0` quedan fuera del catálogo como capacidades incorporadas más allá del compromiso original, pendientes de validación (III.4). Los pendientes se resuelven en la próxima constancia conjunta, pendiente a la fecha de esta versión.
+La comparación, el filtro, la navegación, el historial y la matriz general por sujeto de `v1.0.0` quedan fuera del catálogo como capacidades incorporadas más allá del compromiso original. La referente confirma estas ampliaciones por correo del 17/11/2026 (C9; III.4).
 
 Las fichas y la matriz de trazabilidad en doble vía constan en el Anexo III.
 

@@ -1,6 +1,6 @@
 ## IX.4 · Componentes de terceros
 
-Las dependencias fijan versiones exactas y se instalan con el archivo de bloqueo. Se admiten dependencias de ejecución usadas por OpenCode en igual versión. Las Tablas 57 y 58 recogen el inventario de `v1.0.0`, revisión `606fb04` (registro de la evidencia, Anexo I, A.I.11). Las acciones y Node.js fijan solo la versión mayor; las utilidades del sistema del contenedor siguen las licencias de la distribución, sin versión individual.
+Las dependencias fijan versiones exactas y se instalan con el archivo de bloqueo. Se admiten dependencias de ejecución usadas por OpenCode en igual versión. Las Tablas 57 y 58 recogen el inventario de `v1.0.0`, revisión `606fb04` (registro de la evidencia, Anexo I, A.I.10). Las acciones y Node.js fijan solo la versión mayor; las utilidades del sistema del contenedor siguen las licencias de la distribución, sin versión individual.
 
 | **Componente** | **Versión** | **Licencia** | **Forma de incorporación** | **Motivo de la elección** |
 |---|---|---|---|---|

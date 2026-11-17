@@ -1,0 +1,16 @@
+filas: indicado 138, probar 120
+control E2: mediana 0.7264 (análisis final 0.7264), diferencia máxima por problema 4.4e-16, n = 32
+control E1: mediana 0.6555 (análisis final 0.6555), diferencia máxima por problema 2.2e-16, n = 8
+peso de las sesiones de prueba en el costo del brazo probar: 0.376
+tokens agente (openai/gpt-6.1-sol): entrada sin caché 2797609, en caché 16439040, salida 112841
+tokens sesiones de prueba (openai/gpt-5.6-terra-fast): entrada sin caché 797773, en caché 2745344, salida 30953
+equilibrio E2: factor sobre el costo de las sesiones de prueba = 0.089
+equilibrio E1: factor sobre el costo de las sesiones de prueba = 0.386
+E2 con la tarifa de gpt-6.1-sol sobre los tokens de las sesiones de prueba: mediana 0.897
+E1 con la tarifa de gpt-6.1-sol sobre los tokens de las sesiones de prueba: mediana 0.970
+curva (factor: mediana E2, E1)
+  0.00: 1.091, 1.350
+  0.25: 0.951, 1.105
+  0.50: 0.865, 0.921
+  0.75: 0.790, 0.765
+  1.00: 0.726, 0.655

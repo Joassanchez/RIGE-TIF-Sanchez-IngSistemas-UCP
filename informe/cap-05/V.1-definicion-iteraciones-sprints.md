@@ -27,7 +27,7 @@ La definición de terminado (Schwaber y Sutherland, 2020), común a todas las it
 
 - (d) La bitácora registra la decisión y su fundamento.
 
-«Terminado» exige que el criterio provisional se cumpla en la prueba propia y se satisfagan las demás condiciones; «validado» exige que la referente confirme la redacción. El cierre definitivo del requisito pendiente de revalidación exige la constancia conjunta. La revalidación, los cambios y la revisión del umbral se registran aparte (Anexo I, A.I.11). El estado de confirmación consta en II.6.2.
+«Terminado» exige que el criterio se cumpla en la prueba propia y se satisfagan las demás condiciones; «validado» exige que la referente confirme la redacción. Para R-11, R-14 y R-16, ante la respuesta «No sé» de la referente, el estado se apoya en la autorización del 15/10/2026 para decidir los cambios e informarlos después (Anexo II, A.II.1). La referente confirma los cambios y mantiene el umbral de 2 s por correo del 17/11/2026 (Anexo I, A.I.10). El estado de confirmación consta en II.6.2.
 
 Al cierre se regeneran los resultados de referencia con OpenCode 1.18.25 y se comprueba que coinciden con los registrados (Anexo III).
 

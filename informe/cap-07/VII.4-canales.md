@@ -20,7 +20,7 @@ Se distingue si consulta la persona o su agente. Para una integración futura, l
 
 ### Referente
 
-El contacto observado se sostiene mediante sesiones y constancias. Se accede al alcance por la explicación y la maqueta; las confirmaciones firmadas devuelven la validación (Anexo II, A.II.1). Se registra la cantidad de cambios pendientes de confirmación y el estado de conformidad con `v1.0.0` para decidir qué requiere otra sesión (I.2.4).
+El contacto observado se sostiene mediante sesiones y constancias. Se accede al alcance por la explicación y la maqueta; las confirmaciones firmadas devuelven la validación (Anexo II, A.II.1). El correo del 17/11/2026 registra las confirmaciones y la conformidad con `v1.0.0`; la constancia firmada que reúne la respuesta se firma después de la entrega (I.2.4).
 
 ### Comunidad
 

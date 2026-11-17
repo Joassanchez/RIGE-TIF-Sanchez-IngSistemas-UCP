@@ -16,9 +16,9 @@ La capacidad de consulta está disponible. La incorporación espontánea al proc
 
 ### Referente
 
-Recibe una explicación del alcance y de sus cambios; devuelve observaciones y confirmaciones que condicionan el contenido. Las constancias firmadas son evidencia observada de las confirmaciones sobre lo presentado, con el alcance de cada instancia (Anexo II, A.II.1). Su motivación para sostener este intercambio no consta.
+Recibe una explicación del alcance y de sus cambios; devuelve observaciones y confirmaciones que condicionan el contenido. Las constancias firmadas son evidencia observada de las confirmaciones sobre lo presentado, con el alcance de cada instancia (Anexo II, A.II.1). Su motivación para sostener este intercambio queda sin documentar.
 
-El cierre requiere presentar la versión final y el resultado de la medición para solicitar la conformidad de la referente. Esa conformidad sigue pendiente, conforme al objetivo que la exige (I.2.4). La disposición a validar conserva un alcance distinto de la utilidad para el equipo o de su decisión de adoptar.
+La referente expresa conformidad con la versión final y el resultado de la medición por correo del 17/11/2026; la constancia firmada sigue pendiente (I.2.4). Ante la comparación con la instrucción de probar presentada en la consulta, la referente valora evitar que el agente acceda a archivos sensibles por encima del aumento de costo en tokens. El criterio y el veredicto de OE-4, fijados antes de medir, se mantienen. La disposición a validar conserva un alcance distinto de la utilidad para el equipo o de su decisión de adoptar.
 
 ### Comunidad
 

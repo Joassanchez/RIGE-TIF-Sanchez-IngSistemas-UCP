@@ -1,6 +1,6 @@
 ## VII.2 · Producto
 
-La oferta comprende las capacidades observadas en `v1.0.0` y las piezas que recibe cada interesado para decidir su participación. La construcción de los Must y los Should del cierre consta en la documentación de la versión (Anexo I, A.I.11). La comparación, el historial y el filtro son ampliaciones incorporadas pendientes de confirmación de la referente (III.4). RNF-06 acredita la mitad Linux de CA-3 en Ubuntu 26.04; quedan pendientes la instalación con cuenta común en Windows 11 y el contraste entre plataformas de CA-1 (Anexo III, A.III.9).
+La oferta comprende las capacidades observadas en `v1.0.0` y las piezas que recibe cada interesado para decidir su participación. La construcción de los Must y los Should del cierre consta en la documentación de la versión (Anexo I, A.I.10). La comparación, el historial, el filtro y la navegación son ampliaciones incorporadas y confirmadas por correo de la referente del 17/11/2026 (III.4). RNF-06 acredita la mitad Linux de CA-3 en Ubuntu 26.04; quedan pendientes la instalación con cuenta común en Windows 11 y el contraste entre plataformas de CA-1 (Anexo III, A.III.9).
 
 RIGE se publica con cualquier veredicto, con la oferta limitada a lo verificado y a las afirmaciones que admite ese veredicto (Anexo III, D-73).
 
@@ -20,7 +20,7 @@ El beneficio inferido es disponer de una respuesta explícita sobre la configura
 
 Recibe explicaciones de los cambios del catálogo, del dominio y de las reglas para contrastarlos con la práctica relevada. Las constancias firmadas constituyen evidencia observada de esa validación, con el alcance de cada sesión (Anexo II, A.II.1). El aporte que valora sobre la procedencia y la consulta programática consta en II.3.3.
 
-La propuesta para este perfil es una explicación verificable del alcance que se solicita confirmar. Las constancias acreditan confirmaciones sobre lo presentado y dejan sin documentar el uso del producto. La conformidad del cierre se trata como una instancia distinta de la adopción por su equipo.
+La propuesta para este perfil es una explicación verificable del alcance que se solicita confirmar. Las constancias y el correo del 17/11/2026 acreditan confirmaciones sobre lo presentado y dejan sin documentar el uso del producto. La conformidad del cierre se trata como una instancia distinta de la adopción por su equipo.
 
 ### Comunidad
 

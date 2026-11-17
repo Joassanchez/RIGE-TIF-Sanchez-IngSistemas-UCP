@@ -8,7 +8,7 @@ Las sustituciones `{env:}` y `{file:}` se representan por tipo, origen, condici�
 
 ### XI.5.2 · Accesibilidad y continuidad
 
-Las pruebas unitarias automatizadas de estilos de la interfaz web comprueban contraste de nivel AA en los tres temas, con relaciones mínimas de 4,5:1 para texto y 3:1 para bordes de controles. Se verifica la presencia de la regla de foco visible en la hoja de estilos. El color se acompaña de texto o símbolo. Las pruebas de regresión de la línea de comandos verifican `NO_COLOR`, incluso definida con valor vacío (Anexo I, A.I.11). La navegación por teclado y la inspección visual en el navegador quedan sin acreditar.
+Las pruebas unitarias automatizadas de estilos de la interfaz web comprueban contraste de nivel AA en los tres temas, con relaciones mínimas de 4,5:1 para texto y 3:1 para bordes de controles. Se verifica la presencia de la regla de foco visible en la hoja de estilos. El color se acompaña de texto o símbolo. Las pruebas de regresión de la línea de comandos verifican `NO_COLOR`, incluso definida con valor vacío (Anexo I, A.I.10). La navegación por teclado y la inspección visual en el navegador quedan sin acreditar.
 
 La licencia MIT adoptada sostiene el acceso al código; su incorporación propia acompaña la publicación posterior a la aprobación del TIF. La atribución del código de OpenCode ya integra las copias de terceros (IX.4).
 

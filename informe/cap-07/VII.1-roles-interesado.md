@@ -10,14 +10,14 @@ La Tabla 47 caracteriza los cinco perfiles con el mismo criterio de inclusión. 
 |---|---|---|---|
 | Desarrollador, decisor | Configura su entorno y decide incorporar RIGE al procedimiento | Adopción y utilidad de las consultas | Uso propio observado en el registro del 11/11/2026. Uso externo sin documentar |
 | Agente externo, consumidor delegado | Escribe configuración por encargo del desarrollador o consume la salida de RIGE | Forma estructurada y versionada del resultado | Contrato observado en el producto. Incorporación espontánea al procedimiento supuesta |
-| Referente de EMSA, validadora | Contrasta el catálogo, las reglas y el dominio con la práctica relevada | Contenido y conformidad del cierre | Validaciones observadas en las actas y constancias firmadas. Uso del producto sin documentar |
+| Referente de EMSA, validadora | Contrasta el catálogo, las reglas y el dominio con la práctica relevada | Contenido y conformidad del cierre | Validaciones observadas en las actas, las constancias firmadas y el correo del 17/11/2026. Uso del producto sin documentar |
 | Comunidad, aportante después de publicar | Puede comunicar incidencias o contribuir código | Correcciones y evolución | Participación y motivación supuestas |
 | Patrocinador, financiador después de publicar | Puede financiar continuidad o un desarrollo acotado | Sostenimiento posterior | Aportes y motivación supuestos |
 
-*Tabla 47. Caracterización de los roles de interesado y base probatoria. Fuente: elaboración propia sobre la documentación de RIGE y la bitácora individual registradas en el Anexo I, A.I.11; las actas y constancias del Anexo II, A.II.1 y A.II.2.*
+*Tabla 47. Caracterización de los roles de interesado y base probatoria. Fuente: elaboración propia sobre la documentación de RIGE y la bitácora individual registradas en el Anexo I, A.I.10; las actas y constancias del Anexo II, A.II.1 y A.II.2.*
 
 Se adoptan los cinco perfiles porque abarcan la decisión de uso, la validación y el financiamiento. Se descarta limitar el análisis al bloque de segmentos de clientes del lienzo (IV.1). Ese bloque omite a quien valida y a quien financia (Anexo III, D-73).
 
-La cátedra queda excluida: su relación corresponde a la evaluación académica y termina con ella. OpenCode condiciona el producto como proveedor y queda excluido mientras no se active la salida estratégica de IV.1 e IV.3. EMSA queda fuera de la implantación (I.1.2).
+La cátedra queda excluida: su relación corresponde a la evaluación académica y termina con ella. OpenCode condiciona el producto como proveedor y queda excluido mientras permanezca inactiva la salida estratégica de IV.1 e IV.3. EMSA queda fuera de la implantación (I.1.2).
 
-El agente externo constituye el caso límite. Su inclusión responde a que exige un resultado apto para consumo programático, mientras la decisión de adoptar y de donar corresponde al desarrollador. La revalidación de ese papel delegado sigue pendiente ante la referente (III.1, Tabla 22).
+El agente externo constituye el caso límite. Su inclusión responde a que exige un resultado apto para consumo programático, mientras la decisión de adoptar y de donar corresponde al desarrollador. La confirmación de ese papel delegado se obtiene por correo de la referente del 17/11/2026 (III.1, Tabla 22).

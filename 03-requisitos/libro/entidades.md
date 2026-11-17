@@ -18,7 +18,7 @@ Resolución es un registro con identidad conservada. Hallazgo es una entidad con
 | Elemento                 | Unidad identificable de configuración, como un agente, un comando o una skill, que RIGE resuelve y relaciona                | Sí | Sí | Sí | A.I.3, resultado 1; apartado I.6.1, Tabla 6 | Se compone de ninguna o muchas declaraciones; se relaciona con otros elementos  |
 | Agente                   | Especialización de Elemento sobre la cual se manifiesta el efecto de toda la configuración           | Sí | Sí | Sí | A.I.3, resultados 5 y 12         | Evalúa una cadena de reglas; lanza muchos subagentes y puede ser lanzado por muchos agentes                                  |
 | Regla de permiso         | Representación registrada en una resolución de una regla nativa o declarada que produce una decisión de permiso | Sí | Sí | Sí | A.I.3, resultados 5, 7 y 8; segunda extensión del acta del 15/10/2026 | Rige sobre uno o muchos agentes; su pertenencia a la cadena tiene posición y carácter efectivo; si es declarada, proviene de una declaración |
-| Hallazgo                 | Defecto detectado en el ecosistema, con su localización                                              | Sí | Sí | Sí | A.I.3, resultados 3, 5, 13 y 14      | Recae sobre un elemento, una declaración, una entrada, una sustitución o una regla de permiso, pendiente de revalidación (R-11) |
+| Hallazgo                 | Defecto detectado en el ecosistema, con su localización                                              | Sí | Sí | Sí | A.I.3, resultados 3, 5, 13 y 14      | Recae sobre un elemento, una declaración, una entrada, una sustitución o una regla de permiso, confirmada por delegación el 17/11/2026 (R-11) |
 
 *Tabla 2. Entidades del dominio, con su fuente y sus relaciones principales. Fuente: elaboración propia sobre el relevamiento técnico del Anexo I, A.I.3.*
 
@@ -29,7 +29,7 @@ Las candidatas descartadas se conservan con su reclasificación, dado que el des
 | Valor efectivo | No | No se evalúa | No se evalúa | Atributo de otra entidad | Atributo derivado por agente y clave en cada resolución |
 | Procedencia | No | No se evalúa | No se evalúa | Atributo de otra entidad | Atributo del elemento, junto con su valor efectivo: es la cadena que conduce a la declaración determinante, no una cosa del dominio |
 | Archivo | No | No se evalúa | No | Atributo de otra entidad | Atributo de la entrada (su ruta). Como objeto del disco pertenece al entorno: el sistema lo recibe ya formado y no lo modifica |
-| Consulta de permiso | No | No se evalúa | No se evalúa | Producto del sistema | Producto transitorio con acción y decisión de permiso; pendiente de revalidación (R-11) |
+| Consulta de permiso | No | No se evalúa | No se evalúa | Producto del sistema | Producto transitorio con acción y decisión de permiso; confirmada por delegación el 17/11/2026 (R-11) |
 | Acción | No | Sí: tipo, sujeto y forma de ruta; RD-08 | Sí | Atributo de otra entidad | Atributo de la Consulta de permiso, sin identidad conservada |
 | Decisión de permiso | No | Sí: resultado y regla determinante derivados | Sí | Atributo de otra entidad | Atributo de la Consulta de permiso, sin identidad conservada |
 | Desarrollador | No se evalúa | No se evalúa | No | Elemento del entorno | Actor externo, conforme al apartado III.1 |
@@ -55,11 +55,11 @@ Una sola especialización se declara en el modelo. El Agente se modela como enti
 | Elemento | Tipo, nombre, valor efectivo derivado por agente y clave en cada resolución, procedencia, estado de uso |
 | Agente                   | Modelo efectivo, instrucciones aplicables de alcance global y de proyecto en orden, cadena de reglas de permiso, condición de subagente invocable |
 | Regla de permiso         | Patrón de coincidencia, decisión, carácter nativo o declarado. Posición y estado efectiva o sin efecto: atributos de su pertenencia a la cadena de cada agente                                |
-| Hallazgo                 | Tipo, elemento, declaración, entrada, sustitución o regla de permiso sobre la que recae, localización, severidad; ampliación pendiente de revalidación (R-11) |
+| Hallazgo                 | Tipo, elemento, declaración, entrada, sustitución o regla de permiso sobre la que recae, localización, severidad; ampliación confirmada por delegación el 17/11/2026 (R-11) |
 
 *Tabla A.II.6. Atributos de las entidades del dominio. Fuente: elaboración propia.*
 
-La Consulta de permiso es un producto transitorio, con acción (tipo de permiso, sujeto y forma de la ruta) y decisión de permiso como atributos. RD-08 regula la evaluación del sujeto de la acción; la precisión queda pendiente de revalidación (R-11).
+La Consulta de permiso es un producto transitorio, con acción (tipo de permiso, sujeto y forma de la ruta) y decisión de permiso como atributos. RD-08 regula la evaluación del sujeto de la acción; la precisión queda confirmada por delegación el 17/11/2026 (R-11).
 
 ## Relaciones del dominio (III.2.3)
 
@@ -71,13 +71,13 @@ La Consulta de permiso es un producto transitorio, con acción (tipo de permiso,
 | Una entrada contiene ninguna o muchas declaraciones (una entrada vacía o ilegible no aporta declaraciones) | 1 a 0..* |
 | Una declaración contiene ninguna o muchas sustituciones                                              | 1 a 0..*          |
 | Una declaración puede quedar desplazada por la siguiente declaración de mayor precedencia en la cadena                    | 0..1 a 0..1       |
-| Un elemento se compone de cero o más declaraciones, con a lo sumo una determinante por clave del elemento, pendiente de revalidación (R-11). Una declaración global compone uno o muchos elementos; sin declaración rige el valor implícito | 1..* a 0..* |
+| Un elemento se compone de cero o más declaraciones, con a lo sumo una determinante por clave del elemento, confirmada por delegación el 17/11/2026 (R-11). Una declaración global compone uno o muchos elementos; sin declaración rige el valor implícito | 1..* a 0..* |
 | Un elemento se relaciona con muchos otros elementos, con un tipo de relación declarado               | 0..* a 0..*       |
 | Un agente evalúa una cadena ordenada de reglas de permiso; una regla rige sobre uno o muchos agentes | 1..* a 1..* {ordenada} |
 | Una declaración origina ninguna o muchas reglas de permiso; una regla nativa no proviene de ninguna declaración | 0..1 a 0..* |
 | Un agente puede lanzar muchos subagentes y un subagente puede ser lanzado por muchos agentes; el subagente se rige por su propio conjunto de reglas (RD-05)                             | 0..* a 0..* |
 | Una resolución produce ninguno o muchos hallazgos                                                    | 1 a 0..*          |
-| Un hallazgo recae sobre un elemento, una declaración, una entrada, una sustitución o una regla de permiso, pendiente de revalidación (R-11) | 0..* a 1 {xor: elemento, declaración, entrada, sustitución o regla de permiso} |
+| Un hallazgo recae sobre un elemento, una declaración, una entrada, una sustitución o una regla de permiso, confirmada por delegación el 17/11/2026 (R-11) | 0..* a 1 {xor: elemento, declaración, entrada, sustitución o regla de permiso} |
 
 *Tabla A.II.7. Relaciones del dominio y sus multiplicidades. Fuente: elaboración propia; precisiones aceptadas (Anexo III, D-61).*
 

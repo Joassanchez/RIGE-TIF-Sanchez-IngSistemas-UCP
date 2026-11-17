@@ -58,10 +58,10 @@ Se declara dominante la disfunción operativa: una declaración queda sin efecto
 
 La oportunidad de negocio consiste en una vacancia técnica con demanda parcial, según el contraste de I.1.3 b); el diferencial es provisorio. Una corrección en OpenCode, una regla léxica o la instrucción de usar rutas relativas o de probar el efecto reducen la parte de la oportunidad ligada a la ruta absoluta.
 
-Resuelta la disfunción, la oportunidad se atenúa: desaparece su parte ligada a la ruta absoluta y al éxito declarado falso. Permanecen la consulta de valores efectivos e implícitos con su procedencia, la decisión por acción y los demás hallazgos, que atienden la demanda declarada (RF-01) sin una línea de base de error propia (apartado IV.3). La relación inversa no se verifica: ofrecer consulta de procedencia sin verificar el efecto del cambio deja intacto el éxito declarado falso.
+Resuelta la disfunción, la oportunidad se atenúa: desaparece su parte ligada a la ruta absoluta y al éxito declarado falso. Permanecen la consulta de valores efectivos e implícitos con su procedencia, la decisión por acción y los demás hallazgos, que atienden la demanda declarada (RF-01) sin una línea de base de error propia (apartado IV.3). La relación inversa falla: ofrecer consulta de procedencia sin verificar el efecto del cambio deja intacto el éxito declarado falso.
 
 La adopción de agentes y el volumen de trabajo anteceden a la delegación y permanecen si se resuelve la disfunción.
 
-El mecanismo medido, la regla con ruta absoluta sin efecto, proviene del banco de problemas y de reportes públicos, fuera de los episodios observados en EMSA. EMSA aporta la práctica de delegar la configuración en un agente y la demanda de consultar el valor efectivo y su origen (RF-01); la confirmación del problema reformulado por la referente queda pendiente (II.6.2).
+El mecanismo medido, la regla con ruta absoluta sin efecto, proviene del banco de problemas y de reportes públicos, fuera de los episodios observados en EMSA. EMSA aporta la práctica de delegar la configuración en un agente y la demanda de consultar el valor efectivo y su origen (RF-01); la referente confirma el problema reformulado por correo del 17/11/2026 (II.6.2).
 
 El problema se enuncia sobre la disfunción operativa y la línea de base mide el éxito declarado falso del procedimiento delegado, con el costo como salvaguarda (apartado I.3).

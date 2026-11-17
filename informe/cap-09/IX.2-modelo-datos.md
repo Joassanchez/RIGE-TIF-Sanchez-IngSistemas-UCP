@@ -24,7 +24,7 @@ La ruta canónica identifica al Proyecto. Cada Resolución registra instante, he
 
 *Figura 8. Modelo de datos del almacén: tablas, claves y multiplicidades. Fuente: elaboración propia sobre los guiones de esquema del almacén.*
 
-Los guiones establecen las siguientes restricciones (registro de la evidencia, Anexo I, A.I.11):
+Los guiones establecen las siguientes restricciones (registro de la evidencia, Anexo I, A.I.10):
 
 - Proyecto y Resolución tienen claves primarias enteras; la ruta del Proyecto es obligatoria y única.
 

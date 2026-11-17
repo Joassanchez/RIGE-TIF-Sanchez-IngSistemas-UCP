@@ -2,7 +2,7 @@
 
 *Momento de aplicación: Clase 27, 12/11/2026. Destino: Capítulo XI, apartado de evolución y oportunidades; Capítulo XIII, versiones. Portafolio AE4, punto (a).*
 
-Proyecto: RIGE. La evidencia se identifica en el registro del Anexo I, A.I.11.
+Proyecto: RIGE. La evidencia se identifica en el registro del Anexo I, A.I.10.
 
 ## 36.1 · Punto de partida: la versión entregada
 
@@ -20,7 +20,7 @@ Los horizontes son rangos desde la entrega, sujetos a las condiciones de cada ev
 | Horizonte | Evolución | Necesidad y evidencia | Perfil | Condición de activación o dependencia | Métrica de éxito |
 |---|---|---|---|---|---|
 | Ahora, v2.0, 0 a 3 meses | Actualizar RIGE a la última versión estable de OpenCode (primera readaptación) | RF-05 excluye a quien usa una versión posterior a 1.18.25; E-03 necesita una versión soportada | Desarrollador que actualiza OpenCode | Repositorio publicado tras la aprobación del TIF (IV.1); la intervención es E-04 | Referencia nativa aprobada y documentación dentro de 22 h (S-07) |
-| Ahora, v1.x, 0 a 3 meses | Rediseñar la interfaz web y de línea de comandos desde una maqueta aprobada | Fricciones de identificación, búsqueda y presentación en el uso propio del 11/11/2026 (Anexo I, A.I.11) y cambios visuales definidos sin maqueta (VI.3) | Desarrollador | Maqueta aprobada por el autor antes de programar | Conformidad con la maqueta y pruebas de contraste y accesibilidad sin regresión (XI.5.2) |
+| Ahora, v1.x, 0 a 3 meses | Rediseñar la interfaz web y de línea de comandos desde una maqueta aprobada | Fricciones de identificación, búsqueda y presentación en el uso propio del 11/11/2026 (Anexo I, A.I.10) y cambios visuales definidos sin maqueta (VI.3) | Desarrollador | Maqueta aprobada por el autor antes de programar | Conformidad con la maqueta y pruebas de contraste y accesibilidad sin regresión (XI.5.2) |
 | Próximo, v2.x y siguientes MAYOR, 3 a 9 meses | Readaptación trimestral sostenida | RF-05 excluye las versiones posteriores; 43 cambios declarados y 23 posibles en las notas de enero a septiembre de 2026 (Anexo III, A.III.3); esfuerzo y cadencia en S-07 y S-08 | Desarrollador que actualiza OpenCode | E-04 dentro de la cota y E-05 que la financie | Una intervención por trimestre dentro de la cota |
 | Próximo, 3 a 9 meses | Reducir el costo de consultar RIGE en los pedidos que no modifican permisos | La medición final excede la salvaguarda de costo en los pedidos comunes de E1 (Conclusiones); la hipótesis a probar es consultar RIGE solo cuando el pedido modifica permisos | Agente externo y desarrollador | Definir la regla de consulta acotada y repetir la medición con el protocolo de I.3.4 | Meta y no regresión conservadas, con la salvaguarda de costo de I.3.4 cumplida |
 | Después, 9 a 18 meses | Adaptador de otra herramienta | Núcleo independiente (RNF-03) y separación de la retención por herramienta (XI.1.3) | Desarrollador de otra herramienta y patrocinador | Patrocinio por hito efectivo | Oráculo del adaptador sin diferencias y cero cambios en el núcleo; retención y deduplicación separadas por herramienta |

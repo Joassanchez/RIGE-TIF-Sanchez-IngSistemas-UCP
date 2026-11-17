@@ -46,7 +46,7 @@ RIGE interviene principalmente en la revisión, con la configuración como activ
 | **Elemento** | **Implicancia decisoria** |
 |---|---|
 | F1. Relevamiento técnico propio reproducible de OpenCode 1.18.25 (Anexo I, A.I.3) | Derivar casos y reglas de mecanismos acreditados; exigir admisión nativa (Anexo III, D-41) |
-| F2. Referente accesible con episodios y prácticas del equipo (II.3.3) | El v0 está validado; se conserva el vínculo para confirmar el problema reformulado (II.6.2) |
+| F2. Referente accesible con episodios y prácticas del equipo (II.3.3) | El v0 está validado; el vínculo con el problema reformulado se confirma por correo de la referente del 17/11/2026 (II.6.2) |
 | F3. Herramienta única en versión fija | Verificar OE-1 a OE-3 dentro del cronograma |
 | D1. Frecuencia retrospectiva de una informante, sin registro | Descartar valoración monetaria; usar la línea de base para magnitud y la frecuencia como contexto (I.3.1) |
 | D2. Banco construido, sin muestreo de la práctica (II.2.4) | Anclar el criterio de éxito problema por problema en la línea de base (I.3.4) |
