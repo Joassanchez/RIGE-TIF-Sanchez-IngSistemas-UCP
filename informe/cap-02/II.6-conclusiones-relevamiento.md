@@ -20,7 +20,7 @@
 |---|---|---|
 | Propuesta inicial | Imaginada | Hipótesis reformulada con la línea de base (Anexo III, D-66) |
 | Referente: puntos 1.4 y 2.2, episodios y tokens (II.3.3) | Declarada | Entrevistas sin grabación; sin configuraciones ni trazas del equipo; causas sin establecer (Anexo I, A.I.5) |
-| Definición de Charles (II.3.3) | Revelada | Revela la práctica de delegar configuración; el mecanismo medido queda sin observar en EMSA (I.3.5) |
+| Definición de Charles (II.3.3) | Revelada | Revela la práctica de delegar configuración; el mecanismo medido queda sin observar en EMSA (I.1.5) |
 | Incidencias y antecedentes de ruta absoluta (Anexo I, A.I.6) | Revelada | Señal débil: reportes no solicitados, con distinto alcance; la reproducción nativa acredita el mecanismo |
 | Winning (2026), Tabla 11 | Declarada | Solicitud independiente individual, acotada al reporte |
 

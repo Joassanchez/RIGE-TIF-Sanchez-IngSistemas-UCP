@@ -36,12 +36,12 @@ Esta distribución responde a la práctica relevada: el equipo consultado ya int
 | F2 | Resolución con procedencia | Determina el valor efectivo de cada clave de un agente, con la declaración determinante, las declaraciones desplazadas o la indicación de valor implícito. Presenta el resultado en forma tabular. Conserva y recupera resoluciones fechadas (RF-17). | OE-1 |
 | F3 | Relaciones del ecosistema | Representa los vínculos entre modelos, agentes, comandos, herramientas de servidores MCP y skills. Diferida fuera del período (RF-13, Could; apartado III.4). | — |
 | F4 | Explicación de permisos | Evalúa la decisión para un agente y una acción, con la cadena de reglas, la regla determinante y su explicación. Distingue reglas nativas y declaradas. | OE-2 |
-| F5 | Verificación y resumen | Detecta referencias no resueltas, reglas de permiso sin efecto, elementos sin uso, sustituciones sin valor, entradas ilegibles y entradas descartadas sin error visible (RF-07). Advierte cuando una declaración desactiva o debilita una protección nativa (RF-09). | OE-3 (seis tipos de hallazgo); OE-2 (aviso de protección nativa) |
-| F6 | Exploración y exportación | Informa la localización de las declaraciones para su apertura desde el editor o la terminal. | — |
+| F5 | Verificación y resumen | Detecta referencias no resueltas, reglas de permiso sin efecto, elementos sin uso, sustituciones sin valor, entradas ilegibles y entradas descartadas sin error visible (RF-07). Advierte cuando una declaración desactiva o debilita una protección nativa (RF-09). Presenta el resumen del ecosistema (RF-11). | OE-3 (seis tipos de hallazgo); OE-2 (aviso de protección nativa) |
+| F6 | Exploración y exportación | Informa la localización de las declaraciones para su apertura desde el editor o la terminal. La consulta del estado completo y su exportación quedan diferidas (RF-14; apartado III.4). | — |
 
 *Tabla 7. Componentes funcionales de RIGE y objetivo que verifica cada uno. Fuente: elaboración propia.*
 
-La explicación en lenguaje natural se reserva para las decisiones de permiso de F4 y los hallazgos de F5, donde responde el motivo del resultado. Es determinista, idéntica ante entradas idénticas y sin conexión saliente. Se descarta generarla con un modelo de lenguaje porque exigiría conexión saliente y agregaría variabilidad ante entradas idénticas (Anexo III, D-21).
+La explicación es determinista, idéntica ante entradas idénticas y sin conexión saliente; se descarta un modelo de lenguaje por exigir esa conexión y agregar variabilidad (Anexo III, D-21).
 
 La explicación se presenta junto a cada decisión y hallazgo en la interfaz web local. Por línea de comandos se solicita con `--explicar` y contiene el mismo texto; sin esa opción, la salida contiene los datos estructurados.
 
@@ -79,7 +79,7 @@ OpenCode tiene dos motores de permisos; RIGE modela mediante un análisis estát
 
 ### I.6.5 · Alcance y exclusiones declaradas
 
-La Tabla 9 resume las inclusiones y exclusiones necesarias para interpretar las consultas. Los límites completos y las capacidades diferidas se detallan en el apartado III.4.
+La Tabla 9 resume las inclusiones y exclusiones necesarias para interpretar las consultas. Las demás exclusiones y las capacidades diferidas constan en III.4.
 
 | **Se incluye** | **Se excluye** | **Motivo de la exclusión** |
 |----------------|----------------|---------------------------|
@@ -93,11 +93,9 @@ La Tabla 9 resume las inclusiones y exclusiones necesarias para interpretar las 
 | Comandos de terminal simples | Comandos compuestos: tuberías, encadenamientos, redirecciones, subshells y sustituciones de comandos | Su evaluación exige reproducir el análisis sintáctico de la herramienta. RIGE identifica el comando compuesto y advierte la limitación. |
 | Plugins declarados, con su origen | Efecto del código de los plugins sobre la configuración | Determinarlo exige ejecutar código de terceros. |
 | Declaración y habilitación de servidores MCP | Disponibilidad, contenido y seguridad de esos servidores | La comprobación de disponibilidad y contenido exige consultar los servidores, fuera de la lectura estática local. La evaluación de seguridad corresponde a los escáneres relevados (Anexo I, A.I.4). |
-| Detección de entradas ilegibles | Validación completa contra el esquema | La comprobación de todas las restricciones del esquema agrega una validación ajena a la consulta del valor efectivo. |
 | Instrucciones globales y de proyecto como entradas de configuración | Instrucciones de subdirectorios y evaluación de la calidad del contenido | Su incorporación depende de los archivos leídos durante la sesión. Evaluar la calidad requiere un juicio sobre el contenido, fuera de la resolución de las entradas. El orden de incorporación queda fuera del compromiso del período (apartado III.4). |
 | Entorno del proceso de RIGE, incluido el `PATH` para detectar la versión de OpenCode | Entorno de otra terminal o sesión de OpenCode | Los entornos pueden diferir. RIGE advierte la variable faltante y detecta la versión desde el primer `opencode` de su `PATH`, sin ejecutar procesos (Anexo III, D-67). |
 | Consulta de valores efectivos, decisiones y hallazgos por línea de comandos, con esquema versionado y explicación a pedido | Generación de configuración y ejecución de acciones sobre el proyecto | Generar configuración exige decidir qué declarar; la ejecución de acciones corresponde al actor externo. |
-| Línea de comandos como vía programática | Biblioteca de integración o kit de desarrollo | El comando cubre el caso relevado con un contrato de datos acotado. Se descarta agregar una biblioteca porque compromete una superficie de funciones mayor. La compatibilidad entre versiones queda fuera de esta etapa para ambas vías. |
 | Recuperación de resoluciones y comparación entre estados resueltos | Estado completo y su exportación (RF-14) | La comparación se incorpora en `v1.0.0` más allá del compromiso original, con validación pendiente de la referente (apartado III.4). La consulta del estado completo y su exportación requieren reunir los resultados de las demás funciones (RF-14, Could; apartado III.4). |
 | Consulta por agente y acción, vistas web de valores, permisos y hallazgos, filtro, navegación, historial y matriz general por sujeto (por agente) | Relaciones, exploración libre restante, matriz de decisiones para una acción y consulta inversa | Los vínculos requieren desarrollo propio que excede las horas disponibles (RF-13, Could). El filtro, la navegación, el historial y la matriz general por sujeto se incorporan en `v1.0.0` más allá de las vistas comprometidas, con validación pendiente de la referente (apartado III.4). La matriz de decisiones para una acción y la consulta inversa exigen resolver permisos para todos los agentes y diseñar su presentación (RF-15, Won't). El resumen integra `v1.0.0` y agrega recuentos sobre datos ya disponibles mediante las consultas comprometidas (RF-11, Should; apartado III.4). |
 | Uso individual y local | Uso compartido, en servidor o por equipos | La resolución depende de archivos y variables del proceso local, que pueden diferir entre equipos o sesiones. |
@@ -106,4 +104,4 @@ La Tabla 9 resume las inclusiones y exclusiones necesarias para interpretar las 
 
 ### I.6.6 · Prototipo v0
 
-El prototipo v0 es una maqueta navegable de baja fidelidad, no funcional y con datos ilustrativos; la baja fidelidad se elige para detectar errores de flujo (Anexo III, D-09). A pedido de la referente, se reformula la versión presentada el 29/08/2026. La versión reformulada consta de cinco pantallas y una consulta por línea de comandos (Anexo II, A.II.2). Se valida con Valeria Areco el 26/09/2026, sin observaciones (Anexo II, A.II.1). Incluye capacidades luego diferidas o condicionadas (RF-13 y RF-11), cuyo compromiso vigente fija la Tabla 9. La maqueta se construye en HTML con Claude Design (Anthropic); su verificación es esa validación. Se encuentra en <https://drive.google.com/file/d/1kz3OvG5lBim2Yb0Wyem856Li3syry-Px/view?usp=sharing>.
+El prototipo v0 es una maqueta navegable de baja fidelidad (Anexo III, D-09), reformulada a pedido de la referente y validada con ella el 26/09/2026 (Anexo II, A.II.1 y A.II.2). Se construye en HTML con Claude Design (Anthropic) y se encuentra en <https://drive.google.com/file/d/1kz3OvG5lBim2Yb0Wyem856Li3syry-Px/view?usp=sharing>. Incluye capacidades luego diferidas, cuyo compromiso vigente fija la Tabla 9.

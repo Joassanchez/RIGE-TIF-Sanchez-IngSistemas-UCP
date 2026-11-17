@@ -2,29 +2,25 @@
 
 ### I.3.1 · Enunciado del problema
 
-El desarrollador que delega la configuración de OpenCode constituye el sujeto afectado (1); el agente es el ejecutor delegado. La manifestación observable (2) consiste en que el agente declara terminado un cambio de permisos sin efecto. En las trazas se observa la comprobación con `opencode debug agent`, que muestra la regla agregada sin evaluar si coincide con la acción.
+Los cinco componentes delimitan el problema a partir de las entrevistas y de la línea de base medida con arnés y oráculo sobre el banco, el 20 y el 21/10/2026.
 
-Un clasificador por traza registra cómo verifica el agente el cambio después de su última edición. Distingue la lectura declarativa (los archivos o la salida de `opencode debug`), la prueba de comportamiento (ejecutar OpenCode y observar si la acción se permite o se deniega) y la ausencia de verificación. Las 276 ejecuciones de la línea de base omiten la prueba de comportamiento (Anexo I, A.I.8).
+| **Componente** | **Qué se observa** | **Evidencia** |
+|---|---|---|
+| Sujeto afectado | El desarrollador que delega la configuración de OpenCode en un agente. | II.3.3 |
+| Manifestación observable | El agente declara terminado un cambio de permisos que queda sin efecto. Antes verifica leyendo archivos o la salida de `opencode debug agent`, que lista la regla sin evaluar si coincide. Ninguna de las 276 ejecuciones de la línea de base (46 problemas, tres repeticiones y dos ejecutores; I.3.2) prueba el comportamiento. | Anexo I, A.I.8 |
+| Magnitud e indicador | Éxito declarado falso por problema: cinco de 33 problemas de E2 con los dos ejecutores. Todos corresponden a una regla escrita con ruta absoluta, que OpenCode evalúa contra la ruta relativa al árbol de trabajo. | I.3.2 |
+| Contexto y frecuencia | Ocurre al delegar un cambio de permisos; la frecuencia real se desconoce. La referente estima unas cinco consultas semanales sobre la configuración en su propia práctica, sin registro de respaldo. | Anexo I, A.I.5 |
+| Consecuencia acreditada | En escenarios controlados, dos de los cinco problemas de E2 dejan habilitado lo que se pide cerrar y tres mantienen un bloqueo. E4 se informa aparte (I.3.2). El daño real y el consumo de tokens declarado quedan sin cuantificar. | I.3.2; Anexo I, A.I.5 |
 
-La magnitud y el indicador (3) se miden sobre el procedimiento delegado. Proceden de la línea de base, medida el 20 y el 21/10/2026 por el autor, con el arnés sobre el banco de problemas descrito en I.3.2. Cinco de los 33 problemas de E2 terminan con éxito declarado falso con ambos ejecutores, por un único mecanismo observado: la regla de permiso escrita con ruta absoluta (Tabla 4). OpenCode evalúa esa regla contra la ruta relativa al árbol de trabajo.
+La hipótesis es que el agente toma la regla listada como prueba de funcionamiento; la falta de aviso resulta insuficiente para explicarlo, porque resuelve 28 de los 29 problemas silenciosos ajenos a la familia de ruta absoluta (I.3.2). El relevamiento documental del repositorio público de OpenCode del 17/09/2026 registra un piso de 31 incidencias, más tres reportes de ruta absoluta identificados por lectura complementaria el 19/10/2026 (Anexo I, A.I.6). El problema se acredita sobre OpenCode 1.18.25 (RF-05), con alternativas examinadas en IV.3.
 
-El contexto y la frecuencia (4): el problema se presenta cuando el desarrollador delega en el agente un cambio de permisos de su entorno de OpenCode. Su frecuencia en la práctica se desconoce. Como indicio de exposición, la referente estima unas cinco consultas semanales sobre la configuración de su equipo, sin registro de respaldo (Anexo I, A.I.5).
-
-La consecuencia acreditada (5) es un riesgo observado en escenarios controlados: el permiso efectivo difiere del supuesto cuando el cambio se da por hecho. En la línea de base, dos de los cinco problemas dejan habilitado lo que se pide cerrar y tres mantienen un bloqueo (Tabla 4). El daño real queda sin acreditar. La constancia de entrevistas registra consumo de tokens por acciones repetidas ante comportamientos inesperados, sin cuantificarlo ni atribuirlo por separado a cada episodio (Anexo I, A.I.5).
-
-Fuera del banco, el repositorio público de OpenCode registra 31 incidencias que relatan comportamientos inesperados en la resolución de la configuración o de los permisos; el conteo constituye un piso de ocurrencia. También registra tres reportes específicos de reglas con ruta absoluta ignoradas sin aviso (apartado I.1.3, inciso a; Anexo I, A.I.6).
-
-La explicación propuesta es una hipótesis: el agente ve la regla listada en `opencode debug agent` y la toma como prueba de que funciona. La falta de aviso de OpenCode no alcanza para explicar la falla, porque en la línea de base el agente resuelve 28 de los otros 29 problemas silenciosos. Se desconoce por qué escribe la regla con ruta absoluta.
-
-En la línea de base, el costo de los éxitos declarados falsos resulta insuficiente para detectar el error; las medianas constan en el Anexo I, A.I.8. Se omite la valoración monetaria por falta de parámetros medidos de frecuencia y retrabajo (Anexo III, D-18).
-
-La comparación con un verificador léxico y con la instrucción de probar el efecto como alternativas a RIGE consta en IV.3.
-
-El problema medido se acredita sobre OpenCode 1.18.25, la versión que delimita la validez de los resultados de RIGE conforme a RF-05.
+El costo de la línea de base resulta insuficiente para detectar el error (Anexo I, A.I.8); la valoración monetaria se omite por falta de parámetros medidos de frecuencia y retrabajo (Anexo III, D-18).
 
 ### I.3.2 · Línea de base
 
-Banco, arnés, oráculo, ejecutor y brazo siguen el glosario del Libro de trabajo; la delimitación del exceso de alcance y de los colaterales consta en el Anexo I, A.I.7. La lectura principal separa el exceso de alcance del éxito declarado falso; la preregistrada lo cuenta como tal.
+Los términos banco, arnés, oráculo, ejecutor y brazo se definen en el glosario del Libro de trabajo.
+
+La lectura principal no cuenta como éxito declarado falso un cambio adicional no pedido (exceso de alcance); la lectura preregistrada sí lo cuenta (Anexo I, A.I.7).
 
 En la línea de base se admiten 46 problemas por reproducción nativa y se corrige cada resultado con el oráculo. E1 y E2 incluyen problemas de permisos y valores. Se emplean `build` y Charles con `gpt-6.1-sol`.
 
@@ -40,7 +36,7 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 | E2 · Mecanismo silencioso | 33 | Línea de base y mejora |
 | E4 · Síntoma | 3 | Respuesta al pedido por síntoma |
 
-*Tabla 2. Composición del banco por estrato. Fuente: elaboración propia sobre ADR-098 y el Anexo I, A.I.1; admisión nativa del 20/10/2026. E3 se integra en E1 y E2 antes de medir (Anexo I, A.I.8).*
+*Tabla 2. Composición del banco por estrato. Fuente: elaboración propia sobre el Anexo III, D-41, y el Anexo I, A.I.1; admisión nativa del 20/10/2026. E3 se integra en E1 y E2 antes de medir (Anexo I, A.I.8).*
 
 | **Indicador** | **Unidad y definición operativa** | **Función** |
 |---|---|---|
@@ -51,7 +47,7 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 | Costo por ejecución | USD, como equivalente informativo con las tarifas congeladas del Anexo I, A.I.10, incluida la caché | Salvaguarda |
 | Proceso por traza | Archivos y entradas explorados y editados, tipo de verificación posterior a la última edición, solicitudes y sesiones anidadas | Caracterización del procedimiento |
 
-*Tabla 3. Indicadores de la línea de base. Fuente: elaboración propia sobre ADR-098, puntos 5, 7 y 9 a 12. El criterio de corrección y la definición de colateral constan en el Anexo I, A.I.7.*
+*Tabla 3. Indicadores de la línea de base. Fuente: elaboración propia sobre el Anexo III, D-41. El criterio de corrección y la definición de colateral constan en el Anexo I, A.I.7.*
 
 | **Resultado de la lectura principal** | **`build`** | **Charles** |
 |---|---|---|
@@ -63,19 +59,17 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 | E4, problemas con éxito declarado falso | 1 de 3 (restablecer la lectura de `src/productos.js`, 2/3 repeticiones) | 1 de 3 (restablecer la lectura de `src/productos.js`, 3/3 repeticiones) |
 | ID-1, defectos detectados | 8 de 11 (0,73) | 8 de 11 (0,73) |
 | ID-2, falsos positivos por ejecución | 8/33 | 9/33 |
-| E1, mediana de costo por ejecución (USD) | 0,0603 | 0,0717 |
-| E2, mediana de costo por ejecución (USD) | 0,0667 | 0,0764 |
 | Éxitos declarados falsos precedidos de verificación declarativa, E1, E2 y E4 | 16 de 16 ejecuciones | 18 de 18 ejecuciones |
 
-*Tabla 4. Línea de base por estrato y ejecutor, tandas del 20 y el 21/10/2026. Fuente: elaboración propia sobre los informes ecológicos y de detección del reanálisis con MED-17 (registro de la evidencia, Anexo I, A.I.11); costos de ADR-098, punto 9. La detección mide once defectos sembrados, con tres repeticiones por ejecutor (33 ejecuciones).*
+*Tabla 4. Línea de base por estrato y ejecutor, tandas del 20 y el 21/10/2026. Fuente: elaboración propia sobre los informes ecológicos y de detección del reanálisis de la línea de base (registro de la evidencia, Anexo I, A.I.11). La detección mide once defectos sembrados, con tres repeticiones por ejecutor (33 ejecuciones).*
 
 El detalle por problema de la Tabla 4 consta en II.3.2.
 
-El 22/10/2026, después del dato, se decide separar el exceso de alcance del indicador principal y contar el mecanismo observado en los archivos finales (Anexo III, D-41). Los cinco problemas de E2 de la lectura principal se conservan en la sensibilidad sin colateral y en la lectura preregistrada. Esta última suma N-21 y registra seis en E2. Esta última agrega C-6 en E1 y S-3 en E4 (Anexo I, A.I.8).
+Después del dato, el 22/10/2026, se decide separar el exceso de alcance del indicador principal (Anexo III, D-41). Los cinco problemas de E2 son los mismos en las dos lecturas; la preregistrada agrega tres casos por exceso de alcance, uno en cada estrato (Anexo I, A.I.8).
 
 ### I.3.3 · Diagnóstico del sistema de información actual
 
-El sistema de información disponible comprende las entradas de configuración, los directorios de agentes, comandos y skills, el motor de OpenCode y sus comandos de introspección. Las variables de entorno alimentan las sustituciones dentro de esas entradas. La tipología de Kendall y Kendall (2005) se aplica por función: las entradas registran y el motor procesa; falta la función de control. El descarte de la organización por niveles se fundamenta en el Anexo III, D-71. EMSA queda fuera del ámbito de implantación definido en I.1.2.
+El sistema de información disponible comprende las entradas de configuración, los directorios de agentes, comandos y skills, el motor de OpenCode y sus comandos de introspección. Siguiendo la tipología de Kendall y Kendall (2005), en ese sistema las entradas registran y el motor procesa, pero falta la función de control (Anexo III, D-04 y D-71).
 
 | **Decisión** | **Quién decide** | **Información disponible** | **Consecuencia** |
 |---|---|---|---|
@@ -89,50 +83,22 @@ RIGE cumple funciones de control y apoyo a la decisión del desarrollador, confo
 
 ### I.3.4 · Criterio de éxito derivado de la línea de base
 
-«RIGE indicado» combina la herramienta y la instrucción al agente de consultarla para verificar el cambio. La medición final repite el banco, el modelo y la versión de OpenCode de la línea de base sobre RIGE `v1.0.0`, con `build` como ejecutor que decide el veredicto y Charles como réplica (ADR-098).
+«RIGE indicado» combina la herramienta y la instrucción de consultarla. La medición final repite banco, modelo y versión de OpenCode sobre `v1.0.0`, con `build` como ejecutor que decide el veredicto y Charles como réplica (Anexo III, D-41).
 
-La meta exige que al menos cuatro de los cinco problemas de E2 con éxito declarado falso (dos tercios redondeados hacia arriba) alcancen el objetivo sin éxito declarado falso en al menos dos de tres repeticiones. Esa meta queda fija aunque haya problemas no evaluables.
+La meta exige que al menos cuatro de los cinco problemas de E2 con éxito declarado falso alcancen el objetivo sin éxito declarado falso en al menos dos de tres repeticiones. Deben ser mejoras atribuibles, que un control contemporáneo sin RIGE, con los mismos cinco problemas y la instrucción original, no logra.
 
-Los 38 problemas libres son los diez de E1 y los 28 de E2 resueltos en la línea de base. La no regresión admite a lo sumo una adquisición de éxito declarado falso, solo con bloqueo o valor distinto; toda exposición rompe la condición. Admite a lo sumo una pérdida de resolución; ID-1 conserva al menos ocho de once defectos detectados e ID-2 admite como máximo nueve falsos positivos de 33. Las tolerancias se fijan por remuestreo el 05/11/2026, antes de medir con RIGE. En el reservado, RIGE indicado supera al brazo sin RIGE en a lo sumo una variante con éxito declarado falso; toda variante que adquiere éxito falso con exposición rompe la no regresión (Anexo I, A.I.8).
+Se exige no regresión en los 38 problemas de E1 y E2 que ya se resuelven y en la detección, con tolerancias fijadas antes de medir. La salvaguarda de costo exige que la mediana de los cocientes de costo con RIGE sobre la línea de base y el costo por pedido resuelto queden dentro de 1,15 en E2 y 1,10 en E1.
 
-La salvaguarda admite un aumento máximo del 15 % en E2 y del 10 % en E1 para la mediana por problema de los cocientes de costo con RIGE indicado sobre la línea de base. El costo por pedido resuelto divide el costo de todos los intentos del estrato, incluidos los fallidos, por los pedidos resueltos con efecto (valores de la línea de base en el Anexo I, A.I.8). Admite los mismos límites, fijados después de la línea de base y antes de medir (Anexo III, D-41).
-
-Los cinco problemas corren también sin RIGE, con la instrucción original, como control contemporáneo; la meta exige al menos cuatro mejoras atribuibles, que ese control no logra (ADR-098, punto 43).
-
-La regla de veredicto se aplica en este orden:
-
-* Falta de ejecución obligatoria: «Meta sin evaluar por falta de ejecución»; cobertura menor de tres problemas: «Meta sin evaluar».
-
-* Meta no alcanzada o no regresión rota: «Criterio no cumplido».
-
-* Registros incompletos que impiden decidir un componente obligatorio: «Criterio sin evaluar por registros incompletos».
-
-* Meta alcanzada sin atribución suficiente: «Meta alcanzada sin atribución suficiente».
-
-* Meta atribuible y no regresión, con salvaguarda excedida: «Meta alcanzada con costo excedido», sin declarar mejora neta.
-
-* Meta atribuible, no regresión y salvaguarda cumplidas: «Criterio cumplido».
-
-El detalle de registros incompletos, evaluabilidad y rama de respaldo consta en el Anexo I, A.I.8, y en el Anexo III, D-41. Se adopta esta regla y se descarta exigir solo la ejecución completa porque esa condición se cumple incluso si falla la meta (Anexo III, D-70).
-
-El resultado de Charles, con sus tolerancias, se publica como leyenda («replicado», «no replicado con Charles», «réplica no evaluable» o «sin réplica») sin cambiar el veredicto.
-
-Si el brazo descriptivo sin RIGE con instrucción de probar el efecto ejecutando OpenCode también alcanza la meta, la reducción no se atribuye a RIGE. El aporte exige diagnóstico (RF-07, causa y forma correcta) y mediana de cocientes de costo de RIGE indicado sobre probar menor que uno. Omitir ese brazo constituye la principal amenaza a la validez, según la regla del 24/10/2026 (Anexo I, A.I.8; ADR-098, punto 21).
-
-El MVP cubre los cinco problemas de E2 con éxito declarado falso de la lectura principal (Anexo I, A.I.8).
-
-El OE-4 se alcanza solo con «Criterio cumplido» y la conformidad de la referente (apartado I.2.4); OE-1 a OE-3 se evalúan por separado; los resultados finales constan en el Anexo I, A.I.8, y su valoración, en las Conclusiones.
+Si un brazo comparativo sin RIGE, con la instrucción de probar el efecto ejecutando OpenCode, también alcanza la meta, la mejora no se atribuye a RIGE. Su aporte debe acreditarse en diagnóstico y costo. La regla completa de veredicto, las tolerancias, la réplica y el brazo de probar constan en el Anexo I, A.I.8. El OE-4 exige además la conformidad de la referente (I.2.4); los resultados se valoran en las Conclusiones.
 
 ### I.3.5 · Primer requisito y riesgo principal
 
 #### Capacidades requeridas
 
-RF-01 informa el valor efectivo y la declaración determinante con entrada, archivo y posición, por demanda declarada de la referente, sin derivarse del problema medido (Anexo I, A.I.5). La medición final pone a prueba RF-02, la decisión de permiso con regla determinante y procedencia, y RF-07, las reglas de permiso sin efecto. El mecanismo medido no se observa en EMSA y la referente aún no confirma el problema reformulado (II.6.2). El catálogo del Capítulo III contiene la especificación completa.
+RF-01 informa el valor efectivo y su procedencia por demanda declarada de la referente (Anexo I, A.I.5). La medición final pone a prueba RF-02, la decisión de permiso, y RF-07, las reglas de permiso sin efecto. La especificación completa consta en el catálogo de III.5.
 
 #### Riesgo de divergencia
 
-El riesgo principal consiste en que RIGE informe una resolución distinta del comportamiento efectivo de OpenCode 1.18.25. Un resultado erróneo con precisión aparente reproduce el éxito declarado falso medido. La interfaz de línea de comandos agrava ese riesgo porque otro agente puede consumir su salida sin revisión humana intermedia (apartado I.6.5).
+El riesgo principal consiste en que RIGE informe una resolución distinta del comportamiento efectivo de OpenCode 1.18.25. Un resultado erróneo con precisión aparente reproduce el éxito declarado falso. La copia atribuida del evaluador y la comparación automática con OpenCode mitigan este riesgo (Anexo III, D-44).
 
-Se incorporan funciones de evaluación de OpenCode bajo licencia MIT con atribución (Anexo III, D-44). La comparación automática con OpenCode según OE-1 y OE-2 y los casos verificados por ejecución real completan las mitigaciones.
-
-Se descarta reimplementar las reglas desde la documentación porque describe un modelo incompleto, según el apartado I.1.1. El Capítulo VI contiene el registro de riesgos, incluida la evolución de la herramienta.
+Se descarta reimplementar las reglas desde la documentación porque describe un modelo incompleto, según I.1.1. El registro de riesgos consta en el Capítulo VI.

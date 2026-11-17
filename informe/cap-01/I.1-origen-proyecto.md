@@ -12,7 +12,7 @@ El estado efectivo surge de la fusión de claves entre entradas y, en los permis
 
 ### I.1.2 · Referente consultado y alcance de su participación
 
-Electricidad de Misiones S. A. (EMSA) participa solo como referente de validación y fuente de información contextual, fuera del ámbito de implantación (apartado I.6.4). La referente es Valeria Areco, desarrolladora del equipo de Sistemas de EMSA. La delegación de correcciones y cambios de configuración consta en el punto 2.2 de la constancia de entrevistas, versión 2, firmada el 15/10/2026 (apartado II.3.3; Anexo I, A.I.5). Los contactos, sus fechas, canal, duración y motivo se detallan en los apartados II.1 y II.2.
+Electricidad de Misiones S. A. (EMSA) participa solo como referente de validación y fuente contextual, fuera del ámbito de implantación (I.6.4). La referente es Valeria Areco, desarrolladora del equipo de Sistemas: la delegación consta en la constancia de entrevistas (II.3.3; Anexo I, A.I.5), y los contactos se detallan en II.1 y II.2.
 
 ### I.1.3 · Desencadenantes verificados y su evidencia
 
@@ -36,7 +36,7 @@ El relevamiento del estado del arte, con fecha de consulta 1 de octubre de 2026,
 
 La ejecución propia de los trece comandos de introspección de OpenCode 1.18.25 identifica dos pertinentes: `opencode debug config` presenta la configuración fusionada sin el archivo de origen de cada valor. El comando `opencode debug agent` resuelve un agente y lista sus reglas en orden de evaluación. Su salida omite la distinción entre reglas nativas y declaradas y sus archivos de origen, y muestra las reglas sin evaluar la decisión para una acción concreta.
 
-La versión 1.18.25 carga por defecto la skill `customize-opencode`, una instrucción dirigida al agente para crear y corregir la configuración del usuario, incluidas las reglas de permiso (OpenCode, 2026). El agente reconstruye la configuración desde los archivos con el modelo de precedencia simplificado de esa instrucción: «Project overrides global» y la última coincidencia para permisos. La línea de base mide el procedimiento delegado con dos ejecutores: `build` y una variante declarada de Charles. Este es el agente que usa el equipo de la referente para configurar la herramienta (apartado I.3).
+La versión 1.18.25 carga por defecto la skill `customize-opencode`, una instrucción dirigida al agente para crear y corregir la configuración del usuario, incluidas las reglas de permiso (OpenCode, 2026). El agente reconstruye la configuración desde los archivos con el modelo de precedencia simplificado de esa instrucción: «Project overrides global» y la última coincidencia para permisos.
 
 Entre las 33 soluciones relevadas al 01/10/2026, Amp y Codex de OpenAI son dos herramientas de programación basadas en agentes distintas de OpenCode con funciones cercanas (Anexo I, A.I.4). Ambas evalúan una acción e informan la decisión y la regla coincidente (Amp, s. f.; OpenAI, 2026). Codex informa además el valor efectivo de cada clave y su capa de configuración de origen. Ninguna indica la posición de la declaración dentro del archivo.
 
@@ -50,11 +50,7 @@ En la entrevista del 29/08/2026, Valeria Areco informa que el equipo de Sistemas
 
 ### I.1.4 · Desencadenantes no verificados
 
-Los tres desencadenantes restantes carecen de evidencia suficiente para integrar el origen del proyecto. El relevamiento no identifica una exigencia normativa de documentar, auditar o conservar esta configuración. La Ley N.º 25.326 de Protección de los Datos Personales alcanza a los datos personales registrados en la entrevista y la constancia; la configuración sobre la que opera la plataforma queda fuera de ese objeto.
-
-La obsolescencia tecnológica afecta el mantenimiento futuro de RIGE por la cadencia de versiones de OpenCode, cuyo conteo consta en II.5. Se excluye del origen porque esa cadencia no causa el problema; se trata como riesgo en el Capítulo VI y se mitiga con la versión fija de I.1.1.
-
-El relevamiento no acredita presión competitiva: la comparación se limita a las funciones de las alternativas relevadas. La adopción de agentes opera como antecedente de la delegación. Se descarta conservarla como desencadenante subordinado porque antecede a la disfunción y permanece si esta se resuelve (Anexo III, D-69).
+El relevamiento carece de evidencia de una exigencia normativa sobre esta configuración. La obsolescencia por la cadencia de versiones de OpenCode constituye un riesgo de mantenimiento, tratado en el Capítulo VI, y queda fuera de las causas del problema. La presión competitiva carece de acreditación; se descarta la adopción de agentes como desencadenante subordinado porque antecede a la disfunción (Anexo III, D-69).
 
 ### I.1.5 · Desencadenante dominante y subordinación causal
 
@@ -62,8 +58,10 @@ Se declara dominante la disfunción operativa: una declaración queda sin efecto
 
 La oportunidad de negocio consiste en una vacancia técnica con demanda parcial, según el contraste de I.1.3 b); el diferencial es provisorio. Una corrección en OpenCode, una regla léxica o la instrucción de usar rutas relativas o de probar el efecto reducen la parte de la oportunidad ligada a la ruta absoluta.
 
-Resuelta la disfunción, la oportunidad se atenúa: desaparece su parte ligada a la ruta absoluta y al éxito declarado falso; permanecen capacidades secundarias, sin línea de base propia: decisión por acción, valores implícitos, procedencia y demás hallazgos (apartado IV.3). La relación inversa no se verifica: ofrecer consulta de procedencia sin verificar el efecto del cambio deja intacto el éxito declarado falso.
+Resuelta la disfunción, la oportunidad se atenúa: desaparece su parte ligada a la ruta absoluta y al éxito declarado falso. Permanecen la consulta de valores efectivos e implícitos con su procedencia, la decisión por acción y los demás hallazgos, que atienden la demanda declarada (RF-01) sin una línea de base de error propia (apartado IV.3). La relación inversa no se verifica: ofrecer consulta de procedencia sin verificar el efecto del cambio deja intacto el éxito declarado falso.
 
 La adopción de agentes y el volumen de trabajo anteceden a la delegación y permanecen si se resuelve la disfunción.
+
+El mecanismo medido, la regla con ruta absoluta sin efecto, proviene del banco de problemas y de reportes públicos, fuera de los episodios observados en EMSA. EMSA aporta la práctica de delegar la configuración en un agente y la demanda de consultar el valor efectivo y su origen (RF-01); la confirmación del problema reformulado por la referente queda pendiente (II.6.2).
 
 El problema se enuncia sobre la disfunción operativa y la línea de base mide el éxito declarado falso del procedimiento delegado, con el costo como salvaguarda (apartado I.3).

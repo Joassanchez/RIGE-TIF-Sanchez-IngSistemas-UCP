@@ -16,7 +16,7 @@ El caso regional consta en II.3.3; los límites de cobertura, en II.2.4.
 | Tecnológica | Cadencia de versiones y cambios de configuración, permisos o agentes (II.3.4) | Fijar 1.18.25 y declarar la versión resuelta; impacto de readaptación por determinar |
 | Social | Delegación y consulta programática declaradas (II.3.3) | Ofrecer línea de comandos con salida estructurada para agentes (I.6.2) |
 | Económica | Consumo de tokens declarado, sin cuantificar (II.3.3) | Controlar el costo con la salvaguarda de I.3.4 |
-| Legal | Ley N.º 25.326 aplicable a datos personales del relevamiento (I.1.4) | Conservar el consentimiento; solicitar autorización explícita de publicación de nombre y rol (II.6.2) |
+| Legal | Ley N.º 25.326 aplicable a datos personales del relevamiento (Anexo II, A.II.4) | Conservar el consentimiento; solicitar autorización explícita de publicación de nombre y rol (II.6.2) |
 
 *Tabla 14. Factores del entorno e implicancias. Fuente: elaboración propia.*
 

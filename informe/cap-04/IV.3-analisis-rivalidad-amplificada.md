@@ -1,6 +1,6 @@
 ## IV.3 · Análisis de rivalidad amplificada
 
-Las cinco fuerzas competitivas (Porter, 1980) consolidan la lectura preliminar de II.5.6 y sus consecuencias sobre el producto. La Tabla 26 deriva cada fuerza de los bloques del lienzo y explicita la decisión que sostiene. La comparación comprende las alternativas relevadas, con el alcance de I.1.4.
+Las cinco fuerzas competitivas (Porter, 1980) consolidan la lectura preliminar de II.5.6 y sus consecuencias sobre el producto. La Tabla 26 deriva cada fuerza de los bloques del lienzo y explicita la decisión que sostiene. La comparación comprende las alternativas relevadas, con el alcance de I.1.3 b) y del Anexo I, A.I.4.
 
 | **Fuerza (correspondencia con bloque del lienzo)** | **Situación relevada y evidencia** | **Implicancia decisoria** |
 |---|---|---|
@@ -26,7 +26,7 @@ La medición propia con arnés y oráculo del 20 y el 21/10/2026 registra éxito
 
 #### Proporción absorbida
 
-El MVP cubre esos cinco problemas (I.3.4). La cobertura se comprueba sobre `v1.0.0` (Anexo I, A.I.8). Esa cobertura delimita la parte del banco que RIGE aborda; la reducción exigida y la salvaguarda de costo se establecen en I.3.4. La proporción del costo total de la práctica absorbida permanece desconocida.
+La meta de la medición final cubre esos cinco problemas (I.3.4). La cobertura se comprueba sobre `v1.0.0` (Anexo I, A.I.8). Esa cobertura delimita la parte del banco que RIGE aborda; la reducción exigida y la salvaguarda de costo se establecen en I.3.4. La proporción del costo total de la práctica absorbida permanece desconocida.
 
 #### Problema que queda sin resolver
 
