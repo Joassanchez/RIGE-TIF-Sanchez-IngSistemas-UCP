@@ -24,7 +24,7 @@ Las dimensiones política y ambiental quedan sin factores registrados que modifi
 
 ### II.5.3 · Cadena de valor
 
-La pérdida se sitúa en la revisión del resultado del desarrollo asistido por agentes, dentro del entorno individual (I.3.2). Se descarta analizar la cadena de EMSA porque queda fuera del ámbito de implantación y su proceso es ajeno al problema (Anexo III, D-15).
+La pérdida se sitúa en la revisión del resultado del desarrollo asistido por agentes, dentro del entorno individual (I.3.3; I.6.5). Se descarta analizar la cadena de EMSA porque queda fuera del ámbito de implantación y su proceso es ajeno al problema (Anexo III, D-15).
 
 | **Tipo** | **Actividad** | **Relación con el problema** | **Implicancia decisoria** |
 |---|---|---|---|
@@ -76,8 +76,4 @@ Los recursos provienen del sector de Software y Servicios Informáticos de Argen
 
 ### II.5.6 · Lectura preliminar de la rivalidad del sector
 
-La rivalidad sobre OpenCode se concentra en funciones parciales; la combinación de decisión y procedencia queda vacante (Anexo I, A.I.4).
-Los sustitutos son la revisión manual con comandos nativos y la instrucción al agente de probar el efecto.
-La entrada o absorción funcional por proveedores de herramientas amenaza el diferencial.
-OpenCode define el esquema y aporta el evaluador; el desarrollador elige entre alternativas libres.
-Se conserva la combinación propuesta; las cinco fuerzas se consolidan en IV.3 (Porter, 1980).
+La rivalidad sobre OpenCode se concentra en funciones parciales; la combinación de decisión y procedencia queda vacante (Anexo I, A.I.4). Los sustitutos son la revisión manual con comandos nativos y la instrucción al agente de probar el efecto. La entrada o absorción funcional por proveedores de herramientas amenaza el diferencial. OpenCode define el esquema y aporta el evaluador; el desarrollador elige entre alternativas libres. Se conserva la combinación propuesta; las cinco fuerzas se consolidan en IV.3 (Porter, 1980).

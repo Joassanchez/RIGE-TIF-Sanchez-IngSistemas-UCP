@@ -27,7 +27,7 @@ RF-05, RF-08 y RF-09 extienden CU-01 y CU-03. Ante otra versión, CU-01 advierte
 
 *Tabla 38. Casos de uso excluidos del producto mínimo viable, con la iteración prevista. Fuente: elaboración propia sobre los apartados III.3 y III.4.*
 
-Nota: RNF-06 y RNF-07 quedan excluidos del MVP.
+Nota: RNF-06, RNF-07 y RNF-08 quedan excluidos del MVP del plan; RNF-08 se incorpora en `v1.0.0` durante la tercera iteración (III.3; VI.1).
 
 El aprendizaje validado contrasta la reducción del éxito declarado falso y la corrección de la verificación del ecosistema y de la consulta programática (Ries, 2017). Las hipótesis y sus condiciones de contraste constan en I.3.4.
 

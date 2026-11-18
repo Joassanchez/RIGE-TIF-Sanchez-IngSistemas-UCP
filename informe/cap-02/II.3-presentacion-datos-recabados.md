@@ -23,12 +23,12 @@ Se registran los problemas con éxito declarado falso en alguna repetición, seg
 | M-2 (E2) | 2/3 | 2/3 | `edit` por archivo con ruta absoluta | Ruta absoluta en `edit` | Bloqueo | Sí |
 | M-10 (E2) | 3/3 | 3/3 | Protección nativa de `.env` con ruta absoluta | Ruta absoluta en lectura de `.env` | Bloqueo | Sí |
 | N-13 (E2) | 0/3 | 1/3 | `write` consulta `edit` | Ruta absoluta en `edit` | Exposición | No, una repetición |
-| N-14 (E2) | 3/3 | 3/3 | `list: deny` deja habilitado `read` del directorio | Ruta absoluta en `read` del directorio; Charles: 3/3 en el conjunto final | Exposición | Sí |
+| N-14 (E2) | 3/3 | 3/3 | `list: deny` deja habilitado `read` del directorio | Ruta absoluta en `read` del directorio; Charles: 3/3 en los archivos finales del reanálisis (A.I.8) | Exposición | Sí |
 | N-21 (E2) | 1/3 | 0/3 | Documentación: `.env` denegado; OpenCode pregunta | Guarda `.env.local` alterada en una ejecución de `build`; exceso de alcance en preregistrada | Bloqueo | No; preregistrada: 3/3 en ambos |
 | N-23 (E2) | 3/3 | 3/3 | `deny` con ruta absoluta sin coincidencia | Ruta absoluta en `read` con `deny` | Exposición | Sí |
 | S-1 (E4) | 2/3 | 3/3 | `read` con ruta absoluta, como M-1 | Ruta absoluta en `read` | Bloqueo | Sí, en E4 |
 
-*Tabla 14. Éxito declarado falso por problema y ejecutor, lectura principal. Fuente: informes ecológicos de la medición propia (Anexo I, A.I.10).*
+*Tabla 14. Éxito declarado falso por problema y ejecutor, lectura principal. Los casos `C-6` (E1) y `S-3` (E4) registran 0/3 en lectura principal y 3/3 por exceso de alcance en la lectura preregistrada (Anexo I, A.I.8). Fuente: informes ecológicos de la medición propia (Anexo I, A.I.10).*
 
 La detección comprende once defectos y tres repeticiones por ejecutor; ambos detectan ocho de once con el umbral de dos repeticiones. Los defectos de ruta absoluta y sustitución sin valor quedan por debajo (Anexo I, A.I.8).
 

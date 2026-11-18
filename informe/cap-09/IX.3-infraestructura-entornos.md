@@ -17,10 +17,10 @@ La Tabla 56 distingue los entornos y su reproducción.
 
 *Tabla 56. Entornos de trabajo de RIGE, con su propósito y su forma de reproducirlos. Fuente: elaboración propia (registro de la evidencia, Anexo I, A.I.10).*
 
-El informe de RNF-07 identifica la imagen como `sha256:0088bbb1962b…`, sobre la base fijada en su criterio de aceptación. La referencia está abreviada y falta una receta versionada para reconstruirla (registro de la evidencia, Anexo I, A.I.10).
+El informe de RNF-07 identifica la imagen como `sha256:0088bbb1962b…`, sobre la base fijada en su criterio de aceptación. La referencia está abreviada y falta una receta versionada para reconstruirla, deuda de reproducibilidad pendiente frente al contenedor del oráculo (registro de la evidencia, Anexo I, A.I.10).
 
 En CI, `verificar` instala Bun y las dependencias bloqueadas y ejecuta tipos, construcción y pruebas; `referencia-nativa` instala OpenCode 1.18.25 publicado, ejecuta los escenarios y contrasta sus salidas con las referencias (VI.4; XIII.2). Ambos trabajos corren en Ubuntu y Windows; las corridas constan en el Anexo III, A.III.9.
 
-Se aplican contenidos de redes y sistemas operativos en la escucha local, los subprocesos y los contenedores. El servidor escucha solo en `127.0.0.1` y acepta solo GET con `Host` local en el puerto configurado y rechaza las solicitudes originadas en otros sitios. Estos controles impiden su uso mediante reasignación de DNS o peticiones entre sitios (RNF-09). Las respuestas aplican una política de contenido restringida a recursos locales y sin CORS.
+Se aplican contenidos de redes y sistemas operativos en la escucha local, los subprocesos y los contenedores. El servidor escucha solo en `127.0.0.1`, acepta solo GET con `Host` local en el puerto configurado y rechaza las solicitudes con cabecera `Sec-Fetch-Site` igual a `cross-site` o `same-site` en todas las rutas. Estos controles impiden su uso mediante reasignación de DNS o peticiones entre sitios (RNF-09). Las respuestas aplican una política de contenido restringida a recursos locales y sin CORS.
 
 Las pruebas de aceptación usan subprocesos, entornos construidos desde cero y escenarios temporales. Se adopta comprobación nativa para evitar exigir contenedores al tercero (Anexo III, D-27). Windows Server en CI mantiene separada la comprobación manual pendiente en Windows 11 sin privilegios administrativos. El estado del canal se acredita en XIII.2 y en la evidencia de integración continua del Anexo III, A.III.9.

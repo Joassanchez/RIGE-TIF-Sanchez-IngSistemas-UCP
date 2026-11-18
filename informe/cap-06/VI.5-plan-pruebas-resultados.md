@@ -44,7 +44,7 @@ Salvo RNF-02 y RNF-05, los Must se verifican mediante pruebas automatizadas del 
 
 *Tabla 44. Verificación de los dieciocho requisitos Must sobre `v1.0.0`. Fuente: elaboración propia sobre el inventario de cobertura, el manifiesto, las pruebas de aceptación y la verificación del 13/11/2026; RNF-05 incorpora el procedimiento del 15/11/2026; la referencia de `apply_patch` incorpora la regeneración de `v1.0.0+docs.1` del 16/11/2026 (Anexo I, A.I.10).*
 
-El contraste con `core.worktree` exige advertir la detección aproximada por su decisión distinta de la nativa.
+En la clave de configuración de Git `core.worktree`, la comparación con el oráculo acepta una divergencia conocida respecto de OpenCode y advierte su detección aproximada.
 
 Los Should implementados y los límites de portabilidad y rendimiento se verifican según la Tabla 45.
 
@@ -55,6 +55,6 @@ Los Should implementados y los límites de portabilidad y rendimiento se verific
 | RF-12 | CI automatizada, CA-1 y CA-2 | Aprobado en suite |
 | RNF-08 | CI automatizada, CA-1 y CA-2 | Aprobado en suite |
 | RNF-06 | CA-2 automatizado; CA-3 en Ubuntu 26.04 mediante el ensayo del manual del 16/11/2026 y en Windows 11 mediante la prueba de un tercero del 17/11/2026 | CA-2 aprobado en suite; CA-3 acreditado en las dos plataformas, con cuenta estándar y sin pedidos de privilegios: Ubuntu 26.04 en el ensayo del 16/11/2026 y Windows 11 en la prueba de un tercero del 17/11/2026; pendiente solo el contraste real entre plataformas de CA-1 |
-| RNF-07 | Contenedor, diez corridas por consulta sobre `openchamber-doble`, 32 archivos, el 15/11/2026 | Cumple en esa sesión: peor caso de 87,41 ms en `valores` y 79,24 ms en `permiso` frente al umbral de 2000 ms. Las consultas `hallazgos` y `--explicar` fuera de la serie de RNF-07, medidos el mismo día en el ensayo de escala (XI.1.2); carga del anfitrión sin controlar; en revisión con la referente |
+| RNF-07 | Contenedor, diez corridas por consulta sobre `openchamber-doble`, 32 archivos, el 15/11/2026 | Cumple en esa sesión: peor caso de 87,41 ms en `valores` y 79,24 ms en `permiso` frente al umbral de 2000 ms, confirmado por la referente el 17/11/2026 (R-15). Las consultas `hallazgos` y `--explicar` fuera de la serie de RNF-07, medidos el mismo día en el ensayo de escala (XI.1.2); carga del anfitrión sin controlar |
 
-*Tabla 45. Verificación de los seis requisitos Should sobre `v1.0.0`. Fuente: elaboración propia sobre el inventario de cobertura, las pruebas de aceptación y la medición de RNF-07 del 15/11/2026 y el ensayo del manual del 16/11/2026 para RNF-06 (Anexo I, A.I.10).*
+*Tabla 45. Verificación de los seis requisitos Should sobre `v1.0.0`. Fuente: elaboración propia sobre el inventario de cobertura, las pruebas de aceptación, la medición de RNF-07 del 15/11/2026, el ensayo del manual del 16/11/2026 y la prueba de un tercero del 17/11/2026 para RNF-06 (Anexo I, A.I.10).*

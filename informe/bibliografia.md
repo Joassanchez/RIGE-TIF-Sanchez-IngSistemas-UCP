@@ -84,7 +84,7 @@ icysaintdx. (2026). *OpenCode Config Manager (OCCM)* [Software]. GitHub. https:/
 
 Instituto Nacional de la Propiedad Industrial. (s. f.). *Consultas de marcas* [Base de datos]. Recuperado el 16 de noviembre de 2026, de https://portaltramites.inpi.gob.ar/marcasconsultas/busqueda
 
-International Organization for Standardization, y International Electrotechnical Commission. (2023). *Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — Product quality model* (ISO/IEC 25010:2023). https://www.iso.org/standard/78176.html
+International Organization for Standardization e International Electrotechnical Commission. (2023). *Systems and software engineering — Systems and software quality requirements and evaluation (SQuaRE) — Product quality model* (ISO/IEC 25010:2023). https://www.iso.org/standard/78176.html
 
 JasonYoung. (2026). *CC Switch* (Versión 3.20.4) [Software]. GitHub. https://github.com/farion1231/cc-switch
 
@@ -144,19 +144,19 @@ Observatorio Permanente de la Industria del Software y Servicios Informáticos. 
 
 Onufriichuk, A. (2026). *Claude Code Config Manager* (Versión 0.10.0) [Extensión de VS Code]. Visual Studio Marketplace. https://marketplace.visualstudio.com/items?itemName=agnislav.claude-code-config-manager
 
-OpenAI. (2026). *Codex* (Versión 0.159.3) [Software]. GitHub. https://github.com/openai/codex/releases/tag/rust-v0.159.3
+Open Source Collective. (s. f.-a). *Fees*. Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/welcome-and-introduction-to-osc/fees
+
+Open Source Collective. (s. f.-b). *Is OSC right for my project?* Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/interested-in-joining-osc/is-osc-right-for-me
 
 OpenAI. (s. f.-a). *Pricing* [Página web]. ChatGPT Learn. Recuperado el 1 de octubre de 2026, de https://learn.chatgpt.com/docs/pricing
 
 OpenAI. (s. f.-b). *Pricing* [Página web]. OpenAI API. Recuperado el 1 de octubre de 2026, de https://developers.openai.com/api/docs/pricing
 
+OpenAI. (2026). *Codex* (Versión 0.159.3) [Software]. GitHub. https://github.com/openai/codex/releases/tag/rust-v0.159.3
+
 openchamber. (2026). *openchamber* (commit fc012ae0029fa2ac8d1d52b4af37040fc536258e) [Software]. GitHub. https://github.com/openchamber/openchamber/tree/fc012ae0029fa2ac8d1d52b4af37040fc536258e/.opencode
 
 OpenCode. (2026). *OpenCode* (Versión 1.18.25) [Software]. GitHub. https://github.com/anomalyco/opencode/releases/tag/v1.18.25
-
-Open Source Collective. (s. f.-a). *Fees*. Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/welcome-and-introduction-to-osc/fees
-
-Open Source Collective. (s. f.-b). *Is OSC right for my project?* Recuperado el 2 de octubre de 2026, de https://docs.oscollective.org/interested-in-joining-osc/is-osc-right-for-me
 
 OpenQube. (2026). *Encuesta de sueldos 2026.01* [Tablero de datos]. Sysarmy. Recuperado el 15 de octubre de 2026, de https://sueldos.openqube.io/encuesta-sueldos-2026.01/
 

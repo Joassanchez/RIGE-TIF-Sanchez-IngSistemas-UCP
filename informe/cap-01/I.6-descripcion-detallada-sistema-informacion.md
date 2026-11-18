@@ -10,7 +10,7 @@ La Tabla 7 delimita la información considerada para cada elemento. La resoluci�
 
 | **Elemento** | **Información considerada en la resolución** |
 |--------------|----------------------------------------------|
-| Agentes y subagentes | Valores efectivos, procedencia, declaraciones desplazadas y permisos de los declarados por el usuario y los nativos, incluidos los internos verificados (Anexo I, A.I.3, resultado 18) |
+| Agentes y subagentes | Valores efectivos, procedencia, declaraciones desplazadas y permisos de los declarados por el usuario y los nativos, incluidos los internos verificados (Anexo I, A.I.3, resultado 18); los agentes en archivos Markdown se listan con sus permisos sin resolver (`RF-16`) |
 | Proveedores y modelos | Modelo efectivo por agente y proveedor declarado |
 | Permisos | Decisión por acción, cadena de reglas y regla determinante |
 | Instrucciones | Archivos de alcance global y de proyecto como entradas |
@@ -33,9 +33,9 @@ Esta distribución responde a la práctica relevada: el equipo consultado ya int
 | **Cód.** | **Función** | **Descripción** | **Objetivo** |
 |----------|-------------|-----------------|--------------|
 | F1 | Descubrimiento del ecosistema | Localiza las entradas aplicables y los elementos declarados, con archivo y posición cuando corresponde. Registra las sustituciones de variables de entorno y de archivos. Advierte cuando la versión instalada de OpenCode difiere de la 1.18.25. | OE-1 |
-| F2 | Resolución con procedencia | Determina el valor efectivo de cada clave de un agente, con la declaración determinante, las declaraciones desplazadas o la indicación de valor implícito. Presenta el resultado en forma tabular. Conserva y recupera resoluciones fechadas (RF-17). | OE-1 |
+| F2 | Resolución con procedencia | Determina el valor efectivo de cada clave de un agente, con la declaración determinante, las declaraciones desplazadas o la indicación de valor implícito. Presenta el resultado en forma tabular. Conserva, recupera y compara resoluciones fechadas y lista proyectos recientes (RF-17; III.4). | OE-1 |
 | F3 | Relaciones del ecosistema | Representa los vínculos entre modelos, agentes, comandos, herramientas de servidores MCP y skills. Diferida fuera del período (RF-13, Could; apartado III.4). | — |
-| F4 | Explicación de permisos | Evalúa la decisión para un agente y una acción, con la cadena de reglas, la regla determinante y su explicación. Distingue reglas nativas y declaradas. | OE-2 |
+| F4 | Explicación de permisos | Evalúa la decisión para un agente y una acción, con la cadena de reglas, la regla determinante, su disponibilidad para el modelo (RF-10) y su explicación. Distingue reglas nativas y declaradas, y ofrece la matriz general por sujeto y la cadena completa (`reglas`; III.4). | OE-2 |
 | F5 | Verificación y resumen | Detecta referencias no resueltas, reglas de permiso sin efecto, elementos sin uso, sustituciones sin valor, entradas ilegibles y entradas descartadas sin error visible (RF-07). Advierte cuando una declaración desactiva o debilita una protección nativa (RF-09). Presenta el resumen del ecosistema (RF-11). | OE-3 (seis tipos de hallazgo); OE-2 (aviso de protección nativa) |
 | F6 | Exploración y exportación | Informa la localización de las declaraciones para su apertura desde el editor o la terminal. La consulta del estado completo y su exportación quedan diferidas (RF-14; apartado III.4). | — |
 
@@ -43,7 +43,7 @@ Esta distribución responde a la práctica relevada: el equipo consultado ya int
 
 La explicación es determinista, idéntica ante entradas idénticas y sin conexión saliente; se descarta un modelo de lenguaje por exigir esa conexión y agregar variabilidad (Anexo III, D-21).
 
-La explicación se presenta junto a cada decisión y hallazgo en la interfaz web local. Por línea de comandos se solicita con `--explicar` y contiene el mismo texto; sin esa opción, la salida contiene los datos estructurados.
+La explicación se presenta junto a cada decisión y hallazgo en la interfaz web local. Por línea de comandos se solicita con `--explicar`, tanto en la salida textual por defecto de la terminal como en la salida estructurada JSON activada con `--json` o por tubería (Anexo III, D-75).
 
 ### I.6.3 · Estados y definiciones
 
@@ -65,7 +65,7 @@ La Tabla 9 sintetiza las entradas y salidas de la frontera y sitúa el almacén 
 | Agente de programación u otra herramienta (sistema externo) | Envía el proyecto, agente, clave o acción por parámetros del comando. RIGE devuelve valores efectivos, decisiones de permiso y hallazgos conforme a un esquema publicado y versionado, con explicación a pedido. |
 | Archivos de configuración y directorios de agentes, comandos y skills | Entradas de solo lectura. Permanecen fuera de la frontera como registros que OpenCode aplica. |
 | Variables de entorno                                                  | Entrada de solo lectura, limitada a las variables que OpenCode utiliza en su configuración. |
-| Localización de declaraciones                                         | Salida en formato `ruta:línea:columna`, con ruta absoluta, reconocible como enlace (RF-12, Should condicionado). La apertura y la edición corresponden al editor o a la terminal del desarrollador. |
+| Localización de declaraciones                                         | Salida en formato `ruta:línea:columna` (RF-12, incorporado en `v1.0.0`), con ruta absoluta en JSON y en enlaces `vscode://file/...`, y ruta abreviada en la salida textual de la consola y en el texto visible de la web. La apertura y la edición corresponden al editor o a la terminal del desarrollador. |
 | Almacén propio de RIGE                                                 | Dentro de la frontera. RIGE escribe y recupera resoluciones fechadas con el resumen de las entradas leídas, conforme a RF-17. |
 | OpenCode 1.18.25                                                       | Fuera de la frontera. RIGE no lo ejecuta ni lo modifica durante su funcionamiento. Su comportamiento es la referencia para verificar OE-1 y OE-2. |
 
@@ -96,8 +96,8 @@ La Tabla 10 resume las inclusiones y exclusiones necesarias para interpretar las
 | Instrucciones globales y de proyecto como entradas de configuración | Instrucciones de subdirectorios y evaluación de la calidad del contenido | Su incorporación depende de los archivos leídos durante la sesión. Evaluar la calidad requiere un juicio sobre el contenido, fuera de la resolución de las entradas. El orden de incorporación queda fuera del compromiso del período (apartado III.4). |
 | Entorno del proceso de RIGE, incluido el `PATH` para detectar la versión de OpenCode | Entorno de otra terminal o sesión de OpenCode | Los entornos pueden diferir. RIGE advierte la variable faltante y detecta la versión desde el primer `opencode` de su `PATH`, sin ejecutar procesos (Anexo III, D-67). |
 | Consulta de valores efectivos, decisiones y hallazgos por línea de comandos, con esquema versionado y explicación a pedido | Generación de configuración y ejecución de acciones sobre el proyecto | Generar configuración exige decidir qué declarar; la ejecución de acciones corresponde al actor externo. |
-| Recuperación de resoluciones y comparación entre estados resueltos | Estado completo y su exportación (RF-14) | La comparación se incorpora en `v1.0.0` más allá del compromiso original, confirmada por la referente el 17/11/2026 (C9) (apartado III.4). La consulta del estado completo y su exportación requieren reunir los resultados de las demás funciones (RF-14, Could; apartado III.4). |
-| Consulta por agente y acción, vistas web de valores, permisos y hallazgos, filtro, navegación, historial y matriz general por sujeto (por agente) | Relaciones, exploración libre restante, matriz de decisiones para una acción y consulta inversa | Los vínculos requieren desarrollo propio que excede las horas disponibles (RF-13, Could). El filtro, la navegación, el historial y la matriz general por sujeto se incorporan en `v1.0.0` más allá de las vistas comprometidas, confirmadas por la referente el 17/11/2026 (C9) (apartado III.4). La matriz de decisiones para una acción y la consulta inversa exigen resolver permisos para todos los agentes y diseñar su presentación (RF-15, Won't). El resumen integra `v1.0.0` y agrega recuentos sobre datos ya disponibles mediante las consultas comprometidas (RF-11, Should; apartado III.4). |
+| Recuperación de resoluciones y comparación entre estados resueltos | Estado completo y su exportación (RF-14) | La comparación y la consulta de proyectos recientes se incorporan en `v1.0.0` más allá del compromiso original, confirmadas por la referente el 17/11/2026 (C9) (apartado III.4). La consulta del estado completo y su exportación requieren reunir los resultados de las demás funciones (RF-14, Could; apartado III.4). |
+| Consulta por agente y acción, vistas web de valores, permisos y hallazgos, filtro, navegación, historial y matriz general por sujeto (por agente) | Relaciones, exploración libre restante, matriz de decisiones para una acción y consulta inversa | Los vínculos requieren desarrollo propio que excede las horas disponibles (RF-13, Could). El filtro, la navegación, el historial y la matriz general por sujeto se incorporan en `v1.0.0` más allá de las vistas comprometidas, confirmados por la referente el 17/11/2026 (C9) (apartado III.4). La matriz de decisiones para una acción y la consulta inversa exigen resolver permisos para todos los agentes y diseñar su presentación (RF-15, Won't). El resumen integra `v1.0.0` y agrega recuentos sobre datos ya disponibles mediante las consultas comprometidas (RF-11, Should; apartado III.4). |
 | Uso individual y local | Uso compartido, en servidor o por equipos | La resolución depende de archivos y variables del proceso local, que pueden diferir entre equipos o sesiones. |
 
 *Tabla 10. Inclusiones y exclusiones del alcance. Fuente: elaboración propia.*

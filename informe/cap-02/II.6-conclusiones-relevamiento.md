@@ -51,7 +51,7 @@ Las conclusiones rigen para las condiciones observadas, sin estimar prevalencia 
 | La introspección lista reglas sin comprobar efectos (I.3.1) | Salida de `opencode debug` | Relevamiento técnico (Anexo I, A.I.3) |
 | La verificación declarativa es insuficiente (I.3.2) | Verificación previa al éxito declarado falso, Tabla 5 | Clasificación por traza (Anexo I, A.I.8) |
 | El error queda oculto en el costo (I.3.1) | Medianas y límites de comparación | Análisis de costo (Anexo I, A.I.8) |
-| El equipo delega cambios de configuración (I.1.2) | Respuesta 2.2 de la constancia v2 | Entrevista (II.3.3) |
+| El equipo delega cambios de configuración (I.1.5; I.3.1) | Respuesta 2.2 de la constancia v2 | Entrevista (II.3.3) |
 | Charles configura la herramienta para el equipo (I.3.2) | Definición entregada y respuesta 2.9 | Artefacto y entrevista (II.3.3) |
 
 *Tabla 21. Trazabilidad del Capítulo I. Fuente: elaboración propia.*

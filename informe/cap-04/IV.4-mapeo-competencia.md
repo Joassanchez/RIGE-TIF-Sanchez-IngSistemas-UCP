@@ -25,9 +25,9 @@ El relevamiento documental propio del 01/10/2026 clasifica 33 soluciones por con
 
 RIGE `v1.0.0` ocupa (3, 2): decisión con procedencia por declaración. El contraste documental deja esa combinación sin alternativa acreditada en el universo relevado (Anexo I, A.I.4).
 
-Sobre OpenCode, `debug config`, `debug agent`, OCCM, CC Switch y agnix ocupan posiciones parciales respecto de esa combinación. La vacancia corresponde a la celda (3, 2). La detección de declaraciones sin efecto, RF-07, queda fuera de los ejes. La ejecución de una herramienta desde la introspección nativa queda fuera del criterio de evaluación estática (Anexo I, A.I.3).
+Sobre OpenCode, `debug config`, `debug agent`, OCCM, CC Switch y agnix ocupan posiciones parciales respecto de esa combinación. La vacancia corresponde a la celda (3, 2). La detección de declaraciones sin efecto, RF-07, queda fuera de los ejes. La ejecución de una herramienta mediante `opencode debug agent --tool` queda fuera del criterio de evaluación estática (Anexo I, A.I.3).
 
-Las soluciones sobre otras herramientas exigen cambiar de herramienta al usuario de OpenCode. Amp se aproxima por la decisión con procedencia por alcance; Codex, por la decisión sin posición de la regla. Su cercanía expresa similitud funcional, con presión competitiva desconocida.
+Las soluciones sobre otras herramientas exigen cambiar de herramienta al usuario de OpenCode. Amp se aproxima por la decisión con procedencia por alcance; Codex `execpolicy check`, por la decisión sin procedencia (`(3, 0)`), y `Codex app-server config/read`, por la capa sin posición ni decisión (`(1, 1)`). Su cercanía expresa similitud funcional, con presión competitiva desconocida.
 
 Claude Code Config Manager se aproxima a V=2 para valores por su navegación a la línea JSON (Onufriichuk, 2026). La lectura conservadora lo sitúa en V=1 porque la cadena entre decisión y declaración queda sin acreditar; conserva la vacancia en la celda (3, 2) (Anexo I, A.I.4).
 

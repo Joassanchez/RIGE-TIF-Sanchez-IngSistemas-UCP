@@ -77,7 +77,7 @@ El sistema de información disponible comprende las entradas de configuración, 
 |---|---|---|---|
 | Dar por terminado un cambio de permisos | El agente delegado y el desarrollador que lo acepta | `opencode debug agent` muestra la regla sin evaluarla | Éxito declarado falso con exposición o bloqueo en escenarios controlados (Tabla 5). |
 | Qué declaración corregir ante un comportamiento inesperado | El desarrollador | Archivos y salida sin procedencia | Acciones repetidas y consumo de tokens declarado, sin cuantificar (Anexo I, A.I.5). |
-| Qué valor rige y qué archivo lo determina | El desarrollador | `debug` sin procedencia | Reconstrucción por archivos. Medición: el autor registra cero errores de `build` en 54 consultas de atribución, tres repeticiones por caso, el 13/10/2026 (Anexo I, A.I.2). Opinión: la referente declara esa consulta como aporte (Anexo I, A.I.5). |
+| Qué valor rige y qué archivo lo determina | El desarrollador o el agente delegado | `debug` sin procedencia | Reconstrucción por archivos. Medición: el autor registra cero errores de `build` en 54 consultas de atribución, tres repeticiones por caso, el 13/10/2026 (Anexo I, A.I.2). Opinión: la referente declara esa consulta como aporte (Anexo I, A.I.5). |
 
 *Tabla 6. Diagnóstico del sistema de información actual según Kendall y Kendall (2005). Fuente: elaboración propia.*
 

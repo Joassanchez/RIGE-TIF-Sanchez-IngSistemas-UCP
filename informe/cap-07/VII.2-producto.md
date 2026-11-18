@@ -1,6 +1,6 @@
 ## VII.2 · Producto
 
-La oferta comprende las capacidades observadas en `v1.0.0` y las piezas que recibe cada interesado para decidir su participación. La construcción de los Must y los Should del cierre consta en la documentación de la versión (Anexo I, A.I.10). La comparación, el historial, el filtro y la navegación son ampliaciones incorporadas y confirmadas por correo de la referente del 17/11/2026 (III.4). RNF-06 acredita la mitad Linux de CA-3 en Ubuntu 26.04; quedan pendientes la instalación con cuenta común en Windows 11 y el contraste entre plataformas de CA-1 (Anexo III, A.III.9).
+La oferta comprende las capacidades observadas en `v1.0.0` y las piezas que recibe cada interesado para decidir su participación. La construcción de los Must y los Should del cierre consta en la documentación de la versión (Anexo I, A.I.10). La comparación, el historial, el filtro y la navegación son ampliaciones incorporadas y confirmadas por correo de la referente del 17/11/2026 (III.4). RNF-06 acredita CA-3 en Ubuntu 26.04 mediante el ensayo del 16/11/2026 y en Windows 11 con cuenta estándar mediante la prueba de un tercero del 17/11/2026; queda pendiente el contraste entre plataformas de CA-1 (Anexo III, A.III.9).
 
 RIGE se publica con cualquier veredicto, con la oferta limitada a lo verificado y a las afirmaciones que admite ese veredicto (Anexo III, D-73).
 

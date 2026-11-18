@@ -44,13 +44,13 @@ Se entrevista a Valeria Areco, desarrolladora del equipo de Sistemas de EMSA. Se
 
 - 26/09/2026: validación presencial, 35 minutos, sobre definiciones, entorno, límites, catálogo y dominio, con recorrido de la maqueta reformulada (Anexo II, A.II.1).
 
-La constancia v2, firmada el 15/10/2026, ratifica las respuestas y distingue práctica propia, episodios y estimaciones (Anexo I, A.I.5).
+La constancia v2, firmada el 15/10/2026, ratifica las respuestas y distingue práctica propia, episodios y estimaciones (Anexo I, A.I.5). El 17/11/2026 responde por correo electrónico las consultas finales de validación sobre el catálogo, las fronteras y el caso observado en su equipo (Anexo II, A.II.1).
 
 ### II.2.4 · Alcance y límites del relevamiento
 
 - Sesgo del diseñador: una persona diseña banco y referencias, administra la medición y desarrolla RIGE, sin instancia ciega independiente del diseño. Admisión nativa y oráculo atenúan el sesgo; las decisiones posteriores conservan la lectura anterior (Anexo I, A.I.8).
 
-- Banco construido sobre mecanismos documentados: incluye la familia de ruta absoluta conociendo la falla del agente, sin muestreo de la práctica (I.3.2). Se informan resultados sin intervalos de confianza por tratarse de un banco definido. Cuatro de los cinco problemas pertenecen a una familia incorporada conociendo la falla; la precisión de RF-02 CA-9 se acepta después de la línea de base. Ambas condiciones constituyen amenazas a la validez de la medición final (Anexo I, A.I.8).
+- Banco construido sobre mecanismos documentados: incluye la familia de ruta absoluta conociendo la falla del agente, sin muestreo de la práctica (I.3.2). Se informan resultados sin intervalos de confianza por tratarse de un banco definido. Cuatro de los cinco problemas con éxito declarado falso pertenecen a esa familia; además, la precisión de RF-02 CA-9 se acepta después de la línea de base. Ambas condiciones constituyen amenazas a la validez de la medición final (Anexo I, A.I.8).
 
 - Herramienta y modelo: una versión fija y un único modelo compartido por `build` y la variante de Charles; sensibilidad a otro modelo pendiente (Anexo III, D-41).
 
@@ -58,9 +58,9 @@ La constancia v2, firmada el 15/10/2026, ratifica las respuestas y distingue pr�
 
 - Incidencias: título y codificador único producen subcobertura; el corpus es un piso de ocurrencia, con prevalencia sin estimar (Anexo I, A.I.6).
 
-- Entrevista: única informante, registro retrospectivo sin grabación y pregunta 4 cerrada. Quedan fuera las demás integrantes, configuraciones, historial y trazas del equipo (Anexo I, A.I.5).
+- Entrevista: única informante, registro retrospectivo sin grabación y pregunta 4 cerrada. Quedan fuera los demás integrantes, configuraciones, historial y trazas del equipo (Anexo I, A.I.5).
 
-- Cobertura técnica: excluye configuración remota y administrada y modificaciones por plugins (Anexo I, A.I.3).
+- Cobertura técnica: incluye el directorio administrado accesible y excluye configuración remota, preferencias gestionadas de macOS, archivos administrados con privilegios elevados y modificaciones por plugins (Anexo I, A.I.3).
 
 - Soluciones: corte documental al 01/10/2026, sin exhaustividad (Anexo I, A.I.4).
 

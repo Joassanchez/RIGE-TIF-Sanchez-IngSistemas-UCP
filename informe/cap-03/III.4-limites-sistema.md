@@ -10,20 +10,20 @@ La versión conserva límites ante `external_directory`, agentes en Markdown, `t
 |---|---|---|---|
 | Edición de las entradas de configuración | Editar altera el estado auditado (I.6.5). | Referente | Validado · acta, L-01 |
 | Comandos compuestos: tuberías, encadenamientos, redirecciones, subshells y sustituciones de comandos | Exige reproducir el análisis sintáctico de la herramienta. | Referente | Validado · acta, L-02 |
-| Credenciales de autenticación | Se excluye contenido sustituido; los valores literales se informan (I.6.5). | Referente | Validado · acta, L-03 |
+| Credenciales de autenticación | Se excluye contenido sustituido; en `v1.0.0` los valores literales se informan y el aviso de posible credencial pasa a `v1.x` (XI.4). | Referente | Validado · acta, L-03; R-18 corregido el 17/11/2026 |
 | Ejecución compartida, en servidor o por equipos | La frontera es individual y local. | Referente | Validado · acta, L-04 |
 | Otras herramientas y otras versiones | La versión fija sostiene la verificación. | Referente | Validado · acta, L-05 |
 | Listados de elementos distintos de los agentes y consulta inversa por esa vía | La consulta comprometida se organiza por agente. | Referente | Validado · acta, L-06, y segunda extensión del 15/10/2026 |
 | Conocimiento de la intención del cambio o certificación de su resultado | La predicción estática responde sobre lo escrito (I.6.5). | Referente | Validado · correo del 17/11/2026; L-07, R-10 |
 | Edición y aplicación de los cambios que realiza el agente externo | La escritura corresponde al actor externo (I.6.5). | Referente | Validado · correo del 17/11/2026; L-07, R-10 |
-| Comparación entre estados, fuera del compromiso original | Se incorpora en `v1.0.0` como ampliación de la consulta de resoluciones. | Referente | Validado · correo del 17/11/2026; L-09; documentación de `v1.0.0+docs.1` (A.I.10) |
-| Estado completo y su exportación (RF-14) | Requiere reunir los resultados de todas las funciones. | Referente | Validado como diferido · extensión del 01/10/2026, punto 3.2 |
+| Comparación entre estados (ampliación incorporada) | Se incorpora en `v1.0.0` como ampliación de la consulta de resoluciones, fuera del compromiso original. | Referente | Validado · correo del 17/11/2026; L-09; documentación de `v1.0.0+docs.1` (A.I.10) |
+| Estado completo y su exportación (RF-14) | Requiere reunir los resultados de todas las funciones. | Referente | Validado como diferido · extensión del 01/10/2026, punto 3.2; ratificado el 17/11/2026 (C9) |
 | Validación completa contra el esquema de configuración publicado de la herramienta | Constituye una validación distinta de resolver el estado efectivo. | Referente | Validado · acta, L-09 |
 | Exploración libre restante | Se concentra el esfuerzo en la exactitud de las consultas. Filtro, navegación e historial se incorporan en `v1.0.0`, fuera del compromiso original. | Referente | Validado · correo del 17/11/2026; L-10; documentación de `v1.0.0+docs.1` (A.I.10) |
 | Acreditación en macOS | El proyecto dispone de Ubuntu y Windows para verificar. | Referente | Validado · acta, L-11 |
 | Representación de los vínculos entre elementos | Requiere desarrollo propio que excede las horas disponibles. | Referente | Validado · acta, L-12 |
 | Explicación generada por un modelo de lenguaje | Fundamento y alternativa descartada en I.6.2. | Referente | Validado · acta, L-13 |
-| Vías remotas, preferencias gestionadas de macOS y archivos que exigen privilegios de lectura elevados | Las vías remotas exceden la lectura local; las preferencias gestionadas quedan fuera de las vías observadas. El directorio administrado accesible sí se observa. | Referente informada | Fundamentada · A.III.3; sin observaciones |
+| Vías remotas, preferencias gestionadas de macOS y archivos que exigen privilegios de lectura elevados | Las vías remotas exceden la lectura local; las preferencias gestionadas quedan fuera de las vías observadas. El directorio administrado accesible sí se observa. | Referente informada | Validado · correo del 17/11/2026 (C8, R-20); A.III.3 |
 | Configuración de la interfaz de OpenCode | El tema y los atajos conservan el comportamiento del agente. | Referente informada | Fundamentada · A.III.3; sin observaciones |
 | Aprobaciones persistidas | Se almacenan fuera de las entradas (I.6.5). | Referente informada | Fundamentada · A.III.3; sin observaciones |
 | Permisos de sesión y restricciones de `experimental.primary_tools` | El análisis es estático; se advierte `experimental.primary_tools`. | Referente informada | Validado · correo del 17/11/2026; A.II.1 |
@@ -38,6 +38,6 @@ La versión conserva límites ante `external_directory`, agentes en Markdown, `t
 
 El límite de `core.worktree` puede producir una decisión distinta; el contraste de `core.bare` coincide con OpenCode. La precisión del 09/11/2026 queda confirmada por correo de la referente del 17/11/2026 (R-23; Anexo I, A.I.10).
 
-El resumen del ecosistema (RF-11, Should) integra `v1.0.0`. Las relaciones entre elementos (RF-13, Could) y el estado completo (RF-14, Could) quedan diferidos. La consulta inversa y la matriz de decisiones para una acción concreta permanecen fuera del período. La comparación entre resoluciones guardadas y la matriz general por sujeto, por agente, están disponibles en `v1.0.0` y confirmadas por la referente el 17/11/2026 (C9; Anexo I, A.I.10).
+Los Should RF-10, RF-11, RF-12 y RNF-08 integran `v1.0.0` (VI.5). Las relaciones entre elementos (RF-13, Could) y el estado completo (RF-14, Could) quedan diferidos. La consulta inversa y la matriz de decisiones para una acción concreta permanecen fuera del período. La comparación entre resoluciones guardadas y la matriz general por sujeto, por agente, están disponibles en `v1.0.0` y confirmadas por la referente el 17/11/2026 (C9; Anexo I, A.I.10).
 
-La Tabla 26 distingue quince filas de decisiones de la referente y diez fronteras de ingeniería informadas. La referente confirma por correo del 17/11/2026 la reformulación de la verificación y las ampliaciones (Anexo II, A.II.1). Ocho fronteras técnicas se comunican sin observaciones; las fronteras de los permisos de sesión con `experimental.primary_tools` y de `core.worktree` quedan confirmadas.
+La Tabla 26 distingue quince filas de decisiones de la referente y diez fronteras de ingeniería informadas. La referente confirma por correo del 17/11/2026 la reformulación de la verificación y las ampliaciones (Anexo II, A.II.1). Siete fronteras técnicas se comunican sin observaciones; las fronteras de vías remotas y directorio administrado (C8), de `experimental.primary_tools` (C10) y de `core.worktree` (C10) quedan confirmadas.

@@ -4,46 +4,72 @@ Estados: `borrador` → `revisada` → `aprobada` (esta última solo la asigna e
 
 | Sección | Archivo | Estado | Entrega | Fecha |
 |---|---|---|---|---|
-| I.1 | `informe/cap-01/I.1-origen-proyecto.md` | revisada | AE1 | 15/11/2026 |
-| I.2 | `informe/cap-01/I.2-mision-vision-objetivos-proyecto.md` | revisada | AE1 | 15/11/2026 |
-| I.3 | `informe/cap-01/I.3-necesidad-problema-responde-proyecto.md` | revisada | AE1 | 15/11/2026 |
-| I.4 | `informe/cap-01/I.4-objetivos-desarrollo-sostenible-asociados.md` | revisada | AE1 | 15/11/2026 |
-| I.5 | `informe/cap-01/I.5-descripcion-breve-sistema-informacion.md` | revisada | AE1 | 15/11/2026 |
-| I.6 | `informe/cap-01/I.6-descripcion-detallada-sistema-informacion.md` | revisada | AE1 | 15/11/2026 |
-| II.1 | `informe/cap-02/II.1-fuentes-datos-utilizadas.md` | revisada | AE1 | 15/11/2026 |
-| II.2 | `informe/cap-02/II.2-instrumentos-dinamicas-aplicadas-alcance.md` | revisada | AE1 | 15/11/2026 |
-| II.3 | `informe/cap-02/II.3-presentacion-datos-recabados.md` | revisada | AE1 | 15/11/2026 |
-| II.4 | `informe/cap-02/II.4-graficos-variables-analisis.md` | revisada | AE1 | 15/11/2026 |
-| II.5 | `informe/cap-02/II.5-analisis-informacion.md` | revisada | AE1 | 15/11/2026 |
-| II.6 | `informe/cap-02/II.6-conclusiones-relevamiento.md` | revisada | AE1 | 15/11/2026 |
-| III.1 | `informe/cap-03/III.1-entorno-sistema-informacion.md` | revisada | AE2 | 15/11/2026 |
-| III.2 | `informe/cap-03/III.2-dominio-sistema-informacion.md` | revisada | AE2 | 15/11/2026 |
-| III.3 | `informe/cap-03/III.3-alcance-sistema-alcance-proyecto.md` | revisada | AE2 | 15/11/2026 |
-| III.4 | `informe/cap-03/III.4-limites-sistema.md` | revisada | AE2 | 15/11/2026 |
-| III.5 | `informe/cap-03/III.5-catalogo-requisitos.md` | revisada | AE2 | 15/11/2026 |
-| IV.1 | `informe/cap-04/IV.1-definicion-negocios.md` | revisada | AE2 | 15/11/2026 |
-| IV.2 | `informe/cap-04/IV.2-definiciones-estrategicas-vision-mision.md` | revisada | AE2 | 15/11/2026 |
-| IV.3 | `informe/cap-04/IV.3-analisis-rivalidad-amplificada.md` | revisada | AE2 | 15/11/2026 |
-| IV.4 | `informe/cap-04/IV.4-mapeo-competencia.md` | revisada | AE2 | 15/11/2026 |
-| V.1 | `informe/cap-05/V.1-definicion-iteraciones-sprints.md` | revisada | AE2 | 16/11/2026 |
-| V.2 | `informe/cap-05/V.2-entregables-cada-etapa.md` | revisada | AE2 | 16/11/2026 |
-| V.3 | `informe/cap-05/V.3-organizacion-equipo.md` | revisada | AE2 | 16/11/2026 |
-| V.4 | `informe/cap-05/V.4-cronograma.md` | revisada | AE2 | 16/11/2026 |
-| V.5 | `informe/cap-05/V.5-descripcion-producto-minimo-viable.md` | revisada | AE2 | 16/11/2026 |
-| VII.1 | `informe/cap-07/VII.1-roles-interesado.md` | revisada | AE4 | 16/11/2026 |
-| VII.2 | `informe/cap-07/VII.2-producto.md` | revisada | AE4 | 16/11/2026 |
-| VII.3 | `informe/cap-07/VII.3-experiencia.md` | revisada | AE4 | 16/11/2026 |
-| VII.4 | `informe/cap-07/VII.4-canales.md` | revisada | AE4 | 16/11/2026 |
-| VII.5 | `informe/cap-07/VII.5-dinamicas-intercambio.md` | revisada | AE4 | 16/11/2026 |
-| IX.1 | `informe/cap-09/IX.1-arquitectura-matriz-decision.md` | revisada | AE4 | 16/11/2026 |
-| IX.2 | `informe/cap-09/IX.2-modelo-datos.md` | revisada | AE4 | 16/11/2026 |
-| IX.3 | `informe/cap-09/IX.3-infraestructura-entornos.md` | revisada | AE4 | 16/11/2026 |
-| IX.4 | `informe/cap-09/IX.4-componentes-terceros.md` | revisada | AE4 | 16/11/2026 |
-| X.1 | `informe/cap-10/X.1-recursos-humanos.md` | revisada | AE2 | 16/11/2026 |
-| X.2 | `informe/cap-10/X.2-recursos-fisicos-materiales.md` | revisada | AE2 | 16/11/2026 |
-| X.3 | `informe/cap-10/X.3-recursos-financieros.md` | revisada | AE2 | 16/11/2026 |
-| X.4 | `informe/cap-10/X.4-recursos-tecnologicos.md` | revisada | AE2 | 16/11/2026 |
-| X.5 | `informe/cap-10/X.5-otros-recursos.md` | revisada | AE2 | 16/11/2026 |
+| I.1 | `informe/cap-01/I.1-origen-proyecto.md` | aprobada | AE1 | 17/11/2026 |
+| I.2 | `informe/cap-01/I.2-mision-vision-objetivos-proyecto.md` | aprobada | AE1 | 17/11/2026 |
+| I.3 | `informe/cap-01/I.3-necesidad-problema-responde-proyecto.md` | aprobada | AE1 | 17/11/2026 |
+| I.4 | `informe/cap-01/I.4-objetivos-desarrollo-sostenible-asociados.md` | aprobada | AE1 | 17/11/2026 |
+| I.5 | `informe/cap-01/I.5-descripcion-breve-sistema-informacion.md` | aprobada | AE1 | 17/11/2026 |
+| I.6 | `informe/cap-01/I.6-descripcion-detallada-sistema-informacion.md` | aprobada | AE1 | 17/11/2026 |
+| II.1 | `informe/cap-02/II.1-fuentes-datos-utilizadas.md` | aprobada | AE1 | 17/11/2026 |
+| II.2 | `informe/cap-02/II.2-instrumentos-dinamicas-aplicadas-alcance.md` | aprobada | AE1 | 17/11/2026 |
+| II.3 | `informe/cap-02/II.3-presentacion-datos-recabados.md` | aprobada | AE1 | 17/11/2026 |
+| II.4 | `informe/cap-02/II.4-graficos-variables-analisis.md` | aprobada | AE1 | 17/11/2026 |
+| II.5 | `informe/cap-02/II.5-analisis-informacion.md` | aprobada | AE1 | 17/11/2026 |
+| II.6 | `informe/cap-02/II.6-conclusiones-relevamiento.md` | aprobada | AE1 | 17/11/2026 |
+| III.1 | `informe/cap-03/III.1-entorno-sistema-informacion.md` | aprobada | AE2 | 17/11/2026 |
+| III.2 | `informe/cap-03/III.2-dominio-sistema-informacion.md` | aprobada | AE2 | 17/11/2026 |
+| III.3 | `informe/cap-03/III.3-alcance-sistema-alcance-proyecto.md` | aprobada | AE2 | 17/11/2026 |
+| III.4 | `informe/cap-03/III.4-limites-sistema.md` | aprobada | AE2 | 17/11/2026 |
+| III.5 | `informe/cap-03/III.5-catalogo-requisitos.md` | aprobada | AE2 | 17/11/2026 |
+| IV.1 | `informe/cap-04/IV.1-definicion-negocios.md` | aprobada | AE2 | 17/11/2026 |
+| IV.2 | `informe/cap-04/IV.2-definiciones-estrategicas-vision-mision.md` | aprobada | AE2 | 17/11/2026 |
+| IV.3 | `informe/cap-04/IV.3-analisis-rivalidad-amplificada.md` | aprobada | AE2 | 17/11/2026 |
+| IV.4 | `informe/cap-04/IV.4-mapeo-competencia.md` | aprobada | AE2 | 17/11/2026 |
+| V.1 | `informe/cap-05/V.1-definicion-iteraciones-sprints.md` | aprobada | AE2 | 17/11/2026 |
+| V.2 | `informe/cap-05/V.2-entregables-cada-etapa.md` | aprobada | AE2 | 17/11/2026 |
+| V.3 | `informe/cap-05/V.3-organizacion-equipo.md` | aprobada | AE2 | 17/11/2026 |
+| V.4 | `informe/cap-05/V.4-cronograma.md` | aprobada | AE2 | 17/11/2026 |
+| V.5 | `informe/cap-05/V.5-descripcion-producto-minimo-viable.md` | aprobada | AE2 | 17/11/2026 |
+| VI.1 | `informe/cap-06/VI.1-marco-metodologico-aplicado.md` | aprobada | AE4 | 17/11/2026 |
+| VI.2 | `informe/cap-06/VI.2-definicion-terminado.md` | aprobada | AE4 | 17/11/2026 |
+| VI.3 | `informe/cap-06/VI.3-revision-retrospectiva.md` | aprobada | AE4 | 17/11/2026 |
+| VI.4 | `informe/cap-06/VI.4-configuracion-trazabilidad.md` | aprobada | AE4 | 17/11/2026 |
+| VI.5 | `informe/cap-06/VI.5-plan-pruebas-resultados.md` | aprobada | AE4 | 17/11/2026 |
+| VI.6 | `informe/cap-06/VI.6-riesgos.md` | aprobada | AE4 | 17/11/2026 |
+| VII.1 | `informe/cap-07/VII.1-roles-interesado.md` | aprobada | AE4 | 17/11/2026 |
+| VII.2 | `informe/cap-07/VII.2-producto.md` | aprobada | AE4 | 17/11/2026 |
+| VII.3 | `informe/cap-07/VII.3-experiencia.md` | aprobada | AE4 | 17/11/2026 |
+| VII.4 | `informe/cap-07/VII.4-canales.md` | aprobada | AE4 | 17/11/2026 |
+| VII.5 | `informe/cap-07/VII.5-dinamicas-intercambio.md` | aprobada | AE4 | 17/11/2026 |
+| VIII.1 | `informe/cap-08/VIII.1-signo-activos.md` | aprobada | AE4 | 17/11/2026 |
+| VIII.2 | `informe/cap-08/VIII.2-clases-niza.md` | aprobada | AE4 | 17/11/2026 |
+| VIII.3 | `informe/cap-08/VIII.3-busqueda-antecedentes.md` | aprobada | AE4 | 17/11/2026 |
+| VIII.4 | `informe/cap-08/VIII.4-conclusion-decision.md` | aprobada | AE4 | 17/11/2026 |
+| IX.1 | `informe/cap-09/IX.1-arquitectura-matriz-decision.md` | aprobada | AE4 | 17/11/2026 |
+| IX.2 | `informe/cap-09/IX.2-modelo-datos.md` | aprobada | AE4 | 17/11/2026 |
+| IX.3 | `informe/cap-09/IX.3-infraestructura-entornos.md` | aprobada | AE4 | 17/11/2026 |
+| IX.4 | `informe/cap-09/IX.4-componentes-terceros.md` | aprobada | AE4 | 17/11/2026 |
+| X.1 | `informe/cap-10/X.1-recursos-humanos.md` | aprobada | AE2 | 17/11/2026 |
+| X.2 | `informe/cap-10/X.2-recursos-fisicos-materiales.md` | aprobada | AE2 | 17/11/2026 |
+| X.3 | `informe/cap-10/X.3-recursos-financieros.md` | aprobada | AE2 | 17/11/2026 |
+| X.4 | `informe/cap-10/X.4-recursos-tecnologicos.md` | aprobada | AE2 | 17/11/2026 |
+| X.5 | `informe/cap-10/X.5-otros-recursos.md` | aprobada | AE2 | 17/11/2026 |
+| XI.1 | `informe/cap-11/XI.1-plan-escalabilidad.md` | aprobada | AE4 | 17/11/2026 |
+| XI.2 | `informe/cap-11/XI.2-experimentos-validacion.md` | aprobada | AE4 | 17/11/2026 |
+| XI.3 | `informe/cap-11/XI.3-tecnologias-emergentes.md` | aprobada | AE4 | 17/11/2026 |
+| XI.4 | `informe/cap-11/XI.4-hoja-ruta.md` | aprobada | AE4 | 17/11/2026 |
+| XI.5 | `informe/cap-11/XI.5-responsabilidad-sostenibilidad.md` | aprobada | AE4 | 17/11/2026 |
+| XII.1 | `informe/cap-12/XII.1-aporte-propio.md` | aprobada | AE4 | 17/11/2026 |
+| XII.2 | `informe/cap-12/XII.2-decidir-antes-de-mirar.md` | aprobada | AE4 | 17/11/2026 |
+| XII.3 | `informe/cap-12/XII.3-medir-contra-lo-mas-simple.md` | aprobada | AE4 | 17/11/2026 |
+| XII.4 | `informe/cap-12/XII.4-primero-el-problema.md` | aprobada | AE4 | 17/11/2026 |
+| XII.5 | `informe/cap-12/XII.5-conocer-la-herramienta.md` | aprobada | AE4 | 17/11/2026 |
+| XII.6 | `informe/cap-12/XII.6-controlar-cada-version.md` | aprobada | AE4 | 17/11/2026 |
+| XII.7 | `informe/cap-12/XII.7-lo-que-se-hoy.md` | aprobada | AE4 | 17/11/2026 |
+| XII.8 | `informe/cap-12/XII.8-oportunidades-responsabilidad-sostenibilidad.md` | aprobada | AE4 | 17/11/2026 |
+| XIII.1 | `informe/cap-13/XIII.1-version-entregada.md` | aprobada | AE4 | 17/11/2026 |
+| XIII.2 | `informe/cap-13/XIII.2-inventario-codigo.md` | aprobada | AE4 | 17/11/2026 |
+| XIII.3 | `informe/cap-13/XIII.3-inventario-documentacion.md` | aprobada | AE4 | 17/11/2026 |
 
 ## Producto Final AE4 (al 05/11/2026)
 
@@ -135,12 +161,12 @@ Estados: `plantilla` → `completado` (por el autor) → `revisado` (`/revisar i
 
 | Instrumento | Fuente | Estado | Plazo | Fecha |
 |---|---|---|---|---|
-| 24 · Presupuesto de horas | `instrumentos/instrumento-24-presupuesto-horas.md` | por asignar (autor) · armado el 02/10/2026 desde V.3, V.4 y la hoja Iteraciones; `.docx` v1 en `00-gestion/` | sin plazo propio | 02/10/2026 |
-| 27 · Delimitación | `instrumentos/instrumento-27-delimitacion.md` | por asignar (autor) · armado el 02/10/2026 desde III.1, III.2.1 y III.4, sin plantilla de la Clase 8; `.docx` v1 en `03-requisitos/` | sin plazo propio | 02/10/2026 |
-| 32 · Lienzo | `instrumentos/instrumento-32-lienzo.md` | plantilla | 24/09/2026 | 25/09/2026 |
-| 33 · Rivalidad | `instrumentos/instrumento-33-rivalidad.md` | plantilla | 24/09/2026 | 25/09/2026 |
-| 34 · Recursos | `instrumentos/instrumento-34-recursos.md` | plantilla | 01/10/2026 | 25/09/2026 |
-| 35 · Ficha del v1 | `instrumentos/instrumento-35-ficha-v1.md` | plantilla | con la etiqueta `v1` | 25/09/2026 |
-| 36 · Hoja de ruta | `instrumentos/instrumento-36-hoja-ruta.md` | por asignar (autor) · borrador del ingeniero, revisión de Codex aplicada | 17/11/2026 | 05/11/2026 |
-| 37 · Factibilidad | `instrumentos/instrumento-37-factibilidad.md` | por asignar (autor) · borrador del ingeniero, revisión de Codex aplicada | 17/11/2026 | 05/11/2026 |
-| 39 · Escalabilidad | `instrumentos/instrumento-39-escalabilidad.md` | por asignar (autor) · borrador del ingeniero, revisión de Codex aplicada | 17/11/2026 | 05/11/2026 |
+| 24 · Presupuesto de horas | `instrumentos/instrumento-24-presupuesto-horas.md` | aprobado · armado el 02/10/2026 desde V.3, V.4 y la hoja Iteraciones; `.docx` v1 en `00-gestion/` | sin plazo propio | 17/11/2026 |
+| 27 · Delimitación | `instrumentos/instrumento-27-delimitacion.md` | aprobado · armado el 02/10/2026 desde III.1, III.2.1 y III.4, sin plantilla de la Clase 8; `.docx` v1 en `03-requisitos/` | sin plazo propio | 17/11/2026 |
+| 32 · Lienzo | `instrumentos/instrumento-32-lienzo.md` | aprobado | 24/09/2026 | 17/11/2026 |
+| 33 · Rivalidad | `instrumentos/instrumento-33-rivalidad.md` | aprobado | 24/09/2026 | 17/11/2026 |
+| 34 · Recursos | `instrumentos/instrumento-34-recursos.md` | aprobado | 01/10/2026 | 17/11/2026 |
+| 35 · Ficha del v1 | `instrumentos/instrumento-35-ficha-v1.md` | aprobado | con la etiqueta `v1` | 17/11/2026 |
+| 36 · Hoja de ruta | `instrumentos/instrumento-36-hoja-ruta.md` | aprobado | 17/11/2026 | 17/11/2026 |
+| 37 · Factibilidad | `instrumentos/instrumento-37-factibilidad.md` | aprobado | 17/11/2026 | 17/11/2026 |
+| 39 · Escalabilidad | `instrumentos/instrumento-39-escalabilidad.md` | aprobado | 17/11/2026 | 17/11/2026 |

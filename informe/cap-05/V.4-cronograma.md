@@ -35,7 +35,7 @@ La reserva distribuye 14 h para AE2, 20 h para la Ventana de Mejora y Cumplimien
 
 La fase de cierre conserva 48 h aparte. Asigna 15 h a la medición final y el análisis, incluida su preparación, y 24 h a los capítulos de la AE4. Destina 5 h a la constancia y la demostración, y 4 h a holgura. Se estiman dos semanas, sujetas a las fechas de AE4.
 
-Las 12 h de precisiones del 24/10/2026 exceden las 190 h y elevan la previsión a 202 h, sin imputación en costos. Estas horas se omiten en la Figura 6; su cálculo consta en el Anexo III, A.III.3. Su valorización usa el valor horario de X.1 y el factor de conversión de X.3. La absorción efectiva queda sin contrastar por falta de registro horario (VI.1).
+Las 12 h de precisiones del 24/10/2026 exceden las 190 h y elevan la previsión a 202 h, fuera de la tabla base de costos (X.3). Estas horas se omiten en la Figura 6; su cálculo consta en el Anexo III, A.III.3. Su valorización usa el valor horario de X.1 y el factor de conversión de X.3. La absorción efectiva queda sin contrastar por falta de registro horario (VI.1).
 
 ### Estimación por tareas
 

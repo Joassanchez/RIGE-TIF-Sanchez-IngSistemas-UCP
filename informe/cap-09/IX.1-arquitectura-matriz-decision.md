@@ -51,7 +51,7 @@ En RIGE, el aislamiento (C2) concentra la readaptación a una nueva versión de 
 
 *Tabla 53. Matriz de decisión del entorno de ejecución. Fuente: elaboración propia; detalle de cada puntaje en el Anexo III, A.III.3.*
 
-En el entorno de ejecución solo distinguen C1 y C6. Bun gana por 0,20: OpenCode se compila con Bun 1.3.14 y usar ese motor para la copia del evaluador elimina una fuente de divergencia de Node.js, aunque carece de un caso demostrado. El peso 5 de la madurez responde a la superficie mínima que RIGE usa del entorno. Con un punto más de Node.js en fidelidad o con la madurez en 14, gana Node.js. Pasar 10 puntos de fidelidad a madurez también da ganador a Node.js; es una elección del equipo con margen estrecho (Anexo III, A.III.3).
+En el entorno de ejecución solo distinguen C1 y C6. Bun gana por 0,20: OpenCode se compila con Bun 1.3.14 y usar ese motor para la copia del evaluador elimina una fuente de divergencia de Node.js (Node.js, s. f.-b; Node.js Release Working Group, s. f.), aunque carece de un caso demostrado. El peso 5 de la madurez responde a la superficie mínima que RIGE usa del entorno. Con un punto más de Node.js en fidelidad o con la madurez en 14, gana Node.js. Pasar 10 puntos de fidelidad a madurez también da ganador a Node.js; es una elección del equipo con margen estrecho (Anexo III, A.III.3).
 
 | **Criterio (peso)** | **Capas con servicios compartidos, un paquete** | **Puertos y adaptadores, un paquete** | **Puertos y adaptadores, tres paquetes** |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Otro lenguaje se veta porque obliga a portar el evaluador, y Deno comparte con N
 
 En la arquitectura solo distinguen C2, C5 y C6. Puertos y adaptadores con un paquete domina a capas con servicios compartidos: iguala los demás criterios y gana en aislamiento. En capas, los servicios acceden directamente al almacén y al entorno; RNF-03 se cumple solo para OpenCode, con la infraestructura fuera de su cobertura. Ningún juego de pesos con aislamiento positivo invierte ese orden (Anexo III, A.III.3).
 
-Tres paquetes superan a uno por 0,20 porque la dependencia prohibida no compila. Con el aislamiento en 11 o la madurez en 14 gana un paquete. Un punto más de un paquete en aislamiento empata; pasar 10 puntos de aislamiento a costo o a madurez da ganador a un paquete. Dos paquetes empatan con tres en 4,65. Se prefieren tres porque extienden al adaptador de OpenCode la exigencia que RNF-03 CA-3 plantea para el adaptador de prueba: compilar solo contra el contrato del núcleo, sin acceso a la aplicación ni a la infraestructura. La prueba de RNF-03 no distingue dos de tres paquetes. Ese desempate queda fuera de la ponderación (Anexo III, A.III.3).
+Tres paquetes superan a uno por 0,20 porque la dependencia prohibida no compila. Con el aislamiento en 11 o la madurez en 14 gana un paquete. Un punto más de un paquete en aislamiento empata; pasar 10 puntos de aislamiento a costo o a madurez da ganador a un paquete. Dos paquetes empatan con tres en 4,65. Se prefieren tres porque extienden al adaptador de OpenCode la exigencia que RNF-03 CA-3 plantea para el adaptador de prueba: compilar solo contra el contrato del núcleo, sin acceso a la aplicación ni a la infraestructura. La prueba de RNF-03 no distingue dos de tres paquetes. Ese desempate se resuelve por extensión del alcance de RNF-03, al margen de la ponderación numérica (Anexo III, A.III.3).
 
 La estructura inicial de capas sin capa de aplicación duplica el recorrido en cada interfaz y queda dominada por puertos y adaptadores con un paquete. Bun 1.4.2 se descarta sin ponderar porque cambia el motor respecto del oráculo (Anexo III, D-56).
 
@@ -96,4 +96,4 @@ Se adopta SQLite embebido frente a archivos sin esquema y a un motor cliente-ser
 
 Los defectos de configuración son hallazgos; los errores de uso son valores tipados, incluidos los del entorno corregibles mediante variables antes de operar; las fallas de infraestructura y los defectos internos producen excepciones capturadas por interfaz.
 
-Los errores del entorno corregibles antes de operar se informan como error de uso con el nombre de la variable. Se descarta tratarlos como falla interna porque un agente interpreta un defecto de RIGE donde corresponde un arreglo del usuario.
+Los errores del entorno corregibles antes de operar (por ejemplo, `RIGE_PUERTO` o `RIGE_ALMACEN` inválidos) se informan como error de uso con el nombre de la variable. Se descarta tratarlos como falla interna porque un agente interpreta un defecto de RIGE donde corresponde un arreglo del usuario.

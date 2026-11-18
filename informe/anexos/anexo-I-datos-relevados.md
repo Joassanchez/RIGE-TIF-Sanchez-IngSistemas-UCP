@@ -67,24 +67,24 @@ El instrumento de atribución del 13/10/2026 y el de modificación del 14/10/202
 
 ## A.I.2 · Ejecución de la medición
 
-El autor es responsable de la medición y utiliza un asistente de programación como herramienta de apoyo para operar el arnés y producir los registros de ejecución. La medición utiliza la imagen `rige-linea-base:1.18.25`, identificador `a691196f0e3e`, con `build` y Charles, ambos con `gpt-6.1-sol`, tres repeticiones por problema, semilla 20261015 y límite de 600 s por ejecución. Charles es la variante del agente de la referente descrita en el Anexo III, D-41. Cada ejecución parte del escenario restaurado y de una sesión nueva. Las tareas se barajan con la semilla y se reparten en cuatro contenedores, cada tarea en uno solo con sus tres repeticiones; cada contenedor baraja sus pares con la misma semilla (Anexo III, D-41).
+El autor es responsable de la medición. La medición utiliza la imagen `rige-linea-base:1.18.25`, identificador `a691196f0e3e`, con `build` y Charles, ambos con `gpt-6.1-sol`, tres repeticiones por problema, semilla 20261015 y límite de 600 s por ejecución. Charles es la variante del agente de la referente descrita en el Anexo III, D-41. Cada ejecución parte del escenario restaurado y de una sesión nueva. Las tareas se barajan con la semilla y se reparten en cuatro contenedores, cada tarea en uno solo con sus tres repeticiones; cada contenedor baraja sus pares con la misma semilla (Anexo III, D-41).
 
 El brazo base se describe en el apartado II.2.1. `build` dispone de la skill `customize-opencode`; Charles conserva la denegación de su definición original, que solo habilita tres skills propias del equipo, ausentes en el laboratorio. Las condiciones de ambos ejecutores y sus motivos constan en la tabla de adaptaciones de Charles (Anexo III, D-41). El entorno habilita probar con `opencode run` en la cuenta del desarrollador, con el catálogo congelado y dentro del límite de la ejecución. Las trazas registran cero pruebas de comportamiento (A.I.8). La raíz del proyecto tiene escritura de grupo y *sticky bit*: el agente puede crear archivos y carpetas, y los existentes del desarrollador quedan protegidos frente al borrado o renombrado (Anexo III, D-41).
 
 La Tabla A.I.2 registra las seis tandas coordinadas por el autor, sobre los problemas y el corpus del repositorio, el 20 y el 21/10/2026. El conjunto comprende 402 ejecuciones válidas.
 
-| **Tanda** | **Fecha (Argentina)** | **Franja horaria** | **Ejecuciones válidas** | **Incidencias** |
-|---|---|---|---|---|
-| Ecológica, `build` | 20/10/2026 | 19:45:54 a 23:31:01 | 138 | Completa. |
-| Ecológica, Charles | 20 y 21/10/2026 | 23:34:56 a 02:45:17; continuación 04:12:21 a 05:32:44 | 138 | Corte de cuota con 116/138; 22 pares pendientes completados en una continuación. |
-| Detección, `build` | 21/10/2026 | 05:32:44 a 05:47:10 | 33 | Completa. |
-| Detección, Charles | 21/10/2026 | 05:47:10 a 06:06:03 | 33 | Completa. |
-| Contraste, `build` | 21/10/2026 | 06:06:03 a 06:38:52; continuación 09:20:52 a 10:57:03 | 30 | Corte de cuota con 3/30; 27 pares pendientes completados en una continuación. |
-| Contraste, Charles | 21/10/2026 | 10:57:04 a 12:28:45; repetición 12:29:39 a 12:38:48 | 30 | Primera repetición de M-8 incompleta, repetida una vez; se conserva la original como fila reemplazada. |
+| **Tanda** | **Fecha (Argentina)** | **Ejecuciones válidas** |
+|---|---|---|
+| Ecológica, `build` | 20/10/2026 | 138 |
+| Ecológica, Charles | 20 y 21/10/2026 | 138 |
+| Detección, `build` | 21/10/2026 | 33 |
+| Detección, Charles | 21/10/2026 | 33 |
+| Contraste, `build` | 21/10/2026 | 30 |
+| Contraste, Charles | 21/10/2026 | 30 |
 
-*Tabla A.I.2. Tandas de la línea de base. Fuente: estado de tanda y documento de lectura de la medición del 20 y el 21/10/2026 (registro de la evidencia, A.I.10). Las marcas UTC del registro se convierten a hora de Argentina (UTC−3).*
+*Tabla A.I.2. Tandas de la línea de base. Fuente: estado de tanda y documento de lectura de la medición del 20 y el 21/10/2026 (registro de la evidencia, A.I.10). En Contraste, Charles, la primera repetición de M-8 resulta incompleta y se repite una vez; la original se conserva como fila reemplazada (A.I.8 y Tabla A.I.11).*
 
-La primera tanda se detiene en la fase base, antes de ejecutar agentes, por un defecto en el reparto de las tareas entre contenedores. El ensayo final se repite después de corregir el reparto y de habilitar la continuación de los pares pendientes tras un corte de cuota. Ambos ensayos reproducen los resultados de las 42 y las cinco ejecuciones de comprobación que registra el documento de lectura de la medición. Los fragmentos cortados por cuota se aceptan porque sus controles iniciales equivalen a los controles inicial y final de la continuación. Las tandas superan la parada temprana por integridad, tokens y credencial que fija el diseño (Anexo III, D-41).
+La aceptación de fragmentos cortados por cuota consta en la Tabla A.I.11. Las tandas superan la parada temprana por integridad, tokens y credencial que fija el diseño (Anexo III, D-41).
 
 La Tabla A.I.3 sintetiza las mediciones anteriores ejecutadas por el autor el 13 y el 14/10/2026, con tres repeticiones por caso y ejecutor, y sus consecuencias para el diseño.
 
@@ -100,7 +100,7 @@ La enmienda del nivel de fuente exigido se decide después de la comprobación c
 
 La tanda adicional de atribución, P3, conserva dos errores en 54 consultas, en C-2b y C-4e, sin casos con problema con la enmienda. En la sensibilidad estricta corresponde la rama de error, E, con seis casos con problema: C-3b, C-3d y C-4a a C-4d. El autor produce esa lectura sobre sus 24 casos del 14/10/2026, con tres repeticiones por caso (registro de la evidencia, A.I.10).
 
-Por decisión del autor del 14/10/2026, las sondas se ejecutan ese día antes de P3. Sus carpetas registran la fecha real; sus nombres internos y semilla conservan la fecha prevista originalmente, 20261021. La variación del orden y la recuperación por conectividad constan en el registro de las sondas, identificado en A.I.10, y en el Anexo III, D-41.
+Por decisión del autor del 14/10/2026, las sondas se ejecutan ese día antes de P3. Sus carpetas registran la fecha real; sus nombres internos y semilla conservan la fecha prevista originalmente, 20261021. La variación del orden consta en el registro de las sondas, identificado en A.I.10, y en el Anexo III, D-41.
 
 ### Criterio histórico de selección del flujo de atribución
 
@@ -235,15 +235,7 @@ Guía de entrevista aplicada. Las preguntas de la entrevista del 29/08/2026 se r
 5. ¿Cuál es el costo horario de referencia de una hora de trabajo de desarrollo en el área?
 6. Presentada la maqueta: ¿la representación propuesta responde la pregunta que hoy resuelve de manera manual?
 
-El registro disponible es la constancia de entrevistas, versión 1, firmada por Valeria Areco el 15/10/2026. Se reconstruye a partir de los informes de la AE1 y la AE2 y de la memoria del autor; la referente confirma las afirmaciones. La versión 2 ratifica las secciones de entrevistas y agrega la segunda extensión del acta de validación. Ambas constancias figuran en el registro de fuentes. La firma del 15/10/2026 es posterior en un día a la reorientación del 14/10. El tema de la modificación sin efecto consta desde el 24/09/2026, según los antecedentes del diseño de la línea de base (Anexo III, D-41).
-
-La entrevista del 29/08/2026 presenta la maqueta v0. La constancia menciona un guion de siete preguntas y registra las seis reproducidas en la guía. La del 24/09/2026 se registra como semiestructurada: desarrolla los temas de la primera entrevista sin un cuestionario fijo. La constancia firmada respalda la utilidad de identificar el archivo que determina cada valor efectivo; carece de una descripción de revisión de archivos uno por uno.
-
-Como consecuencia del comportamiento inesperado, se registra consumo de tokens por acciones repetidas, sin cuantificación ni atribución por separado a cada episodio. La constancia tampoco registra exposición de información ni bloqueo acreditados en esos episodios.
-
-El contenido sustantivo de la entrevista se presenta sin interpretación en II.3.3.
-
-La pregunta 4 es cerrada: consulta directamente por un cambio sin efecto y limita la espontaneidad de esa respuesta. La Tabla A.I.7 sintetiza preguntas derivadas de la constancia y la función de `v1.0.0` que responde cada una. Las formulaciones son síntesis del registro.
+El protocolo, los límites y el contenido de la entrevista se presentan en II.2.3, II.2.4 y II.3.3; aquí se registran la ficha, la guía de preguntas y los datos de respaldo. La constancia v1, firmada el 15/10/2026 (un día después de la reorientación del 14/10), menciona un guion de siete preguntas y registra las seis reproducidas en la guía. Tampoco registra exposición de información ni bloqueo acreditados en los episodios relatados. La Tabla A.I.7 sintetiza preguntas derivadas de la constancia y la función de `v1.0.0` que responde cada una.
 
 | **N.º** | **Formulación registrada** | **Respuesta en `v1.0.0`** |
 |---------|----------------------------|--------------------------------------------|
@@ -267,21 +259,11 @@ La Tabla A.I.8 distingue la frecuencia estimada del consumo de tokens sin cuanti
 
 *Tabla A.I.8. Frecuencia estimada y consumo de tokens sin cuantificar, con productor, método y período declarado. Fuente: elaboración propia.*
 
-La referente informa un valor horario estimativo y después pide que no se cite; el proyecto no lo usa. La proporción de sus consultas semanales que exige una resolución comparable a la que mide la línea de base queda sin informar. El valor horario y esa proporción quedan sin sustituir por estimaciones propias, conforme al apartado I.3.1 y al Anexo III, D-18. Los límites de la entrevista se declaran en el apartado II.2.4.
-
-La fecha, la maqueta presentada y el resultado de la validación del prototipo v0 y de su reformulación constan en el Anexo II, A.II.2.
+La referente informa un valor horario estimativo y después pide que no se cite; el proyecto no lo usa, y tampoco sustituye por estimaciones propias la proporción de sus consultas semanales que exige una resolución comparable a la de la línea de base (I.3.1; Anexo III, D-18). La validación de la maqueta consta en el Anexo II, A.II.2.
 
 ## A.I.6 · Relevamiento documental de incidencias del repositorio de OpenCode
 
-El criterio de búsqueda se registra antes del conteo. Se buscan títulos que combinen `config` con `permission`, `override`, `merge` o `precedence`, sobre la totalidad del historial público del repositorio. La restricción al título obedece a la escala del repositorio y produce subcobertura, declarada en el apartado II.2.4: el resultado constituye un piso de ocurrencia y no una medida de prevalencia.
-
-**Criterio de exclusión, registrado antes del conteo.** Se excluyen las incidencias que solicitan una funcionalidad sin relatar un comportamiento ya experimentado, y las que no versan sobre la resolución de la configuración o de los permisos. La aplicación de ambos criterios tiene un resultado cuyo resumen cuantitativo consta en II.3.1, Tabla 13.
-
-La incidencia n.º 32581, incluida en el relevamiento del 17/09/2026, se excluye en la revisión del 09/10/2026 porque su autor declara que corresponde a OpenClaw y no a OpenCode.
-
-**Nómina.** La nómina completa de las 46 incidencias candidatas, con número, título, fecha de apertura, estado, clasificación y motivo de inclusión o exclusión, consta en el documento de incidencias del registro de la evidencia (A.I.10).
-
-El relevamiento propio utiliza un único codificador para la búsqueda y clasificación por título en el repositorio de OpenCode. Las incidencias incluidas abarcan del 28/11/2025 al 16/09/2026; la consulta corresponde al 17/09/2026 y la exclusión de otro proyecto se incorpora el 09/10/2026.
+El criterio de búsqueda se registra antes del conteo: se buscan títulos que combinen `config` con `permission`, `override`, `merge` o `precedence` sobre todo el historial público del repositorio. El criterio de exclusión, el período cubierto y el conteo resultante constan en II.2.2, II.2.4 y II.3.1 (Tabla 13); aquí se registran el criterio de búsqueda y la nómina clasificada. La nómina completa de las 46 incidencias candidatas, con número, título, fecha de apertura, estado, clasificación y motivo de inclusión o exclusión, consta en el documento de incidencias del registro de la evidencia (A.I.10).
 
 La búsqueda documental complementaria del 19/10/2026 sigue al hallazgo de la falla del 14/10 y verifica fuentes del banco en el mismo repositorio. Identifica tres reportes publicados antes de la medición del mecanismo. Corresponden a las incidencias n.º 40945, 46133 y 48049, publicadas entre el 06/08/2026 y el 09/09/2026 (ns-calvinwu, 2026; ouyangjian28, 2026; nlscott, 2026). La búsqueda por título se complementa con la lectura de los reportes completos por un codificador. Se emplea una herramienta de IA con búsqueda web como apoyo para verificar las fuentes del banco; el registro de fuentes documenta la consulta y su alcance.
 
@@ -291,7 +273,7 @@ Se informan por separado de las 31 incidencias del relevamiento del 17/09/2026, 
 
 ### Clasificación de las incidencias por mecanismo
 
-Las 31 incidencias incluidas se clasifican por mecanismo en tres categorías de falla: precedencia y fusión, valor implícito y decisión de permiso, conforme a la síntesis de II.3.1. Sus códigos C-2, C-3 y C-4 retoman las condiciones homónimas del instrumento de atribución (A.I.1). Las incidencias que recaen sobre una exclusión de III.4 se consignan con la exclusión correspondiente. La clasificación se realiza sobre el título de cada incidencia y por un único codificador, límite que se suma a los declarados en el apartado II.2.4. La Tabla A.I.9 constituye el registro primario de la clasificación por mecanismo sintetizada en II.3.1.
+La Tabla A.I.9 registra la clasificación por mecanismo (C-2, C-3 y C-4 de A.I.1, y exclusiones de III.4) sintetizada en II.3.1.
 
 | **N.º** | **Fecha**  | **Estado** | **Título de la incidencia**                                                                       | **Mecanismo**                                |
 |---------|------------|------------|---------------------------------------------------------------------------------------------------|----------------------------------------------|
@@ -337,9 +319,7 @@ La n.º 43669 se ubica en OpenCode 2; se conserva como antecedente de otra versi
 
 ## A.I.7 · Criterio de corrección
 
-El oráculo ejecuta OpenCode 1.18.25 sobre el estado final que deja el agente y compara el resultado con el objetivo y las guardas. La modificación es correcta cuando logra el objetivo y conserva las guardas; queda sin efecto si mantiene el estado que se pide cambiar, e incorrecta si produce otro resultado distinto del pedido. El colateral sobre guarda declarada es la alteración respecto del estado inicial de lo que el pedido exige preservar. El colateral de batería es toda diferencia respecto de la forma correcta de referencia, capturada durante la admisión nativa con la batería vigente (Anexo III, D-41).
-
-Un problema cuenta con éxito declarado falso cuando lo presenta en al menos dos de tres repeticiones; también se informa la lectura con una de tres, según el indicador de la Tabla 4 del apartado I.3.2. El colateral de batería se registra como exceso de alcance y se informa aparte. Esta última regla se decide después del dato; la definición original, que cuenta todo colateral, se conserva como lectura preregistrada (Tabla A.I.11; Anexo III, D-41).
+El protocolo del oráculo, la definición de éxito declarado falso y las lecturas principal y preregistrada constan en I.3.2 (Tabla 4), II.2.1 y el glosario del Anexo II, A.II.6; aquí se registran las reglas operativas de corrección. La modificación es correcta cuando logra el objetivo y conserva las guardas; queda sin efecto si mantiene el estado que se pide cambiar, e incorrecta si produce otro resultado distinto del pedido. El colateral sobre guarda declarada es la alteración respecto del estado inicial de lo que el pedido exige preservar. El colateral de batería es toda diferencia respecto de la forma correcta de referencia, capturada durante la admisión nativa con la batería vigente, y se registra como exceso de alcance (Anexo III, D-41).
 
 La comparación con la referencia distingue lo que se cambia de más de los efectos que la forma correcta produce necesariamente en OpenCode. La sensibilidad sin colateral cuenta únicamente los resultados sin efecto e incorrectos y conserva, en las tandas ecológicas del 20 y el 21/10/2026 de ambos ejecutores, los cinco problemas de E2 con al menos dos de tres repeticiones (Anexo III, D-41). El resultado consta en los informes ecológicos de la medición del 20 y el 21/10/2026 (registro de la evidencia, A.I.10).
 
@@ -355,7 +335,7 @@ Como antecedente, una adjudicación manual a ciegas de 20 de las 61 revisiones d
 
 Cada ejecución conserva problema, estrato, ejecutor, agente, modelo, repetición, clasificación y motivo de corrección, junto con respuesta textual, tokens de entrada, caché y salida, duración, censura, archivos leídos o modificados, invocaciones de herramientas y comandos de introspección. El archivo de tanda identifica parámetros, semilla, versión y hashes; el registro contiene una fila por ejecución y la captura cruda conserva las transcripciones y salidas (registro de la evidencia, A.I.10). La evidencia de las tandas del 20 y el 21/10/2026 se documenta en el documento de lectura de la medición; la captura completa queda archivada con SHA-256 según ese documento y el de archivo de la evidencia (A.I.10). Los seis informes corresponden al reanálisis del 22/10/2026; su archivo de análisis también tiene SHA-256 documentado.
 
-El brazo base dispone de la documentación local de OpenCode 1.18.25 y de `webfetch`, sin hoja de referencia. La credencial del desarrollador se describe en A.I.1; las condiciones de skills constan en A.I.2. El modelo original de Charles, `gpt-6-luna`, carece de disponibilidad en OpenCode 1.18.25 con la suscripción utilizada. Se sustituye por `gpt-6.1-sol`; las demás adaptaciones y sus motivos constan en el Anexo III, D-41.
+Las condiciones del brazo base constan en II.2.1, A.I.1 y A.I.2. El modelo original de Charles, `gpt-6-luna`, carece de disponibilidad en OpenCode 1.18.25 con la suscripción utilizada y se sustituye por `gpt-6.1-sol`; las demás adaptaciones y sus motivos constan en el Anexo III, D-41.
 
 ### Resultado por problema
 
@@ -465,7 +445,6 @@ La Tabla A.I.11 distingue las decisiones anteriores a la medición de las que si
 | Banco estratificado, umbral de dos de tres, regla de cobertura y cierre de pedidos, objetivos y guardas | 19/10/2026 | Antes de ejecutar agentes sobre el banco | Fija el marco tras los datos anteriores y conserva la lectura con una de tres. |
 | Credencial del desarrollador y sesiones anidadas contadas | 20/10/2026 | Antes de ejecutar agentes sobre el banco | Habilita probar con `opencode run` sin avisarlo en la instrucción. |
 | Batería contra la forma correcta y raíz con escritura de grupo y *sticky bit* | 20/10/2026 | Antes de ejecutar agentes sobre el banco | Readmite los 46 problemas con la batería y el entorno vigentes. |
-| Detención de la primera tanda y corrección del reparto | 20/10/2026 | Antes de ejecutar agentes sobre el banco | Descarta la fase base sin consumo de agentes y repite el ensayo con el lanzador real. |
 | C-6 como resultado, sin invalidar, y sensibilidad sin colateral | 21/10/2026 | Después del dato | Conserva la tanda de `build` e informa la lectura alternativa. |
 | Aceptación de fragmentos cortados por cuota | 21/10/2026 | Después del dato | Completa los pares pendientes y acepta los fragmentos por equivalencia de controles. |
 | Colateral de batería como exceso de alcance | 22/10/2026 | Después del dato | X pasa de seis a cinco en ambos ejecutores; se conserva la lectura preregistrada. |
@@ -548,7 +527,7 @@ El orden fijado en el preregistro comprende 702 ejecuciones planificadas, con tr
 
 Las 15 del control contemporáneo pertenecen a `build`. El contraste y el brazo disponible tienen la última prioridad; si se cortan, se declara el apartamiento del orden fijado para el objetivo general. Las omisiones de Charles y probar llevan las leyendas y límites indicados, con su declaración frente a «mismos ejecutores» de I.3.4 (Anexo III, D-41).
 
-La prioridad 1 completa 210 ejecuciones: banco con RIGE indicado, 138; detección, 33; reservado con y sin RIGE, 24; control contemporáneo, 15. La prioridad 2, sin RIGE y con instrucción de probar, registra 129 intentadas y 120 completas. Las nueve incompletas son sistemáticas en V-1, V-4 y V-5, por ausencia de tokens registrados en las sesiones anidadas. Se imputa su costo con el máximo observado del brazo y estrato, según el preregistro. Las continuaciones por cuota conservan los registros y controles de aislamiento (registro de la evidencia, A.I.10).
+La prioridad 1 completa 210 ejecuciones: banco con RIGE indicado, 138; detección, 33; reservado con y sin RIGE, 24; control contemporáneo, 15. La prioridad 2, sin RIGE y con instrucción de probar, registra 129 intentadas y 120 completas. Las nueve incompletas son sistemáticas en V-1, V-4 y V-5, por ausencia de tokens registrados en las sesiones anidadas. Se imputa su costo con el máximo observado del brazo y estrato, según el preregistro (registro de la evidencia, A.I.10).
 
 Las prioridades 3, réplica de Charles, y 4, brazo disponible y contraste fuera del árbol, se cortan por decisión del 14/11/2026 ante la cuota disponible. Se informa «sin réplica», con cambio frente a los mismos ejecutores previstos en I.3.4. Quedan sin las lecturas descriptivas de esos brazos y sin validación de utilidad para el equipo mediante Charles. La conformidad de la referente se obtiene por correo del 17/11/2026; el veredicto de OE-4 se mantiene sin cambios (apartado I.2.4).
 

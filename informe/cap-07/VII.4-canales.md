@@ -28,6 +28,6 @@ El descubrimiento previsto ocurre en el repositorio publicado y en los espacios 
 
 ### Patrocinador
 
-GitHub Sponsors es el canal previsto para la donación recurrente; el canal del acuerdo por hito queda sin definir. El ingreso recurrente neto se compara con el costo presupuestado de readaptación, bajo el supuesto de costos nulos de cobro, conversión, retiro e impuestos (X.3). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. Su protocolo de contraste corresponde a XI.2.
+GitHub Sponsors es el canal previsto para la donación recurrente; el canal del acuerdo por hito queda sin definir. La meta bruta de la Tabla 62 supone costos nulos de cobro, conversión, retiro e impuestos (X.3), mientras el contraste en E-05 mide el ingreso recurrente neto recibido (XI.2). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. Su protocolo de contraste corresponde a XI.2.
 
 Se descartan estrellas, descargas y clones como prueba de adopción: esos recuentos dejan sin acreditar uso. El origen del contacto se registra de manera descriptiva; un resultado favorable de adopción conserva sin demostrar la eficacia del descubrimiento.

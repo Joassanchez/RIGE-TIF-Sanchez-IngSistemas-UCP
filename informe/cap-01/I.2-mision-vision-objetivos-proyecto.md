@@ -2,7 +2,7 @@
 
 ### I.2.1 · Misión del proyecto
 
-El proyecto desarrolla RIGE, una plataforma de consulta del valor efectivo de la configuración de OpenCode 1.18.25 y de su procedencia. Se dirige al desarrollador que utiliza herramientas de programación basadas en agentes y configura su propio entorno de trabajo, y al agente en el que delega esa tarea. Ante un cambio de configuración, el desarrollador o el agente verifican mediante RIGE la decisión resultante y los defectos de configuración antes de dar el cambio por hecho, dentro del alcance declarado (apartado I.6.5).
+El proyecto desarrolla RIGE, una plataforma local de solo lectura para consultar el valor efectivo de la configuración de OpenCode 1.18.25 y su procedencia. Se dirige al desarrollador que utiliza herramientas de programación basadas en agentes y configura su propio entorno de trabajo, y al agente en el que delega esa tarea. Ante un cambio de configuración, el desarrollador o el agente verifican mediante RIGE la decisión resultante y los defectos de configuración antes de dar el cambio por hecho, dentro del alcance declarado (apartado I.6.5).
 
 ### I.2.2 · Visión del proyecto
 
@@ -25,6 +25,6 @@ La aceptación de OE-1 a OE-3 exige cero fallas y cobertura completa sobre el co
 | OE-3 | **Verificar.** Detectar referencias no resueltas, reglas de permiso sin efecto, elementos sin uso, sustituciones sin valor, entradas ilegibles y entradas descartadas sin error visible, con cero falsos positivos. | Sobre el entorno del conjunto de aceptación, con defectos sembrados de los seis tipos de RF-07 y controles correctos, se detecta la totalidad de los defectos con cero falsos positivos, por ambas interfaces. La cobertura comprende los criterios de aceptación de RF-07 (Anexo III, A.III.6). | 14/11/2026, versión final `v1.0.0` | Declaraciones sin efecto que quedan sin aviso (I.3.1). Sustento: RF-07. |
 | OE-4 | **Validar.** Comprobar el resultado conjunto de RIGE mediante la medición final con agentes sobre el mismo banco, modelo y versión de OpenCode que la línea de base. Utilizar `build` como ejecutor que decide el veredicto y Charles como réplica. Alcanzar el veredicto «Criterio cumplido» del apartado I.3.4 y obtener la constancia de conformidad de la referente sobre la versión final `v1.0.0` y el resultado de la medición. | El OE-4 se alcanza solo con el veredicto «Criterio cumplido» de I.3.4 y la constancia de conformidad de la referente sobre `v1.0.0` y el resultado. Ambos se informan por separado. | Fase de cierre, antes de la defensa | Magnitud del éxito declarado falso (I.3.1). Criterio de éxito derivado de la línea de base (I.3.4). |
 
-*Tabla 1. Objetivos específicos del proyecto, con indicador de verificación, plazo y correspondencia con el problema y su sustento. Fuente: elaboración propia.*
+*Tabla 1. Objetivos específicos del proyecto, con indicador de verificación, plazo planificado y correspondencia con el problema y su sustento. Fuente: elaboración propia.*
 
-El grado de cumplimiento de cada objetivo se informa en las Conclusiones.
+El grado de cumplimiento efectivo de cada objetivo se informa en VI.5 y en las Conclusiones.

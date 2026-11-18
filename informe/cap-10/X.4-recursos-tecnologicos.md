@@ -14,7 +14,7 @@ La incorporación del evaluador se fundamenta en I.3.5. La Tabla 63 justifica la
 | Repositorio e integración continua | GitHub y Actions, servicio exigido por la consigna sobre el repositorio existente | GitHub Free; `ubuntu-26.04` y `windows-latest`, que sigue la imagen vigente de GitHub (GitHub, s. f.-d) | GitLab CI | Exige replicar el repositorio sin aportar capacidad |
 | Gestión | Trello, tablero exigido por la consigna | Servicio web, plan gratuito (Atlassian, s. f.) | GitHub Projects | Se conserva el tablero creado el 30/09/2026 y poblado con las tareas de las iteraciones |
 | Revisión y contraste | Claude Code sobre Claude Pro, revisión cruzada | 2.1.286 (Anthropic, 2026); términos de uso no consignados en la bibliografía | Asistente único para escritura y revisión | Pierde el contraste con otro modelo |
-| Código y consultas | Codex, `gpt-6.1-sol`, sobre ChatGPT Plus, apoyo verificado | 0.159.3; Apache-2.0 (OpenAI, 2026) | — | — |
+| Código y consultas | Codex, `gpt-6.1-sol`, sobre ChatGPT Plus, apoyo verificado | 0.159.3; Apache-2.0 (OpenAI, 2026) | Uso por API con tope de gasto | La API vuelve variable el costo y obliga a recortar la medición por presupuesto (Anexo III, D-48) |
 | Figuras | matplotlib, reproducción por guion | 3.11.2; licencia basada en PSF (Matplotlib Development Team, s. f.) | Planilla de cálculo; Mermaid | Se priorizan los guiones de armado en Python sin navegador |
 
 *Tabla 63. Recursos tecnológicos del proyecto. Fuente: elaboración propia sobre las decisiones del Anexo III y los componentes de IX.4.*

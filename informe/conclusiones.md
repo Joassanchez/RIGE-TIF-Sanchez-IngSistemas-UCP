@@ -2,7 +2,7 @@
 
 ## Respuesta al problema
 
-La línea de base propia del 20 y el 21/10/2026, medida con el arnés y dos ejecutores, registra cambios de permisos declarados terminados sin efecto en cinco de 33 problemas, por la regla con ruta absoluta (I.3). La referente confirma el 17/11/2026 el problema reformulado y relata un caso de su equipo, sin causa técnica establecida; el mecanismo medido sigue sin observarse en el equipo (II.6.2). Al cierre, RIGE `v1.0.0` resuelve y explica la configuración efectiva e incorpora los dieciocho Must y cuatro de los seis Should: RF-10, RF-11, RF-12 y RNF-08. Incorpora además capacidades de comparación entre resoluciones, filtro, navegación, historial y matriz general por sujeto confirmadas el 17/11/2026 (III.3; III.4). El producto se verifica contra OpenCode 1.18.25 dentro de las condiciones de contraste declaradas (VI.5).
+La línea de base propia del 20 y el 21/10/2026, medida con el arnés y dos ejecutores, registra cambios de permisos declarados terminados sin efecto en cinco de 33 problemas, por la regla con ruta absoluta (I.3). La referente confirma el 17/11/2026 el problema reformulado y relata un caso de su equipo, sin causa técnica establecida; el mecanismo medido sigue sin observarse en el equipo (II.6.2). Al cierre, RIGE `v1.0.0` resuelve y explica la configuración efectiva e incorpora los dieciocho Must y cuatro de los seis Should: RF-10, RF-11, RF-12 y RNF-08. Acredita parcialmente RNF-06 (CA-2 y CA-3 en Ubuntu y Windows 11, con CA-1 pendiente) y cumple RNF-07 en el ensayo en contenedor del 15/11/2026 dentro de las condiciones de VI.5. Incorpora también capacidades de comparación entre resoluciones, filtro, navegación, historial y matriz general por sujeto confirmadas el 17/11/2026 (III.3; III.4). El producto se verifica contra OpenCode 1.18.25 dentro de las condiciones de contraste declaradas (VI.5).
 
 ## Cumplimiento de los objetivos
 
@@ -13,14 +13,14 @@ La Tabla 76 relaciona los objetivos con sus criterios y resultados de cierre.
 | OE-1, resolver | Cero fallas y cobertura completa en el conjunto de aceptación (I.2.4) | Valor efectivo y procedencia conformes bajo las condiciones de VI.5 | Alcanzado |
 | OE-2, explicar | Coincidencia de decisiones y explicación de la regla determinante (I.2.4) | Decisiones y cadenas verificadas dentro del alcance de III.4. La topología con `core.worktree`, fuera de los casos modelados desde la delimitación del alcance, produce una decisión distinta y RIGE advierte la detección aproximada (VI.5) | Alcanzado |
 | OE-3, verificar | Totalidad de defectos sembrados detectados, con cero falsos positivos (I.2.4) | Aceptación de los defectos y controles del manifiesto sin fallas (VI.5) | Alcanzado |
-| OE-4, validar | Veredicto «Criterio cumplido» y conformidad de la referente (I.2.4) | Meta cinco de cinco, cuatro atribuibles; no regresión cumplida. Costo por pedido resuelto dentro de los límites: E2, 0,98; E1, 1,08. Mediana de cocientes por problema: E2, 1,120 ≤ 1,15; E1, 1,153 > 1,10. «Meta alcanzada con costo excedido», sin réplica; conformidad expresada por correo del 17/11/2026; constancia firmada pendiente (Anexo I, A.I.8) | No alcanzado |
+| OE-4, validar | Veredicto «Criterio cumplido» y conformidad de la referente (I.2.4) | Meta cinco de cinco, cuatro atribuibles; no regresión cumplida. Costo por pedido resuelto dentro de los límites: E2, 0,98; E1, 1,08. Mediana de cocientes por problema: E2, 1,120 ≤ 1,15; E1, 1,153 > 1,10. «Meta alcanzada con costo excedido», sin réplica; conformidad expresada por correo del 17/11/2026; constancia firmada pendiente (Anexo I, A.I.8 y A.I.10; Anexo II, A.II.1) | No alcanzado |
 | Objetivo general | Aceptación técnica y efecto acreditado mediante veredicto y conformidad (I.2.3) | Resolver, explicar y verificar acreditados; falta el veredicto «Criterio cumplido» | Cumplido en lo técnico y no acreditado en el efecto sobre el agente |
 
 *Tabla 76. Cumplimiento de los objetivos al cierre. Fuente: elaboración propia sobre I.2, VI.5 y el Anexo I, A.I.8.*
 
-La verificación propia del 13/11/2026 sobre `v1.0.0` acredita los objetivos técnicos con cero fallas en Windows 11 y Ubuntu 26.04, esta última en contenedor. El control de cobertura se ejecuta solo en Windows; los conjuntos y las condiciones de aceptación constan en VI.5. La topología con `core.worktree`, fuera de los casos modelados en III.4 desde la delimitación del alcance, produce una decisión distinta y RIGE advierte la detección aproximada (VI.5). La entrega `v1.0.0+docs.1` conserva el código ejecutable del producto medido y regenera la referencia de `apply_patch`, con coincidencia de RIGE y OpenCode (VI.5; XIII.1).
+La verificación propia del 13/11/2026 sobre `v1.0.0` acredita los objetivos técnicos con cero fallas en Windows 11 y Ubuntu 26.04, esta última en contenedor. El control de cobertura se ejecuta solo en Windows; los conjuntos y las condiciones de aceptación (incluida la advertencia sobre `core.worktree` señalada en la Tabla 76) constan en VI.5. La entrega `v1.0.0+docs.1` conserva el código ejecutable del producto medido y regenera la referencia de `apply_patch`, con coincidencia de RIGE y OpenCode (VI.5; XIII.1).
 
-El OE-4 queda no alcanzado según la regla fijada antes de medir (I.3.4; Anexo III, D-41). La meta se cumple y el impedimento está en la mediana de cocientes por problema de los pedidos comunes: 1,153 frente a 1,10. En esos pedidos sin falla que corregir, la consulta agrega costo (Anexo I, A.I.8). La conformidad expresada por la referente el 17/11/2026 deja ese estado sin cambios (Anexo I, A.I.10). La referente valora en ese correo la protección de archivos sensibles por encima del costo en tokens; esa valoración, posterior al dato, se informa como opinión de la interesada y la regla de I.3.4 y el veredicto se mantienen.
+El OE-4 queda no alcanzado según la regla fijada antes de medir (I.3.4; Anexo III, D-41). La meta se cumple y el impedimento está en la mediana de cocientes por problema de los pedidos comunes: 1,153 frente a 1,10. En esos pedidos sin falla que corregir, la consulta agrega costo (Anexo I, A.I.8). La conformidad expresada por la referente el 17/11/2026 deja ese estado sin cambios (Anexo I, A.I.10; Anexo II, A.II.1). La referente valora en ese correo la protección de archivos sensibles por encima del costo en tokens; esa valoración, posterior al dato, se informa como opinión de la interesada y la regla de I.3.4 y el veredicto se mantienen.
 
 ## Aporte frente a la alternativa de probar
 
@@ -42,14 +42,15 @@ El análisis con `build` compara el banco readmitido del 14/11/2026 con la líne
 
 ## Alcance y límites
 
-
 - La cuota impide la réplica con Charles, el brazo con RIGE disponible y el contraste fuera del árbol. Un único ejecutor decide el veredicto (Anexo I, A.I.8). El uso espontáneo permanece pendiente de contraste (VII.3; Anexo I, A.I.8).
 
 - El banco incluye problemas elegidos conociendo la falla, omite el muestreo de la práctica y depende de un único diseñador. El modelo único y la versión fija de OpenCode restringen la generalización a otros entornos (II.2.4).
 
-- La lectura de la configuración real del equipo permanece pendiente de la autorización de la referente, que la consulta con su superior, según el correo de la referente del 17/11/2026 (II.6.2). La constancia firmada que reúne la respuesta se firma después de la entrega. El mecanismo medido sigue sin observarse en el equipo (Anexo II, A.II.1).
+- La lectura de la configuración real del equipo permanece pendiente de la autorización de la referente, que la consulta con su superior, según el correo de la referente del 17/11/2026 (II.6.2). La constancia que reúne esa respuesta queda para firma después de la entrega. El mecanismo medido sigue sin observarse en el equipo (Anexo II, A.II.1).
 
 - RNF-06 acredita CA-3 en Ubuntu 26.04 y en Windows 11, con cuenta sin privilegios, y mantiene pendiente el contraste real entre plataformas de CA-1 (VI.5).
+
+- RNF-04 excluye únicamente el contenido incorporado por sustitución (`{env:}`, `{file:}`), por lo que en `v1.0.0` los valores literales declarados en claro permanecen visibles (XI.5.1).
 
 - El uso real por desarrolladores ajenos permanece pendiente de medición. La capacidad entregada acredita una consulta disponible, mientras la adopción y la utilidad externa requieren evidencia propia (VII.1).
 

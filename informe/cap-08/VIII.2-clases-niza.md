@@ -7,7 +7,7 @@ Se seleccionan las clases 9 y 42 de la Clasificación de Niza por la distribuci�
 | 9 | Software descargable: programas informáticos para leer, resolver y explicar la configuración de herramientas de programación basadas en agentes | RIGE se distribuye como código fuente que se ejecuta con Bun en el equipo del desarrollador. La instalación y el registro del comando corresponden a IX.3. |
 | 42 | Diseño, desarrollo, actualización y mantenimiento de software | Se contemplan servicios a terceros mediante desarrollos por hito financiados por patrocinadores, como un adaptador para otra herramienta (IV.1; XI.4). La readaptación a nuevas versiones de OpenCode sostiene la continuidad del software (XI.1.3). |
 | 35, descartada | Gestión de negocios y servicios comerciales | Los servicios de publicidad, gestión de negocios y comercialización quedan fuera del proyecto (IV.1). |
-| 41, descartada | Educación y edición | Los servicios de educación y de edición quedan fuera de RIGE. RIGE EDITORIAL ocupa esa clase (VIII.3). |
+| 41, descartada | Educación y edición | Los servicios de educación y de edición quedan fuera de RIGE. RIGE EDITORIAL tiene una solicitud en trámite en esa clase (VIII.3). |
 
 *Tabla 49. Clases de Niza seleccionadas y clases descartadas. Fuente: elaboración propia sobre la Clasificación de Niza (Organización Mundial de la Propiedad Intelectual, s. f.) y el modelo del proyecto.*
 

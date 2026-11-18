@@ -1,5 +1,7 @@
 ## II.4 · Gráficos y variables de análisis
 
+Las variables del relevamiento en la Figura 2 abarcan el mecanismo técnico asignado y la inclusión de incidencias (II.3.1). La Figura 3 reúne el ejecutor, el recuento de repeticiones con éxito declarado falso y la consecuencia (I.3.2, Tabla 4; II.3.2).
+
 ### II.4.1 · Distribución de las incidencias por mecanismo
 
 ![](../figuras/cap-02/figura-incidencias-mecanismo.png)

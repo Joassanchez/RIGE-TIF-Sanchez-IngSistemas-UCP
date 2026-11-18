@@ -4,7 +4,7 @@
 
 Revisaba y aceptaba cada tarea, y cada una cumplía lo que pedía. Eso controla que la tarea esté bien hecha, no que la versión sea la que hace falta. Me faltó ese control.
 
-**Lo que salió bien.** Cuando la versión congelada no me convenció, decidí retirarla y la reemplacé por la `v1.0.0` el 13/11/2026.
+**Lo que salió bien.** Cuando la versión congelada no me convenció, decidí retirarla y la reemplacé por la `v1.0.0` el 13/11/2026; luego ajusté la documentación en `v1.0.0+docs.1` el 16/11/2026 y la probó un tercero siguiendo el manual el 17/11/2026.
 
 **Lo que haría distinto.** Antes de abrir una versión, fijar qué entra y qué no. Al cerrarla, comparar lo hecho con eso y usarla como la usaría otra persona antes de darla por terminada. Y registrar las horas desde el primer día.
 

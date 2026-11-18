@@ -50,7 +50,7 @@ El esquema del almacén y el formato del documento tienen versión 2, con numera
 
 Las operaciones que usan el almacén son `servir`, `comparar`, `recientes` y `estado`. Las tres primeras abren y verifican el almacén; ante un esquema ausente o incompatible devuelven `almacen-sin-esquema`. La lectura también rechaza documentos de formato incompatible. `estado` por CLI consulta existencia y esquema sin crear la base; si falta el esquema informa `versionEsquema: null` y termina con código 0.
 
-Las seis consultas de proyecto por CLI resuelven en memoria, sin abrir ni verificar el almacén. SQLite activa claves foráneas, escritura anticipada y `secure_delete = ON`; este último sobrescribe con ceros los datos eliminados como defensa adicional al resguardo descrito en IX.1.1.
+Las seis consultas de proyecto por CLI resuelven en memoria, sin abrir ni verificar el almacén. SQLite activa claves foráneas, escritura anticipada y `secure_delete = ON`; este último sobrescribe con ceros los documentos JSON eliminados al rotar la retención, como defensa adicional sobre eventuales valores literales declarados respecto del resguardo de IX.1.1.
 
 ### IX.2.3 · Alternativas descartadas
 

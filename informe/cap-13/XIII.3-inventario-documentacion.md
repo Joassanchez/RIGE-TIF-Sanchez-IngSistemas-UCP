@@ -21,7 +21,7 @@ El cuadro de texto reúne enlaces al repositorio (`v1.0.0+docs.1`, `4b014df`), c
 | (d) | Corridas del CI con resultado y fecha, y constancia de la prueba del manual | Anexo III, A.III.9, y `01-relevamiento/evidencia/constancia-prueba-manual-tercero_20261117.docx` | Corridas de `v1.0.0` y `v1.0.0+docs.1`; constancia firmada sobre `v1.0.0+docs.1`, del 17/11/2026 |
 | (e) | Versiones sucesivas del informe | `05-entregas/20261002_InformeAE2_Sanchez_v1.docx` y el informe entregado (`AE4_Sanchez_Informe.pdf`) | `v1` de la AE2 y versión de la carga |
 | (f) | Devoluciones docentes y constancia de correcciones | `catedra/originales/DEV-AE2_14_2026_Sanchez.pdf` y `catedra/AE2/DEV-AE2_14_2026_Sanchez_SegundaRevision.pdf`; constancia: Alojado en el Portafolio Digital | Devoluciones de la AE2 y constancia de la carga |
-| (g) | Guion de la demostración y protocolo de contingencia (Instrumento 40) | `instrumentos/` | Versión de la carga |
+| (g) | Guion de la demostración y protocolo de contingencia (Instrumento 40) | `instrumentos/` (fuentes en Markdown; los documentos se generan para el Portafolio) | Versión de la carga |
 
 *Tabla 74. Portafolio Digital. Fuente: elaboración propia sobre los puntos (a) a (g) de la consigna AE4.*
 

@@ -12,7 +12,7 @@ Proyecto: RIGE. Los comandos se ejecutan desde `src/`, como indica el manual de 
 | Etiqueta que se demuestra | `v1.0.0+docs.1` (commit `4b014df`), con el mismo código ejecutable que `v1.0.0` (`606fb04`), la versión medida |
 | Escenario de datos | `v2-ruta-exposicion`, incluido en la etiqueta: reproduce los problemas N-23 y N-14 del banco. El agente `g` deniega la lectura de `config/credenciales.json` y de `privado/` con la ruta absoluta; el agente `h`, con la forma relativa. Sin datos reales: los archivos son ficticios. `demostracion.ts` lo copia a un temporal, sin tocar el repositorio |
 | Quién opera y quién narra | El autor opera y narra |
-| Duración prevista | 8 minutos |
+| Duración prevista | 8 minutos de demostración en vivo (dentro del turno de 15 minutos del viernes 20/11/2026) |
 | Red | Innecesaria: RIGE funciona sin red y sin cuota de ningún servicio (RNF-05). La demostración omite agentes en vivo, que sí dependen de la red |
 
 ## 40.2 · Guion

@@ -13,7 +13,7 @@ La autoría individual reúne las 136 h técnicas y las 54 h de reserva document
 
 Se adopta un costo de referencia de $8.876 (USD 5,74) por hora, derivado del salario Developer junior; su productor, método, universo y período constan en II.5.5. La elección y las alternativas descartadas se fundamentan en el Anexo III, D-60.
 
-El tamaño del recorte junior de sueldos no dolarizados no consta en la evidencia conservada.
+El tamaño del recorte junior de sueldos no dolarizados falta en la evidencia conservada.
 
 La conversión divide la mediana bruta mensual de $1.538.500 (USD 995,79) por 173,33 h, con una jornada supuesta de 40 h semanales (40 × 52 / 12). Se emplea el salario de diciembre de 2025 a febrero de 2026, sin contribuciones patronales ni actualización al período del proyecto. El valor se verifica en el tablero de OpenQube el 15/10/2026. La captura conservada muestra el rol y el valor, con los filtros y la definición de mediana ausentes; el archivo de datos queda sin conservar. Esas limitaciones restringen la comprobación documental de la selección registrada (OpenQube, 2026).
 

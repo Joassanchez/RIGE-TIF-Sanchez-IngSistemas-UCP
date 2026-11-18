@@ -4,7 +4,7 @@ El presupuesto distingue costo económico y desembolso, con aportes en especie d
 
 Se adopta un factor único de $1.545 por USD en ambas direcciones. Es la cotización institucional minorista del billete vendedor del BNA, publicada el 01/10/2026 a las 17:00, distinta de un promedio del mercado (Banco de la Nación Argentina, s. f.). La elección consta en el Anexo III, D-62.
 
-El tamaño del recorte junior no dolarizado usado para el valor hora no consta en la evidencia conservada. Convertir el salario de diciembre de 2025 a febrero de 2026 sin actualizarlo, con la cotización del 01/10/2026, subestima el costo laboral en ambas monedas (Anexo III, A.III.3).
+El tamaño del recorte junior no dolarizado usado para el valor hora falta en la evidencia conservada. Convertir el salario de diciembre de 2025 a febrero de 2026 sin actualizarlo, con la cotización del 01/10/2026, subestima el costo laboral en ambas monedas (Anexo III, A.III.3). El importe resultante constituye una cota mínima conservadora del costo del trabajo en el período.
 
 Se valorizan las horas planificadas del 21/09 al 14/11/2026 y su consumo físico, con suscripciones por meses completos según el servicio. La dedicación efectiva y la absorción de las precisiones quedan sin contrastar por falta de registro horario; el tratamiento de las horas desatendidas consta en VI.1.
 
@@ -27,11 +27,11 @@ Las 12 h adicionales estimadas en V.4 representan $106.512 (USD 68,94) y quedan 
 
 *Tabla 61. Costo del proyecto y desembolso del período. Fuente: elaboración propia sobre los apartados X.1, X.2 y X.4 y los precios de lista de OpenAI (s. f.-a) y Anthropic (s. f.), consultados el 01/10/2026.*
 
-*Nota.* Los proveedores publican USD 20 mensuales por suscripción individual con facturación mensual, sin impuestos; consulta del 01/10/2026 (OpenAI, s. f.-a; Anthropic, s. f.). La amortización y la energía derivan de la oferta individual del equipo y de las mediciones y supuestos sobre el único equipo y suministro del lugar de trabajo. Sus productores, métodos, universos y períodos, junto con el contraste del cobro real y el flujo mensual, constan en el Anexo III, A.III.3. Cada partida en USD se convierte desde pesos y se redondea a dos decimales; el total suma los importes redondeados.
+*Nota.* Los proveedores publican USD 20 mensuales por suscripción individual con facturación mensual, sin impuestos; consulta del 01/10/2026 (OpenAI, s. f.-a; Anthropic, s. f.). La amortización y la energía derivan de la oferta individual del equipo (Tienda oficial MUDI, s. f.) y de las mediciones y supuestos sobre el único equipo y suministro del lugar de trabajo. Sus productores, métodos, universos y períodos, junto con el contraste del cobro real y el flujo mensual, constan en el Anexo III, A.III.3. Cada partida en USD se convierte desde pesos y se redondea a dos decimales; el total suma los importes redondeados.
 
 ChatGPT Plus sostiene la medición con agentes desde OpenCode, que admite esa suscripción como proveedor (anomalyco, s. f.-b). La línea de base y la medición final usan modelos de OpenAI; el consumo se registra en tokens y se valoriza solo como equivalente informativo (Anexo III, D-48). Se descarta la API de costo variable para mantener un desembolso fijo (Anexo III, D-48). Claude Pro sostiene las herramientas auxiliares declaradas en X.4. Su imputación como suscripción del período se fundamenta en el Anexo III, D-49.
 
-La fase de cierre queda aparte del total del período, como en el apartado V.4, con 48 h estimadas que representan $426.048 (USD 275,76). El costo provisorio del proyecto con la fase de cierre es de $2.351.441 a $2.352.038 (USD 1.521,98 a 1.522,36), con la amortización y la energía del cierre sujetas a completar las mediciones del Anexo III, A.III.3.
+La fase de cierre queda aparte del total del período, como en el apartado V.4, con 48 h estimadas que representan $426.048 (USD 275,76). El costo provisorio del proyecto con la fase de cierre es de $2.351.441 a $2.352.038 (USD 1.521,98 a 1.522,36), con la amortización y la energía del cierre sujetas a completar las mediciones del Anexo III, A.III.3. La base del período reúne 190 h ($1.925.393 a $1.925.990) y la previsión ampliada con las 12 h de precisiones alcanza 202 h ($2.031.905 a $2.032.502). Al sumar las 48 h de cierre, el total llega a 238 h sobre la base o 250 h con precisiones ($2.457.953 a $2.458.550).
 
 El desembolso representa el 8 % del costo del período (6,6 % con la fase de cierre); el resto corresponde al costo de oportunidad y a los aportes en especie.
 
@@ -51,4 +51,4 @@ El escenario supone patrocinio sin una base de usuarios identificada (apartado I
 
 *Tabla 62. Punto de equilibrio mensual en cantidad de patrocinadores de cuentas personales. Fuente: elaboración propia sobre la meta de USD 44,25 por mes y las condiciones de GitHub (s. f.-a; s. f.-e), consultadas el 02/10/2026; la cantidad resulta de dividir la meta por el nivel y redondear hacia arriba.*
 
-El cálculo supone costos nulos de cobro, conversión, retiro e impuestos; su cuantía real depende de la cuenta. Sin patrocinio, RIGE sigue resolviendo la versión 1.18.25 y advierte la diferencia de versión (RF-05).
+El cálculo supone costos nulos de cobro, conversión, retiro e impuestos; su cuantía real depende de la cuenta. Los USD 44,25 mensuales de la Tabla 62 representan un piso bruto en plataforma, mientras que la cobertura efectiva en Argentina exige absorber esos descuentos sobre el ingreso neto disponible, criterio que mide E-05 (XI.2). Sin patrocinio, RIGE sigue resolviendo la versión 1.18.25 y advierte la diferencia de versión (RF-05).

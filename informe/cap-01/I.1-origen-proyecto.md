@@ -12,7 +12,7 @@ El estado efectivo surge de la fusión de claves entre entradas y, en los permis
 
 ### I.1.2 · Referente consultado y alcance de su participación
 
-Electricidad de Misiones S. A. (EMSA) participa solo como referente de validación y fuente contextual, fuera del ámbito de implantación (I.6.4). La referente es Valeria Areco, desarrolladora del equipo de Sistemas: la delegación consta en la constancia de entrevistas (II.3.3; Anexo I, A.I.5), y los contactos se detallan en II.1 y II.2.
+Electricidad de Misiones S. A. (EMSA) participa solo como referente de validación y fuente contextual, fuera del ámbito de implantación (I.6.5; II.5.3). La referente es Valeria Areco, desarrolladora del equipo de Sistemas: su designación consta en la constancia de entrevistas (II.3.3; Anexo I, A.I.5; Anexo II, A.II.3), y los contactos se detallan en II.1 y II.2.
 
 ### I.1.3 · Desencadenantes verificados y su evidencia
 
@@ -50,7 +50,7 @@ En la entrevista del 29/08/2026, Valeria Areco informa que el equipo de Sistemas
 
 ### I.1.4 · Desencadenantes no verificados
 
-El relevamiento carece de evidencia de una exigencia normativa sobre esta configuración. La obsolescencia por la cadencia de versiones de OpenCode constituye un riesgo de mantenimiento, tratado en el Capítulo VI, y queda fuera de las causas del problema. La presión competitiva carece de acreditación; se descarta la adopción de agentes como desencadenante subordinado porque antecede a la disfunción (Anexo III, D-69).
+Los tres desencadenantes descartados son la exigencia normativa, la presión competitiva y la adopción de agentes; la obsolescencia por cadencia de versiones de OpenCode se trata aparte como riesgo de mantenimiento en el Capítulo VI. El relevamiento carece de evidencia de una exigencia normativa sobre esta configuración, la presión competitiva carece de acreditación y la adopción de agentes se descarta como desencadenante porque antecede a la disfunción (Anexo III, D-69).
 
 ### I.1.5 · Desencadenante dominante y subordinación causal
 
@@ -58,7 +58,7 @@ Se declara dominante la disfunción operativa: una declaración queda sin efecto
 
 La oportunidad de negocio consiste en una vacancia técnica con demanda parcial, según el contraste de I.1.3 b); el diferencial es provisorio. Una corrección en OpenCode, una regla léxica o la instrucción de usar rutas relativas o de probar el efecto reducen la parte de la oportunidad ligada a la ruta absoluta.
 
-Resuelta la disfunción, la oportunidad se atenúa: desaparece su parte ligada a la ruta absoluta y al éxito declarado falso. Permanecen la consulta de valores efectivos e implícitos con su procedencia, la decisión por acción y los demás hallazgos, que atienden la demanda declarada (RF-01) sin una línea de base de error propia (apartado IV.3). La relación inversa falla: ofrecer consulta de procedencia sin verificar el efecto del cambio deja intacto el éxito declarado falso.
+Resuelta la disfunción, la oportunidad se atenúa: desaparece su parte ligada a la ruta absoluta y al éxito declarado falso. Permanecen la consulta de valores efectivos e implícitos con su procedencia (RF-01), la decisión por acción y los demás hallazgos, que atienden la demanda declarada sin una línea de base de error propia (apartado IV.3). La relación inversa falla: ofrecer consulta de procedencia sin verificar el efecto del cambio deja intacto el éxito declarado falso.
 
 La adopción de agentes y el volumen de trabajo anteceden a la delegación y permanecen si se resuelve la disfunción.
 
