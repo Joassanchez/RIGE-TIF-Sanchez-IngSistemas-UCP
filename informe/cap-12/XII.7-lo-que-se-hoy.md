@@ -2,7 +2,7 @@
 
 **Dirigir agentes de programación.** En agosto usaba un asistente para resolver dudas puntuales. Hoy sé partir un desarrollo en tareas, describir cada una para que un agente la ejecute, y probar y revisar lo que entrega antes de aceptarlo.
 
-**Entender una herramienta leyendo su código fuente,** y comprobar cada conclusión con la herramienta real.
+**Entender una herramienta leyendo su código fuente.** Comprobar cada conclusión con la herramienta real.
 
 **Medir antes de afirmar.** Antes, «funciona» era una impresión. Hoy sé convertir un problema en algo medible, fijar de antemano qué significa cada resultado y compararlo con la alternativa más simple.
 

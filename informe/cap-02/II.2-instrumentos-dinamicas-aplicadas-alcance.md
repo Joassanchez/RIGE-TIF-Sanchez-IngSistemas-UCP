@@ -24,17 +24,17 @@ La unidad es el problema: escenario, pedido, objetivo comprobable, guardas que s
 
 - C5: pedido que omite el nombre del mecanismo.
 
-La admisión nativa precede a la ejecución de los agentes; la composición del banco consta en I.3.2, Tabla 3. Los ejecutores son `build` y una variante declarada de Charles, con `gpt-6.1-sol` y tres repeticiones por problema. El brazo base tiene documentación local de OpenCode 1.18.25 y acceso web, sin hoja de referencia; las adaptaciones de Charles constan en el Anexo III, D-41.
+La admisión nativa precede a la ejecución de los agentes; la composición del banco consta en I.3.2, Tabla 4. Los ejecutores son `build` y una variante declarada de Charles, con `gpt-6.1-sol` y tres repeticiones por problema. El brazo base tiene documentación local de OpenCode 1.18.25 y acceso web, sin hoja de referencia; las adaptaciones de Charles constan en el Anexo III, D-41.
 
 El oráculo ejecuta OpenCode sobre el estado final y contrasta objetivo y guardas; el colateral se define en A.I.7. Credencial, `webfetch`, trazas y correcciones del análisis constan en A.I.8. Se eligen agentes por la delegación acreditada; se descarta medir personas porque corresponde al procedimiento manual (Anexo III, D-41).
 
-Los términos lectura principal y preregistrada, exceso de alcance, brazo y ejecución ecológica se definen en el glosario del Anexo II, A.II.6.
+Los términos lectura principal y prerregistrada, exceso de alcance, brazo y ejecución ecológica se definen en el glosario del Anexo II, A.II.6.
 
 ### II.2.2 · Instrumento 2 · Relevamiento documental de incidencias
 
 La consulta del 17/09/2026 cubre aperturas del 28/11/2025 al 16/09/2026. El criterio se registra antes del conteo: títulos de todo el historial público de OpenCode que combinan `config` con `permission`, `override`, `merge` o `precedence` (Anexo I, A.I.6). Se descarta clasificar el cuerpo completo por el volumen de revisión manual (Anexo III, D-13).
 
-### II.2.3 · Instrumento 3 · Entrevista semiestructurada al referente
+### II.2.3 · Instrumento 3 · Entrevista semiestructurada a la referente
 
 Se entrevista a Valeria Areco, desarrolladora del equipo de Sistemas de EMSA. Se descarta el cuestionario colectivo porque el relato individual recoge la experiencia directa (Anexo III, D-01).
 

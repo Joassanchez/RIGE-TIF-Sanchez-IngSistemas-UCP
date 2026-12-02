@@ -8,4 +8,4 @@ El presupuesto físico comprende 190 h de uso del equipo y entre 1,9 y 3,8 kWh. 
 
 Las horas desatendidas de medición quedan fuera de las 190 h y agregan consumo físico (Anexo III, A.III.3).
 
-La degradación de batería y disco se registra al inicio; la medición de cierre queda pendiente a la fecha de esta versión (Anexo III, A.III.3). Ese registro integra la amortización. El espacio, el agua, la conexión y la climatización son aportes en especie del grupo familiar sin valorizar. La valuación resultante consta en X.3.
+La degradación de batería y disco se registra al inicio (01/10/2026), mientras que la lectura física de cierre queda sin ejecutar; por ello, las cifras de amortización se consolidan sobre la referencia de septiembre de 2026 (Anexo III, A.III.3). El espacio, el agua, la conexión y la climatización son aportes en especie del grupo familiar sin valorizar, cuya condición consta en X.3.

@@ -71,24 +71,16 @@ Estados: `borrador` → `revisada` → `aprobada` (esta última solo la asigna e
 | XIII.2 | `informe/cap-13/XIII.2-inventario-codigo.md` | aprobada | AE4 | 17/11/2026 |
 | XIII.3 | `informe/cap-13/XIII.3-inventario-documentacion.md` | aprobada | AE4 | 17/11/2026 |
 
-## Producto Final AE4 (al 05/11/2026)
+## Producto Final AE4 (al 02/12/2026)
 
 | Elemento | Estado |
 |---|---|
 | AE2 | **Entrega Completa, definitiva** (DEV-AE2 14/2026, segunda revisión del 16/10/2026) |
 | AE3 | Parcial teórico: no aporta insumos al informe (autor, 05/11/2026) |
-| Plan | `00-gestion/plan-cierre-ae4.md`, propuesto el 05/11/2026 |
-| Cap. VII | Revisado el 06/11/2026 (ADR-108, D-73); con el marcador de uso propio del autor (AE4-26) |
-| Cap. VI | Borrador del 16/11/2026 (VI.1 a VI.6), con crítica y consistencia aplicadas; falta la oración de la prueba por un tercero en VI.2 |
-| Caps. VIII, XI, XII, XIII y Conclusiones | Sin redactar |
-| Instrumentos 36, 37 y 39 | Borrador del 05/11/2026 con revisión de Codex (consigna, consistencia, crítico y fuentes) y hallazgos aplicados. Con marcadores para el autor (`pendientes.md`, AE4-18) |
-| Instrumentos 38 y 40, manual de despliegue, plan de implantación, actas | Sin elaborar |
-| Anexos | ADR-107 **propuesto**: I, II y III con tabla de equivalencias. Archivos y remisiones sin cambiar hasta su aceptación |
-| Bitácora | Borrador en `00-gestion/bitacora.md`, del 05/11/2026, pendiente de corrección del autor. Fuera de git por decisión del autor |
-| Anexos | Tres anexos desde el 05/11/2026 (ADR-107, aceptado por delegación del autor). Migración aplicada sin commit; paginación pendiente (AE4-12) |
-| Escala (E-01) | Medida el 05/11/2026 en el contenedor sobre `c9b6746`, rama `cierre-ae4` sin unir: margen de 18,52 con el tamaño por diez; `hallazgos` cruza 2000 ms entre 2500 y 3000 reglas (`01-relevamiento/evidencia/e01-escala-contenedor_20261105.md`) |
-| Plan | `pendientes.md`, sección 00 |
-| Preregistro de la medición (B1) | Fijado el 05/11/2026 y **aceptado por el autor el 06/11/2026** (ADR-098, puntos 31 a 46). Cobertura de 22 de 33 de E2 y de los 5 con éxito falso; tolerancias; reservado de 4 variantes admitido; regla de ejecutores; instrucciones; 702 ejecuciones en cuatro prioridades. Ensayo final completo el 06/11/2026 sobre `congelada`, sin incompletos; se repite sobre la etiqueta. Falta del autor: adjudicar 20 revisiones. Propagación al informe sin lanzar (`01-relevamiento/linea-base/verificacion/20261105-preregistro/LEEME.md`) |
+| Informe completo y devolución AE4 | Devolución AE4 y revisión integral de cierre incorporadas el 02/12/2026: `00-resumen.md` llano (`550` palabras), glosario experimental en `I.3.2` y unificado alfabéticamente A–Z en `A.II.6` (`55` términos en Libro), poda y compactación de cuerpo (`Tabla 1`..`59` correlativas, `100 %` citadas; `42 972` palabras de resumen, cuerpo y conclusiones frente a `46 528` en `HEAD`) y Anexos (`A.I.1`–`16`, `A.II.1`–`8`, `A.III.1`–`47`; `83 019` palabras en fuentes Markdown frente a `94 719` en `HEAD`), anacronismo `bun run diferencial` (`v1.0.0+docs.1` vs `v1.0.0+ci.1`) y atribución de pruebas (`0/15`) corregidos, propuesta de valor calibrada en Caps. IV, VII, XI y Conclusiones, prevalencia de campo y diseño pareado `E-06` (`XI.2`/`XI.4`), reconstrucción declarada de horas desde 251 commits en `V.4` (`92,7 h`–`138,0 h` frente a `184 h` / `238 h` con reserva), y compilación final en `05-entregas/20261202_InformeAE4_Sanchez_v6.docx` (`72 873` palabras en OOXML, `sectPr=4`, 3 anexos en `página 1 de Y`, `0` `Fuente:` en campos `TC`, portada sin «Actividad de Evaluación») y `03-requisitos/20261202_CatalogoRequisitos_Sanchez_v5.xlsx`. Quedan a cargo del autor la inserción del logo, `F9`, exportación a PDF y firma en XII.8 |
+| Libro de trabajo y portafolio | Regenerados `03-requisitos/20261202_CatalogoRequisitos_Sanchez_v4.xlsx` (`Catálogo` 27, `Trazabilidad` 51, `Entidades` 19, `Reglas` 14, `Glosario` 49, `Iteraciones` 4, `Recursos` 25), los `.docx` de Instrumentos 36, 37 y 39 en `05-entregas/portafolio-ae4/`, `00-gestion/entrega-ae4-texto-en-linea.md` y `00-gestion/guia-defensa-ae4.md` |
+| Bitácora | Borrador actualizado al 02/12/2026 en `00-gestion/bitacora.md`. Declarada fuera de Git en VI.4 y XIII.3; requiere `git rm --cached` del autor porque el archivo quedó rastreado en un commit previo |
+| `src/` y prueba diferencial | `src/paquetes/` sin cambios desde `v1.0.0+docs.1` (`4b014df`); incorporados `src/herramientas/diferencial-nativo.ts` (25/25 aprobados en vivo contra `1.18.25`), script `"diferencial"` en `src/package.json` y paso en `.github/workflows/ci.yml`; pendiente commit y etiqueta `v1.0.0+ci.1` del autor |
 
 ## Correcciones pendientes del AE1
 

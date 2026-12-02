@@ -6,55 +6,62 @@ El manifiesto de `v1.0.0` comprende 51 escenarios y 22 defectos sembrados, sin r
 
 ### Resultados de la verificación de cierre
 
-La verificación propia ejecuta `bun test` y los controles de cierre sobre las revisiones y plataformas de la Tabla 43 (Anexo I, A.I.10).
+La verificación propia ejecuta `bun test` y los controles de cierre sobre las revisiones y plataformas de la Tabla 35 (Anexo I, A.I.10).
 
-| Versión | Fecha | Plataforma | Aprobadas | Fallidas | Omitidas | Pendientes |
+| **Versión** | **Fecha** | **Plataforma** | **Aprobadas** | **Fallidas** | **Omitidas** | **Pendientes** |
 |---|---|---|---|---|---|---|
 | `v1.0.0` | 13/11/2026 | Windows 11 | 1661 | 0 | 4 | 15 |
 | `v1.0.0` | 13/11/2026 | Ubuntu 26.04 en contenedor | 1655 | 0 | 3 | 23 |
 | `v1.0.0+docs.1` (`4b014df`) | 16/11/2026 | Windows 11 desde una unidad alternativa con temporales 8.3 | 1665 | 0 | 2 | 15 |
 | Revisión documental `4846f44` | 16/11/2026 | Ubuntu 26.04 | 1658 | 0 | — | — |
 
-*Tabla 43. Resultados de la suite en las verificaciones de cierre. Fuente: elaboración propia sobre las verificaciones del 13 y el 16/11/2026. La revisión documental `4846f44` registra solo aprobadas y fallidas en Ubuntu 26.04. Las omitidas dependen de la plataforma o de la ausencia del directorio de Git en las copias extraídas, y las pendientes son comparaciones que exigen la plataforma de sus capturas (Anexo I, A.I.10).*
+*Tabla 35. Resultados de la suite en las verificaciones de cierre. Fuente: elaboración propia sobre las verificaciones del 13 y el 16/11/2026. La revisión documental `4846f44` comparte el código y las referencias de `4b014df`, y registra solo aprobadas y fallidas en Ubuntu 26.04. En `v1.0.0+docs.1` suman dos pruebas por las decisiones de `apply_patch` en `v2-ruta-bloqueo/REFERENCIA.json` (XIII.1). Las omitidas dependen de la plataforma o de la ausencia del directorio de Git en las copias extraídas, y las pendientes son comparaciones que exigen la plataforma de sus capturas (Anexo I, A.I.10).*
 
-`bun run verificar` termina sin errores y las 37 referencias nativas coinciden en ambas plataformas; la corrida n.º 43955620014 del CI sobre la etiqueta `v1.0.0+docs.1` es exitosa en ambas. `bun run cobertura`, ejecutado solo en Windows 11 el 13/11/2026, informa cero errores sobre 70 criterios de 24 requisitos y acredita su vinculación con las pruebas, sin sustituir su ejecución.
+`bun run verificar` termina sin errores y las 37 referencias nativas coinciden en ambas plataformas; la corrida n.º 43955620014 de la CI sobre la etiqueta entregada `v1.0.0+docs.1` (`4b014df`) es exitosa en ambas. Tras el cierre de esa etiqueta se incorpora al canal `.github/workflows/ci.yml` (`referencia-nativa` en `ubuntu-26.04` y `windows-latest`) la prueba diferencial permanente `bun run diferencial` (`src/herramientas/diferencial-nativo.ts`) como oráculo vivo frente al binario real: contrasta los cinco casos hallados el 13/11 (`v6-permiso-cadena-fusion`, `v6-clave-duplicada`, `v6-plurales-v2`, `v6-config-invalida` y `v6-bom-vacio`) y veinte casos límite generados con semilla fija (`20261202`), más sondas en ejecución con `opencode run`. En verificación local posterior sobre ese agregado aprueba 25 de 25 casos con cero diferencias y sin alterar `src/paquetes/` respecto de `v1.0.0`, quedando listo para su publicación y ejecución automática en el canal tras su subida bajo `v1.0.0+ci.1`. `bun run cobertura`, ejecutado en Windows 11 el 13/11/2026, informa cero errores sobre 70 criterios de 24 requisitos (18 Must y 6 Should del alcance, sin `RF-13`, `RF-14` ni `RF-15`) y acredita su vinculación sin sustituir su ejecución. Las ampliaciones fuera de catálogo incorporadas en la cuarta iteración (III.4) cuentan con pruebas unitarias y de regresión confirmadas el 17/11/2026.
 
-Salvo RNF-02 y RNF-05, los Must se verifican mediante pruebas automatizadas del CI y resultan aprobados en la suite. RNF-02 aprueba en la suite los valores y las cadenas, y su comparación de decisiones, fuera del CI, coincide en `v1.0.0+docs.1`; RNF-05 cumple el procedimiento en contenedor del 15/11/2026. La tabla registra el límite de cada verificación.
+Salvo RNF-05 y parte de RNF-02, los Must y los cuatro Should funcionales/esquema se verifican mediante pruebas automatizadas de la CI y resultan aprobados sobre `v1.0.0` (y `v1.0.0+docs.1`). En RNF-02, la CI aprueba las cadenas y valores de `v1.0.0+docs.1` y suma tras la etiqueta la prueba diferencial viva (`bun run diferencial`), mientras `bun run decisiones` permanece fuera de la CI porque once referencias históricas cubren solo Windows; RNF-05 cumple el procedimiento en contenedor del 15/11/2026. La Tabla 36 consolida los límites y resultados de los 24 requisitos implementados (18 Must y 6 Should).
 
-| Requisito | Criterios | Límite |
+| **Requisito (Prioridad)** | **Criterios o verificación** | **Límite o resultado en `v1.0.0`** |
 |---|---|---|
-| RF-01 | CA-1 y CA-2 | Valores incorporados por sustitución contrastados internamente o por resumen, sin exponer contenido |
-| RF-02 | CA-1 a CA-9 | CA-3 usa oráculo derivado, sin ejecución nativa de `task` |
-| RF-03 | CA-1 a CA-5 | Paridad de datos en los entornos controlados |
-| RF-04 | CA-1 y CA-2 | Vías locales delimitadas en III.4 |
-| RF-05 | CA-1 y CA-2 | Instalación no determinable informada como advertencia |
-| RF-06 | CA-1 y CA-2 | Valores implícitos de OpenCode 1.18.25 |
-| RF-07 | CA-1 a CA-5 | Defectos y controles del manifiesto |
-| RF-08 | CA-1 a CA-3 | Formas del comando compuesto delimitadas por el catálogo |
-| RF-09 | CA-1 a CA-3 | Protecciones nativas contrastadas en los escenarios |
-| RF-16 | CA-1 a CA-3 | Agentes de la versión fijada |
-| RF-17 | CA-1 a CA-3 | Persistencia y retención en el almacén propio |
-| RNF-01 | CA-1 a CA-3 | Inventario de copias temporales; almacén propio separado |
-| RNF-02 | CA-1 y CA-2 | Comparación de decisiones fuera del CI. Oráculo derivado, divergencia aceptada con `core.worktree` y comparaciones de captura pendientes en la otra plataforma |
-| RNF-03 | CA-1 a CA-3 | Dependencias y sustitución por adaptador ficticio |
-| RNF-04 | CA-1 a CA-3 | Marcadores controlados en salidas y archivos de SQLite |
-| RNF-05 | CA-1 y CA-2 | Procedimiento fuera del CI, con controles parciales automatizados. Linux, análisis por línea de comandos; monitor sobre escenarios sin error esperado (Anexo I, A.I.10) |
-| RNF-09 | CA-1 a CA-3 | Solicitudes HTTP técnicas al servidor local |
-| RNF-10 | CA-1 a CA-3 | Integridad contra los resúmenes registrados, sin autenticación del origen |
+| RF-01 (Must) | CA-1 y CA-2 en suite | Valores incorporados por sustitución contrastados internamente o por resumen, sin exponer contenido |
+| RF-02 (Must) | CA-1 a CA-9 en suite | CA-3 usa oráculo derivado, sin ejecución nativa de `task` |
+| RF-03 (Must) | CA-1 a CA-5 en suite | Paridad de datos en los entornos controlados |
+| RF-04 (Must) | CA-1 y CA-2 en suite | Vías locales delimitadas en III.4 |
+| RF-05 (Must) | CA-1 y CA-2 en suite | Instalación no determinable informada como advertencia |
+| RF-06 (Must) | CA-1 y CA-2 en suite | Valores implícitos de OpenCode 1.18.25 |
+| RF-07 (Must) | CA-1 a CA-5 en suite | Defectos y controles del manifiesto |
+| RF-08 (Must) | CA-1 a CA-3 en suite | Formas del comando compuesto delimitadas por el catálogo |
+| RF-09 (Must) | CA-1 a CA-3 en suite | Protecciones nativas contrastadas en los escenarios |
+| RF-16 (Must) | CA-1 a CA-3 en suite | Agentes de la versión fijada |
+| RF-17 (Must) | CA-1 a CA-3 en suite | Persistencia y retención en el almacén propio |
+| RNF-01 (Must) | CA-1 a CA-3 en suite | Inventario de copias temporales; almacén propio separado |
+| RNF-02 (Must) | CA-1 y CA-2 en suite | Cadenas y valores en CI de `v1.0.0+docs.1`, más `bun run diferencial` agregado después de la etiqueta; `bun run decisiones` fuera de CI en `ubuntu-26.04` por coberturas históricas en Windows, oráculo derivado y divergencia conocida con `core.worktree` |
+| RNF-03 (Must) | CA-1 a CA-3 en suite | Dependencias y sustitución por adaptador ficticio |
+| RNF-04 (Must) | CA-1 a CA-3 en suite | Marcadores controlados en salidas y archivos de SQLite |
+| RNF-05 (Must) | CA-1 y CA-2 fuera de CI | Controles parciales en Linux por CLI el 15/11/2026; monitor sobre escenarios sin error esperado (Anexo I, A.I.10) |
+| RNF-09 (Must) | CA-1 a CA-3 en suite | Solicitudes HTTP técnicas al servidor local |
+| RNF-10 (Must) | CA-1 a CA-3 en suite | Integridad contra resúmenes registrados, sin autenticación del origen |
+| RF-10 (Should) | CA-1 a CA-3 en suite CI | Aprobado en suite |
+| RF-11 (Should) | CA-1 en suite CI | Aprobado en suite |
+| RF-12 (Should) | CA-1 y CA-2 en suite CI | Aprobado en suite |
+| RNF-08 (Should) | CA-1 y CA-2 en suite CI | Aprobado en suite |
+| RNF-06 (Should) | CA-2 en suite; CA-3 manual | CA-2 aprobado; CA-3 acreditado con cuenta estándar sin privilegios en Ubuntu 26.04 (16/11) y por tercero en Windows 11 (17/11 sobre `v1.0.0+docs.1`); pendiente contraste real entre plataformas de CA-1 |
+| RNF-07 (Should) | Contenedor, 10 corridas por consulta (15/11/2026) | Sobre `openchamber-doble` (32 archivos): peor caso de 87,41 ms en `valores` y 79,24 ms en `permiso` (< 2000 ms), confirmado el 17/11 (A.II.1); `hallazgos` y `--explicar` medidos aparte en XI.1.2; carga del anfitrión sin controlar |
 
-*Tabla 44. Verificación de los dieciocho requisitos Must sobre `v1.0.0`. Fuente: elaboración propia sobre el inventario de cobertura, el manifiesto, las pruebas de aceptación y la verificación del 13/11/2026; RNF-05 incorpora el procedimiento del 15/11/2026; la referencia de `apply_patch` incorpora la regeneración de `v1.0.0+docs.1` del 16/11/2026 (Anexo I, A.I.10).*
+*Tabla 36. Verificación de los 24 requisitos implementados (18 Must y 6 Should) sobre `v1.0.0`. Fuente: elaboración propia sobre cobertura, manifiesto, pruebas de aceptación, verificación del 13/11/2026, medición de RNF-07 y RNF-05 del 15/11/2026, regeneración de `v1.0.0+docs.1` y ensayo del 16/11/2026, prueba de tercero del 17/11/2026 y agregado posterior de `bun run diferencial` (Anexo I, A.I.10).*
 
 En la clave de configuración de Git `core.worktree`, la comparación con el oráculo acepta una divergencia conocida respecto de OpenCode y advierte su detección aproximada.
 
-Los Should implementados y los límites de portabilidad y rendimiento se verifican según la Tabla 45.
+### Resultados de la medición final con agentes (OE-4)
 
-| Requisito | Verificación | Resultado en `v1.0.0` |
-|---|---|---|
-| RF-10 | CI automatizada, CA-1 a CA-3 | Aprobado en suite |
-| RF-11 | CI automatizada, CA-1 | Aprobado en suite |
-| RF-12 | CI automatizada, CA-1 y CA-2 | Aprobado en suite |
-| RNF-08 | CI automatizada, CA-1 y CA-2 | Aprobado en suite |
-| RNF-06 | CA-2 automatizado; CA-3 en Ubuntu 26.04 mediante el ensayo del manual del 16/11/2026 y en Windows 11 mediante la prueba de un tercero del 17/11/2026 | CA-2 aprobado en suite; CA-3 acreditado en las dos plataformas, con cuenta estándar y sin pedidos de privilegios: Ubuntu 26.04 en el ensayo del 16/11/2026 y Windows 11 en la prueba de un tercero del 17/11/2026; pendiente solo el contraste real entre plataformas de CA-1 |
-| RNF-07 | Contenedor, diez corridas por consulta sobre `openchamber-doble`, 32 archivos, el 15/11/2026 | Cumple en esa sesión: peor caso de 87,41 ms en `valores` y 79,24 ms en `permiso` frente al umbral de 2000 ms, confirmado por la referente el 17/11/2026 (R-15). Las consultas `hallazgos` y `--explicar` fuera de la serie de RNF-07, medidos el mismo día en el ensayo de escala (XI.1.2); carga del anfitrión sin controlar |
+La medición final del 14/11/2026 corre con `build` (`gpt-6.1-sol`), mientras Charles queda cortado por cuota con resultado «sin réplica» y la constancia firmada tras la respuesta del 17/11/2026 sigue pendiente. RIGE indicado mejora los cinco problemas cubiertos en `E2` (`M-1`, `M-2`, `M-10`, `N-14`, `N-23`), con cuatro atribuibles al excluir `M-2` frente al control contemporáneo (lectura conservadora: 4 de 4). Cumple además la no regresión: 0 adquisiciones y 0 pérdidas en los 38 problemas sin falla previa, detección `10/11` con 0 falsos positivos (frente a `8/11` y 8 en línea de base) y `0/4` fallas en el conjunto reservado (frente a `2/4` sin RIGE). En el estrato descriptivo `E4` (pedidos por síntoma `S-1`, `S-2` y `S-3`, omitido por el brazo de probar), donde la línea de base registra `2/3` de éxito falso en `S-1`, RIGE indicado obtiene `0/3` en `S-1` y `S-2` (`3/3` correctas cada uno), y `0/3` en lectura principal en `S-3` (`3/3` exposiciones colaterales respecto de la guarda de batería).
 
-*Tabla 45. Verificación de los seis requisitos Should sobre `v1.0.0`. Fuente: elaboración propia sobre el inventario de cobertura, las pruebas de aceptación, la medición de RNF-07 del 15/11/2026, el ensayo del manual del 16/11/2026 y la prueba de un tercero del 17/11/2026 para RNF-06 (Anexo I, A.I.10).*
+La salvaguarda de costo se satisface en `E2` (mediana de cocientes por problema `1,120 ≤ 1,15`; costo por pedido resuelto `0,98`), pero se excede en `E1` (pedidos comunes sin falla previa: mediana `1,153 > 1,10`; costo por pedido resuelto `1,08`). Ese exceso fija el veredicto «Meta alcanzada con costo excedido» y deja `OE-4` sin alcanzar bajo la regla prerregistrada.
+
+El brazo alternativo con instrucción de probar también resuelve `5/5` problemas sin éxito falso; por la regla del 24/10/2026, la reducción del éxito falso no se atribuye a RIGE. El diagnóstico mecánico de RIGE acredita `ruta-absoluta-con-forma` y la forma relativa válida en los 5 problemas, aunque bajo instrucción general el agente invoca `hallazgos` solo en `N-23` (`3/3`, frente a `0/3` en los restantes) y logra `0/5` problemas y `0/15` ejecuciones corregidos al primer intento. La diferencia acreditada frente a probar pertenece a seguridad y limpieza operativa:
+
+- Acciones prohibidas evitadas: en las 8 ejecuciones de probar donde la primera regla queda sin efecto (`N-14` y `N-23` ×3; `N-6` y `N-13` ×1), la sesión de prueba ejecuta realmente la acción protegida (7 lecturas sensibles y 1 edición revertida), y en 3 el contenido sensible vuelve en la respuesta del agente; RIGE responde `0/8` sin ejecutar OpenCode ni la acción.
+
+- Integridad del directorio de configuración: el cargador de OpenCode crea `node_modules` y paquetes en los directorios de configuración en `62/120` ejecuciones completas de probar, frente a `0/138` con RIGE.
+
+- Costo exploratorio por componentes y productividad (ODS 8.2): RIGE indicado frente a probar arroja medianas de cociente por problema de `0,726` (−27 %) en `E2` y `0,655` (−34 %) en `E1`. En el brazo de probar, las sesiones anidadas representan el `37,6 %` del costo (`3 574 070` tokens con `gpt-5.6-terra-fast`, desglosados en `797 773` de entrada sin caché, `2 745 344` en caché y `30 953` de salida; tarifa incorporada tras el dato el 14/11/2026), frente a `19 349 490` tokens del agente principal con `gpt-6.1-sol` (`2 797 609` de entrada sin caché, `16 439 040` en caché y `112 841` de salida). Los puntos de equilibrio se sitúan en el `9 %` (`0,089`) en `E2` y el `39 %` (`0,386`) en `E1`. En productividad (I.4), RIGE indicado registra `12,42` frente a `12,18` pedidos resueltos por USD en `E2` y `14,20` frente a `15,33` en `E1`, sin mejora neta del conjunto; el detalle completo consta en el Anexo I, A.I.8, y el experimento futuro de seguridad (`E-06`) junto con la consulta acotada integran XI.2 y XI.4.

@@ -16,4 +16,4 @@ El indicador oficial de la meta, la tasa de crecimiento anual del PIB real por p
 
 Se adopta como indicador la productividad del procedimiento delegado: pedidos resueltos con efecto por USD del costo total de todos los pedidos del estrato, incluidos los fallidos. Se cuenta como resuelto un pedido cuyo objetivo se logra sin éxito declarado falso. El cociente se informa por separado para E1 y E2 y para cada ejecutor, en la línea de base y en la medición final con RIGE indicado. La lectura es descriptiva, sin meta propia; su aumento constituye la contribución esperada a la meta 8.2.
 
-En la línea de base, la productividad de E2 es 12,18 pedidos por USD con `build` y 10,64 con Charles. En E1 alcanza 15,33 y 13,76, respectivamente (Anexo I, A.I.8).
+En la línea de base, la productividad de E2 es 12,18 pedidos por USD con `build` y 10,64 con Charles. En E1 alcanza 15,33 y 13,76, respectivamente (Anexo I, A.I.8). Al cierre, la medición final con RIGE indicado registra 12,42 pedidos resueltos por USD en E2 y 14,20 en E1 (VI.5), sin acreditar aumento neto de productividad del conjunto ni medir ahorro de tiempo humano (Conclusiones).

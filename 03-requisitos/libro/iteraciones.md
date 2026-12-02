@@ -26,7 +26,7 @@ RF-12 se traslada a la iteración 3 el 30/10/2026. En ella se aceptan CA-9 de RF
 | **Presupuesto efectivo resultante**              | **190 h: 136 técnicas y 54 de reserva**                                                  |
 | Fase de cierre posterior al período (estimación) | 48 h efectivas en las semanas 15 y 16, sujetas a la confirmación de las fechas de la AE4 |
 
-*Tabla 14. Presupuesto de horas-persona del proyecto. Fuente: elaboración propia sobre el Instrumento 24.*
+*Tabla 33. Presupuesto de horas-persona del proyecto. Fuente: elaboración propia sobre el Instrumento 24.*
 
 | **Iteración** | **Tarea**                                                                           | **Requisitos**                              | **Horas** |
 |---------------|-------------------------------------------------------------------------------------|---------------------------------------------|-----------|
@@ -56,7 +56,7 @@ RF-12 se traslada a la iteración 3 el 30/10/2026. En ella se aceptan CA-9 de RF
 | 4             | Corrección de defectos, regresión completa, prueba de clonado y archivo de lectura; acreditación de RNF-06 y RNF-07 | Requisitos Must; RNF-06 y RNF-07 | 11        |
 |               | **Total de la capacidad técnica efectiva**                                          |                                             | **136**   |
 
-*Tabla 16. Estimación de horas por tarea e iteración. Fuente: elaboración propia.*
+*Tabla 35. Estimación de horas por tarea e iteración. Fuente: elaboración propia.*
 
 | **Orden** | **Qué se posterga**                                                                                                       | **Horas liberadas** | **Acumulado** |
 |-----------|---------------------------------------------------------------------------------------------------------------------------|---------------------|---------------|
@@ -68,7 +68,7 @@ RF-12 se traslada a la iteración 3 el 30/10/2026. En ella se aceptan CA-9 de RF
 | 6         | RF-07 · hallazgos, con su vista web y su salida por línea de comandos (CU-04)                                             | 16                  | 35            |
 | 7         | Estabilización, reducida de 11 h a 1 h                                                                                    | 10                  | 45            |
 
-*Tabla 17. Cláusula de contingencia ante una caída de un tercio de la capacidad técnica. Fuente: elaboración propia sobre la Tabla 16.*
+*Tabla 36. Cláusula de contingencia ante una caída de un tercio de la capacidad técnica. Fuente: elaboración propia sobre la Tabla 35.*
 
 | **Cláusula de contingencia (hoja Iteraciones)** | **Valor declarado** |
 |---|---|

@@ -18,25 +18,13 @@ RF-17 exige recuperar una Resolución fechada con los mismos valores, procedenci
 
 - Hallazgo → cálculo en vivo sobre el proyecto actual.
 
-La ruta canónica identifica al Proyecto. Cada Resolución registra instante, herramienta, versiones de la herramienta y de RIGE, resumen de Entradas y formato del documento. El árbol de trabajo se guarda en `contexto.parametros.worktree`, sin columna propia, para reconstruir consultas guardadas de permisos y reglas. Las consultas guardadas recuperan el documento y derivan sus respuestas sin releer las Entradas. La Figura 8 muestra las tablas, claves y multiplicidades.
+La ruta canónica identifica al Proyecto, cada Resolución registra instante, herramienta, versiones y resumen de Entradas, y el árbol de trabajo se guarda en `contexto.parametros.worktree` para reconstruir consultas guardadas sin releer archivos. La Figura 8 muestra tablas, claves, restricciones SQL e índices del esquema (guiones en el Anexo I, A.I.10).
 
 ![](../figuras/cap-09/figura-modelo-datos-v2.png)
 
 *Figura 8. Modelo de datos del almacén: tablas, claves y multiplicidades. Fuente: elaboración propia sobre los guiones de esquema del almacén.*
 
-Los guiones establecen las siguientes restricciones (registro de la evidencia, Anexo I, A.I.10):
-
-- Proyecto y Resolución tienen claves primarias enteras; la ruta del Proyecto es obligatoria y única.
-
-- Cada Resolución pertenece a un Proyecto y cada Entrada leída, a una Resolución, con borrado en cascada.
-
-- El resumen del conjunto contiene 64 caracteres hexadecimales y el documento debe ser JSON válido.
-
-- La clave de Entrada leída combina Resolución y orden. Su vía es obligatoria y distinta del texto vacío; la referencia es obligatoria.
-
-- La condición admite `observada`, `no_observada`, `definida` o `no_definida`; la resolución en ejecución emite solo las tres primeras. El resumen individual admite un valor solo para `observada`.
-
-Los índices ordenan por Proyecto e instante y por resumen de Entradas. Los disparadores rechazan actualizaciones de Resoluciones y Entradas leídas. Estas últimas registran su condición, mientras las consultas recuperan las entradas del documento JSON.
+Los disparadores rechazan actualizaciones de Resoluciones y Entradas leídas; cada entrada admite las condiciones `observada`, `no_observada`, `definida` o `no_definida` (restringida en ejecución a las tres primeras).
 
 ### IX.2.2 · Ciclo de vida y versionado
 
@@ -46,14 +34,14 @@ La retención conserva las últimas 20 Resoluciones por Proyecto. En la transacc
 
 Las variables que ubican una vía inciden a través de las Entradas de archivo halladas. `OPENCODE_CONFIG_CONTENT` y `OPENCODE_PERMISSION` constituyen Entradas: aportan la huella de su contenido al resumen conjunto, con resumen individual nulo. Las sustituciones aportan tipo, origen y condición, sin contenido, al documento y al resumen conjunto.
 
-El esquema del almacén y el formato del documento tienen versión 2, con numeraciones independientes de RIGE y del esquema de salida. Se descarta un número de versión único para que un cambio interno del almacén no altere el contrato de salida que consumen los agentes (Anexo III, A.III.3). `bun run esquema` aplica los guiones explícitamente y es idempotente. Los documentos anteriores requieren repetir el análisis.
+El esquema del almacén y el formato del documento tienen versión 2, con numeraciones independientes de RIGE y del esquema de salida. Se descarta un número de versión único para aislar el contrato de salida que consumen los agentes frente a cambios internos del almacén (Anexo III, A.III.3). `bun run esquema` aplica los guiones explícitamente y es idempotente. Los documentos anteriores requieren repetir el análisis.
 
-Las operaciones que usan el almacén son `servir`, `comparar`, `recientes` y `estado`. Las tres primeras abren y verifican el almacén; ante un esquema ausente o incompatible devuelven `almacen-sin-esquema`. La lectura también rechaza documentos de formato incompatible. `estado` por CLI consulta existencia y esquema sin crear la base; si falta el esquema informa `versionEsquema: null` y termina con código 0.
+Además de `esquema`, las operaciones que usan el almacén son `servir`, `comparar`, `recientes` y `estado`. Las tres primeras abren y verifican el almacén; ante un esquema ausente o incompatible devuelven `almacen-sin-esquema`. La lectura también rechaza documentos de formato incompatible. `estado` por CLI consulta existencia y esquema sin crear la base; si falta el esquema informa `versionEsquema: null` y termina con código 0.
 
-Las seis consultas de proyecto por CLI resuelven en memoria, sin abrir ni verificar el almacén. SQLite activa claves foráneas, escritura anticipada y `secure_delete = ON`; este último sobrescribe con ceros los documentos JSON eliminados al rotar la retención, como defensa adicional sobre eventuales valores literales declarados respecto del resguardo de IX.1.1.
+Las seis consultas de proyecto por CLI resuelven en memoria y prescinden del almacén; se descarta persistirlas en SQLite para evitar bloqueos y latencia ante invocaciones paralelas de agentes. En las operaciones de almacén, SQLite activa claves foráneas y concurrencia en modo WAL, que admite lectores simultáneos con la escritura web. Además, `secure_delete = ON` sobrescribe con ceros los documentos JSON eliminados al rotar la retención, como resguardo adicional ante eventuales valores literales declarados (III.4; XI.5.1).
 
 ### IX.2.3 · Alternativas descartadas
 
-Se descarta persistir respuestas particulares porque pierden la Resolución recuperable del dominio. El modelo relacional completo duplica la estructura del núcleo y exige migraciones ante cambios del rastro; el híbrido cede consultas de Elementos en SQL y exige versionar el documento (Anexo III, A.III.3).
+Se descarta persistir respuestas particulares porque pierden la Resolución recuperable del dominio. El modelo relacional completo duplica la estructura del núcleo y exige migraciones ante cambios del rastro; el híbrido cede consultas de Elementos en SQL y exige versionar el documento (Anexo III, A.III.3). Este diseño responde al aislamiento de `nucleo` (IX.1.1): como el núcleo ignora la persistencia, `rige` serializa el documento JSON versionado sin acoplar tablas relacionales a OpenCode ni condicionar un segundo adaptador. A su vez, la clave por ruta canónica y la retención acotan el historial a resoluciones por proyecto y mantienen fuera las relaciones entre elementos diferidas en `RF-13` (III.4; XI.4).
 
-El límite de retención procede de RF-17 CA-3, validado con la referente. Se descartan la retención ilimitada por su crecimiento y la retención por antigüedad porque tampoco acota el volumen por Proyecto (Anexo III, A.III.3).
+El límite de retención procede de RF-17 CA-3, validado con la referente. Se descartan la retención ilimitada por su crecimiento y la retención por antigüedad porque deja sin acotar el volumen por Proyecto (Anexo III, A.III.3).

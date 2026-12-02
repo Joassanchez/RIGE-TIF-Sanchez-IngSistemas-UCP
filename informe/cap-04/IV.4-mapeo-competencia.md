@@ -17,7 +17,7 @@ La granularidad de la procedencia responde a la demanda declarada por la referen
 
 La asignación horizontal sigue la salida documentada; la vertical exige acreditar el origen con el detalle de cada nivel. La procedencia se distingue de la verificación del efecto conforme al diagnóstico de I.3.3.
 
-El relevamiento documental propio del 01/10/2026 clasifica 33 soluciones por contraste de documentación oficial, README y páginas de paquetes (Anexo I, A.I.4). Ese universo difiere de los 33 problemas del banco E2 descritos en I.3.2.
+El relevamiento documental propio del 01/10/2026 clasifica 33 soluciones por contraste de documentación oficial, README y páginas de paquetes, ubicadas en la Figura 5 (Anexo I, A.I.4). Ese universo difiere de los 33 problemas del banco E2 descritos en I.3.2.
 
 ![Mapa de posicionamiento de las soluciones relevadas](../figuras/cap-04/figura-mapeo-competencia-v2.png){width="5.625in" height="4.21875in"}
 
@@ -27,9 +27,9 @@ RIGE `v1.0.0` ocupa (3, 2): decisión con procedencia por declaración. El contr
 
 Sobre OpenCode, `debug config`, `debug agent`, OCCM, CC Switch y agnix ocupan posiciones parciales respecto de esa combinación. La vacancia corresponde a la celda (3, 2). La detección de declaraciones sin efecto, RF-07, queda fuera de los ejes. La ejecución de una herramienta mediante `opencode debug agent --tool` queda fuera del criterio de evaluación estática (Anexo I, A.I.3).
 
-Las soluciones sobre otras herramientas exigen cambiar de herramienta al usuario de OpenCode. Amp se aproxima por la decisión con procedencia por alcance; Codex `execpolicy check`, por la decisión sin procedencia (`(3, 0)`), y `Codex app-server config/read`, por la capa sin posición ni decisión (`(1, 1)`). Su cercanía expresa similitud funcional, con presión competitiva desconocida.
+Las soluciones sobre otras herramientas exigen cambiar de herramienta al usuario de OpenCode. Amp se aproxima por la decisión con procedencia por alcance; Codex `execpolicy check`, por la decisión sin procedencia (`(3, 0)`), y Codex `app-server config/read`, por la capa sin posición ni decisión (`(1, 1)`). Su cercanía expresa similitud funcional, con presión competitiva desconocida.
 
-Claude Code Config Manager se aproxima a V=2 para valores por su navegación a la línea JSON (Onufriichuk, 2026). La lectura conservadora lo sitúa en V=1 porque la cadena entre decisión y declaración queda sin acreditar; conserva la vacancia en la celda (3, 2) (Anexo I, A.I.4).
+Claude Code Config Manager se aproxima a V = 2 para valores por su navegación a la línea JSON (Onufriichuk, 2026). La lectura conservadora lo sitúa en V = 1 porque la cadena entre decisión y declaración queda sin acreditar; conserva la vacancia en la celda (3, 2) (Anexo I, A.I.4).
 
 Una alternativa sobre OpenCode que combine decisión y declaración determinante, o un sustituto que iguale el diagnóstico, invalida la vacancia atribuida a RIGE. Los precedentes de otros dominios quedan fuera del mapa y se conservan como antecedentes de diseño (Anexo I, A.I.4). Los sustitutos del flujo se analizan en IV.3.
 

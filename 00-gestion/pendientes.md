@@ -4,7 +4,20 @@ Solo tareas abiertas, con lo que falta. Los ítems cerrados se eliminan (el hist
 
 Severidad: **B** bloqueante · **I** importante · **M** menor.
 
-## 00. AE4 · Producto Final (carga hasta el 17/11/2026, 23:59 h; coloquio 19 o 20/11/2026)
+## 00. Cierre para defensa oral final (al 02/12/2026)
+
+La devolución de la AE4 queda incorporada y verificada en el informe, el Libro de trabajo (`.xlsx`), los Instrumentos 36, 37 y 39 (`.docx`), el canal de integración continua (`src/herramientas/diferencial-nativo.ts`, `src/package.json`, `.github/workflows/ci.yml`, `src/README.md`, `src/pruebas/arquitectura/entorno.test.ts`, sin modificar `src/paquetes/`), `00-gestion/entrega-ae4-texto-en-linea.md` y `00-gestion/guia-defensa-ae4.md`. Quedan exclusivamente las acciones manuales del autor previas a la defensa:
+
+- **Devolución docente:** copiar el correo completo de la devolución AE4 en `catedra/devolucion-AE4.md`.
+- **Git, bitácora y CI:** retirar `00-gestion/bitacora.md` del índice (`git rm --cached 00-gestion/bitacora.md` con regla en `.gitignore`), confirmar los commits preparados, publicar etiqueta anotada `v1.0.0+ci.1` (`git push origin main --tags`) y completar en `00-gestion/entrega-ae4-texto-en-linea.md` el identificador de corrida de GitHub Actions y el enlace de la grabación de contingencia (Instrumento 40).
+- **Word y PDF (`05-entregas/20261202_InformeAE4_Sanchez_v6.docx`):** insertar el logo UCP en portada, actualizar todos los campos (`Ctrl+E` → `F9`), verificar los tres saltos `página 1 de Y` en Anexos I–III, firmar XII.8 (o su versión impresa) y exportar a PDF.
+- **Libro `.xlsx` (`03-requisitos/20261202_CatalogoRequisitos_Sanchez_v5.xlsx`):** abrir en Excel y revisar la hoja «Panel» tras el recálculo de fórmulas (55 términos ordenados A–Z en `Glosario`).
+- **Hoja de ruta posterior (`XI.2` / `XI.4`, E-06 y estudio de prevalencia):** quedan diseñados el experimento pareado `E-06` (`agente instruido para probar` vs `agente instruido para consultar RIGE`, `n = 12` en escenario base `0,50`) y los estudios de prevalencia en repositorios GitHub y piloto pasivo en EMSA (este último sujeto a conformidad `D2` y firma de constancia v3 tras la entrega).
+- **Portafolio y enlaces externos:** comprobar tablero de Trello y enlaces públicos en ventana de incógnito.
+
+---
+
+### Historial de cierre AE4 (carga hasta el 17/11/2026, 23:59 h; coloquio 19 o 20/11/2026)
 
 **Secuencia y forma de trabajo: `00-gestion/plan-cierre-ae4.md`.** Materiales: `catedra/AE4/`, incluido `04_Libro_de_Trabajo_AE4.xlsx`. La AE3 fue un parcial teórico y no aporta insumos. La segunda revisión del dictamen de la AE2 (`catedra/AE2/`) deja la **AE2 en Entrega Completa** y la declara definitiva. El criterio de la cátedra del 08/10 y la consigna v02 admiten la IA declarada: **DV2-04 y la reescritura de DV2-03 quedan sin efecto**; sigue exigida la declaración completa.
 

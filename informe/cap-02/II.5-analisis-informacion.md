@@ -2,29 +2,25 @@
 
 ### II.5.1 · Encuadre del sector donde vive el problema
 
-El problema pertenece al subsector de desarrolladores y equipos que delegan tareas en herramientas de programación basadas en agentes, y de sus proveedores. El sector de los recursos es el de Software y Servicios Informáticos de Argentina y del Nordeste, que aporta desarrollo, implementación, mantenimiento, soporte y servicios asociados (II.5.5).
-
-El crecimiento de la actividad agéntica sostiene verificar su configuración (Galster, Mohsenimofidi, Böhme et al., 2026). La heterogeneidad de mecanismos sostiene el núcleo con adaptadores, previsto por RNF-03 (Galster, Mohsenimofidi, Lulla et al., 2026).
-
-El caso regional consta en II.3.3; los límites de cobertura, en II.2.4.
+El sector pertenece a desarrolladores y equipos que delegan cambios de configuración en herramientas agénticas, mientras los recursos provienen de Software y Servicios Informáticos de Argentina y del Nordeste (II.5.5). El crecimiento agéntico documentado y la heterogeneidad entre herramientas justifican el núcleo con adaptadores de RNF-03 (Galster, Mohsenimofidi, Böhme, et al., 2026; Galster, Mohsenimofidi, Lulla, et al., 2026); el caso contextual consta en II.3.3 y su alcance, en II.2.4.
 
 ### II.5.2 · Análisis del entorno (PESTEL)
 
+La Tabla 11 resume los factores PESTEL con impacto decisorio; política y ambiente permanecen sin factores modificadores.
+
 | **Dimensión** | **Factor y evidencia** | **Implicancia decisoria** |
 |---|---|---|
-| Tecnológica | Mecanismos heterogéneos (Galster, Mohsenimofidi, Lulla et al., 2026) | Limitar el alcance inicial a OpenCode y diferir otros adaptadores (I.6.5) |
-| Tecnológica | Cadencia de versiones y cambios de configuración, permisos o agentes (II.3.4) | Fijar 1.18.25 y declarar la versión resuelta; impacto de readaptación por determinar |
+| Tecnológica | Mecanismos heterogéneos (Galster, Mohsenimofidi, Lulla, et al., 2026) | Limitar el alcance inicial a OpenCode y diferir otros adaptadores (I.6.5) |
+| Tecnológica | Cadencia de versiones y cambios de configuración, permisos o agentes (II.3.4) | Fijar 1.18.25, rechazar otra versión (RF-05) y agrupar la readaptación en cortes trimestrales presupuestados en X.3 (verificación en E-04) |
 | Social | Delegación y consulta programática declaradas (II.3.3) | Ofrecer línea de comandos con salida estructurada para agentes (I.6.2) |
 | Económica | Consumo de tokens declarado, sin cuantificar (II.3.3) | Controlar el costo con la salvaguarda de I.3.4 |
-| Legal | Ley N.º 25.326 aplicable a datos personales del relevamiento (Anexo II, A.II.4) | La referente autoriza la publicación de su nombre y rol (constancia conjunta) (II.6.2) |
+| Legal | Datos personales del relevamiento (Ley N.º 25.326, 2000; Anexo II, A.II.4) y licencia MIT de OpenCode (Anexo II, A.II.5) | Exigir consentimiento documentado para identificar informantes (constancia conjunta; II.6.2), excluir recolección de datos personales en el producto y conservar el aviso y la licencia MIT del código incorporado (RNF-10) |
 
-*Tabla 15. Factores del entorno e implicancias. Fuente: elaboración propia.*
-
-Las dimensiones política y ambiental quedan sin factores registrados que modifiquen una decisión del proyecto.
+*Tabla 11. Factores del entorno e implicancias. Fuente: elaboración propia.*
 
 ### II.5.3 · Cadena de valor
 
-La pérdida se sitúa en la revisión del resultado del desarrollo asistido por agentes, dentro del entorno individual (I.3.3; I.6.5). Se descarta analizar la cadena de EMSA porque queda fuera del ámbito de implantación y su proceso es ajeno al problema (Anexo III, D-15).
+La Tabla 12 sitúa la pérdida en la revisión del resultado del desarrollo asistido por agentes, dentro del entorno individual (I.3.3; I.6.5). Se descarta analizar la cadena de EMSA porque queda fuera del ámbito de implantación y su proceso es ajeno al problema (Anexo III, D-15).
 
 | **Tipo** | **Actividad** | **Relación con el problema** | **Implicancia decisoria** |
 |---|---|---|---|
@@ -37,7 +33,7 @@ La pérdida se sitúa en la revisión del resultado del desarrollo asistido por 
 | De apoyo | Gestión de permisos y seguridad | Requiere decisiones y protecciones nativas | Distinguir reglas nativas y declaradas; advertir protecciones desactivadas (RF-02 y RF-09) |
 | De apoyo | Documentación y convenciones | Aporta archivos de contexto | Incluir instrucciones; excluir evaluar su calidad (I.6.5) |
 
-*Tabla 16. Cadena de valor del desarrollo asistido por agentes. Pérdidas en ejecución supervisada, revisión y configuración. Fuente: elaboración propia.*
+*Tabla 12. Cadena de valor del desarrollo asistido por agentes. Pérdidas en ejecución supervisada, revisión y configuración. Fuente: elaboración propia.*
 
 RIGE interviene principalmente en la revisión, con la configuración como actividad de apoyo y el costo humano delimitado en II.2.4.
 
@@ -46,7 +42,7 @@ RIGE interviene principalmente en la revisión, con la configuración como activ
 | **Elemento** | **Implicancia decisoria** |
 |---|---|
 | F1. Relevamiento técnico propio reproducible de OpenCode 1.18.25 (Anexo I, A.I.3) | Derivar casos y reglas de mecanismos acreditados; exigir admisión nativa (Anexo III, D-41) |
-| F2. Referente accesible con episodios y prácticas del equipo (II.3.3) | El v0 está validado; el vínculo con el problema reformulado se confirma por correo de la referente del 17/11/2026 (II.6.2) |
+| F2. Referente accesible con episodios y prácticas del equipo (II.3.3) | Validar con la referente el alcance, el v0 y las fronteras (III.4), excluir EMSA de la implantación (I.1.2) y mantener los episodios sin causa fuera de la línea de base (II.6.2) |
 | F3. Herramienta única en versión fija | Verificar OE-1 a OE-3 dentro del cronograma |
 | D1. Frecuencia retrospectiva de una informante, sin registro | Descartar valoración monetaria; usar la línea de base para magnitud y la frecuencia como contexto (I.3.1) |
 | D2. Banco construido, sin muestreo de la práctica (II.2.4) | Anclar el criterio de éxito problema por problema en la línea de base (I.3.4) |
@@ -54,10 +50,10 @@ RIGE interviene principalmente en la revisión, con la configuración como activ
 | O1. Combinación de decisión y procedencia por declaración vacante en soluciones sobre OpenCode (Anexo I, A.I.4) | Priorizar decisión y procedencia por declaración (Anexo III, D-59) |
 | O2. Solicitud pública en otra herramienta (Winning, 2026) | Conservar núcleo independiente, RNF-03, y único adaptador inicial |
 | O3. Consulta programática y delegación declaradas (II.3.3) | Mantener salida estructurada para agentes (I.6.2) |
-| A1. Riesgo de obsolescencia por cambios de versión (Tabla 15) | Fijar versión, declararla y verificar casos antes de medir |
-| A2. Corrección nativa, regla léxica o instrucción al agente (I.1.5) | Acotar la parte del diferencial ligada a la ruta absoluta |
+| A1. Riesgo de obsolescencia por cambios de versión (Tabla 11) | Fijar OpenCode 1.18.25, rechazar otra versión (RF-05) y planificar la readaptación en cortes trimestrales (X.3; XI.4) |
+| A2. Corrección nativa, regla léxica o instrucción al agente (I.1.5) | Incorporar el brazo comparativo de instrucción de probar en la medición final (I.3.4) y acotar el diferencial en ruta absoluta |
 
-*Tabla 17. FODA e implicancias. Fuente: elaboración propia.*
+*Tabla 13. FODA e implicancias. Fuente: elaboración propia.*
 
 ### II.5.5 · Encuadre del sector del cual provienen los recursos
 
@@ -65,14 +61,14 @@ Los recursos provienen del sector de Software y Servicios Informáticos de Argen
 
 | **Parámetro** | **Valor** | **Productor, método, universo y período** | **Implicancia decisoria** |
 |---|---|---|---|
-| Hora de desarrollo | $8.876 (USD 5,74); sueldos no dolarizados, edición 2026.01; cálculo en X.1 | Sysarmy (2026) y OpenQube (2026): encuesta en línea autoseleccionada, 4 939 respuestas analizadas, sin recorte regional; diciembre de 2025 a febrero de 2026 | Valorizar el trabajo en X con referencia nacional como orden de magnitud |
+| Hora de desarrollo | $ 8876 (USD 5,74); sueldos no dolarizados, edición 2026.01; cálculo en X.1 | Sysarmy (2026) y OpenQube (2026): encuesta comunitaria abierta de remuneraciones del sector IT, en línea y autoseleccionada; 4939 respuestas analizadas, sin recorte regional; diciembre de 2025 a febrero de 2026 | Valorizar el trabajo en X con referencia nacional como orden de magnitud |
 | Perfiles disponibles en Posadas y el Nordeste | Sin recuento acreditado | Cobertura regional delimitada en II.2.4 | Cubrir el perfil único sin contratación; relevar disponibilidad antes de explotar |
-| Formación regional | Más de 5 000 talentos formados en varias disciplinas; 410 inscriptos en Introducción a la Programación; 90 usuarios en Desarrollo Web Full Stack, nivel 2 | Silicon Misiones (2025): memoria institucional provincial de 2025, sin deduplicación ni seguimiento laboral | Conservar como actividad formativa, con disponibilidad laboral sin acreditar |
-| Dificultades empresariales nacionales | Recursos calificados: tercer lugar | Encuesta empresarial nacional; expectativas de 2025. La fuente no informa el universo específico de esta opinión (Observatorio Permanente de la Industria del Software y Servicios Informáticos, 2025) | Relevar disponibilidad antes de una explotación; conservar el límite regional |
-| Marco promocional | Ley N.º 27.506, modificada por Ley N.º 27.570 | Congreso de la Nación Argentina, normas nacionales; publicaciones: 10/06/2019 y 26/10/2020, respectivamente | Reservar su aplicación para una eventual explotación |
-| Articulación | CESSI y su observatorio; Polo IT Corrientes; Polo IT Chaco; Silicon Misiones | Autodescripciones, consulta: 04/11/2026 (Observatorio Permanente de la Industria del Software y Servicios Informáticos, 2025; Polo IT Corrientes, s. f.; Polo IT Chaco, s. f.; Silicon Misiones, 2025) | Considerar información y vinculación para explotación; ejecutar el proyecto sin depender de esa articulación |
+| Formación regional | Más de 5000 talentos formados en varias disciplinas; 410 inscritos en Introducción a la Programación; 90 usuarios en Desarrollo Web Full Stack, nivel 2 | Silicon Misiones (2025): memoria institucional provincial de 2025, sin deduplicación ni seguimiento laboral | Conservar como actividad formativa, con disponibilidad laboral sin acreditar |
+| Dificultades empresariales nacionales | Recursos calificados: tercer lugar | Encuesta empresarial nacional; expectativas de 2025. La fuente omite el universo específico de esta opinión (Observatorio Permanente de la Industria del Software y Servicios Informáticos, 2025). | Relevar disponibilidad antes de una explotación; conservar el límite regional |
+| Marco promocional | Ley N.º 27.506 (2019), modificada por Ley N.º 27.570 (2020) | Congreso de la Nación Argentina, normas nacionales; publicaciones: 10/06/2019 y 26/10/2020, respectivamente | Reservar su aplicación para una eventual explotación |
+| Articulación | CESSI y su observatorio; Polo IT Corrientes; Polo IT Chaco; Silicon Misiones | Autodescripciones, consulta: 04/11/2026 (Observatorio Permanente de la Industria del Software y Servicios Informáticos, 2025; Polo IT Chaco, s. f.; Polo IT Corrientes, s. f.; Silicon Misiones, 2025) | Considerar información y vinculación para explotación; ejecutar el proyecto sin depender de esa articulación |
 
-*Tabla 18. Parámetros del sector de los recursos. Fuente: elaboración propia sobre las fuentes citadas.*
+*Tabla 14. Parámetros del sector de los recursos. Fuente: elaboración propia sobre las fuentes citadas.*
 
 ### II.5.6 · Lectura preliminar de la rivalidad del sector
 

@@ -15,12 +15,12 @@ Resolución es un registro con identidad conservada. Hallazgo es una entidad con
 | Entrada de configuración | Representación de una vía de incorporación de configuración, registrada por resolución, sea o no un archivo | Sí | Sí | Sí | A.I.3, resultado 1               | Contiene ninguna o muchas declaraciones                                                   |
 | Declaración              | Representación de una asignación escrita dentro de una entrada, registrada en una resolución                                                    | Sí | Sí | Sí | A.I.3, resultados 3 y 6          | Compone uno o muchos elementos; puede desplazar a otra declaración; contiene sustituciones |
 | Sustitución              | Representación del reemplazo de una variable de entorno o de un archivo dentro de una declaración, registrada en una resolución                       | Sí | Sí | Sí | A.I.3, resultado 13              | Pertenece a una declaración; puede originar un hallazgo sobre ella              |
-| Elemento                 | Unidad identificable de configuración, como un agente, un comando o una skill, que RIGE resuelve y relaciona                | Sí | Sí | Sí | A.I.3, resultado 1; apartado I.6.1, Tabla 6 | Se compone de ninguna o muchas declaraciones; se relaciona con otros elementos  |
+| Elemento                 | Unidad identificable de configuración, como un agente, un comando o una skill, que RIGE resuelve y relaciona                | Sí | Sí | Sí | A.I.3, resultado 1; apartado I.6.1, Tabla 7 | Se compone de ninguna o muchas declaraciones; se relaciona con otros elementos  |
 | Agente                   | Especialización de Elemento sobre la cual se manifiesta el efecto de toda la configuración           | Sí | Sí | Sí | A.I.3, resultados 5 y 12         | Evalúa una cadena de reglas; lanza muchos subagentes y puede ser lanzado por muchos agentes                                  |
 | Regla de permiso         | Representación registrada en una resolución de una regla nativa o declarada que produce una decisión de permiso | Sí | Sí | Sí | A.I.3, resultados 5, 7 y 8; segunda extensión del acta del 15/10/2026 | Rige sobre uno o muchos agentes; su pertenencia a la cadena tiene posición y carácter efectivo; si es declarada, proviene de una declaración |
 | Hallazgo                 | Defecto detectado en el ecosistema, con su localización                                              | Sí | Sí | Sí | A.I.3, resultados 3, 5, 13 y 14      | Recae sobre un elemento, una declaración, una entrada, una sustitución o una regla de permiso, confirmada por delegación el 17/11/2026 (R-11) |
 
-*Tabla 2. Entidades del dominio, con su fuente y sus relaciones principales. Fuente: elaboración propia sobre el relevamiento técnico del Anexo I, A.I.3.*
+*Tabla 23. Entidades del dominio, con su fuente y sus relaciones principales. Fuente: elaboración propia sobre el relevamiento técnico del Anexo I, A.I.3.*
 
 Las candidatas descartadas se conservan con su reclasificación, dado que el descarte documentado es lo que permite defender la delimitación adoptada.
 
@@ -37,7 +37,7 @@ Las candidatas descartadas se conservan con su reclasificación, dado que el des
 | Versión de OpenCode | No | No | No se evalúa | Atributo de otra entidad | Atributo de la resolución y del proyecto analizado; opera además como restricción del entorno. No posee datos ni reglas propios dentro del sistema |
 | Credencial de autenticación | No se evalúa | No se evalúa | No | Elemento del entorno | Excluida del alcance, conforme al apartado III.4 (L-03) |
 
-*Tabla 3. Candidatas descartadas con su reclasificación. Fuente: elaboración propia.*
+*Tabla 24. Candidatas descartadas con su reclasificación. Fuente: elaboración propia.*
 
 Una candidata se descarta en cuanto no satisface una de las tres pruebas. Para Acción y Decisión de permiso se registran los tres filtros para explicitar su reclasificación como atributos del producto Consulta de permiso. Las pruebas se marcan según el criterio de reclasificación de cada candidata.
 
@@ -79,6 +79,6 @@ La Consulta de permiso es un producto transitorio, con acción (tipo de permiso,
 | Una resolución produce ninguno o muchos hallazgos                                                    | 1 a 0..*          |
 | Un hallazgo recae sobre un elemento, una declaración, una entrada, una sustitución o una regla de permiso, confirmada por delegación el 17/11/2026 (R-11) | 0..* a 1 {xor: elemento, declaración, entrada, sustitución o regla de permiso} |
 
-*Tabla A.II.7. Relaciones del dominio y sus multiplicidades. Fuente: elaboración propia; precisiones aceptadas (Anexo III, D-61).*
+*Tabla A.II.8. Relaciones del dominio y sus multiplicidades. Fuente: elaboración propia; precisiones aceptadas (Anexo III, D-61).*
 
 Entrada se registra por resolución. El valor efectivo y la declaración determinante corresponden a cada agente y clave. La relación «desplaza» enlaza declaraciones consecutivas y se recorre en cadena. La posición y el carácter efectivo de una regla pertenecen a su pertenencia a la cadena de cada agente.
