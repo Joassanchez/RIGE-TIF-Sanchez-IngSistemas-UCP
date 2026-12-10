@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { readFileSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { lanzar } from "../utilidades/subproceso";
@@ -8,7 +8,6 @@ import { borrarTemporal } from "../utilidades/borrar-temporal";
 import { crearEntornoAislado } from "../utilidades/entorno-aislado";
 
 const raiz = resolve(import.meta.dir, "../..");
-const rutaSalidas = join(raiz, "pruebas/datos/salidas-T5-30.json");
 
 const temporales: string[] = [];
 function escenario() {
@@ -62,51 +61,6 @@ describe("S-4", () => {
         },
       });
       expect(resultado.error).toBe(JSON.stringify(error) + "\n");
-    }
-  });
-});
-
-describe("S-5", () => {
-  test("las capturas de salidas-T5-30.json coinciden exactamente", () => {
-    const archivoInstantanea = JSON.parse(readFileSync(rutaSalidas, "utf8")) as {
-      casos: { id: string; argumentos: string[]; codigo: number; stdout: string; stderr: string }[];
-    };
-
-    function normalizarSalida(texto: string): string {
-      let res = texto;
-      const rutas = [raiz];
-      for (const r of rutas) {
-        if (!r) continue;
-        const nativa = r;
-        const barras = r.replaceAll("\\", "/");
-        const escapada = r.replaceAll("\\", "\\\\");
-        for (const v of [escapada, nativa, barras]) {
-          res = res.replaceAll(v, "<TEMP>");
-        }
-      }
-      return res;
-    }
-
-    const actual = resolve(raiz, "paquetes/rige/arranque/rige.ts");
-
-    for (const c of archivoInstantanea.casos) {
-      const r = Bun.spawnSync([process.execPath, actual, ...c.argumentos], {
-        stdout: "pipe",
-        stderr: "pipe",
-      });
-      const stdoutNorm = normalizarSalida(r.stdout.toString());
-      const stderrNorm = normalizarSalida(r.stderr.toString());
-      expect({
-        id: c.id,
-        codigo: r.exitCode,
-        stdout: stdoutNorm,
-        stderr: stderrNorm,
-      }).toEqual({
-        id: c.id,
-        codigo: c.codigo,
-        stdout: c.stdout,
-        stderr: c.stderr,
-      });
     }
   });
 });

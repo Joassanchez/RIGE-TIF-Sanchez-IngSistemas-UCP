@@ -80,7 +80,7 @@ describe("T5-23 L-6 L-7 precedencia", () => {
       error: { categoria: "uso" as const, codigo: "almacen-sin-esquema", mensaje: "Falta el almacén." } }) };
     const r = ejecutar(["estado", "--texto"], {}, almacen);
     expect(r.codigo).toBe(1); expect(r.error).toContain("Error: Falta el almacén.");
-    expect(r.error).toContain("Probá: bun run rige -- esquema");
+    expect(r.error).toContain("Probá: rige esquema");
     for (const depurar of [[], ["--depurar"]]) {
       const fallo = ejecutar(["estado", "--texto", ...depurar], {}, { ...casos, describirAlmacen: no });
       expect(fallo.codigo).toBe(70); expect(fallo.error.includes("No consultar")).toBe(depurar.length > 0);
@@ -236,7 +236,7 @@ describe("T6-12 errores accionables en texto y preservacion JSON", () => {
     const rAlmacen = ejecutar(["estado", "--texto"], {}, almacen);
     expect(rAlmacen.codigo).toBe(1);
     expect(rAlmacen.error).not.toContain("Ejecute bun run esquema.");
-    expect(rAlmacen.error).toContain("Probá: bun run rige -- esquema");
+    expect(rAlmacen.error).toContain("Probá: rige esquema");
 
     const sinSub = ejecutar(["--texto"]);
     expect(sinSub.codigo).toBe(2);

@@ -3,6 +3,7 @@ import type { Resultado } from "@rige/nucleo/resultado";
 import type { ErrorUso } from "../errores";
 
 export { errorResolucionInexistente } from "../errores";
+export type { ErrorUso } from "../errores";
 
 export interface ResumenResolucion {
   readonly id: number;

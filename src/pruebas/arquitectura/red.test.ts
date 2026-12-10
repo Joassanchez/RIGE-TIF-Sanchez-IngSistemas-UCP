@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { posix, resolve } from "node:path";
-import { analizarFuente, tokenizar, type HallazgoDependencia } from "../utilidades/analisis-arquitectura";
+import { analizarFuente, listarFuentes, tokenizar, type HallazgoDependencia } from "../utilidades/analisis-arquitectura";
 
 const raiz = resolve(import.meta.dir, "../..");
 const clienteReservado = "pruebas/utilidades/cliente-http-local.ts";
@@ -34,8 +34,12 @@ function analizarRed(archivo: string, codigo: string): HallazgoDependencia[] {
     const directa = !token.cadena;
     const calculadaLiteral = token.cadena && lista[indice - 1]?.valor === "["
       && lista[indice + 1]?.valor === "]" && lista[indice + 2]?.valor === "(";
+    const clienteUiPermitido = archivo === "paquetes/ui/api/cliente.ts"
+      && (token.valor === "fetch" || token.valor === "EventSource")
+      && !calculadaLiteral;
     if ((directa || calculadaLiteral) && (token.valor === "WebSocket"
-      || (token.valor === "fetch" && (calculadaLiteral || lista[indice + 1]?.valor !== ":")))) {
+      || (!clienteUiPermitido && (token.valor === "EventSource"
+        || (token.valor === "fetch" && (calculadaLiteral || lista[indice + 1]?.valor !== ":")))))) {
       hallazgos.push({ archivo, motivo: `Cliente global no permitido: ${token.valor}` });
     }
   }
@@ -45,9 +49,7 @@ function analizarRed(archivo: string, codigo: string): HallazgoDependencia[] {
 async function comprobarRed(): Promise<HallazgoDependencia[]> {
   const hallazgos: HallazgoDependencia[] = [];
   for (const carpeta of ["paquetes", "pruebas"]) {
-    for (const ruta of new Bun.Glob("**/*.{ts,tsx,js,jsx,mts,cts,mjs,cjs}").scanSync({ cwd: resolve(raiz, carpeta) })) {
-      const relativa = ruta.replaceAll("\\", "/");
-      if (relativa.split("/").includes("node_modules")) continue;
+    for (const relativa of listarFuentes(resolve(raiz, carpeta))) {
       const archivo = `${carpeta}/${relativa}`;
       hallazgos.push(...analizarRed(archivo, await Bun.file(resolve(raiz, archivo)).text()));
     }
@@ -69,7 +71,8 @@ describe("T0-07 sin clientes de red", () => {
       .toEqual(imports.map(caso => ({ caso, resultado: true })));
   });
   const globales = ['fetch("http://127.0.0.1:1");', 'globalThis.fetch("http://127.0.0.1:1");',
-    'new WebSocket("ws://127.0.0.1:1");', 'globalThis["fetch"]("http://127.0.0.1:1");',
+    'new WebSocket("ws://127.0.0.1:1");', 'new EventSource("http://127.0.0.1:1/api/v1/eventos");',
+    'globalThis["fetch"]("http://127.0.0.1:1");',
     'fetch.preconnect("http://127.0.0.1:1");', 'const solicitud = fetch; solicitud("http://127.0.0.1:1");'];
   test("rechaza todos los clientes globales", () => {
     expect(globales.map(caso => ({ caso, resultado: analizarRed("paquetes/rige/interfaces/web/sonda.ts", caso).length > 0 })))
@@ -108,5 +111,11 @@ describe("T0-07 sin clientes de red", () => {
   });
   test("producto y arnes real no importan clientes fuera de la ruta reservada", async () => {
     expect(await comprobarRed()).toEqual([]);
+  });
+
+  test("el cliente web solo realiza fetch relativo a /api/v1/ sin URLs externas", async () => {
+    const cliente = await Bun.file(resolve(raiz, "paquetes/ui/api/cliente.ts")).text();
+    expect(cliente).not.toMatch(/https?:\/\/|wss?:\/\//i);
+    expect(cliente).toContain("/api/v1/");
   });
 });

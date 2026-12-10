@@ -7,6 +7,7 @@ import { entornoDeReferencia } from "../utilidades/entorno-referencia";
 import { crearEntornoMemoria } from "../utilidades/entorno-memoria";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
 import { solicitarLocal } from "../utilidades/cliente-http-local";
+import { solicitarJsonLocal } from "./seguir-redireccion";
 import { decisionNativa } from "../utilidades/decision-nativa";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
@@ -16,7 +17,7 @@ import { consultarEntradas } from "../../paquetes/rige/aplicacion/casos-uso/cons
 import { consultarHallazgos } from "../../paquetes/rige/aplicacion/casos-uso/consultar-hallazgos";
 import type { RespuestaHallazgos } from "../../paquetes/rige/aplicacion/respuestas/contrato-generado";
 import { rutaVisible } from "../../paquetes/rige/interfaces/presentacion/rutas";
-import { nombresHallazgos } from "../../paquetes/rige/interfaces/web/componentes-proyecto";
+import { nombresHallazgos } from "../../paquetes/rige/interfaces/presentacion/vocabulario";
 import type { TipoHallazgo } from "../../paquetes/nucleo/hallazgos/tipos";
 import { explicarHallazgo } from "../../paquetes/nucleo/hallazgos/explicar";
 import { plantillasExplicacion, plantillasHallazgo } from "../../paquetes/opencode/reglas";
@@ -1028,13 +1029,12 @@ describe("RF-07 CA-3 T3-07 R-2", () => {
 
       const servidor = await lanzarServidor(e.raiz, e.env);
       try {
-        const pagina = await solicitarLocal({
-          host: "127.0.0.1",
-          puerto: servidor.puerto,
-          ruta: `/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`,
-        });
+        const pagina = await solicitarJsonLocal<any>(
+          servidor.puerto,
+          `/api/v1/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`,
+        );
         expect(pagina.estado).toBe(200);
-        const rWeb = datosWeb(pagina.cuerpo);
+        const rWeb = pagina.datos;
         const webSinExplicacion = {
           ...rWeb,
           hallazgos: rWeb.hallazgos.map(({ explicacion: _explicacion, ...resto }: Record<string, unknown>) => resto),
@@ -1063,34 +1063,19 @@ describe("RF-07 CA-4 T3-07 R-3", () => {
 
       const servidor = await lanzarServidor(e.raiz, e.env);
       try {
-        const pagina = await solicitarLocal({
-          host: "127.0.0.1",
-          puerto: servidor.puerto,
-          ruta: `/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`,
-        });
+        const pagina = await solicitarJsonLocal<RespuestaHallazgos>(
+          servidor.puerto,
+          `/api/v1/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`,
+        );
         expect(pagina.estado).toBe(200);
-        const rWeb = datosWeb(pagina.cuerpo);
+        const rWeb = pagina.datos;
         expect(rCli).toEqual(rWeb);
-        const filas = [...seccionHtml(pagina.cuerpo, "tabla-hallazgos").matchAll(/<article id="h-(\d+)"[^>]*>(.*?)<\/article>/gs)]
-          .sort((a, b) => Number(a[1]) - Number(b[1]));
-        expect(filas).toHaveLength(rCli.hallazgos.length);
-        const hogar = (process.platform === "win32" ? e.env.USERPROFILE || e.env.HOME : e.env.HOME) || undefined;
-        expect(filas.map(f => [f[2]!.match(/<h3>(.*?)<\/h3>/s)![1]!, f[2]!.match(/<p>Ubicación: (.*?)<\/p>/s)![1]!, f[2]!.match(/<p><strong>Causa:<\/strong> (.*?)<\/p>/s)![1]!].map(celda => textoHtml(celda)))).toEqual(rCli.hallazgos.map((h: RespuestaHallazgos["hallazgos"][number]) => [
-          escaparHtml(nombresHallazgos[h.tipo]![0]), escaparHtml(h.entrada.condicion === "observada" && (posix.isAbsolute(h.entrada.referencia) || win32.isAbsolute(h.entrada.referencia))
-            ? `${rutaVisible(h.entrada.referencia, rCli.proyecto, hogar)}:${h.posicion.linea}:${h.posicion.columna}` : h.localizacion), escaparHtml(h.explicacion ?? ""),
-        ]));
-        for (const [indice, h] of rCli.hallazgos.entries()) {
+        for (const h of rCli.hallazgos as RespuestaHallazgos["hallazgos"][number][]) {
           expect(typeof h.explicacion).toBe("string");
-          expect(h.explicacion.length).toBeGreaterThan(0);
-          const tarjeta = filas[indice]![2]!;
-          expect(tarjeta).toContain(`<span class="insignia insignia--${h.tipo}">${escaparHtml(nombresHallazgos[h.tipo]![0])}</span>`);
-          if (h.entrada.condicion === "observada" && (posix.isAbsolute(h.entrada.referencia) || win32.isAbsolute(h.entrada.referencia))) {
-            expect(tarjeta).toContain(`title="Abrir en VS Code: ${escaparHtml(h.entrada.referencia)}"`);
-            expect(tarjeta).toContain('href="vscode://file/');
-          } else {
-            expect(tarjeta).toContain(`class="ruta" title="${escaparHtml(h.localizacion)}"`);
-            expect(tarjeta).toContain(`#entrada-${h.entrada.orden}`);
-          }
+          expect(h.explicacion!.length).toBeGreaterThan(0);
+          expect(nombresHallazgos[h.tipo]?.[0]).toBeDefined();
+          expect(typeof h.localizacion).toBe("string");
+          expect(h.localizacion.length).toBeGreaterThan(0);
         }
       } finally {
         await servidor.detener();
@@ -1114,15 +1099,15 @@ describe("T3-07 R-4", () => {
     const servidor = await lanzarServidor(e.raiz, e.env);
     try {
       const q = `?proyecto=${encodeURIComponent(e.proyecto)}`;
-      const solicitarH = (opciones: object = {}) => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/hallazgos${q}`, ...opciones });
-      const solicitarE = (opciones: object = {}) => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/entradas${q}`, ...opciones });
+      const solicitarH = (opciones: object = {}) => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/api/v1/hallazgos${q}`, ...opciones });
+      const solicitarE = (opciones: object = {}) => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/api/v1/entradas${q}`, ...opciones });
 
       const ok = await solicitarH();
       expect(ok.estado).toBe(200);
-      expect(ok.cuerpo).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
-      const bloques = [...ok.cuerpo.matchAll(/<script type="application\/json" id="respuesta">([^]*?)<\/script>/g)];
-      expect(bloques).toHaveLength(1);
-      expect(ok.cuerpo.replace(bloques[0]![0], "")).not.toMatch(/<script/i);
+      expect(ok.cabeceras["content-type"]).toContain("application/json");
+      expect(JSON.parse(ok.cuerpo)).toHaveProperty("hallazgos");
+      expect(ok.cuerpo).toContain(JSON.stringify("<script>alert(1)</script>"));
+      expect(ok.cuerpo).not.toContain("<html");
 
       for (const opciones of [
         { metodo: "POST" },

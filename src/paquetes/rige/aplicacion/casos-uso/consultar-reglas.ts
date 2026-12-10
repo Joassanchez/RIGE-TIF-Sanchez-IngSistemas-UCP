@@ -1,8 +1,7 @@
 import type { Cadena } from "@rige/nucleo/resolucion/tipos";
 import type { Resultado } from "@rige/nucleo/resultado";
 import { errorDesdeAnalisis, errorSolicitudInvalida, type ErrorUso } from "../errores";
-import type { RespuestaReglas } from "../respuestas/contrato-generado";
-import { versionEsquemaSalida } from "../respuestas/valores";
+import { versionEsquemaSalida, type RespuestaReglas } from "../respuestas/contrato-generado";
 import { localizarDeclaracion } from "../respuestas/localizacion";
 import { prepararAnalisis, type DependenciasAnalisis } from "./analizar-proyecto";
 import { plantillasDe } from "./plantillas";

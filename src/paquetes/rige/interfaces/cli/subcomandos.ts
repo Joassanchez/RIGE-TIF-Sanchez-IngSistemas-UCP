@@ -1,20 +1,19 @@
 import type { Resultado } from "../../aplicacion/respuestas/resultado";
 import type { ErrorUso } from "../../aplicacion/errores";
 import type { RespuestaEstado, RespuestaEstadoCli } from "../../aplicacion/respuestas/estado";
-import { versionEsquemaSalida } from "../../aplicacion/respuestas/valores";
+import { versionEsquemaSalida,
+  type RespuestaAgentes,
+  type RespuestaComparacion,
+  type RespuestaEntradas,
+  type RespuestaHallazgos,
+  type RespuestaHistorialProyecto,
+  type RespuestaPermiso,
+  type RespuestaProyectosRecientes,
+  type RespuestaReglas,
+  type RespuestaValores,
+} from "../../aplicacion/respuestas/contrato-generado";
 import type { ConsultarValores } from "../../aplicacion/casos-uso/consultar-valores";
 import type { SolicitudConsultaPermiso } from "../../aplicacion/casos-uso/consultar-permiso";
-import type {
-  RespuestaAgentes,
-  RespuestaComparacion,
-  RespuestaEntradas,
-  RespuestaHallazgos,
-  RespuestaHistorialProyecto,
-  RespuestaPermiso,
-  RespuestaProyectosRecientes,
-  RespuestaReglas,
-  RespuestaValores,
-} from "../../aplicacion/respuestas/contrato-generado";
 import type { SolicitudReglas } from "../../aplicacion/casos-uso/consultar-reglas";
 import type { ConsultarAgentes } from "../../aplicacion/casos-uso/consultar-agentes";
 import type { ConsultarEntradas } from "../../aplicacion/casos-uso/consultar-entradas";
@@ -89,8 +88,8 @@ export interface DefinicionSubcomando<T, R> {
   readonly nombre: string;
   readonly grupo: GrupoSubcomando;
   readonly resumen: string;
-  readonly opciones: readonly string[];
-  readonly obligatorias?: readonly string[];
+  readonly opciones: readonly (keyof typeof definicionOpciones)[];
+  readonly obligatorias?: readonly (keyof typeof definicionOpciones)[];
   readonly descripcionesOpciones?: Readonly<Record<string, string>>;
   readonly notaAyuda?: string;
   readonly consultaProyecto: boolean;
@@ -121,6 +120,20 @@ function causaOpcionalNoVacia(nombre: string, valor: string | undefined, genero:
   return undefined;
 }
 
+function causaObligatoria(nombre: string, valor: string | undefined, genero: "m" | "f" = "m"): string | undefined {
+  if (valor === undefined) return `Falta --${nombre}.`;
+  return causaOpcionalNoVacia(nombre, valor, genero);
+}
+
+function interpretarSoloProyecto(nombre: string): (crudas: OpcionesCrudas) => ErrorInterpretacion | OpcionesAgentes {
+  return crudas => {
+    const proyecto = proyectoDe(crudas);
+    const causa = causaProyecto(crudas, proyecto);
+    if (causa) return { json: `${nombre} admite --proyecto opcional, no vacío.`, texto: causa };
+    return { proyecto: proyecto! };
+  };
+}
+
 interface OpcionesValores { readonly proyecto: string; readonly agente: string; readonly clave: string | undefined }
 interface OpcionesPermiso {
   readonly proyecto: string;
@@ -138,12 +151,31 @@ interface OpcionesRecientes { readonly proyecto: string | undefined }
 interface OpcionesComparar { readonly desde: string | undefined; readonly hasta: string | undefined; readonly proyecto: string | undefined }
 
 export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
+  definir<OpcionesAgentes, RespuestaAgentes>({
+    nombre: "agentes",
+    grupo: "consultar",
+    resumen: "Agentes efectivos del proyecto, modo y estado de resolución",
+    opciones: ["proyecto", "explicar"],
+    descripcionesOpciones: {
+      explicar: "Incluir la tabla de avisos generales al pie (en JSON se ignora)",
+    },
+    consultaProyecto: true,
+    uso: [usoProyecto + " [--explicar]", "agentes", "agentes --proyecto ./proyecto --json"],
+    interpretar: interpretarSoloProyecto("agentes"),
+    ejecutar(casos, o) {
+      return casos.consultarAgentes(o.proyecto);
+    },
+    renderizar: renderizarAgentes,
+  }),
   definir<OpcionesValores, RespuestaValores>({
     nombre: "valores",
     grupo: "consultar",
     resumen: "Claves efectivas de configuración de un agente y su procedencia",
     opciones: ["proyecto", "agente", "clave", "todo"],
     obligatorias: ["agente"],
+    descripcionesOpciones: {
+      todo: "Incluir valores de fábrica y claves desplazadas",
+    },
     consultaProyecto: true,
     uso: [usoProyecto + " --agente <nombre> [--clave <clave>] [--todo]", "valores --agente build", "valores --agente build --clave temperature --json"],
     interpretar(crudas) {
@@ -151,7 +183,7 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
       const { agente, clave } = crudas.valores;
       const json = "valores requiere --agente no vacío; --proyecto y --clave son opcionales y no pueden estar vacíos.";
       const causa = causaProyecto(crudas, proyecto)
-        ?? (agente === undefined ? "Falta --agente." : !noVacio(agente) ? "--agente no puede estar vacío." : undefined)
+        ?? causaObligatoria("agente", agente)
         ?? causaOpcionalNoVacia("clave", clave, "f");
       if (causa) return { json, texto: causa };
       return { proyecto: proyecto!, agente: agente!, clave };
@@ -174,8 +206,8 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
       const { agente, objetivo, herramienta, sujeto, "lanzado-por": lanzadoPor, explicar } = crudas.valores;
       const json = "permiso requiere --agente, --objetivo y --herramienta o --sujeto excluyentes; --proyecto y --lanzado-por son opcionales y no pueden estar vacíos.";
       const causa = causaProyecto(crudas, proyecto)
-        ?? (objetivo === undefined ? "Falta --objetivo." : !noVacio(objetivo) ? "--objetivo no puede estar vacío." : undefined)
-        ?? (agente === undefined ? "Falta --agente." : !noVacio(agente) ? "--agente no puede estar vacío." : undefined)
+        ?? causaObligatoria("objetivo", objetivo)
+        ?? causaObligatoria("agente", agente)
         ?? causaOpcionalNoVacia("lanzado-por", lanzadoPor)
         ?? (herramienta !== undefined && sujeto !== undefined ? "--sujeto y --herramienta son excluyentes." : undefined)
         ?? (herramienta === undefined && sujeto === undefined ? "Falta --sujeto o --herramienta." : undefined)
@@ -203,6 +235,10 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
     resumen: "Cadena ordenada de reglas de permiso de un agente",
     opciones: ["proyecto", "agente", "lanzado-por", "todo", "explicar"],
     obligatorias: ["agente"],
+    descripcionesOpciones: {
+      todo: "Incluir reglas de fábrica y cadena completa",
+      explicar: "Ampliar la explicación y los avisos generales (en JSON se ignora)",
+    },
     consultaProyecto: true,
     uso: [usoProyecto + " --agente <nombre> [--lanzado-por <agente>] [--todo] [--explicar]", "reglas --agente build", "reglas --agente plan --explicar --texto"],
     interpretar(crudas) {
@@ -210,7 +246,7 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
       const { agente, "lanzado-por": lanzadoPor } = crudas.valores;
       const json = "reglas requiere --agente; --proyecto y --lanzado-por son opcionales y no pueden estar vacíos.";
       const causa = causaProyecto(crudas, proyecto)
-        ?? (agente === undefined ? "Falta --agente." : !noVacio(agente) ? "--agente no puede estar vacío." : undefined)
+        ?? causaObligatoria("agente", agente)
         ?? causaOpcionalNoVacia("lanzado-por", lanzadoPor);
       if (causa) return { json, texto: causa };
       return { proyecto: proyecto!, agente: agente!, lanzadoPor };
@@ -220,37 +256,17 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
     },
     renderizar: renderizarReglas,
   }),
-  definir<OpcionesAgentes, RespuestaAgentes>({
-    nombre: "agentes",
-    grupo: "consultar",
-    resumen: "Agentes efectivos del proyecto, modo y estado de resolución",
-    opciones: ["proyecto", "explicar"],
-    consultaProyecto: true,
-    uso: [usoProyecto + " [--explicar]", "agentes", "agentes --proyecto ./proyecto --json"],
-    interpretar(crudas) {
-      const proyecto = proyectoDe(crudas);
-      const causa = causaProyecto(crudas, proyecto);
-      if (causa) return { json: "agentes admite --proyecto opcional, no vacío.", texto: causa };
-      return { proyecto: proyecto! };
-    },
-    ejecutar(casos, o) {
-      return casos.consultarAgentes(o.proyecto);
-    },
-    renderizar: renderizarAgentes,
-  }),
   definir<OpcionesEntradas, RespuestaEntradas>({
     nombre: "entradas",
     grupo: "consultar",
     resumen: "Vías y archivos de configuración leídos y resumen de entradas",
     opciones: ["proyecto", "todo"],
+    descripcionesOpciones: {
+      todo: "Incluir todos los lugares revisados aunque no existan",
+    },
     consultaProyecto: true,
     uso: [usoProyecto + " [--todo]", "entradas", "entradas --proyecto ./proyecto --texto --todo"],
-    interpretar(crudas) {
-      const proyecto = proyectoDe(crudas);
-      const causa = causaProyecto(crudas, proyecto);
-      if (causa) return { json: "entradas admite --proyecto opcional, no vacío.", texto: causa };
-      return { proyecto: proyecto! };
-    },
+    interpretar: interpretarSoloProyecto("entradas"),
     ejecutar(casos, o) {
       return casos.consultarEntradas(o.proyecto);
     },
@@ -264,10 +280,9 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
     consultaProyecto: true,
     uso: [usoProyecto + " [--explicar] [--estricto]", "hallazgos", "hallazgos --explicar --estricto --json"],
     interpretar(crudas) {
-      const proyecto = proyectoDe(crudas);
-      const causa = causaProyecto(crudas, proyecto);
-      if (causa) return { json: "hallazgos admite --proyecto opcional, no vacío.", texto: causa };
-      return { proyecto: proyecto!, explicar: crudas.valores.explicar === true, estricto: crudas.valores.estricto === true };
+      const base = interpretarSoloProyecto("hallazgos")(crudas);
+      if (esErrorInterpretacion(base)) return base;
+      return { ...base, explicar: crudas.valores.explicar === true, estricto: crudas.valores.estricto === true };
     },
     ejecutar(casos, o) {
       return casos.consultarHallazgos(o.proyecto, { explicar: o.explicar });
@@ -300,23 +315,27 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
     nombre: "comparar",
     grupo: "historial",
     resumen: "Diferencias entre dos análisis guardados del mismo proyecto",
-    opciones: ["desde", "hasta", "agente"],
+    opciones: ["proyecto", "desde", "hasta", "agente"],
     descripcionesOpciones: {
+      proyecto: "Carpeta del proyecto cuyos dos últimos análisis se comparan",
       agente: "Agente a consultar (filtra solo el texto)",
     },
-    notaAyuda: "Sin --desde ni --hasta compara los dos últimos análisis del proyecto actual; los números se ven con `rige recientes --proyecto <carpeta>`.",
+    notaAyuda: "Sin --desde ni --hasta compara los dos últimos análisis del proyecto (o el de --proyecto); los números se ven con rige recientes --proyecto <carpeta>.",
     consultaProyecto: false,
-    uso: [" [--desde <id> --hasta <id>] [--agente <nombre>]", "comparar", "comparar --desde 1 --hasta 2 --agente build --texto"],
+    uso: [" [--proyecto <carpeta> | --desde <id> --hasta <id>] [--agente <nombre>]", "comparar", "comparar --desde 1 --hasta 2 --agente build --texto"],
     interpretar(crudas) {
-      const { desde, hasta, agente } = crudas.valores;
+      const { proyecto, desde, hasta, agente } = crudas.valores;
       const json = "comparar requiere --desde y --hasta enteros positivos decimales seguros; --agente no puede estar vacío.";
       const causaAgente = causaOpcionalNoVacia("agente", agente);
       if (desde === undefined && hasta === undefined) {
-        const causa = (!noVacio(crudas.carpetaActual) ? "Falta la carpeta actual del proyecto." : undefined) ?? causaAgente;
+        const causaProyecto = causaOpcionalNoVacia("proyecto", proyecto);
+        const carpeta = proyecto ?? crudas.carpetaActual;
+        const causa = causaProyecto ?? (!noVacio(carpeta) ? "Falta la carpeta actual del proyecto." : undefined) ?? causaAgente;
         if (causa) return { json, texto: causa };
-        return { desde: undefined, hasta: undefined, proyecto: crudas.carpetaActual };
+        return { desde: undefined, hasta: undefined, proyecto: carpeta };
       }
-      const causa = (desde === undefined ? "Falta --desde." : !esIdResolucion(desde) ? "--desde debe ser un entero positivo." : undefined)
+      const causa = (proyecto !== undefined ? "--proyecto no se combina con --desde y --hasta." : undefined)
+        ?? (desde === undefined ? "Falta --desde." : !esIdResolucion(desde) ? "--desde debe ser un entero positivo." : undefined)
         ?? (hasta === undefined ? "Falta --hasta." : !esIdResolucion(hasta) ? "--hasta debe ser un entero positivo." : undefined)
         ?? causaAgente;
       if (causa) return { json, texto: causa };
@@ -326,19 +345,6 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
       return casos.compararResoluciones(o.desde, o.hasta, o.proyecto);
     },
     renderizar: renderizarComparacion,
-  }),
-  definir<Record<string, never>, RespuestaEstadoCli>({
-    nombre: "estado",
-    grupo: "almacen",
-    resumen: "Estado del almacén local y de su esquema",
-    opciones: [],
-    consultaProyecto: false,
-    uso: ["", "estado", "estado --json"],
-    interpretar: sinOpciones,
-    ejecutar(casos) {
-      return casos.describirAlmacen();
-    },
-    renderizar: (respuesta, c) => renderizarEstado(respuesta, c, false),
   }),
   definir<Record<string, never>, RespuestaEstado>({
     nombre: "esquema",
@@ -352,6 +358,19 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
       return casos.prepararAlmacen();
     },
     renderizar: renderizarEstado,
+  }),
+  definir<Record<string, never>, RespuestaEstadoCli>({
+    nombre: "estado",
+    grupo: "almacen",
+    resumen: "Estado del almacén local y de su esquema",
+    opciones: [],
+    consultaProyecto: false,
+    uso: ["", "estado", "estado --json"],
+    interpretar: sinOpciones,
+    ejecutar(casos) {
+      return casos.describirAlmacen();
+    },
+    renderizar: (respuesta, c) => renderizarEstado(respuesta, c, false),
   }),
   definir<Record<string, never>, { readonly esquema: typeof versionEsquemaSalida; readonly direccion: string }>({
     nombre: "servir",

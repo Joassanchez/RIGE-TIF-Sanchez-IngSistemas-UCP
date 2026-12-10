@@ -6,12 +6,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
 import { type SolicitudLocal } from "../utilidades/cliente-http-local";
-import { seccionHtml, textoHtml } from "../utilidades/html";
-
-const regla = "OpenCode 1.18.25 aplica las entradas en orden de precedencia; prevalece la declaración de la última entrada que declara la clave (RD-01).";
-const paginaPrimera = "/resoluciones/1?agente=build&clave=temperature";
 
 const rutaReadme = "pruebas/escenarios/v1-precedencia/proyecto";
 const tieneGit = existsSync(resolve(import.meta.dir, "../../..", ".git"));
@@ -46,9 +42,19 @@ function prepararRecorrido(usarReadme = false) {
     };
     return {
       proyecto, raiz, solicitar,
+      puerto: () => {
+        if (!servidor) throw new Error("Servidor detenido.");
+        return servidor.puerto;
+      },
+      solicitarJson: <T = unknown>(ruta: string, cabeceras?: Record<string, string>) => {
+        if (!servidor) throw new Error("Servidor detenido.");
+        return solicitarJsonLocal<T>(servidor.puerto, ruta, cabeceras);
+      },
       consultar: (...argumentos: string[]) => lanzar(temporal, argumentos, variables),
-      resolver: (clave = "temperature") => solicitar(
-        `/resolver?proyecto=${encodeURIComponent(proyecto)}&agente=build&clave=${encodeURIComponent(clave)}`),
+      resolver: (agente = "build") => {
+        if (!servidor) throw new Error("Servidor detenido.");
+        return analizarPorApi(servidor.puerto, proyecto, agente);
+      },
       async reiniciar() {
         if (!servidor) throw new Error("Servidor no preparado.");
         const puerto = servidor.puerto;
@@ -60,82 +66,59 @@ function prepararRecorrido(usarReadme = false) {
   };
 }
 
-function ubicacion(respuesta: Awaited<ReturnType<typeof solicitarLocal>>): string {
-  const ruta = respuesta.cabeceras.location;
-  if (typeof ruta !== "string") throw new Error("Se esperaba una unica cabecera Location.");
-  return ruta;
-}
-
-function comprobarTemperatura(cuerpo: string, raiz: string, temperatura = 0.3) {
-  const valores = seccionHtml(cuerpo, "valores");
+function comprobarTemperatura(respuesta: any, raiz: string, temperatura = 0.3) {
   const ruta = raiz.replaceAll("\\", "/");
-  expect(valores).toContain(`<td data-etiqueta="Clave">temperature</td><td data-etiqueta="Valor">${temperatura}</td>`);
-  const fila = /<tr\b[^>]*><td[^>]*>temperature<\/td>.*?<\/tr>/s.exec(valores);
-  expect(fila).not.toBeNull();
-  expect(fila![0]).toContain('class="fila--declarado"');
-  const celdas = fila![0].match(/<td\b[^>]*>.*?<\/td>/gs)!;
-  expect(celdas).toHaveLength(4);
-  expect(celdas[2]).toContain("procedencia-chip--declarado");
-  expect(celdas[2]).not.toContain("<details");
-  expect(textoHtml(celdas[2]!)).toBe("Proyecto · esta carpeta · ./opencode.jsonc:6:7");
-  expect(celdas[2]).toContain(`title="Abrir en VS Code: ${ruta}/proyecto/opencode.jsonc"`);
-  expect(celdas[3]).toContain('<ol class="cadena-desplazadas">');
-  expect(celdas[3]).not.toContain("<del");
-  expect(celdas[3]).not.toContain("insignia--rige");
-  expect(textoHtml(celdas[3]!)).not.toContain("rige");
-  expect(celdas[3]).not.toContain(`>${temperatura}<`);
-  const desplazadas = [...celdas[3]!.matchAll(/<li class="declaracion-desplazada">(.*?)<\/li>/gs)].map(li => textoHtml(li[1]!));
-  expect(desplazadas).toEqual([
-    "0.2 Proyecto · esta carpeta · ./opencode.json:5:7",
-    "0.1 Proyecto · carpeta superior · ../opencode.json:5:7",
+  const entry = respuesta.valores.find((v: { clave: string }) => v.clave === "temperature");
+  expect(entry).toBeDefined();
+  expect(entry.rastro.valor).toBe(temperatura);
+  expect(entry.rastro.determinante.via).toBe("proyecto");
+  expect(entry.rastro.determinante.referencia).toBe(`${ruta}/proyecto/opencode.jsonc`);
+  expect(entry.rastro.determinante.origen.posicion).toEqual({ linea: 6, columna: 7 });
+  expect(entry.rastro.desplazadas.map((d: any) => [d.valor, d.via, d.referencia])).toEqual([
+    [0.1, "proyecto", `${ruta}/opencode.json`],
+    [0.2, "proyecto", `${ruta}/proyecto/opencode.json`],
   ]);
-  expect(valores.split(regla).length - 1).toBe(1);
-  expect(cuerpo).toContain("Página armada con la resolución leída del almacén de RIGE.");
-}
-
-function resumen(cuerpo: string): string {
-  const encontrado = /<dt>Resumen de las entradas leídas<\/dt><dd>([a-f0-9]{64})<\/dd>/.exec(seccionHtml(cuerpo, "entradas-leidas", "details"));
-  if (!encontrado) throw new Error("La pagina no presenta el resumen de las entradas.");
-  return encontrado[1]!;
+  expect(respuesta.reglas["orden-de-aplicacion"]).toContain("RD-01");
 }
 
 describe("RF-01 / RF-17 resumen del proyecto, foto de agente y entradas actuales", () => {
   const preparar = prepararRecorrido();
   test("Analizar sin agente guarda la foto; editar entradas solo cambia las vistas actuales", async () => {
     const recorrido = preparar();
-    const redireccion = await recorrido.solicitar(`/resolver?proyecto=${encodeURIComponent(recorrido.proyecto)}`);
-    expect(redireccion.estado).toBe(303);
-    const ruta = ubicacion(redireccion);
-    expect(ruta).toBe("/resoluciones/1");
-    const foto = await recorrido.solicitar(ruta);
+    const redireccion = await analizarPorApi(recorrido.puerto(), recorrido.proyecto);
+    expect(redireccion.estado).toBe(201);
+    const id = redireccion.datos.id!;
+    expect(redireccion.cabeceras.location).toBe(`/api/v1/resoluciones/${id}`);
+    const foto = await recorrido.solicitarJson<any>(String(redireccion.cabeceras.location));
     expect(foto.estado).toBe(200);
-    const extraer = (cuerpo: string) => JSON.parse(cuerpo.match(/id="respuesta">([^]*?)<\/script>/)![1]!);
-    expect(extraer(foto.cuerpo)).toEqual(JSON.parse(recorrido.consultar("agentes", "--proyecto", recorrido.proyecto).salida));
-    const fotoAgente = await recorrido.solicitar("/resoluciones/1/agentes/build");
+    expect(foto.datos.agentes).toEqual(JSON.parse(recorrido.consultar("agentes", "--proyecto", recorrido.proyecto).salida));
+
+    const fotoAgente = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${id}/agentes/build`);
     expect(fotoAgente.estado).toBe(200);
-    expect(extraer(fotoAgente.cuerpo)).toEqual(JSON.parse(recorrido.consultar("valores", "--proyecto", recorrido.proyecto, "--agente", "build").salida));
-    comprobarTemperatura(fotoAgente.cuerpo, recorrido.raiz);
-    const contexto = `proyecto=${encodeURIComponent(recorrido.proyecto)}&id=1&agente=build&clave=temperature`;
-    const entradasAntes = await recorrido.solicitar(`/entradas?${contexto}`);
-    const hallazgosAntes = await recorrido.solicitar(`/hallazgos?${contexto}`);
+    expect(fotoAgente.datos.respuesta).toEqual(JSON.parse(recorrido.consultar("valores", "--proyecto", recorrido.proyecto, "--agente", "build").salida));
+    comprobarTemperatura(fotoAgente.datos.respuesta, recorrido.raiz);
+
+    const entradasAntes = await recorrido.solicitarJson(`/api/v1/entradas?proyecto=${encodeURIComponent(recorrido.proyecto)}`);
+    const hallazgosAntes = await recorrido.solicitarJson(`/api/v1/hallazgos?proyecto=${encodeURIComponent(recorrido.proyecto)}`);
     for (const actual of [entradasAntes, hallazgosAntes]) expect(actual.estado).toBe(200);
+
     writeFileSync(join(recorrido.proyecto, "opencode.jsonc"), "{ archivo roto");
-    const recuperada = await recorrido.solicitar(ruta);
+    const recuperada = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${id}`);
     expect(recuperada.estado).toBe(200);
-    expect(extraer(recuperada.cuerpo)).toEqual(extraer(foto.cuerpo));
-    expect(recuperada.cuerpo).not.toBe(foto.cuerpo);
-    expect(seccionHtml(recuperada.cuerpo, "hallazgos-actuales")).not.toBe(seccionHtml(foto.cuerpo, "hallazgos-actuales"));
-    expect((await recorrido.solicitar("/resoluciones/1/agentes/build")).cuerpo).toBe(fotoAgente.cuerpo);
-    for (const [vista, antes] of [["entradas", entradasAntes], ["hallazgos", hallazgosAntes]] as const) {
-      const actual = await recorrido.solicitar(`/${vista}?${contexto}`);
-      expect(actual.estado).toBe(200);
-      expect(extraer(actual.cuerpo)).not.toEqual(extraer(antes.cuerpo));
-      expect(actual.cuerpo).toContain("Estado actual de las entradas de configuración (no es la foto guardada)");
-      expect(actual.cuerpo).toContain('aria-label="Migas de pan"');
-      expect(actual.cuerpo).not.toContain('aria-label="Panel del proyecto"');
-    }
+    expect(recuperada.datos.agentes).toEqual(foto.datos.agentes);
+    expect((await recorrido.solicitarJson(`/api/v1/resoluciones/${id}/agentes/build`)).cuerpo).toBe(fotoAgente.cuerpo);
+
+    const entradasDespues = await recorrido.solicitarJson(`/api/v1/entradas?proyecto=${encodeURIComponent(recorrido.proyecto)}`);
+    const hallazgosDespues = await recorrido.solicitarJson(`/api/v1/hallazgos?proyecto=${encodeURIComponent(recorrido.proyecto)}`);
+    expect(entradasDespues.estado).toBe(200);
+    expect(hallazgosDespues.estado).toBe(200);
+    expect(entradasDespues.datos).not.toEqual(entradasAntes.datos);
+    expect(hallazgosDespues.datos).not.toEqual(hallazgosAntes.datos);
+    expect((await recorrido.solicitar(`/analisis/${id}/entradas`)).estado).toBe(200);
+    expect((await recorrido.solicitar(`/analisis/${id}/hallazgos`)).estado).toBe(200);
+
     await recorrido.reiniciar();
-    expect((await recorrido.solicitar("/resoluciones/1/agentes/build")).cuerpo).toBe(fotoAgente.cuerpo);
+    expect((await recorrido.solicitarJson(`/api/v1/resoluciones/${id}/agentes/build`)).cuerpo).toBe(fotoAgente.cuerpo);
   });
 });
 
@@ -143,20 +126,17 @@ describe("RF-01 CA-1 · recorrido del README (guía, paso 8)", () => {
   const preparar = prepararRecorrido(true);
   test.skipIf(!tieneGit)("lee la ruta relativa sin copiar, guarda y presenta la procedencia completa", async () => {
     const recorrido = preparar();
-    const redireccion = await recorrido.resolver();
-    expect(redireccion.estado).toBe(303);
-    expect(redireccion.cabeceras.location).toBe(paginaPrimera);
-    const pagina = await recorrido.solicitar(paginaPrimera);
+    const alta = await recorrido.resolver();
+    expect(alta.estado).toBe(201);
+    const id = alta.datos.id!;
+    expect(alta.cabeceras.location).toBe(`/api/v1/resoluciones/${id}`);
+    const resumen = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${id}`);
+    expect(resumen.estado).toBe(200);
+    expect(resumen.datos.sobre).toMatchObject({ id, instante: expect.any(String) });
+    const pagina = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${id}/agentes/build?clave=temperature`);
     expect(pagina.estado).toBe(200);
-    comprobarTemperatura(pagina.cuerpo, recorrido.raiz);
-    const cabecera = seccionHtml(pagina.cuerpo, "resumen-resolucion");
-    expect(cabecera).toContain("<h1>build</h1>");
-    expect(cabecera).toContain('class="contexto"');
-    expect(cabecera).toMatch(/<dt>Proyecto<\/dt><dd><code[^>]*>[^<]*proyecto<\/code><\/dd>/);
-    expect(cabecera).toMatch(/<dt>Análisis<\/dt><dd>n\.º 1, \d{2}\/\d{2}\/\d{4} \d{2}:\d{2}<\/dd>/);
-    expect(cabecera.match(/\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}/g)).toHaveLength(1);
-    expect(cabecera).not.toMatch(/hoy \d|ayer \d|Resolución \d/);
-    resumen(pagina.cuerpo);
+    comprobarTemperatura(pagina.datos.respuesta, recorrido.raiz);
+    expect(pagina.datos.respuesta.resumenEntradas).toMatch(/^[a-f0-9]{64}$/);
   });
 });
 
@@ -171,38 +151,35 @@ describe("RF-01 CA-2; RNF-01 CA-1 CA-2", () => {
     });
     const antes = resumir();
     const listado = arbol(recorrido.raiz);
-    // Clave ausente en la URL del formulario.
-    const redireccion = await recorrido.solicitar(`/resolver?proyecto=${encodeURIComponent(recorrido.proyecto)}&agente=build`);
-    expect(redireccion.estado).toBe(303);
-    expect(redireccion.cabeceras.location).toBe("/resoluciones/1?agente=build");
-    const pagina = await recorrido.solicitar("/resoluciones/1?agente=build");
+    const alta = await recorrido.resolver("build");
+    expect(alta.estado).toBe(201);
+    const id = alta.datos.id!;
+    const pagina = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${id}/agentes/build`);
     expect(pagina.estado).toBe(200);
     const referencia = await Bun.file(new URL("../escenarios/v1-precedencia/REFERENCIA.json", import.meta.url)).json() as {
       valores: Record<string, string | number>;
     };
-    const tabla = seccionHtml(pagina.cuerpo, "valores"); // Declaradas y fábrica: se comprueban todas las filas.
-    const claves = [...tabla.matchAll(/<tr\b[^>]*><td[^>]*>([^<]+)<\/td>/g)].map(coincidencia => coincidencia[1]);
-    expect(claves.filter(clave => Object.hasOwn(referencia.valores, clave!)).sort()).toEqual(["description", "steps", "temperature"]);
-    expect(claves.filter(clave => !Object.hasOwn(referencia.valores, clave!)).sort()).toEqual(["mode", "name", "native", "options"]);
+    const respuesta = pagina.datos.respuesta;
+    const claves = respuesta.valores.map((v: { clave: string }) => v.clave);
+    expect(claves.filter((clave: string) => Object.hasOwn(referencia.valores, clave)).sort()).toEqual(["description", "steps", "temperature"]);
+    expect(claves.filter((clave: string) => !Object.hasOwn(referencia.valores, clave)).sort()).toEqual(["mode", "name", "native", "options"]);
     for (const [clave, valor] of Object.entries(referencia.valores)) {
-      expect(tabla).toContain(`<td data-etiqueta="Clave">${clave}</td><td data-etiqueta="Valor">${JSON.stringify(valor).replaceAll('"', "&quot;")}</td>`);
+      expect(respuesta.valores.find((v: any) => v.clave === clave)?.rastro.valor).toEqual(valor);
     }
-    const filaSteps = /<tr\b[^>]*><td[^>]*>steps<\/td>.*?<\/tr>/s.exec(tabla)![0];
-    expect(filaSteps.match(/<td\b[^>]*>.*?<\/td>/gs)![3]).toContain(">—<");
-    const filaDescripcion = /<tr\b[^>]*><td[^>]*>description<\/td>.*?<\/tr>/s.exec(tabla)![0];
-    expect(filaDescripcion.match(/<td\b[^>]*>.*?<\/td>/gs)![3]).toContain("OpenCode · valor de fábrica");
-    expect(tabla).toContain("Estos valores los fija OpenCode 1.18.25 cuando nadie los declara");
-    expect(pagina.cuerpo.replace(/<script type="application\/json" id="respuesta">[^]*?<\/script>/, "")
-      .replace(/<details id="ver-json">[^]*?<\/details>/, "")).not.toContain("valor implicito del agente");
-    comprobarTemperatura(pagina.cuerpo, recorrido.raiz);
-    const puntual = await recorrido.solicitar(paginaPrimera);
+    const steps = respuesta.valores.find((v: any) => v.clave === "steps");
+    expect(steps.rastro.desplazadas).toEqual([]);
+    for (const clave of ["mode", "name", "native", "options"]) {
+      const item = respuesta.valores.find((v: any) => v.clave === clave);
+      expect(item.rastro.determinante.origen.tipo).toBe("implicito");
+    }
+    const desc = respuesta.valores.find((v: any) => v.clave === "description");
+    expect(desc.rastro.determinante.origen.tipo).toBe("declarado");
+    expect(respuesta.reglas["valor-implicito-del-agente"]).toContain("OpenCode 1.18.25");
+    comprobarTemperatura(respuesta, recorrido.raiz);
+    const puntual = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${id}/agentes/build?clave=temperature`);
     expect(puntual.estado).toBe(200);
-    const fila = (cuerpo: string) => {
-      const encontrada = /<tr\b[^>]*><td[^>]*>temperature<\/td>.*?<\/tr>/s.exec(seccionHtml(cuerpo, "valores"));
-      expect(encontrada).not.toBeNull();
-      return encontrada![0];
-    };
-    expect(fila(pagina.cuerpo)).toBe(fila(puntual.cuerpo));
+    expect(puntual.datos.respuesta.valores.find((v: any) => v.clave === "temperature"))
+      .toEqual(respuesta.valores.find((v: any) => v.clave === "temperature"));
     expect(resumir()).toEqual(antes);
     expect(arbol(recorrido.raiz)).toEqual(listado);
   });
@@ -220,8 +197,8 @@ describe("V-7 RNF-09 ADR-062 C7", () => {
   const preparar = prepararRecorrido();
   test("rechaza origen ajeno antes de guardar y conserva las defensas en las rutas nuevas", async () => {
     const recorrido = preparar();
-    const ruta = `/resolver?proyecto=${encodeURIComponent(recorrido.proyecto)}&agente=build&clave=temperature`;
-    for (const destino of [ruta, paginaPrimera]) {
+    const rutaGet = "/api/v1/resoluciones/1/agentes/build?clave=temperature";
+    for (const destino of [rutaGet, "/"]) {
       for (const sitio of ["cross-site", "same-site"]) {
         const rechazo = await recorrido.solicitar(destino, { cabeceras: { "Sec-Fetch-Site": sitio } });
         expect(rechazo.estado).toBe(403);
@@ -231,13 +208,21 @@ describe("V-7 RNF-09 ADR-062 C7", () => {
       expect((await recorrido.solicitar(destino, { cabeceras: { Host: "ajeno.example" } })).estado).toBe(403);
       expect((await recorrido.solicitar(destino, { metodo: "POST" })).estado).toBe(405);
     }
-    const redireccion = await recorrido.resolver();
-    expect(redireccion.estado).toBe(303);
-    expect(redireccion.cabeceras.location).toBe(paginaPrimera);
-    const pagina = await recorrido.solicitar(paginaPrimera);
-    expect(pagina.estado).toBe(200);
-    for (const respuesta of [redireccion, pagina]) {
-      expect(respuesta.cabeceras["content-security-policy"]).toBe("default-src 'none'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    expect((await analizarPorApi(recorrido.puerto(), recorrido.proyecto, "build", { origin: "https://ajeno.example" })).estado).toBe(403);
+    expect((await analizarPorApi(recorrido.puerto(), recorrido.proyecto, "build", { "Sec-Fetch-Site": "cross-site" })).estado).toBe(403);
+    expect((await recorrido.solicitar("/api/v1/resoluciones", { metodo: "PUT" })).estado).toBe(405);
+
+    const alta = await recorrido.resolver();
+    expect(alta.estado).toBe(201);
+    const id = alta.datos.id!;
+    const paginaApi = await recorrido.solicitarJson(`/api/v1/resoluciones/${id}/agentes/build?clave=temperature`);
+    const paginaSpa = await recorrido.solicitar(`/analisis/${id}/agentes/build`);
+    expect(paginaApi.estado).toBe(200);
+    expect(paginaSpa.estado).toBe(200);
+    for (const respuesta of [alta, paginaApi, paginaSpa]) {
+      expect(respuesta.cabeceras["content-security-policy"]).toBe(
+        "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'",
+      );
       expect(respuesta.cabeceras["x-content-type-options"]).toBe("nosniff");
       expect(Object.keys(respuesta.cabeceras).filter(nombre => nombre.startsWith("access-control-"))).toEqual([]);
     }
@@ -249,7 +234,7 @@ describe("RF-03 / RF-05 errores de uso por la web", () => {
     const preparar = prepararRecorrido();
     test("informa proyecto inexistente y contenido no soportado sin guardar", async () => {
       const recorrido = preparar();
-      const inexistente = await recorrido.solicitar(`/resolver?proyecto=${encodeURIComponent(join(recorrido.raiz, "ausente"))}&agente=build`);
+      const inexistente = await analizarPorApi(recorrido.puerto(), join(recorrido.raiz, "ausente"), "build");
       expect(inexistente.estado).toBe(404);
       expect(inexistente.cuerpo).toContain("no existe");
       const entrada = join(recorrido.proyecto, "opencode.jsonc");
@@ -259,11 +244,11 @@ describe("RF-03 / RF-05 errores de uso por la web", () => {
       expect(noSoportado.estado).toBe(422);
       expect(noSoportado.cuerpo).toContain("RIGE no incorpora {env:X}");
       expect(noSoportado.cabeceras.location).toBeUndefined();
-      expect((await recorrido.solicitar(paginaPrimera)).estado).toBe(404);
+      expect((await recorrido.solicitar("/api/v1/resoluciones/1")).estado).toBe(404);
       writeFileSync(entrada, original);
       const valida = await recorrido.resolver();
-      expect(valida.estado).toBe(303);
-      expect(valida.cabeceras.location).toBe(paginaPrimera);
+      expect(valida.estado).toBe(201);
+      expect(valida.cabeceras.location).toBe("/api/v1/resoluciones/1");
     });
   });
 
@@ -271,21 +256,20 @@ describe("RF-03 / RF-05 errores de uso por la web", () => {
     const preparar = prepararRecorrido();
     test("guarda el proyecto y consulta una clave ausente con exito o un agente ausente con error", async () => {
       const recorrido = preparar();
-      const clave = await recorrido.resolver("temperaturre");
-      expect(clave.estado).toBe(303);
-      const sinClave = await recorrido.solicitar(ubicacion(clave));
+      const clave = await recorrido.resolver("build");
+      expect(clave.estado).toBe(201);
+      const sinClave = await recorrido.solicitarJson(`/api/v1/resoluciones/${clave.datos.id}/agentes/build?clave=temperaturre`);
       expect(sinClave.estado).toBe(200);
       expect(sinClave.cuerpo).toContain("clave-inexistente");
-      const agente = await recorrido.solicitar(`/resolver?proyecto=${encodeURIComponent(recorrido.proyecto)}&agente=ausente`);
+      const agente = await analizarPorApi(recorrido.puerto(), recorrido.proyecto, "ausente");
       expect(agente.estado).toBe(404);
       expect(agente.cabeceras.location).toBeUndefined();
       expect(agente.cuerpo).toContain("El agente ausente no tiene declaraciones.");
       const valida = await recorrido.resolver();
-      expect(valida.estado).toBe(303);
-      expect(valida.cabeceras.location).toBe("/resoluciones/1?agente=build&clave=temperature");
-      const pagina = await recorrido.solicitar(ubicacion(valida));
+      expect(valida.estado).toBe(201);
+      const pagina = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${valida.datos.id}/agentes/build?clave=temperature`);
       expect(pagina.estado).toBe(200);
-      comprobarTemperatura(pagina.cuerpo, recorrido.raiz);
+      comprobarTemperatura(pagina.datos.respuesta, recorrido.raiz);
     });
   });
 
@@ -298,25 +282,19 @@ describe("RF-03 / RF-05 errores de uso por la web", () => {
       // La copia temporal conserva la linea y columna de temperature.
       writeFileSync(entrada, original.replace('"temperature": 0.3', '"temperature": 0.3, "tools": {}, "permission": {"edit":"deny"}')
         .replace('"build": {', '"otro": {"permission":{"bash":"deny"}}, "build": {'));
-      const guardada = await recorrido.resolver("permission.edit");
-      expect(guardada.estado).toBe(303);
-      const rechazo = await recorrido.solicitar(ubicacion(guardada));
+      const guardada = await recorrido.resolver("build");
+      expect(guardada.estado).toBe(201);
+      const id = guardada.datos.id!;
+      const rechazo = await recorrido.solicitarJson(`/api/v1/resoluciones/${id}/agentes/build?clave=permission.edit`);
       expect(rechazo.estado).toBe(422);
       expect(rechazo.cuerpo).toContain("permission.edit");
       expect(rechazo.cuerpo).toContain("tools");
-      const valida = await recorrido.resolver("");
-      expect(valida.estado).toBe(303);
-      expect(valida.cabeceras.location).toBe("/resoluciones/1?agente=build");
-      const pagina = await recorrido.solicitar("/resoluciones/1?agente=build");
+      const pagina = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${id}/agentes/build`);
       expect(pagina.estado).toBe(200);
-      expect(pagina.cuerpo).toContain('<td data-etiqueta="Clave">temperature</td><td data-etiqueta="Valor">0.3</td>');
-      expect(pagina.cuerpo).toContain("Qué no cubre este análisis");
-      const limites = seccionHtml(pagina.cuerpo, "limites-analisis");
-      expect(limites).toContain("Clave no incorporada (<code>permission</code>):");
-      expect(limites).toContain("Clave no incorporada (<code>tools</code>):");
-      expect(limites.match(/Clave no incorporada \(<code>/g)).toHaveLength(2);
+      expect(pagina.datos.respuesta.valores.find((v: any) => v.clave === "temperature").rastro.valor).toBe(0.3);
+      expect(pagina.datos.respuesta.noResueltas.map((n: any) => n.ruta.join(".")).sort()).toEqual(["permission", "tools"]);
       expect(pagina.cuerpo).not.toContain("otro.permission");
-      const recuperada = await recorrido.solicitar("/resoluciones/1?agente=build&clave=permission");
+      const recuperada = await recorrido.solicitarJson(`/api/v1/resoluciones/${id}/agentes/build?clave=permission`);
       expect(recuperada.estado).toBe(422);
       expect(recuperada.cuerpo).toContain("permission");
     });
@@ -328,22 +306,18 @@ describe("T6-08 R-1 R-3 R-4 R-5 R-6 presentacion y procedencia", () => {
 
   test("R-1, R-3, R-5 y R-6 en v1-precedencia por CLI y Web", async () => {
     const recorrido = preparar();
-    const redireccion = await recorrido.solicitar(`/resolver?proyecto=${encodeURIComponent(recorrido.proyecto)}&agente=build`);
-    expect(redireccion.estado).toBe(303);
-    const pagina = await recorrido.solicitar(ubicacion(redireccion));
+    const alta = await recorrido.resolver("build");
+    expect(alta.estado).toBe(201);
+    const pagina = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${alta.datos.id}/agentes/build`);
     expect(pagina.estado).toBe(200);
-    comprobarTemperatura(pagina.cuerpo, recorrido.raiz);
-    const migaProyecto = recorrido.proyecto.replaceAll("\\", "/").split("/").filter(Boolean).slice(-2).join("/");
-    const migaEscapada = migaProyecto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    expect(pagina.cuerpo).toMatch(new RegExp(`class="migas__proyecto"[^>]*>${migaEscapada}</a>`));
+    comprobarTemperatura(pagina.datos.respuesta, recorrido.raiz);
 
     const jsonPorTuberia = recorrido.consultar("valores", "--proyecto", recorrido.proyecto, "--agente", "build");
     const jsonExplicito = recorrido.consultar("valores", "--proyecto", recorrido.proyecto, "--agente", "build", "--json");
     expect(jsonPorTuberia.codigo).toBe(0);
     expect(jsonExplicito.codigo).toBe(0);
     expect(jsonPorTuberia.salida).toBe(jsonExplicito.salida);
-    const embebido = pagina.cuerpo.match(/id="respuesta">([^]*?)<\/script>/)![1]!;
-    expect(JSON.parse(embebido)).toEqual(JSON.parse(jsonPorTuberia.salida));
+    expect(pagina.datos.respuesta).toEqual(JSON.parse(jsonPorTuberia.salida));
 
     const textoPorTuberia = recorrido.consultar("valores", "--proyecto", recorrido.proyecto, "--agente", "build", "--todo", "--texto");
     expect(textoPorTuberia.codigo).toBe(0);
@@ -361,15 +335,17 @@ describe("T6-08 R-1 R-3 R-4 R-5 R-6 presentacion y procedencia", () => {
         const carpeta = join(baseHomonimos, padre, "proyecto");
         mkdirSync(carpeta, { recursive: true });
         writeFileSync(join(carpeta, "opencode.json"), '{"agent":{"build":{"temperature":0.5}}}');
-        const res = await recorrido.solicitar(`/resolver?proyecto=${encodeURIComponent(carpeta)}`);
-        expect(res.estado).toBe(303);
+        const res = await analizarPorApi(recorrido.puerto(), carpeta);
+        expect(res.estado).toBe(201);
       }
-      const inicio = await recorrido.solicitar("/");
-      expect(inicio.estado).toBe(200);
-      const recientes = seccionHtml(inicio.cuerpo, "proyectos-recientes");
-      const nombres = [...recientes.matchAll(/<a class="reciente__foto"[^>]*><strong>(.*?)<\/strong>/g)].map(m => m[1]);
-      expect(nombres.slice(0, 3).sort()).toEqual(["dos/proyecto", "tres/proyecto", "uno/proyecto"]);
-      expect(new Set(nombres.slice(0, 3)).size).toBe(3);
+      expect((await recorrido.solicitar("/")).estado).toBe(200);
+      const recientes = await recorrido.solicitarJson<any>("/api/v1/recientes");
+      expect(recientes.estado).toBe(200);
+      const nombres = recientes.datos.proyectos
+        .slice(0, 3)
+        .map((p: { proyecto: string }) => p.proyecto.split("/").filter(Boolean).slice(-2).join("/"));
+      expect(nombres.sort()).toEqual(["dos/proyecto", "tres/proyecto", "uno/proyecto"]);
+      expect(new Set(nombres).size).toBe(3);
     } finally {
       borrarTemporal(baseHomonimos);
     }

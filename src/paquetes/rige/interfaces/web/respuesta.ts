@@ -1,49 +1,76 @@
-import { html, type HtmlSeguro } from "./plantillas";
-import { diseno, type TemaWeb } from "./diseno";
-import { estilos } from "./estilos";
+import { uiAppJs, uiEstilosCss, uiTemaInicialJs, uiTokensCss } from "./activos-ui";
 
-export function redirigir(ubicacion: string): Response {
-  return responderHtml(303, diseno("Resolución guardada", html`<section class="tarjeta pagina-error"><p>Resolución guardada</p><h1>Todo listo para inspeccionar</h1><p>La resolución está disponible en el almacén de RIGE.</p><a class="boton" href="${ubicacion}">Ver resolución</a></section>`), { Location: ubicacion });
-}
+const politicaSeguridad =
+  "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'";
 
-export function redirigirTema(ubicacion: string, valor: TemaWeb): Response {
-  const cookie = valor === "sistema"
-    ? "rige_tema=; Path=/; SameSite=Strict; HttpOnly; Max-Age=0"
-    : `rige_tema=${valor}; Path=/; SameSite=Strict; HttpOnly; Max-Age=31536000`;
-  return responderHtml(
-    303,
-    diseno(
-      "Tema actualizado",
-      html`<section class="tarjeta pagina-error"><h1>Tema actualizado</h1><p>Redirigiendo a la vista anterior.</p><a class="boton" href="${ubicacion}">Continuar</a></section>`,
-      { tema: valor, rutaActual: ubicacion },
-    ),
-    { Location: ubicacion, "Set-Cookie": cookie },
-  );
-}
-
-export function responderHtml(
-  estado: number,
-  pagina: HtmlSeguro,
+export function cabecerasSeguras(
+  tipo: string,
+  cache: string,
   cabeceras?: Readonly<Record<string, string>>,
-): Response {
-  return new Response(pagina.texto, { status: estado, headers: cabecerasSeguras("text/html; charset=utf-8", "no-store", cabeceras) });
-}
-
-export function responderEstilos(): Response {
-  return new Response(estilos, { headers: cabecerasSeguras("text/css; charset=utf-8", "public, max-age=300") });
-}
-
-function cabecerasSeguras(tipo: string, cache: string, cabeceras?: Readonly<Record<string, string>>): Headers {
+): Headers {
   const headers = new Headers(cabeceras);
   for (const nombre of [...headers.keys()]) {
     if (nombre.startsWith("access-control-")) headers.delete(nombre);
   }
   headers.set("Content-Type", tipo);
-  headers.set("Content-Security-Policy", "default-src 'none'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+  headers.set("Content-Security-Policy", politicaSeguridad);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Cache-Control", cache);
   headers.set("Referrer-Policy", "no-referrer");
   headers.set("Cross-Origin-Resource-Policy", "same-origin");
   headers.set("Cross-Origin-Opener-Policy", "same-origin");
   return headers;
+}
+
+export function responderJson(
+  estado: number,
+  cuerpo: unknown,
+  cabeceras?: Readonly<Record<string, string>>,
+  cache = "no-store",
+): Response {
+  return new Response(JSON.stringify(cuerpo), {
+    status: estado,
+    headers: cabecerasSeguras("application/json; charset=utf-8", cache, cabeceras),
+  });
+}
+
+export function responderSinContenido(
+  estado: 204 | 304,
+  cabeceras?: Readonly<Record<string, string>>,
+  cache = "private, max-age=3600",
+): Response {
+  const headers = cabecerasSeguras("application/json; charset=utf-8", cache, cabeceras);
+  headers.delete("Content-Type");
+  return new Response(null, { status: estado, headers });
+}
+
+export function responderHtmlSpa(
+  estado: number,
+  html: string,
+  cabeceras?: Readonly<Record<string, string>>,
+): Response {
+  return new Response(html, {
+    status: estado,
+    headers: cabecerasSeguras("text/html; charset=utf-8", "no-store", cabeceras),
+  });
+}
+
+export function responderRecurso(
+  tipo: string,
+  contenido: string,
+  cache = "public, max-age=300",
+): Response {
+  return new Response(contenido, {
+    status: 200,
+    headers: cabecerasSeguras(tipo, cache),
+  });
+}
+
+export function activosEmbebidos(): Readonly<Record<string, { readonly tipo: string; readonly contenido: string }>> {
+  return {
+    "/activos/app.js": { tipo: "application/javascript; charset=utf-8", contenido: uiAppJs },
+    "/activos/tema-inicial.js": { tipo: "application/javascript; charset=utf-8", contenido: uiTemaInicialJs },
+    "/activos/tokens.css": { tipo: "text/css; charset=utf-8", contenido: uiTokensCss },
+    "/activos/estilos.css": { tipo: "text/css; charset=utf-8", contenido: uiEstilosCss },
+  };
 }

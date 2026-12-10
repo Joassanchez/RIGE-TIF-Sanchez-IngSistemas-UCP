@@ -29,7 +29,7 @@ export function rutaDesdeTexto(texto: string): Resultado<readonly string[], Erro
     : texto.split(".") };
 }
 
-function esPrefijo(prefijo: readonly string[], ruta: readonly string[]): boolean {
+export function esPrefijo(prefijo: readonly string[], ruta: readonly string[]): boolean {
   return prefijo.length <= ruta.length && prefijo.every((parte, indice) => ruta[indice] === parte);
 }
 

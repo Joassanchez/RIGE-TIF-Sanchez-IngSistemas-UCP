@@ -1,6 +1,45 @@
+export interface UbicacionError {
+  readonly archivo: string;
+  readonly linea: number;
+  readonly columna: number;
+}
+
 export interface ErrorUso {
   readonly codigo: string;
   readonly mensaje: string;
+  readonly ubicacion?: UbicacionError;
+  readonly parametros?: Readonly<Record<string, string | number>>;
+}
+
+export interface MetadatosErrorUso {
+  readonly httpStatus: number;
+  readonly exitCodeCli: number;
+  readonly categoria: "almacen" | "configuracion" | "red" | "solicitud" | "recurso" | "analisis" | "entorno";
+  readonly pista?: string;
+}
+
+export const CATALOGO_ERRORES: Readonly<Record<string, MetadatosErrorUso>> = Object.freeze({
+  "almacen-sin-esquema": { httpStatus: 503, exitCodeCli: 1, categoria: "almacen", pista: "Probá: rige esquema" },
+  "configuracion-invalida": { httpStatus: 422, exitCodeCli: 1, categoria: "configuracion" },
+  "puerto-ocupado": { httpStatus: 500, exitCodeCli: 1, categoria: "red" },
+  "solicitud-invalida": { httpStatus: 400, exitCodeCli: 1, categoria: "solicitud" },
+  "proyecto-inexistente": { httpStatus: 404, exitCodeCli: 1, categoria: "recurso" },
+  "resolucion-inexistente": { httpStatus: 404, exitCodeCli: 1, categoria: "recurso" },
+  "agente-sin-declaraciones": { httpStatus: 404, exitCodeCli: 1, categoria: "recurso" },
+  "analisis-insuficientes": { httpStatus: 422, exitCodeCli: 1, categoria: "recurso" },
+  "resoluciones-de-otro-proyecto": { httpStatus: 422, exitCodeCli: 1, categoria: "solicitud" },
+  "clave-no-resuelta": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
+  "via-no-soportada": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
+  "version-no-soportada": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
+  "contenido-no-soportado": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
+  "entrada-ilegible": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
+  "entorno-incompleto": { httpStatus: 500, exitCodeCli: 1, categoria: "entorno" },
+});
+
+const METADATO_POR_DEFECTO: MetadatosErrorUso = { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" };
+
+export function metadatosError(codigo: string): MetadatosErrorUso {
+  return Object.hasOwn(CATALOGO_ERRORES, codigo) ? CATALOGO_ERRORES[codigo]! : METADATO_POR_DEFECTO;
 }
 
 export const errorAlmacenSinEsquema: ErrorUso = Object.freeze({

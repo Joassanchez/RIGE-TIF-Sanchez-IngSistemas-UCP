@@ -6,17 +6,23 @@ import guion from "../../../../esquemas/almacen/001_inicial.sql" with { type: "t
 import formato2 from "../../../../esquemas/almacen/002_formato2.sql" with { type: "text" };
 import { errorAlmacenSinEsquema, errorAlmacenIncompatible } from "../../aplicacion/puertos/almacen";
 import type { EstadoAlmacen, PuertoAlmacen, PuertoExistenciaAlmacen } from "../../aplicacion/puertos/almacen";
+import type { ErrorUso } from "../../aplicacion/puertos/resoluciones";
+import { limitesPorDefecto } from "../../aplicacion/puertos/limites";
 import type { Resultado } from "@rige/nucleo/resultado";
 
 type Estado = Resultado<EstadoAlmacen, typeof errorAlmacenSinEsquema>;
 
 export const archivoAlmacen = "rige.db";
 
-export function abrirConexion(ruta: string, soloLectura = false): Database {
+export function abrirConexion(
+  ruta: string,
+  soloLectura = false,
+  busyTimeoutMs = limitesPorDefecto.busyTimeoutMs,
+): Database {
   const base = new Database(ruta, soloLectura ? { readonly: true } : { create: true });
   let configurada = false;
   try {
-    base.exec("PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA secure_delete = ON;");
+    base.exec(`PRAGMA foreign_keys = ON; PRAGMA busy_timeout = ${Math.max(0, Math.floor(busyTimeoutMs))}; PRAGMA secure_delete = ON;`);
     configurada = true;
     return base;
   } finally {
@@ -48,10 +54,20 @@ function versionEsquema(base: Database): number {
 export class AlmacenSqlite implements PuertoAlmacen {
   private readonly directorio: string;
   private readonly ruta: string;
+  private esperadoCache?: { readonly inventario: string; readonly version: number };
 
   constructor(directorio: string, private readonly lectura: PuertoExistenciaAlmacen) {
     this.directorio = resolve(directorio);
     this.ruta = join(this.directorio, archivoAlmacen);
+  }
+
+  rutaArchivo(): string {
+    return this.ruta.replaceAll("\\", "/");
+  }
+
+  private obtenerEsperado(): { readonly inventario: string; readonly version: number } {
+    this.esperadoCache ??= esquemaEsperado();
+    return this.esperadoCache;
   }
 
   private estado(version: number): Estado {
@@ -62,7 +78,7 @@ export class AlmacenSqlite implements PuertoAlmacen {
     mkdirSync(this.directorio, { recursive: true });
     const base = abrirConexion(this.ruta);
     try {
-      const esperado = esquemaEsperado();
+      const esperado = this.obtenerEsperado();
       const resultado = base.transaction((): Estado => {
         const version = versionEsquema(base);
         if (version === 0 && inventario(base) === "[]") {
@@ -81,19 +97,29 @@ export class AlmacenSqlite implements PuertoAlmacen {
     }
   }
 
-  consultar(): Estado {
+  abrirValidada<T>(
+    soloLectura: boolean,
+    operar: (base: Database, estado: EstadoAlmacen) => Resultado<T, ErrorUso>,
+  ): Resultado<T, ErrorUso> {
     if (!this.lectura.existe(this.ruta)) return { exito: false, error: errorAlmacenSinEsquema };
-    const base = abrirConexion(this.ruta, true);
+    const base = abrirConexion(this.ruta, soloLectura);
     try {
-      const esperado = esquemaEsperado();
-      return base.transaction((): Estado => {
+      const esperado = this.obtenerEsperado();
+      const validarYOperar = (): Resultado<T, ErrorUso> => {
         if (versionEsquema(base) !== esperado.version || inventario(base) !== esperado.inventario) {
           return { exito: false, error: errorAlmacenSinEsquema };
         }
-        return this.estado(esperado.version);
-      })();
+        return operar(base, { ruta: this.ruta.replaceAll("\\", "/"), versionEsquema: esperado.version });
+      };
+      return soloLectura
+        ? base.transaction(validarYOperar)()
+        : base.transaction(validarYOperar).immediate();
     } finally {
       base.close();
     }
+  }
+
+  consultar(): Estado {
+    return this.abrirValidada(true, (_base, estado) => ({ exito: true, valor: estado }));
   }
 }

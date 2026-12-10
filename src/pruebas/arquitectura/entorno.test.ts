@@ -36,14 +36,14 @@ describe("M-10 timeout de subprocesos", () => {
 
 describe("M-12 verificar falla ante terminacion por senal", () => {
   const raiz = resolve(import.meta.dir, "../..");
-  function comprobar(etapa: "tsc" | "build", codigo: number | null) {
+  function comprobar(etapa: "ui" | "tsc" | "build", codigo: number | null) {
     const temporal = mkdtempSync(join(tmpdir(), "rige-senal-"));
     try {
       const precarga = join(temporal, "precarga.ts");
       // El doble vive en un subproceso: no altera Bun ni process del ejecutor.
       writeFileSync(precarga, `
         Bun.spawnSync = (argumentos) => {
-          const etapa = argumentos[1] === "build" ? "build" : "tsc";
+          const etapa = argumentos[1] === "./herramientas/compilar-ui.ts" ? "ui" : argumentos[1] === "build" ? "build" : "tsc";
           console.log(etapa);
           return { exitCode: etapa === ${JSON.stringify(etapa)} ? ${JSON.stringify(codigo)} : 0 };
         };
@@ -60,11 +60,11 @@ describe("M-12 verificar falla ante terminacion por senal", () => {
   }
   test("propaga null y codigos no cero en cada etapa y admite cero", async () => {
     const proyectos = 1 + (await Bun.file(join(raiz, "tsconfig.json")).json()).references.length;
-    const casos = (["tsc", "build"] as const).flatMap(etapa => [null, 7].map(codigo => ({ etapa, codigo })));
+    const casos = (["ui", "tsc", "build"] as const).flatMap(etapa => [null, 7].map(codigo => ({ etapa, codigo })));
     casos.push({ etapa: "build", codigo: 0 });
     expect(casos.map(caso => ({ caso, resultado: comprobar(caso.etapa, caso.codigo) }))).toEqual(casos.map(caso => ({
       caso, resultado: { codigo: caso.codigo ?? 1,
-        etapas: caso.etapa === "tsc" ? ["tsc"] : [...Array<string>(proyectos).fill("tsc"), "build"] },
+        etapas: caso.etapa === "ui" ? ["ui"] : caso.etapa === "tsc" ? ["ui", "tsc"] : ["ui", ...Array<string>(proyectos).fill("tsc"), "build"] },
     })));
   });
 });
@@ -197,8 +197,8 @@ describe("T0-04 andamiaje", () => {
     const manifiesto = await Bun.file(join(raiz, "package.json")).json();
     expect(manifiesto).toMatchObject({ name: "rige", version: versionRige, private: true,
       packageManager: "bun@1.3.14", workspaces: ["paquetes/*"],
-      devDependencies: { typescript: "7.0.2", "@types/bun": "1.3.14" } });
-    expect(Object.keys(manifiesto.scripts).sort()).toEqual(["cobertura", "decisiones", "diferencial", "esquema", "medir:rnf07", "prueba:lenta", "prueba:rapida", "referencias", "rige", "servir", "sin-red", "verificar"]);
+      devDependencies: { typescript: "7.0.2", "@types/bun": "1.3.14", "playwright-core": "1.65.2" } });
+    expect(Object.keys(manifiesto.scripts).sort()).toEqual(["build:ui", "cobertura", "decisiones", "dev:web", "diferencial", "esquema", "medir:rnf07", "prueba:lenta", "prueba:rapida", "referencias", "rige", "servir", "sin-red", "test:aceptacion", "test:arquitectura", "test:e2e", "test:integracion", "test:unidad", "verificar"]);
     expect(manifiesto.scripts["diferencial"]).toBe("bun ./herramientas/diferencial-nativo.ts");
     expect(manifiesto.scripts["medir:rnf07"]).toBe("bun ./herramientas/medir-rnf07.ts");
     expect(manifiesto.scripts["sin-red"]).toBe("bun ./herramientas/sin-red.ts");
@@ -221,7 +221,7 @@ describe("T0-04 andamiaje", () => {
     expect(base.compilerOptions.skipLibCheck).not.toBe(true);
     const config = await Bun.file(join(raiz, "tsconfig.json")).json();
     expect(config.references.map((ref: { path: string }) => ref.path)).toEqual([
-      "./paquetes/nucleo", "./paquetes/opencode", "./paquetes/rige",
+      "./paquetes/nucleo", "./paquetes/opencode", "./paquetes/rige", "./paquetes/ui",
     ]);
     const bunfig = Bun.TOML.parse(await Bun.file(join(raiz, "bunfig.toml")).text()) as {
       env: boolean; install: { linker: string }; test: { preload: string[] };

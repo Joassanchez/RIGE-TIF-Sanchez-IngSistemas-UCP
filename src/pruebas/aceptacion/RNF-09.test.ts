@@ -4,6 +4,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
+import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
 import { solicitarLocal, type SolicitudLocal } from "../utilidades/cliente-http-local";
 import { versionRige } from "../../paquetes/rige/aplicacion/respuestas/estado";
 
@@ -62,6 +63,20 @@ describe("RNF-09 CA-2", () => {
       expect(respuesta.estado).toBe(405);
       expect(respuesta.cabeceras.allow).toBe("GET");
     }
+    expect((await solicitar(puerto, { ruta: "/api/v1/estado", metodo: "POST" })).estado).toBe(405);
+    expect((await solicitar(puerto, { ruta: "/api/v1/resoluciones", metodo: "PUT" })).estado).toBe(405);
+    expect((await solicitar(puerto, {
+      ruta: "/api/v1/resoluciones",
+      metodo: "POST",
+      cabeceras: { origin: "https://ajeno.example", "content-type": "application/json" },
+      cuerpo: JSON.stringify({ proyecto: "." }),
+    })).estado).toBe(403);
+    expect((await solicitar(puerto, {
+      ruta: "/api/v1/resoluciones",
+      metodo: "POST",
+      cabeceras: { origin: `http://127.0.0.1:${puerto}`, "content-type": "text/plain" },
+      cuerpo: JSON.stringify({ proyecto: "." }),
+    })).estado).toBe(400);
     expect((await solicitar(puerto, { ruta: "/" })).estado).toBe(200);
   });
 });
@@ -88,7 +103,7 @@ describe("C7-1", () => {
   const estado = prepararServidor();
   test("rechaza cross-site y same-site en todas las rutas y admite los sitios locales", async () => {
     const { puerto } = estado();
-    for (const ruta of ["/", "/otra"]) {
+    for (const ruta of ["/", "/otra", "/api/v1/estado"]) {
       for (const sitio of ["cross-site", "same-site"]) {
         expect((await solicitar(puerto, { ruta, cabeceras: { "Sec-Fetch-Site": sitio } })).estado).toBe(403);
       }
@@ -107,9 +122,16 @@ describe("C2-1", () => {
     expect(respuesta.estado).toBe(200);
     expect(respuesta.cuerpo).not.toContain("a&amp;b&#39;c");
     expect(respuesta.cuerpo).not.toContain("a&b'c");
-    const error = await solicitar(puerto, { ruta: `/resolver?proyecto=${encodeURIComponent(`${almacen}/proyecto-inexistente`)}` });
-    expect(error.estado).toBe(404);
-    expect(error.cuerpo).toContain("a&amp;b&#39;c");
-    expect(error.cuerpo).not.toContain("a&b'c");
+
+    const errorApi = await analizarPorApi(puerto, `${almacen}/proyecto-inexistente`);
+    expect(errorApi.estado).toBe(404);
+    expect(errorApi.cabeceras["content-type"]).toContain("application/json");
+    expect(errorApi.datos.error?.codigo).toBe("proyecto-inexistente");
+    expect(errorApi.cuerpo).not.toContain("<script");
+
+    const pagina404 = await solicitar(puerto, { ruta: "/a&b'c<script>" });
+    expect(pagina404.estado).toBe(404);
+    expect(pagina404.cuerpo).not.toContain("<script>");
+    expect(pagina404.cuerpo).not.toContain("a&b'c");
   });
 });

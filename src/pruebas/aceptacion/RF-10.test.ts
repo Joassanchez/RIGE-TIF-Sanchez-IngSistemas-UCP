@@ -7,7 +7,7 @@ import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/e
 import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
 import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consultar-permiso";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarLocal } from "../utilidades/cliente-http-local";
+import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
 
 const raizEscenarios = join(import.meta.dir, "../escenarios");
 const temporales: ReturnType<typeof copiarEscenario>[] = [];
@@ -133,25 +133,19 @@ describe("T3-10 R-1 RF-10 CA-1 CA-2", () => {
     const rCliA = JSON.parse(cliA.salida);
     expect(rCliA.herramienta).toEqual({ nombre: "edit", ofrecida: false });
 
-    // Servidor Web
+    // Servidor Web (API v1)
     const servidor = await lanzarServidor(e.raiz, e.env);
     try {
-      const alta = await solicitarLocal({
-        host: "127.0.0.1",
-        puerto: servidor.puerto,
-        ruta: `/resolver?proyecto=${encodeURIComponent(e.proyecto)}&agente=a`,
-      });
-      expect(alta.estado).toBe(303);
-      const id = /\/resoluciones\/(\d+)/.exec(String(alta.cabeceras.location))![1]!;
+      const alta = await analizarPorApi(servidor.puerto, e.proyecto, "a");
+      expect(alta.estado).toBe(201);
+      const id = alta.datos.id;
 
-      const pagPermiso = await solicitarLocal({
-        host: "127.0.0.1",
-        puerto: servidor.puerto,
-        ruta: `/permiso?id=${id}&agente=a&herramienta=edit&objetivo=src%2Fa.js`,
-      });
+      const pagPermiso = await solicitarJsonLocal<any>(
+        servidor.puerto,
+        `/api/v1/resoluciones/${id}/permiso?agente=a&herramienta=edit&objetivo=src%2Fa.js`,
+      );
       expect(pagPermiso.estado).toBe(200);
-      const rWebPermiso = datosWeb(pagPermiso.cuerpo);
-      expect(rWebPermiso.herramienta).toEqual({ nombre: "edit", ofrecida: false });
+      expect(pagPermiso.datos.herramienta).toEqual({ nombre: "edit", ofrecida: false });
     } finally {
       await servidor.detener();
     }

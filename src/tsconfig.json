@@ -5,6 +5,7 @@
   "references": [
     { "path": "./paquetes/nucleo" },
     { "path": "./paquetes/opencode" },
-    { "path": "./paquetes/rige" }
+    { "path": "./paquetes/rige" },
+    { "path": "./paquetes/ui" }
   ]
 }

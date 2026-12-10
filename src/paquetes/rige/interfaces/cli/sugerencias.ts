@@ -26,18 +26,25 @@ export function levenshtein(a: string, b: string): number {
 }
 
 export function sugerir(entrada: string, candidatos: readonly string[]): string | undefined {
+  const normalizada = entrada.toLowerCase();
   let mejorCandidato: string | undefined;
   let menorDistancia = Infinity;
+  let menorDistanciaReal = Infinity;
 
   for (const c of candidatos) {
     if (c === entrada) continue;
-    const dist = levenshtein(entrada, c);
-    const esPrefijo = entrada.length >= 3 && c.startsWith(entrada);
+    const cNorm = c.toLowerCase();
+    const dist = levenshtein(normalizada, cNorm);
+    const esPrefijo = normalizada.length >= 3 && cNorm.startsWith(normalizada);
     if (dist > 2 && !esPrefijo) continue;
 
     const distanciaEfectiva = esPrefijo ? Math.min(dist, 2) : dist;
-    if (distanciaEfectiva < menorDistancia) {
+    if (
+      distanciaEfectiva < menorDistancia ||
+      (distanciaEfectiva === menorDistancia && dist < menorDistanciaReal)
+    ) {
       menorDistancia = distanciaEfectiva;
+      menorDistanciaReal = dist;
       mejorCandidato = c;
     }
   }

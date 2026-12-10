@@ -4,7 +4,7 @@ import type { EntradaAnalizada } from "@rige/nucleo/hallazgos/detectar";
 import type { EntradaLeida } from "@rige/nucleo/resolucion/tipos";
 import { leerVia } from "@rige/nucleo/resolucion/leer-via";
 import { errorDesdeAnalisis, type ErrorUso } from "../errores";
-import type { Resultado } from "../respuestas/resultado";
+import type { Resultado } from "@rige/nucleo/resultado";
 import type { MedicionAnalisis } from "./analizar-proyecto";
 
 export interface ResultadoLecturaEntradas {

@@ -61,3 +61,5 @@ export type RespuestaComparacion = { readonly "esquema": 2; readonly "proyecto":
 export type RespuestaProyectosRecientes = { readonly "esquema": 2; readonly "proyectos": readonly ({ readonly "proyecto": string; readonly "id": number; readonly "instante": string; readonly "cantidad": number; })[]; };
 
 export type RespuestaHistorialProyecto = { readonly "esquema": 2; readonly "proyecto": string; readonly "analisis": readonly ({ readonly "id": number; readonly "instante": string; readonly "resumenEntradas": string; })[]; };
+
+export type RespuestaEstado = { readonly "esquema": 2; readonly "almacen": { readonly "ruta": string; readonly "existe": boolean; readonly "versionEsquema": number | null; }; };

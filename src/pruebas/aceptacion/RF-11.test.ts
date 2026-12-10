@@ -9,7 +9,7 @@ import { consultarHallazgos } from "../../paquetes/rige/aplicacion/casos-uso/con
 import type { Manifiesto } from "../../herramientas/cobertura";
 import type { TipoHallazgo } from "../../paquetes/nucleo/hallazgos/tipos";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarLocal } from "../utilidades/cliente-http-local";
+import { solicitarJsonLocal } from "./seguir-redireccion";
 
 const raizEscenarios = join(import.meta.dir, "../escenarios");
 const temporales: ReturnType<typeof copiarEscenario>[] = [];
@@ -122,14 +122,12 @@ describe("T3-10 R-3 RF-11 CA-1", () => {
 
     const servidor = await lanzarServidor(e.raiz, e.env);
     try {
-      const pag = await solicitarLocal({
-        host: "127.0.0.1",
-        puerto: servidor.puerto,
-        ruta: `/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`,
-      });
+      const pag = await solicitarJsonLocal<any>(
+        servidor.puerto,
+        `/api/v1/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`,
+      );
       expect(pag.estado).toBe(200);
-      const rWeb = datosWeb(pag.cuerpo);
-      expect(rWeb.resumen).toEqual(rCli.resumen);
+      expect(pag.datos.resumen).toEqual(rCli.resumen);
     } finally {
       await servidor.detener();
     }

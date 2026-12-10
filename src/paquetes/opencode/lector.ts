@@ -2,7 +2,7 @@ import { getNodeValue, type Node } from "jsonc-parser";
 import type { ContextoConsulta, Declaracion, ErrorAnalisis, ViaUbicada } from "@rige/nucleo/contrato/adaptador";
 import type { EntornoLectura } from "@rige/nucleo/contrato/entorno";
 import type { Resultado } from "@rige/nucleo/resultado";
-import { expandir, posicion } from "./sustituciones";
+import { crearIndiceLineas, expandir, posicionEnIndice } from "./sustituciones";
 export { posicion } from "./sustituciones";
 
 function propiedadesVigentes(nodo: Node): { indice: number; nombre: string; clave: Node; valor: Node }[] {
@@ -46,6 +46,7 @@ export function leerEntrada(via: ViaUbicada, textoOriginal: string, entorno: Ent
   const expansion = expandir(via, texto, entorno, contexto);
   if (!expansion.exito) return expansion;
   const { original, expandido, sustituciones } = expansion.valor;
+  const lineas = crearIndiceLineas(texto);
   const declaraciones: Declaracion[] = [];
   const dentro = (n: Node) => sustituciones.filter(s => n.offset <= s.inicio && s.fin <= n.offset + n.length);
   const enPermiso = (ruta: readonly string[]) => ruta[0] === "permission" || (ruta[0] === "agent" && ruta[2] === "permission");
@@ -58,12 +59,12 @@ export function leerEntrada(via: ViaUbicada, textoOriginal: string, entorno: Ent
     return !ACCIONES_PERMISO.includes(getNodeValue(efectivo));
   }
   function error(codigo: string, nodo: Node): ErrorAnalisis {
-    const p = posicion(texto, nodo.offset);
+    const p = posicionEnIndice(lineas, nodo.offset);
     return { categoria: "uso", codigo,
       mensaje: `Configuración no incorporada en ${via.referencia.replaceAll("\\", "/")} (${p.linea}:${p.columna}).` };
   }
   function errorConfiguracion(ruta: readonly string[], nodo: Node): ErrorAnalisis {
-    const p = posicion(texto, nodo.offset);
+    const p = posicionEnIndice(lineas, nodo.offset);
     return { categoria: "uso", codigo: "configuracion-invalida",
       mensaje: `Configuración inválida en ${ruta.join(".")} (${via.referencia.replaceAll("\\", "/")}:${p.linea}:${p.columna}).` };
   }
@@ -114,7 +115,7 @@ export function leerEntrada(via: ViaUbicada, textoOriginal: string, entorno: Ent
         if (via.via !== "variable-permiso" && enPermiso(rutaHoja) && accionInvalida(valor, valorE))
           return dentro(valor).length ? error("configuracion-invalida", clave) : errorConfiguracion(rutaHoja, clave);
         const rutaDeclarada = esPermisoRaiz(rutaHoja) && valor.type === "string" ? [...rutaHoja, "*"] : rutaHoja;
-        declaraciones.push({ ruta: rutaDeclarada, valor: getNodeValue(valor), posicion: posicion(texto, clave.offset),
+        declaraciones.push({ ruta: rutaDeclarada, valor: getNodeValue(valor), posicion: posicionEnIndice(lineas, clave.offset),
           ...(propias.length ? { sustituciones: propias.map(s => s.valor) } : {}) });
       }
     }

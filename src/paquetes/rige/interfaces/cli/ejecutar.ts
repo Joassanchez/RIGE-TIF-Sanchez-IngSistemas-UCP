@@ -1,10 +1,10 @@
-import { versionEsquemaSalida } from "../../aplicacion/respuestas/valores";
+import { versionEsquemaSalida } from "../../aplicacion/respuestas/contrato-generado";
 import type { RespuestaAdvertencia, RespuestaTiempos } from "../../aplicacion/respuestas/contrato-generado";
 import type { MedicionAnalisis } from "../../aplicacion/casos-uso/analizar-proyecto";
 import { parseArgs } from "node:util";
 import { versionRige } from "../../aplicacion/respuestas/estado";
 import { ayuda } from "./ayuda";
-import { pintar, type ContextoPresentacion } from "./texto/index";
+import { normalizarAncho, codigosAnsi, pintar, seguro, type ContextoPresentacion } from "./texto/index";
 import { definicionOpciones, subcomandos, ordenFaltaSubcomando, esErrorInterpretacion, type CasosUsoCli } from "./subcomandos";
 import { sugerir } from "./sugerencias";
 
@@ -34,6 +34,60 @@ export interface CanalesCli {
 }
 
 const opcionesReconocidas: readonly string[] = Object.keys(definicionOpciones);
+const opcionesConValor = new Set(
+  Object.entries(definicionOpciones)
+    .filter(([, def]) => def.type === "string")
+    .map(([nombre]) => nombre)
+);
+const opcionesVersionPermitidas = new Set(["--version", "-v", "-V", "--json", "--texto"]);
+
+function normalizarObjetivo(argumentos: readonly string[]): string[] {
+  const salida: string[] = [];
+  for (let i = 0; i < argumentos.length; i++) {
+    const arg = argumentos[i]!;
+    if (arg === "--") {
+      salida.push(...argumentos.slice(i));
+      break;
+    }
+    if (arg === "--objetivo" && i + 1 < argumentos.length && argumentos[i + 1]!.startsWith("-")) {
+      salida.push(`--objetivo=${argumentos[i + 1]!}`);
+      i++;
+      continue;
+    }
+    salida.push(arg);
+  }
+  return salida;
+}
+
+function escanearBanderas(argumentos: readonly string[]): {
+  readonly json: boolean;
+  readonly texto: boolean;
+  readonly ayuda: boolean;
+  readonly version: boolean;
+} {
+  let json = false;
+  let texto = false;
+  let pidioAyuda = false;
+  let version = false;
+  for (let i = 0; i < argumentos.length; i++) {
+    const arg = argumentos[i]!;
+    if (arg === "--") break;
+    if (arg === "--json") json = true;
+    else if (arg === "--texto") texto = true;
+    else if (arg === "--help" || arg === "-h") pidioAyuda = true;
+    else if (arg === "--version" || arg === "-v" || arg === "-V") version = true;
+    else if (
+      arg.startsWith("--") &&
+      !arg.includes("=") &&
+      opcionesConValor.has(arg.slice(2)) &&
+      i + 1 < argumentos.length &&
+      (arg === "--objetivo" || !argumentos[i + 1]!.startsWith("-"))
+    ) {
+      i++;
+    }
+  }
+  return { json, texto, ayuda: pidioAyuda, version };
+}
 
 function opcionesAdmitidas(sub: (typeof subcomandos)[number]): readonly string[] {
   return [
@@ -45,18 +99,19 @@ function opcionesAdmitidas(sub: (typeof subcomandos)[number]): readonly string[]
   ];
 }
 
-function sugerirOpcion(nombre: string, sub: (typeof subcomandos)[number]): string | undefined {
-  const candidata = sugerir(nombre, opcionesAdmitidas(sub));
+function sugerirOpcion(nombre: string, sub?: (typeof subcomandos)[number]): string | undefined {
+  const base = sub ? opcionesAdmitidas(sub) : ["json", "texto", "depurar"];
+  const candidata = sugerir(nombre, [...base, "help", "version"]);
   return candidata === undefined ? undefined : `--${candidata}`;
 }
 
 function sugerirSubcomando(comando: string): string | undefined {
-  return sugerir(comando, subcomandos.map(s => s.nombre));
+  return sugerir(comando, [...subcomandos.map(s => s.nombre), "help"]);
 }
 
 function pista(codigo: string, colorError: boolean, subcomando?: string): string {
   if (codigo === "almacen-sin-esquema") {
-    return `Probá: ${pintar("pista", "bun run rige -- esquema", { colorHabilitado: colorError })}\n`;
+    return `Probá: ${pintar("pista", "rige esquema", { colorHabilitado: colorError })}\n`;
   }
   if (codigo === "agente-sin-declaraciones") {
     return `Probá: ${pintar("pista", "rige agentes", { colorHabilitado: colorError })}\n`;
@@ -64,8 +119,14 @@ function pista(codigo: string, colorError: boolean, subcomando?: string): string
   if (codigo === "entrada-ilegible") {
     return `Probá: ${pintar("pista", "rige hallazgos", { colorHabilitado: colorError })}\n`;
   }
+  if (codigo === "puerto-ocupado") {
+    return `Probá: definí ${pintar("pista", "RIGE_PUERTO", { colorHabilitado: colorError })} con otro puerto libre\n`;
+  }
+  if (codigo === "resolucion-inexistente" || codigo === "analisis-insuficientes") {
+    return `Probá: ${pintar("pista", "rige recientes", { colorHabilitado: colorError })}\n`;
+  }
   if (codigo === "argumentos-invalidos") {
-    const cmd = subcomando ? `rige ${subcomando} --help` : "rige --help";
+    const cmd = subcomando ? `rige ${seguro(subcomando)} --help` : "rige --help";
     return `Probá: ${pintar("pista", cmd, { colorHabilitado: colorError })}\n`;
   }
   return "";
@@ -104,11 +165,12 @@ function escribirError(
   colorError: boolean
 ): void {
   if (contexto.formato === "texto") {
-    const rotulo = colorError ? "\x1b[1;31mError:\x1b[0m" : "Error:";
-    const sug = error.sugerencia ? pintar("pista", error.sugerencia, { colorHabilitado: colorError }) : "";
+    const rotulo = colorError ? `\x1b[${codigosAnsi.pista};${codigosAnsi.denegada}mError:\x1b[0m` : "Error:";
+    const sug = error.sugerencia ? pintar("pista", seguro(error.sugerencia), { colorHabilitado: colorError }) : "";
     const sugerencia = error.sugerencia ? `¿Quisiste decir ${sug}?\n` : "";
-    const mensaje = error.mensajeTexto ?? mensajeErrorTexto(error.codigo, error.mensaje);
-    canales.escribirError(`${rotulo} ${mensaje}\n${sugerencia}${pista(error.codigo, colorError, error.subcomando)}${error.stack ? error.stack + "\n" : ""}`);
+    const mensaje = seguro(error.mensajeTexto ?? mensajeErrorTexto(error.codigo, error.mensaje));
+    const traza = error.stack ? error.stack.split(/\r?\n/).map(seguro).join("\n") + "\n" : "";
+    canales.escribirError(`${rotulo} ${mensaje}\n${sugerencia}${pista(error.codigo, colorError, error.subcomando)}${traza}`);
     return;
   }
   const errorJson = { codigo: error.codigo, mensaje: error.mensaje, ...(error.stack ? { stack: error.stack } : {}) };
@@ -148,12 +210,12 @@ export function ejecutarCli(
   limitesGenerales: readonly string[] = []
 ): number {
   const inicio = performance.now();
-  const json = argumentos.includes("--json");
-  const texto = argumentos.includes("--texto");
+  const banderas = escanearBanderas(argumentos);
+  const { json, texto } = banderas;
   const colorError = canales.colorErrorHabilitado === true;
   const contexto: ContextoPresentacion = {
     formato: json ? "json" : texto || canales.esConsola === true ? "texto" : "json",
-    ancho: Math.max(40, canales.ancho && Number.isFinite(canales.ancho) ? canales.ancho : 100),
+    ancho: normalizarAncho(canales.ancho),
     esConsola: canales.esConsola === true,
     colorHabilitado: canales.colorHabilitado === true,
     todo: false,
@@ -165,7 +227,7 @@ export function ejecutarCli(
     argumentosInvalidos(canales, mensaje, contexto, colorError, sugerencia, mensajeTexto, subcomando);
   if (json && texto) return invalidos("--json y --texto son excluyentes.");
   const esComandoHelp = argumentos[0] === "help";
-  if (esComandoHelp || argumentos.includes("--help") || argumentos.includes("-h")) {
+  if (esComandoHelp || banderas.ayuda) {
     const argsAyuda = esComandoHelp ? argumentos.slice(1) : argumentos;
     const parseadoAyuda = parseArgs({
       args: [...argsAyuda],
@@ -179,14 +241,27 @@ export function ejecutarCli(
     }
     canales.escribirSalida(ayuda(primero, canales.versionHerramienta)); return 0;
   }
-  if (argumentos.includes("--version") || argumentos.includes("-v") || argumentos.includes("-V")) {
+  if (banderas.version) {
+    const tokenInvalido = argumentos.find(arg => !opcionesVersionPermitidas.has(arg));
+    if (tokenInvalido !== undefined) {
+      if (tokenInvalido.startsWith("-")) {
+        const nombre = tokenInvalido.replace(/^--?/, "").split("=")[0]!;
+        return invalidos(
+          `Opción desconocida o no válida con --version: ${tokenInvalido}.`,
+          sugerirOpcion(nombre),
+          `Opción desconocida: ${tokenInvalido}.`,
+        );
+      }
+      return invalidos(`Argumentos inválidos: ${argumentos.join(" ")}.`);
+    }
     const versionHerramienta = canales.versionHerramienta;
     if (versionHerramienta === undefined) throw new Error("Falta la versión soportada en el ensamblado de la CLI.");
     canales.escribirSalida(json ? JSON.stringify({ esquema: versionEsquemaSalida, versionRige, versionHerramienta }) + "\n"
       : `RIGE ${versionRige} · OpenCode ${versionHerramienta}\n`); return 0;
   }
+  const argsParseo = normalizarObjetivo(argumentos);
   const parsearEstricto = () => parseArgs({
-    args: [...argumentos],
+    args: argsParseo,
     options: definicionOpciones,
     strict: true,
     allowPositionals: true,
@@ -196,7 +271,7 @@ export function ejecutarCli(
     opciones = parsearEstricto();
   } catch (fallaParse) {
     const noEstricto = parseArgs({
-      args: [...argumentos],
+      args: argsParseo,
       options: definicionOpciones,
       strict: false,
       allowPositionals: true,
@@ -204,12 +279,10 @@ export function ejecutarCli(
     const posicional = noEstricto.positionals[0];
     const sub = posicional ? subcomandos.find(s => s.nombre === posicional) : undefined;
     let sugerencia: string | undefined;
-    if (sub) {
-      for (const nombre of Object.keys(noEstricto.values)) {
-        if (!opcionesReconocidas.includes(nombre)) {
-          sugerencia = sugerirOpcion(nombre, sub);
-          if (sugerencia !== undefined) break;
-        }
+    for (const nombre of Object.keys(noEstricto.values)) {
+      if (!opcionesReconocidas.includes(nombre)) {
+        sugerencia = sugerirOpcion(nombre, sub);
+        if (sugerencia !== undefined) break;
       }
     }
     const codigoParse = fallaParse instanceof Error && "code" in fallaParse ? fallaParse.code : undefined;
@@ -218,7 +291,9 @@ export function ejecutarCli(
     if (codigoParse === "ERR_PARSE_ARGS_UNKNOWN_OPTION" && opcionEnMensaje) {
       mensajeTexto = `Opción desconocida: ${opcionEnMensaje}.`;
     } else if (codigoParse === "ERR_PARSE_ARGS_INVALID_OPTION_VALUE" && opcionEnMensaje) {
-      mensajeTexto = `Falta el valor de ${opcionEnMensaje}.`;
+      mensajeTexto = fallaParse instanceof Error && fallaParse.message.includes("does not take an argument")
+        ? `${opcionEnMensaje} no admite valor.`
+        : `Falta el valor de ${opcionEnMensaje}.`;
     }
     return invalidos(`Argumentos inválidos: ${argumentos.join(" ")}.`, sugerencia, mensajeTexto, sub?.nombre);
   }
@@ -227,14 +302,18 @@ export function ejecutarCli(
     if (contexto.formato === "texto") { canales.escribirError(ayuda(undefined, canales.versionHerramienta)); return 2; }
     return invalidos(`Falta el subcomando ${ordenFaltaSubcomando.join(" o ")}.`);
   }
-  if (posicionales.length > 1) return invalidos(`Posicionales inválidos: ${posicionales.join(" ")}.`);
+  if (posicionales.length > 1) {
+    const conocido = subcomandos.find(s => s.nombre === posicionales[0])?.nombre;
+    return invalidos(`Posicionales inválidos: ${posicionales.join(" ")}.`, undefined, undefined, conocido);
+  }
   const comando = posicionales[0]!;
   const sub = subcomandos.find(s => s.nombre === comando);
   if (!sub) {
     return invalidos(`Subcomando desconocido: ${comando}.`, sugerirSubcomando(comando));
   }
+  const admitidas = opcionesAdmitidas(sub);
   for (const nombre of Object.keys(opciones.values)) {
-    if (!opcionesAdmitidas(sub).includes(nombre)) {
+    if (!admitidas.includes(nombre)) {
       return invalidos(`${comando} no admite --${nombre}.`, sugerirOpcion(nombre, sub), undefined, sub.nombre);
     }
   }
@@ -270,12 +349,16 @@ export function ejecutarCli(
     if (medir && finLectura === undefined) throw new Error("El caso de uso no informo el limite de lectura.");
     const lectura = finLectura;
     const inicioSalida = performance.now();
+    const advertidasEmitidas = contexto.formato === "texto"
+      ? new Set(advertencias.map(a => a.advertencia.codigo))
+      : undefined;
     const presentacion: ContextoPresentacion = { ...contexto, todo: opciones.values.todo === true,
       proyectoDesdeCarpetaActual: opciones.values.proyecto === undefined, explicar: opciones.values.explicar === true,
       agente: typeof opciones.values.agente === "string" ? opciones.values.agente : undefined,
       proyecto: typeof resultado.valor === "object" && resultado.valor !== null && "proyecto" in resultado.valor && typeof resultado.valor.proyecto === "string"
         ? resultado.valor.proyecto
-        : undefined };
+        : undefined,
+      ...(advertidasEmitidas ? { advertidasEmitidas } : {}) };
     canales.escribirSalida(contexto.formato === "json" ? JSON.stringify(resultado.valor) + "\n" : sub.renderizar(resultado.valor, presentacion));
     const finSalida = performance.now();
     const avisoRotulo = pintar("pregunta", "Advertencia:", { colorHabilitado: colorError });

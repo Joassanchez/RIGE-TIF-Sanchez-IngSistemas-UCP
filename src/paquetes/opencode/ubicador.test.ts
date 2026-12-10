@@ -338,4 +338,17 @@ describe("U-8", () => {
         observada("administrada", "/etc/opencode/opencode.json"), observada("administrada", "/etc/opencode/opencode.jsonc"),
       ]);
   });
+
+  test("Bloque B: ciclo de enlaces simbólicos en markdown termina sin desbordar pila", async () => {
+    const base = entorno({
+      archivos: { "/p/.opencode/agents/a.md": "agente" },
+      directorios: ["/p/.opencode/agents/loop"],
+    });
+    const conCiclo = {
+      ...base,
+      real: (ruta: string) => ruta.includes("/loop") ? "/p/.opencode/agents" : base.real(ruta),
+    };
+    const entradas = await vias("/p", conCiclo);
+    expect(entradas.some(e => e.via === "markdown" && e.referencia === "/p/.opencode/agents/a.md")).toBe(true);
+  });
 });

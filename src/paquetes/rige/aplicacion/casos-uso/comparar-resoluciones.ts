@@ -1,19 +1,19 @@
 import type { ListadoAgentes, ValorJson } from "@rige/nucleo/contrato/adaptador";
+import { esPrefijo } from "@rige/nucleo/resolucion/proyectar";
 import type { DeclaracionUbicada, Resolucion, RastroValor } from "@rige/nucleo/resolucion/tipos";
-import type { Resultado } from "../respuestas/resultado";
+import type { Resultado } from "@rige/nucleo/resultado";
 import { errorAnalisisInsuficientes, errorResolucionesDeOtroProyecto, errorSolicitudInvalida, type ErrorUso } from "../errores";
 import type { PuertoResoluciones, ResolucionGuardada } from "../puertos/resoluciones";
-import type { RespuestaComparacion } from "../respuestas/contrato-generado";
+import { versionEsquemaSalida, type RespuestaComparacion } from "../respuestas/contrato-generado";
 import { localizarDeclaracion } from "../respuestas/localizacion";
-import { versionEsquemaSalida } from "../respuestas/valores";
 import { prepararAnalisis, resolverRutaProyecto, type DependenciasAnalisis } from "./analizar-proyecto";
+import { compararTexto, serializarCanonico } from "./canonico";
 import { esIdResolucion } from "./id-resolucion";
 
 export type CompararResoluciones = (desde: string, hasta: string) => Resultado<RespuestaComparacion, ErrorUso>;
 type ComparacionAgente = RespuestaComparacion["comparaciones"][number];
 type Resumen = RespuestaComparacion["resumen"];
 
-const compararTexto = (a: string, b: string): number => a === b ? 0 : a < b ? -1 : 1;
 function compararRutas(a: readonly string[], b: readonly string[]): number {
   for (let i = 0; i < Math.min(a.length, b.length); i++) {
     const orden = compararTexto(a[i]!, b[i]!);
@@ -21,16 +21,8 @@ function compararRutas(a: readonly string[], b: readonly string[]): number {
   }
   return a.length - b.length;
 }
-const prefijo = (a: readonly string[], b: readonly string[]): boolean => a.length <= b.length && a.every((p, i) => b[i] === p);
-const relacionadas = (a: readonly string[], b: readonly string[]): boolean => prefijo(a, b) || prefijo(b, a);
+const relacionadas = (a: readonly string[], b: readonly string[]): boolean => esPrefijo(a, b) || esPrefijo(b, a);
 
-/** Igualdad JSON: objetos sin orden de propiedades, arreglos con orden. */
-function firma(valor: ValorJson): string {
-  if (Array.isArray(valor)) return `[${valor.map(firma).join(",")}]`;
-  if (valor !== null && typeof valor === "object") return `{${Object.keys(valor).sort(compararTexto)
-    .map(k => `${JSON.stringify(k)}:${firma((valor as Record<string, ValorJson>)[k]!)}`).join(",")}}`;
-  return JSON.stringify(valor);
-}
 function procedencia(d: DeclaracionUbicada): ValorJson {
   // orden es un indice interno de lectura, no la identidad de la determinante.
   const origen = d.origen.tipo === "declarado" ? { tipo: d.origen.tipo,
@@ -43,20 +35,26 @@ const lado = (r: RastroValor | undefined) => r ? { valor: r.valor, determinante:
 function compararAgente(antes: Resolucion, despues: Resolucion, agente: string): ComparacionAgente {
   const extraer = (r: Resolucion) => {
     const inicio = [...r.prefijoAgente, agente];
-    return new Map(r.valores.filter(v => v.ruta.length > inicio.length && prefijo(inicio, v.ruta))
-      .map(v => [JSON.stringify(v.ruta.slice(inicio.length)), v]));
+    return new Map(r.valores.filter(v => v.ruta.length > inicio.length && esPrefijo(inicio, v.ruta))
+      .map(v => {
+        const ruta = v.ruta.slice(inicio.length);
+        return [JSON.stringify(ruta), { ruta, rastro: v }] as const;
+      }));
   };
   const a = extraer(antes), b = extraer(despues);
-  const rutas = [...new Set([...a.keys(), ...b.keys()])].map(k => JSON.parse(k) as string[]).sort(compararRutas);
+  const rutas = new Map<string, readonly string[]>();
+  for (const [clave, item] of a) rutas.set(clave, item.ruta);
+  for (const [clave, item] of b) rutas.set(clave, item.ruta);
+  const ordenadas = [...rutas.entries()].sort((x, y) => compararRutas(x[1], y[1]));
   const cambios: ComparacionAgente["cambios"][number][] = [];
   let cambiadas = 0, agregadas = 0, quitadas = 0, sinCambio = 0;
-  for (const ruta of rutas) {
+  for (const [clave, ruta] of ordenadas) {
     if ([antes, despues].some(r => r.noResueltas.some(n => relacionadas(n.ruta, [...r.prefijoAgente, agente, ...ruta])))) continue;
-    const x = a.get(JSON.stringify(ruta)), y = b.get(JSON.stringify(ruta));
+    const x = a.get(clave)?.rastro, y = b.get(clave)?.rastro;
     const motivos: ("valor" | "procedencia")[] = [];
     if (x && y) {
-      if (firma(x.valor) !== firma(y.valor)) motivos.push("valor");
-      if (firma(procedencia(x.determinante)) !== firma(procedencia(y.determinante))) motivos.push("procedencia");
+      if (serializarCanonico(x.valor) !== serializarCanonico(y.valor)) motivos.push("valor");
+      if (serializarCanonico(procedencia(x.determinante)) !== serializarCanonico(procedencia(y.determinante))) motivos.push("procedencia");
       if (!motivos.length) { sinCambio++; continue; }
     }
     const tipo = !x ? "agregada" : !y ? "quitada" : "cambiada";

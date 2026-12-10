@@ -6,6 +6,7 @@ export interface SolicitudLocal {
   readonly ruta: string;
   readonly metodo?: string;
   readonly cabeceras?: Readonly<Record<string, string>>;
+  readonly cuerpo?: string;
 }
 
 export interface RespuestaLocal {
@@ -34,6 +35,7 @@ export async function solicitarLocal(solicitud: SolicitudLocal): Promise<Respues
       });
     });
     peticion.on("error", rechazar);
+    if (solicitud.cuerpo !== undefined) peticion.write(solicitud.cuerpo);
     peticion.end();
   });
 }

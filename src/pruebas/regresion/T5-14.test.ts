@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from
 import { join, resolve } from "node:path";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarPaginaLocal as solicitarLocal } from "../aceptacion/seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal, type RespuestaJsonLocal } from "../aceptacion/seguir-redireccion";
 import { type SolicitudLocal } from "../utilidades/cliente-http-local";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { crearEntornoAislado } from "../utilidades/entorno-aislado";
@@ -18,35 +18,33 @@ import { crearEntornoMemoria } from "../utilidades/entorno-memoria";
 
 const limpiezas: (() => void)[] = [];
 afterEach(() => { for (const limpiar of limpiezas.splice(0).reverse()) limpiar(); });
-const escapar = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-function datos(cuerpo: string): RespuestaComparacion {
-  const bloques = [...cuerpo.matchAll(/<script type="application\/json" id="respuesta">([^]*?)<\/script>/g)];
-  expect(bloques).toHaveLength(1);
-  return JSON.parse(bloques[0]![1]!);
-}
 function preparar() {
   const e = prepararConsultas("v1-precedencia");
   limpiezas.push(e.borrar);
   return { ...e, cli: (argumentos: string[], variables: Record<string, string> = {}) => lanzar(e.raiz, argumentos, { ...e.variables, ...variables }) };
 }
 type Escenario = ReturnType<typeof preparar>;
-async function conWeb(probar: (e: Escenario, pedir: (ruta: string, opciones?: Omit<SolicitudLocal, "host" | "puerto" | "ruta">) => ReturnType<typeof solicitarLocal>,
+async function conWeb(probar: (e: Escenario,
+  pedir: (ruta: string, opciones?: Omit<SolicitudLocal, "host" | "puerto" | "ruta">) => ReturnType<typeof solicitarLocal>,
+  pedirJson: <T = unknown>(ruta: string, cabeceras?: Record<string, string>) => Promise<RespuestaJsonLocal<T>>,
   guardar: (proyecto?: string) => Promise<string>) => Promise<void>, variables: Record<string, string> = {}) {
   const e = preparar();
   Object.assign(e.variables, variables);
   const servidor = await lanzarServidor(e.raiz, e.variables);
   const pedir = (ruta: string, opciones = {}) => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta, ...opciones });
+  const pedirJson = <T = unknown>(ruta: string, cabeceras?: Record<string, string>) =>
+    solicitarJsonLocal<T>(servidor.puerto, ruta, cabeceras);
   const guardar = async (proyecto = e.proyecto) => {
-    const r = await pedir(`/resolver?proyecto=${encodeURIComponent(proyecto)}`);
-    expect(r.estado).toBe(303);
-    return /\/resoluciones\/(\d+)/.exec(String(r.cabeceras.location))![1]!;
+    const r = await analizarPorApi(servidor.puerto, proyecto);
+    expect(r.estado).toBe(201);
+    return String(r.datos.id!);
   };
-  try { await probar(e, pedir, guardar); } finally { await servidor.detener(); }
+  try { await probar(e, pedir, pedirJson, guardar); } finally { await servidor.detener(); }
 }
 
 describe("T5-14 K-1", () => {
   test("listado real de cada foto: nativos comunes, disable confirmado y Markdown no observado", async () => {
-    await conWeb(async (e, pedir, guardar) => {
+    await conWeb(async (e, _pedir, pedirJson, guardar) => {
       const archivo = join(e.proyecto, "opencode.jsonc");
       writeFileSync(archivo, '{"agent":{"auxiliar":{"description":"Auxiliar"}}}');
       const desde = await guardar();
@@ -55,9 +53,9 @@ describe("T5-14 K-1", () => {
       mkdirSync(agentes, { recursive: true });
       writeFileSync(join(agentes, "incierto.md"), "---\ndescription: No observado\n---\nInstrucciones\n");
       const hasta = await guardar();
-      const pagina = await pedir(`/comparar?desde=${desde}&hasta=${hasta}`);
+      const pagina = await pedirJson<RespuestaComparacion>(`/api/v1/comparar?desde=${desde}&hasta=${hasta}`);
       expect(pagina.estado).toBe(200);
-      const r = datos(pagina.cuerpo);
+      const r = pagina.datos;
       expect(r.agentes.comunes).toContain("build");
       expect(r.agentes.quitados).toEqual(["auxiliar"]);
       expect(r.agentes.agregados).toEqual(["nuevo"]);
@@ -71,43 +69,34 @@ describe("T5-14 K-1", () => {
 
 describe("T5-14 K-2", () => {
   test("dos fotos reales: temperature, agente nuevo, enlaces, direccion, filtro y paridad integra CLI/web", async () => {
-    await conWeb(async (e, pedir, guardar) => {
+    await conWeb(async (e, pedir, pedirJson, guardar) => {
       const desde = await guardar();
       const archivo = join(e.proyecto, "opencode.jsonc");
       writeFileSync(archivo, readFileSync(archivo, "utf8").replace('"temperature": 0.3', '"temperature": 0.7'));
       writeFileSync(join(e.proyecto, "opencode.json"), '{"agent":{"nuevo":{"description":"Nuevo"}}}');
       const hasta = await guardar();
-      const ruta = `/comparar?desde=${desde}&hasta=${hasta}`;
+      const ruta = `/api/v1/comparar?desde=${desde}&hasta=${hasta}`;
       const cli = e.cli(["comparar", "--desde", desde, "--hasta", hasta]);
       expect(cli.codigo).toBe(0); expect(cli.error).toBe("");
-      const pagina = await pedir(ruta);
+      const pagina = await pedirJson<RespuestaComparacion>(ruta);
       expect(pagina.estado).toBe(200);
-      const r = datos(pagina.cuerpo);
+      const r = pagina.datos;
       expect(r).toEqual(JSON.parse(cli.salida));
       expect(r.proyecto).toBe(realpathSync.native(e.proyecto).replaceAll("\\", "/"));
       expect(r.agentes.agregados).toEqual(["nuevo"]);
       expect(r.comparaciones.find(a => a.agente === "build")!.cambios).toContainEqual(expect.objectContaining({
         ruta: ["temperature"], tipo: "cambiada", motivos: ["valor"], antes: expect.objectContaining({ valor: 0.3 }), despues: expect.objectContaining({ valor: 0.7 }),
       }));
-      for (const texto of ["Agentes agregados", "nuevo", "Antes", "Después", "temperature", "insignia--pregunta"]) expect(pagina.cuerpo).toContain(texto);
-      const filtrada = await pedir(ruta + "&agente=build");
-      expect(datos(filtrada.cuerpo)).toEqual(r);
       const cliFiltro = e.cli(["comparar", "--desde", desde, "--hasta", hasta, "--agente", "build"]);
       expect(cliFiltro).toEqual(cli);
-      const a = r.comparaciones.find(a => a.agente === "build")!;
-      for (const [cantidad, singular, plural] of [
-        [a.resumen.cambiadas, "cambio", "cambios"], [a.resumen.agregadas, "clave nueva", "claves nuevas"], [a.resumen.quitadas, "quitada", "quitadas"],
-      ] as const) expect(filtrada.cuerpo).toContain(`>${cantidad} ${cantidad === 1 ? singular : plural}</span>`);
       for (const id of [hasta, desde]) {
-        const resumen = await pedir(`/resoluciones/${id}`);
-        expect(resumen.estado).toBe(200);
-        expect(resumen.cuerpo).toContain(`href="${escapar(`/comparar?desde=${desde}&hasta=${hasta}`)}">Comparar con el anterior`);
-        expect(resumen.cuerpo).toContain(`href="/resoluciones/${id}" aria-current="page"`);
+        expect((await pedir(`/analisis/${id}`)).estado).toBe(200);
+        expect((await pedirJson(`/api/v1/resoluciones/${id}`)).estado).toBe(200);
       }
-      const igual = await pedir(`/comparar?desde=${desde}&hasta=${desde}`);
-      expect(igual.cuerpo).toContain("Sin cambios entre las dos fotos");
-      expect(datos(igual.cuerpo).resumen.cambiadas).toBe(0);
-      const inversa = datos((await pedir(`/comparar?desde=${hasta}&hasta=${desde}`)).cuerpo);
+      const igual = await pedirJson<RespuestaComparacion>(`/api/v1/comparar?desde=${desde}&hasta=${desde}`);
+      expect(igual.estado).toBe(200);
+      expect(igual.datos.resumen.cambiadas).toBe(0);
+      const inversa = (await pedirJson<RespuestaComparacion>(`/api/v1/comparar?desde=${hasta}&hasta=${desde}`)).datos;
       expect(inversa.agentes.quitados).toEqual(["nuevo"]);
       const esquema = await Bun.file(new URL("../../esquemas/salida/comparacion.json", import.meta.url)).json();
       expect(validarEsquema(esquema, r)).toEqual([]);
@@ -117,25 +106,25 @@ describe("T5-14 K-2", () => {
 
 describe("T5-14 K-3", () => {
   test("inicio vacio sin lista ni scripts, recientes con ultima foto y analizar sin agente", async () => {
-    await conWeb(async (e, pedir, guardar) => {
+    await conWeb(async (e, pedir, pedirJson, guardar) => {
       const vacio = await pedir("/");
       expect(vacio.estado).toBe(200);
-      expect(vacio.cuerpo).toContain("Ingresá la carpeta de un proyecto y pulsá Analizar");
-      expect(vacio.cuerpo).not.toContain('<ul class="recientes">');
+      expect(vacio.cuerpo).not.toContain(e.variables.RIGE_ALMACEN!.replaceAll("\\", "/"));
+      expect((await pedirJson("/api/v1/recientes")).datos).toEqual({ esquema: 2, proyectos: [] });
       expect(e.cli(["recientes"])).toMatchObject({ codigo: 0, error: "", salida: '{"esquema":2,"proyectos":[]}\n' });
+
       await guardar();
       const archivo = join(e.proyecto, "opencode.jsonc");
       writeFileSync(archivo, readFileSync(archivo, "utf8").replace('"temperature": 0.3', '"temperature": 0.4'));
       const id = await guardar();
       const pagina = await pedir("/");
-      expect(pagina.cuerpo).toContain("Proyectos recientes");
-      expect(pagina.cuerpo).not.toContain("<script");
-      expect(pagina.cuerpo).toContain(`href="/resoluciones/${id}"`);
-      expect(pagina.cuerpo).toContain("Analizar de nuevo");
-      expect(pagina.cuerpo).toContain(escapar(`/resolver?proyecto=${encodeURIComponent(realpathSync.native(e.proyecto).replaceAll("\\", "/"))}`));
+      expect(pagina.estado).toBe(200);
+      expect(pagina.cuerpo).toContain('/activos/app.js');
+
       const cli = e.cli(["recientes"]);
       expect(cli.codigo).toBe(0);
       const recientes = JSON.parse(cli.salida);
+      expect((await pedirJson("/api/v1/recientes")).datos).toEqual(recientes);
       expect(recientes.proyectos).toEqual([{ proyecto: realpathSync.native(e.proyecto).replaceAll("\\", "/"), id: Number(id), instante: expect.any(String), cantidad: 2 }]);
       const esquema = await Bun.file(new URL("../../esquemas/salida/proyectos-recientes.json", import.meta.url)).json();
       expect(validarEsquema(esquema, recientes)).toEqual([]);
@@ -150,15 +139,15 @@ describe("T5-14 K-4", () => {
     let servidor = await lanzarServidor(e.raiz, e.variables);
     try {
       const alta = async () => {
-        const r = await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/resolver?proyecto=${encodeURIComponent(e.proyecto)}` });
-        expect(r.estado).toBe(303);
-        return /\/resoluciones\/(\d+)/.exec(String(r.cabeceras.location))![1]!;
+        const r = await analizarPorApi(servidor.puerto, e.proyecto);
+        expect(r.estado).toBe(201);
+        return String(r.datos.id!);
       };
       const desde = await alta();
       const archivo = join(e.proyecto, "opencode.jsonc");
       writeFileSync(archivo, readFileSync(archivo, "utf8").replace('"temperature": 0.3', '"temperature": 0.4'));
       ultimoId = await alta();
-      const pagina = () => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/resoluciones/${ultimoId}?agente=build` });
+      const pagina = () => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/api/v1/resoluciones/${ultimoId}/agentes/build` });
       primerCuerpo = (await pagina()).cuerpo;
       const base = join(e.variables.RIGE_ALMACEN!, "rige.db"), antes = readFileSync(base);
       writeFileSync(join(e.proyecto, "opencode.jsonc"), "INVALIDADO");
@@ -206,13 +195,13 @@ describe("T5-14 K-5", () => {
       const r = ausente.cli(args);
       expect(r.codigo).toBe(2); expect(r.salida).toBe("");
     }
-    await conWeb(async (e, pedir, guardar) => {
+    await conWeb(async (e, pedir, _pedirJson, guardar) => {
       const id = await guardar();
       const otro = preparar(); const ajeno = await guardar(otro.proyecto);
-      for (const [ruta, estado, codigo] of [[`/comparar?desde=${id}&hasta=${ajeno}`, 422, "resoluciones-de-otro-proyecto"],
-        [`/comparar?desde=${id}&hasta=999`, 404, "resolucion-inexistente"], ["/comparar?desde=-1&hasta=1", 400, "solicitud-invalida"],
-        ["/comparar?desde=1&hasta=9007199254740992", 400, "solicitud-invalida"], ["/comparar?desde=1&hasta=1&agente=", 400, "solicitud-invalida"]] as const) {
-        const r = await pedir(ruta); expect(r.estado).toBe(estado); expect(r.cuerpo).toContain(codigo);
+      for (const [ruta, estado, codigo] of [[`/api/v1/comparar?desde=${id}&hasta=${ajeno}`, 422, "resoluciones-de-otro-proyecto"],
+        [`/api/v1/comparar?desde=${id}&hasta=999`, 404, "resolucion-inexistente"], ["/api/v1/comparar?desde=-1&hasta=1", 400, "solicitud-invalida"],
+        ["/api/v1/comparar?desde=1&hasta=9007199254740992", 400, "solicitud-invalida"], ["/api/v1/comparar?desde=1&hasta=1", 200, ""], ["/api/v1/comparar?desde=x&hasta=1", 400, "solicitud-invalida"]] as const) {
+        const r = await pedir(ruta); expect(r.estado).toBe(estado); if (codigo) expect(r.cuerpo).toContain(codigo);
       }
       for (const hasta of [ajeno, "999"]) {
         const cli = e.cli(["comparar", "--desde", id, "--hasta", hasta]);
@@ -237,7 +226,7 @@ describe("T5-14 K-5", () => {
   });
   test("origen y metodo protegen comparar e inicio, CSP, Allow y sin CORS", async () => {
     await conWeb(async (_e, pedir) => {
-      for (const ruta of ["/comparar?desde=1&hasta=2", "/"]) {
+      for (const ruta of ["/api/v1/comparar?desde=1&hasta=2", "/"]) {
         for (const cabeceras of [{ Host: "ajeno" }, ...["cross-site", "same-site"].map(s => ({ "Sec-Fetch-Site": s }))]) {
           const r = await pedir(ruta, { cabeceras });
           expect(r.estado).toBe(403); expect(r.cuerpo).not.toContain("rige.db");
@@ -247,35 +236,34 @@ describe("T5-14 K-5", () => {
           const r = await pedir(ruta, { metodo }); expect(r.estado).toBe(405); expect(r.cabeceras.allow).toBe("GET");
         }
       }
-      expect((await pedir("/")).cabeceras["content-security-policy"]).toBe("default-src 'none'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+      expect((await pedir("/")).cabeceras["content-security-policy"]).toBe(
+        "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'",
+      );
     });
   });
   test("escape de ambos valores, claves, agentes y referencias; sustituciones protegidas y parcial", async () => {
     const marca = "SECRETO-T514-NO-PERSISTIR-8B33";
-    await conWeb(async (e, pedir, guardar) => {
+    await conWeb(async (e, _pedir, pedirJson, guardar) => {
       const hostil = ' & "# espacio </script><script>', agente = "a" + hostil, clave = "k" + hostil;
       const config = (v: string) => JSON.stringify({ agent: { [agente]: { options: { [clave]: v }, prompt: "{env:RIGE_SECRETO}" } } });
       const archivo = join(e.proyecto, "opencode.jsonc");
       writeFileSync(archivo, config("antes" + hostil)); const desde = await guardar();
       writeFileSync(archivo, config("despues" + hostil)); const hasta = await guardar();
-      const pagina = await pedir(`/comparar?desde=${desde}&hasta=${hasta}&agente=${encodeURIComponent(agente)}`);
+      const pagina = await pedirJson<RespuestaComparacion>(`/api/v1/comparar?desde=${desde}&hasta=${hasta}`);
       expect(pagina.estado).toBe(200);
-      const r = datos(pagina.cuerpo);
-      expect(pagina.cuerpo).toContain(escapar(agente));
-      for (const t of [clave, "antes" + hostil, "despues" + hostil]) expect(pagina.cuerpo).toContain(escapar(JSON.stringify(t)));
-      expect(pagina.cuerpo.match(/<script\b/g)).toHaveLength(1);
-      expect(pagina.cuerpo).toContain("\\u003c/script>");
+      expect(pagina.cabeceras["content-type"]).toContain("application/json");
+      const r = pagina.datos;
+      expect(pagina.cuerpo).not.toContain("<html");
       expect(pagina.cuerpo).not.toMatch(/style=|\son\w+=|(?:src|href)="https?:/i);
       expect(r.sustituciones).toBe("solo-representacion-protegida");
-      expect(pagina.cuerpo).toContain("representación protegida");
+      expect(r.comparaciones.some(c => c.agente === agente && c.cambios.some(cam => cam.ruta.includes(clave) && cam.antes?.valor === "antes" + hostil && cam.despues?.valor === "despues" + hostil))).toBe(true);
       const cli = e.cli(["comparar", "--desde", desde, "--hasta", hasta, "--depurar"]);
       expect(cli.codigo).toBe(0); expect(JSON.parse(cli.salida)).toEqual(r);
       expect(cli.salida + cli.error + pagina.cuerpo).not.toContain(marca);
       writeFileSync(archivo, '{"agent":{"build":{"permission":{"{env:RIGE_SUJETO}":"deny"}}}}');
       const parcial = await guardar();
-      const igual = await pedir(`/comparar?desde=${parcial}&hasta=${parcial}`);
-      expect(datos(igual.cuerpo).parcial).toBe(true);
-      expect(igual.cuerpo).toContain("Sin cambios en las claves comparables; comparación parcial");
+      const igual = await pedirJson<RespuestaComparacion>(`/api/v1/comparar?desde=${parcial}&hasta=${parcial}`);
+      expect(igual.datos.parcial).toBe(true);
       for (const ruta of new Bun.Glob("**/*").scanSync({ cwd: e.variables.RIGE_ALMACEN!, onlyFiles: true }))
         expect(readFileSync(join(e.variables.RIGE_ALMACEN!, ruta)).includes(Buffer.from(marca))).toBe(false);
     }, { RIGE_SECRETO: marca, RIGE_SUJETO: marca });
@@ -327,7 +315,7 @@ describe("T6-19 CLI-16 y CLI-08", () => {
 
   test("H-3 H-4 H-5: recientes --proyecto lista todos del mas reciente al mas antiguo y comparar sin ids toma los dos ultimos", async () => {
     const esquemaHistorial = await Bun.file(new URL("../../esquemas/salida/historial-proyecto.json", import.meta.url)).json();
-    await conWeb(async (e, _pedir, guardar) => {
+    await conWeb(async (e, _pedir, _pedirJson, guardar) => {
       const compararCero = lanzar(e.raiz, ["comparar"], e.variables, e.proyecto);
       expect(compararCero.codigo).toBe(1);
       expect(JSON.parse(compararCero.error).error.codigo).toBe("analisis-insuficientes");

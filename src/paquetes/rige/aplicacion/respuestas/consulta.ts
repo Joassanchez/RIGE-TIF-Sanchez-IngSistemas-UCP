@@ -1,4 +1,4 @@
-import type { RespuestaValores } from "./valores";
+import type { RespuestaValores } from "./contrato-generado";
 import type { SobreAlmacen } from "./sobre";
 
 export interface RespuestaConsulta {

@@ -4,8 +4,7 @@ import { join } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
-import { textoHtml } from "../utilidades/html";
+import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { consultarCadenas } from "../utilidades/cadenas";
 import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
@@ -67,14 +66,22 @@ describe("RNF-04 CA-1 y CA-2 T3-04 R-8", () => {
     expect(lanzar(e.raiz, ["esquema"], e.env).codigo).toBe(0);
     const servidor = await lanzarServidor(e.raiz, e.env);
     try {
-      const rutas = [`/resolver?proyecto=${encodeURIComponent(e.proyecto)}&agente=revisor`,
-        "/resoluciones/1?agente=revisor", "/agentes?id=1", "/permiso?id=1&agente=build&sujeto=bash&objetivo=t1%20x",
-        `/entradas?proyecto=${encodeURIComponent(e.proyecto)}`, `/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`];
-      for (const ruta of rutas) {
-        const r = await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta });
-        expect(r.estado).toBe(ruta.startsWith("/resolver?") ? 303 : 200);
-        if (r.estado === 303) expect(r.cabeceras.location).toBe("/resoluciones/1?agente=revisor");
-        else validar(ruta.startsWith("/resoluciones") ? "valores" : ruta.split("?")[0]!.slice(1), datos(r.cuerpo));
+      const alta = await analizarPorApi(servidor.puerto, e.proyecto, "revisor");
+      expect(alta.estado).toBe(201);
+      expect(alta.cabeceras.location).toBe("/api/v1/resoluciones/1");
+      sinContenido(alta.cuerpo, e.marcas);
+
+      const consultasWeb: readonly [string, string][] = [
+        ["valores", "/api/v1/resoluciones/1/agentes/revisor"],
+        ["agentes", "/api/v1/resoluciones/1/agentes"],
+        ["permiso", "/api/v1/resoluciones/1/permiso?agente=build&sujeto=bash&objetivo=t1%20x"],
+        ["entradas", `/api/v1/entradas?proyecto=${encodeURIComponent(e.proyecto)}`],
+        ["hallazgos", `/api/v1/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`],
+      ];
+      for (const [esquema, ruta] of consultasWeb) {
+        const r = await solicitarJsonLocal<any>(servidor.puerto, ruta);
+        expect(r.estado).toBe(200);
+        validar(esquema, esquema === "valores" ? r.datos.respuesta : r.datos);
         sinContenido(r.cuerpo, e.marcas);
       }
       for (const ruta of new Bun.Glob("**/*").scanSync({ cwd: e.env.RIGE_ALMACEN!, onlyFiles: true, dot: true }))
@@ -132,36 +139,31 @@ describe("RNF-04 CA-1 y CA-2 T3-04 R-8", () => {
         }
         const servidor = await lanzarServidor(e.raiz, e.env);
         try {
-          for (const ruta of [`/resolver?proyecto=${encodeURIComponent(e.proyecto)}&agente=revisor`, `/entradas?proyecto=${encodeURIComponent(e.proyecto)}`, `/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`]) {
-            const r = await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta });
-            const parcial = !ruta.startsWith("/resolver?") && legibilidad !== null;
+          const alta = await analizarPorApi(servidor.puerto, e.proyecto, "revisor");
+          expect(alta.estado).toBe(422);
+          const errorAlta = erroresPorConsulta.get("valores");
+          expect(errorAlta).toBeDefined();
+          validar("error", alta.datos);
+          expect(alta.datos.error?.codigo).toBe(errorEsperado);
+          expect(alta.datos.error?.mensaje).toBe(errorAlta!.error.mensaje);
+          sinContenido(alta.cuerpo, marcas);
+
+          for (const [comando, ruta] of [
+            ["entradas", `/api/v1/entradas?proyecto=${encodeURIComponent(e.proyecto)}`],
+            ["hallazgos", `/api/v1/hallazgos?proyecto=${encodeURIComponent(e.proyecto)}`],
+          ] as const) {
+            const r = await solicitarJsonLocal<any>(servidor.puerto, ruta);
+            const parcial = legibilidad !== null;
             expect(r.estado).toBe(parcial ? 200 : 422);
             if (parcial) {
-              const comando = ruta.split("?")[0]!.slice(1);
-              const cuerpo = datos(r.cuerpo);
-              validar(comando, cuerpo);
-              if (comando === "hallazgos") expect(cuerpo.incompleta).toBe(true);
+              validar(comando, r.datos);
+              if (comando === "hallazgos") expect(r.datos.incompleta).toBe(true);
             } else {
-              const error = erroresPorConsulta.get(ruta.startsWith("/resolver?") ? "valores" : ruta.split("?")[0]!.slice(1));
+              const error = erroresPorConsulta.get(comando);
               expect(error).toBeDefined();
-              validar("error", error);
-              expect(error!.error.codigo).toBe(errorEsperado);
-              expect(r.cuerpo).toContain(`<title>Error ${r.estado} · RIGE</title>`);
-              expect(r.cuerpo).toContain('<main id="contenido"');
-              if (r.estado === 500) {
-                expect(r.cuerpo).toContain("<p>Falla interna de RIGE.</p>");
-                expect(r.cuerpo).toContain('<small class="codigo-error">interno</small>');
-                expect(r.cuerpo).not.toContain(escapar(error!.error.mensaje));
-              } else {
-                const parrafo = r.cuerpo.match(/<section class="tarjeta pagina-error"><h1>[^<]*<\/h1><p>([^]*?)<\/p>/)?.[1];
-                expect(parrafo).toBeDefined();
-                const ref = escapar(entrada.replaceAll("\\", "/"));
-                const refRegex = new RegExp(`${ref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(.*) \\((\\d+:\\d+)\\)`);
-                const esperado = escapar(error!.error.mensaje)
-                  .replace(`(${ref}:`, "(./opencode.json:")
-                  .replace(refRegex, "./opencode.json:$2$1");
-                expect(textoHtml(parrafo!)).toBe(esperado);
-              }
+              validar("error", r.datos);
+              expect(r.datos.error?.codigo).toBe(errorEsperado);
+              expect(r.datos.error?.mensaje).toBe(error!.error.mensaje);
             }
             sinContenido(r.cuerpo, marcas);
           }
@@ -242,9 +244,11 @@ describe("T3-04 R-12", () => {
     const servidor = await lanzarServidor(e.raiz, e.env);
     let original: unknown;
     try {
-      expect((await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/resolver?proyecto=${encodeURIComponent(e.proyecto)}&agente=revisor` })).estado).toBe(303);
-      const pagina = await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: "/resoluciones/2?agente=revisor" });
-      original = datos(pagina.cuerpo);
+      const alta2 = await analizarPorApi(servidor.puerto, e.proyecto, "revisor");
+      expect(alta2.estado).toBe(201);
+      const pagina = await solicitarJsonLocal<any>(servidor.puerto, `/api/v1/resoluciones/${alta2.datos.id}/agentes/revisor`);
+      expect(pagina.estado).toBe(200);
+      original = pagina.datos.respuesta;
       expect((original as any).valores.some((v: any) => v.rastro.determinante.sustituciones?.length)).toBe(true);
     } finally { await servidor.detener(); }
     writeFileSync(join(e.proyecto, "opencode.json"), "INVALIDO");
@@ -252,16 +256,16 @@ describe("T3-04 R-12", () => {
     e.env.OPENCODE_CONFIG_CONTENT = "INVALIDO";
     const segundo = await lanzarServidor(e.raiz, e.env);
     try {
-      const pagina = await solicitarLocal({ host: "127.0.0.1", puerto: segundo.puerto, ruta: "/resoluciones/2?agente=revisor" });
+      const pagina = await solicitarJsonLocal<any>(segundo.puerto, "/api/v1/resoluciones/2/agentes/revisor");
       expect(pagina.estado).toBe(200);
-      expect(datos(pagina.cuerpo)).toEqual(original);
-      for (const ruta of ["/resoluciones/1?agente=build", "/agentes?id=1"]) {
-        const pagina = await solicitarLocal({ host: "127.0.0.1", puerto: segundo.puerto, ruta });
-        expect(pagina.estado).toBe(200);
-        if (ruta.startsWith("/resoluciones/")) {
+      expect(pagina.datos.respuesta).toEqual(original);
+      for (const ruta of ["/api/v1/resoluciones/1/agentes/build", "/api/v1/resoluciones/1/agentes"]) {
+        const res = await solicitarJsonLocal<any>(segundo.puerto, ruta);
+        expect(res.estado).toBe(200);
+        if (ruta.endsWith("/build")) {
           const esperada = respuestaValores(anterior, "build", undefined);
           if (!esperada.exito) throw new Error(esperada.error.mensaje);
-          expect(datos(pagina.cuerpo)).toEqual(esperada.valor);
+          expect(res.datos.respuesta).toEqual(esperada.valor);
         }
       }
     } finally { await segundo.detener(); }
@@ -281,18 +285,18 @@ describe("T3-04 R-6 almacen", () => {
     expect(lanzar(e.raiz, ["esquema"], e.env).codigo).toBe(0);
     const servidor = await lanzarServidor(e.raiz, e.env);
     try {
-      expect((await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto,
-        ruta: `/resolver?proyecto=${encodeURIComponent(e.proyecto)}&agente=revisor` })).estado).toBe(303);
+      const alta = await analizarPorApi(servidor.puerto, e.proyecto, "revisor");
+      expect(alta.estado).toBe(201);
       const repositorio = new RepositorioResolucionesSqlite(e.env.RIGE_ALMACEN!, { existe: existsSync }, versionRige);
       const guardada = repositorio.leer(1);
       if (!guardada.exito) throw new Error(guardada.error.mensaje);
       expect(guardada.valor.resolucion.noResueltas[0]!.sustituciones?.map(s => [s.origen, s.orden, s.referencia])).toEqual([
         ["RIGE_PRUEBA_GLOBAL", 1, global.replaceAll("\\", "/")], ["RIGE_PRUEBA_CLAVE", 2, archivo.replaceAll("\\", "/")],
       ]);
-      for (const ruta of ["/resoluciones/1?agente=revisor", "/permiso?id=1&agente=build&sujeto=read&objetivo=a"]) {
-        const pagina = await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta });
-        expect(pagina.estado).toBe(ruta.startsWith("/permiso") ? 422 : 200);
-        if (ruta.startsWith("/permiso")) expect(pagina.cuerpo).toContain("sustitucion-no-incorporada");
+      for (const ruta of ["/api/v1/resoluciones/1/agentes/revisor", "/api/v1/resoluciones/1/permiso?agente=build&sujeto=read&objetivo=a"]) {
+        const pagina = await solicitarJsonLocal(servidor.puerto, ruta);
+        expect(pagina.estado).toBe(ruta.includes("/permiso") ? 422 : 200);
+        if (ruta.includes("/permiso")) expect(pagina.cuerpo).toContain("sustitucion-no-incorporada");
         sinContenido(pagina.cuerpo, e.marcas);
       }
       expect(repositorio.leer(1)).toEqual(guardada);

@@ -8,13 +8,28 @@ const { SyntaxKind }: { readonly SyntaxKind: Readonly<Record<
   "EOF" | "StringLiteral" | "LineCommentTrivia" | "BlockCommentTrivia", number>> } = jsonc;
 const tiposSustituibles = [SyntaxKind.StringLiteral, SyntaxKind.LineCommentTrivia, SyntaxKind.BlockCommentTrivia];
 
-export function posicion(texto: string, desplazamiento: number): Posicion {
-  let linea = 1;
-  let inicio = 0;
-  for (let i = 0; i < desplazamiento; i++) {
-    if (texto[i] === "\n") { linea++; inicio = i + 1; }
+export function crearIndiceLineas(texto: string): readonly number[] {
+  const inicios = [0];
+  for (let i = 0; i < texto.length; i++) {
+    if (texto[i] === "\n") inicios.push(i + 1);
   }
-  return { linea, columna: desplazamiento - inicio + 1 };
+  return inicios;
+}
+
+export function posicionEnIndice(lineas: readonly number[], desplazamiento: number): Posicion {
+  const limite = Math.max(0, desplazamiento);
+  let bajo = 0;
+  let alto = lineas.length - 1;
+  while (bajo < alto) {
+    const medio = (bajo + alto + 1) >> 1;
+    if (lineas[medio]! <= limite) bajo = medio;
+    else alto = medio - 1;
+  }
+  return { linea: bajo + 1, columna: limite - lineas[bajo]! + 1 };
+}
+
+export function posicion(texto: string, desplazamiento: number): Posicion {
+  return posicionEnIndice(crearIndiceLineas(texto), desplazamiento);
 }
 
 interface Token { readonly tipo: number; readonly inicio: number; readonly fin: number; readonly texto: string }
@@ -52,17 +67,22 @@ export function expandir(via: ViaUbicada, texto: string, entorno: EntornoLectura
   if (!permiso && texto === "") return vacio();
   const literal = !sustituye(via);
   const ocurrencias = literal ? [] : [...texto.matchAll(/\{(?:env|file):[^}]+\}/g)];
+  const lineas = crearIndiceLineas(texto);
   const original = escanear(texto);
   const noSoportado = (inicio: number, token: string): Resultado<never, ErrorAnalisis> => {
-    const p = posicion(texto, inicio);
+    const p = posicionEnIndice(lineas, inicio);
     return { exito: false, error: { categoria: "uso", codigo: "contenido-no-soportado",
       mensaje: `RIGE no incorpora ${token} (${referencia}:${p.linea}:${p.columna}).` } };
   };
   const tokenEn = (inicio: number) => ocurrencias.find(o => o.index === inicio)?.[0];
   const ilegible = (inicio: number, archivo?: string): Resultado<never, ErrorAnalisis> => {
-    const p = posicion(texto, inicio);
+    const p = posicionEnIndice(lineas, inicio);
     return { exito: false, error: { categoria: "uso", codigo: "entrada-ilegible",
-      ilegible: { posicion: p, consecuencia: permiso ? "descartada" : "falla", ...(archivo === undefined ? {} : { archivo }) },
+      ilegible: {
+        posicion: p,
+        consecuencia: permiso ? "descartada" : "falla",
+        ...(archivo === undefined ? {} : { archivo }),
+      },
       mensaje: archivo === undefined ? `La entrada ${referencia} no se puede leer${tokenEn(inicio) ? ` por ${tokenEn(inicio)}` : ""} (${p.linea}:${p.columna}).`
         : `No se puede leer el archivo ${archivo} referenciado por ${tokenEn(inicio)} en ${referencia} (${p.linea}:${p.columna}).` } };
   };
@@ -92,12 +112,13 @@ export function expandir(via: ViaUbicada, texto: string, entorno: EntornoLectura
     expandido += contenido;
   }
   // variable.ts: primero todas las variables, incluso en comentarios y claves.
-  for (const m of texto.matchAll(/\{env:([^}]+)\}/g)) {
+  const envOcurrencias = [...texto.matchAll(/\{env:([^}]+)\}/g)];
+  for (const m of envOcurrencias) {
     agregar(texto.slice(cursor, m.index), cursor, true);
     const contenido = entorno.variable(m[1]!) || "";
     agregar(contenido, m.index, false);
     sustituciones.push({ enCadena: enCadena(m.index), inicio: m.index, fin: m.index + m[0].length,
-      valor: { tipo: "variable", origen: m[1]!, definido: contenido !== "", posicion: posicion(texto, m.index) } });
+      valor: { tipo: "variable", origen: m[1]!, definido: contenido !== "", posicion: posicionEnIndice(lineas, m.index) } });
     cursor = m.index + m[0].length;
   }
   agregar(texto.slice(cursor), cursor, true);
@@ -110,7 +131,7 @@ export function expandir(via: ViaUbicada, texto: string, entorno: EntornoLectura
       const t = tramos.find(t => !t.copiado && t.inicio < m.index + m[0].length
         && (m.index < t.fin || (t.inicio === t.fin && m.index <= t.inicio)));
       if (!t) throw new Error("Referencia de archivo sin tramo sustituido");
-      const o = [...texto.matchAll(/\{env:([^}]+)\}/g)].find(o => o.index === t.original)!;
+      const o = envOcurrencias.find(o => o.index === t.original)!;
       return noSoportado(o.index, o[0]);
     }
     originales.push(tramo.original + m.index - tramo.inicio);
@@ -135,7 +156,7 @@ export function expandir(via: ViaUbicada, texto: string, entorno: EntornoLectura
       catch { return ilegible(inicio, archivo); } // InvalidError de variable.ts, sin causa ni texto original del error.
       salida += JSON.stringify(contenido.trim()).slice(1, -1);
       sustituciones.push({ enCadena: enCadena(inicio), inicio, fin: inicio + m[0].length,
-        valor: { tipo: "archivo", origen: archivo, definido: true, posicion: posicion(texto, inicio) } });
+        valor: { tipo: "archivo", origen: archivo, definido: true, posicion: posicionEnIndice(lineas, inicio) } });
     }
     cursor = m.index + m[0].length;
   }

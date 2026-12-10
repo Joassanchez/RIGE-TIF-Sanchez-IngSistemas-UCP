@@ -1,23 +1,24 @@
 import type { RespuestaHallazgos } from "../../../aplicacion/respuestas/contrato-generado";
 import { rutaVisible } from "../../presentacion/rutas";
-import { causaHallazgo, motivoNoResolucion, tipoHallazgo } from "../../presentacion/vocabulario";
+import { causaHallazgo, tipoHallazgo } from "../../presentacion/vocabulario";
 import {
   type ContextoPresentacion,
+  conProyecto,
   pintar,
   proyecto,
   nombre,
   seguro,
   limites,
+  lineasIncompleta,
   terminar,
   unirBloques,
 } from "./formato";
 
 export function renderizarHallazgos(r: RespuestaHallazgos, c: ContextoPresentacion): string {
-  const ctx: ContextoPresentacion = { ...c, proyecto: c.proyecto ?? r.proyecto };
+  const ctx = conProyecto(r, c);
   const grupos = [...new Set(r.hallazgos.map(h => h.tipo))];
-  const lineasIncompleta = r.incompleta
-    ? [`${pintar("pregunta", "Análisis incompleto:", ctx)} ${r.motivos.map(m => seguro(motivoNoResolucion(m, r.reglas))).join(", ")}`]
-    : [];
+  const faltaExplicacion = !ctx.explicar && r.hallazgos.some(h => Boolean(h.explicacion));
+  const avisoExplicar = faltaExplicacion ? [pintar("estructura", "+ explicaciones (--explicar)", ctx)] : [];
 
   const bloquesHallazgos = r.hallazgos.length
     ? grupos.map(tipo => {
@@ -37,9 +38,9 @@ export function renderizarHallazgos(r: RespuestaHallazgos, c: ContextoPresentaci
 
   const lineas = unirBloques([
     proyecto(r, ctx),
-    lineasIncompleta,
+    lineasIncompleta(r, ctx),
     ...bloquesHallazgos,
-    limites(r, ctx),
+    [...avisoExplicar, ...limites(r, ctx)],
   ]);
 
   const indivisibles = r.hallazgos.flatMap(h => [

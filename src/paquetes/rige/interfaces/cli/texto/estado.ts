@@ -15,7 +15,7 @@ export function renderizarEstado(
   const rutaAlmacen = "Almacén: " + seguro(r.almacen.ruta);
   const existe = `Existe: ${"existe" in r.almacen ? (r.almacen.existe ? "sí" : "no") : "sí"}`;
   const version = `Versión de esquema: ${r.almacen.versionEsquema ?? "sin esquema"}`;
-  const sugerencia = r.almacen.versionEsquema === null ? [`Probá: ${pintar("pista", "bun run rige -- esquema", c)}`] : [];
+  const sugerencia = r.almacen.versionEsquema === null ? [`Probá: ${pintar("pista", "rige esquema", c)}`] : [];
 
   const lineas = unirBloques([
     [rutaAlmacen, existe, version],

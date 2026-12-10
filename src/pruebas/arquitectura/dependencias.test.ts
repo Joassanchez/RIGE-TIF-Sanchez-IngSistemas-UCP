@@ -335,4 +335,15 @@ describe("Repositorio real", () => {
   test("cumple las restricciones de globales", async () => {
     expect(await comprobarGlobales()).toEqual([]);
   });
+
+  test("paquetes/ui controla React exacto y solo importa tipos de respuestas", () => {
+    expect(analizarManifiesto("ui", {
+      dependencies: { react: "19.3.1", "react-dom": "19.3.1" },
+      devDependencies: { "@types/react": "19.3.3", "@types/react-dom": "19.3.0" },
+    })).toEqual([]);
+    expect(analizarManifiesto("ui", { dependencies: { react: "^19.3.1", "react-dom": "19.3.1" } }).length).toBeGreaterThan(0);
+    expect(analizarFuente("paquetes/ui/sonda.ts", 'import type { RespuestaAgentes } from "../rige/aplicacion/respuestas/contrato-generado";')).toEqual([]);
+    expect(analizarFuente("paquetes/ui/sonda.ts", 'import { RespuestaAgentes } from "../rige/aplicacion/respuestas/contrato-generado";').length).toBeGreaterThan(0);
+    expect(analizarFuente("paquetes/ui/sonda.ts", 'import "node:fs";').length).toBeGreaterThan(0);
+  });
 });

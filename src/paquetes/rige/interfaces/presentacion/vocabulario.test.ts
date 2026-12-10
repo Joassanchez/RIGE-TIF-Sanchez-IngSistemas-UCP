@@ -12,15 +12,6 @@ import {
   renderizarComparacion,
   type ContextoPresentacion,
 } from "../cli/texto";
-import { paginaPermiso } from "../web/paginas/permiso";
-import { paginaReglas } from "../web/paginas/reglas";
-import { paginaResolucion } from "../web/paginas/resolucion";
-import { paginaEntradas } from "../web/paginas/entradas";
-import { paginaHallazgos } from "../web/paginas/hallazgos";
-import { paginaComparacion } from "../web/paginas/comparacion";
-import { agentesProyecto } from "../web/componentes-proyecto";
-import { textoHtml } from "../../../../pruebas/utilidades/html";
-import { seccionHtml } from "../../../../pruebas/utilidades/html";
 import { prepararConsultas } from "../../../../pruebas/utilidades/consultas-cli";
 import { AlmacenSqlite } from "../../adaptadores/almacen-sqlite/esquema";
 import { RepositorioResolucionesSqlite } from "../../adaptadores/almacen-sqlite/resoluciones";
@@ -40,37 +31,75 @@ import { explicarLimite, explicarSujetoParcial } from "./vocabulario";
 const base = { esquema: 2 as const, proyecto: "/p", entradas: [], resumenEntradas: "", declaraciones: [], reglas: {} };
 const contexto: ContextoPresentacion = { formato: "texto", ancho: 200, esConsola: false, colorHabilitado: false, todo: true, proyectoDesdeCarpetaActual: false, limitesGenerales: new Set() };
 
-test("T5-26 U-3 solo son comunes los limites y ejes de todas las filas", async () => {
-  const r: RespuestaReglas = { ...base, agente: "a", cadena: [], ejesParciales: [], advertencias: [], reglas: { comun: "Límite de todos", dos: "Límite de dos" },
-    matriz: { sujetos: [], motivos: [], noObservados: [], filas: ["a", "b", "c"].map(agente => ({ agente, oculto: false, error: null, celdas: [],
-      ejesParciales: agente === "c" ? ["read"] : ["read", "bash"], declaraciones: agente === "c" ? ["comun"] : ["comun", "dos"], advertencias: [] })) } };
-  const web = await paginaReglas(r, "1").text(), cli = renderizarReglas(r, contexto);
-  const limites = seccionHtml(web, "limites-analisis");
-  const comunesWeb = limites.split("<strong>")[0]!;
-  expect(limites).toContain("Qué no cubre este análisis");
-  expect(comunesWeb).toContain("Todos los agentes: Lectura de archivos (read)");
-  expect(comunesWeb).toContain("<li>Límite de todos</li>");
-  expect(comunesWeb).not.toContain("bash");
-  expect(comunesWeb).not.toContain("Límite de dos");
-  expect(limites).toContain("Límite de dos");
-  expect(limites).not.toContain("<strong>c</strong>");
+test("T5-26 U-3 solo son comunes los limites y ejes de todas las filas en CLI", () => {
+  const r: RespuestaReglas = {
+    ...base,
+    agente: "a",
+    cadena: [],
+    ejesParciales: [],
+    advertencias: [],
+    reglas: { comun: "Límite de todos", dos: "Límite de dos" },
+    matriz: {
+      sujetos: [],
+      motivos: [],
+      noObservados: [],
+      filas: ["a", "b", "c"].map(agente => ({
+        agente,
+        oculto: false,
+        error: null,
+        celdas: [],
+        ejesParciales: agente === "c" ? ["read"] : ["read", "bash"],
+        declaraciones: agente === "c" ? ["comun"] : ["comun", "dos"],
+        advertencias: [],
+      })),
+    },
+  };
+  const cli = renderizarReglas(r, contexto);
   expect(cli).toContain("Todos los agentes: Límite de todos");
   expect(cli).not.toContain("Todos los agentes: Límite de todos; Límite de dos");
-  expect(cli).toContain("a: Límite de dos"); expect(cli).toContain("b: Límite de dos");
-  expect(cli).toContain("read: parcial en todos los agentes"); expect(cli).toContain("a/bash:");
+  expect(cli).toContain("a: Límite de dos");
+  expect(cli).toContain("b: Límite de dos");
+  expect(cli).toContain("read: parcial en todos los agentes");
+  expect(cli).toContain("a/bash:");
 });
 
 test("T5-26 U-2 tabla completa del vocabulario", async () => {
   const v = await import("./vocabulario");
-  for (const [codigo, decision, regla, simbolo] of [["allow", "Permitido", "permitida", "✓"], ["ask", "Pregunta antes", "pregunta", "?"], ["deny", "Denegado", "denegada", "✗"], [null, "Sin decisión", "sin decisión", "—"]] as const) {
+  for (const [codigo, decision, regla, simbolo] of [
+    ["allow", "Permitido", "permitida", "✓"],
+    ["ask", "Pregunta antes", "pregunta", "?"],
+    ["deny", "Denegado", "denegada", "✗"],
+    [null, "Sin decisión", "sin decisión", "—"],
+  ] as const) {
     expect(v.efectoDecision(codigo)).toBe(decision);
     expect(v.efectoRegla(codigo)).toBe(regla);
     expect(v.decisionTexto(codigo)).toBe(`${simbolo} ${decision.toUpperCase()}`);
   }
-  for (const [codigo, etiqueta] of [["primary", "Principal"], ["subagent", "Subagente"], ["all", "Principal y subagente"], ["otro", "otro"]] as const) expect(v.modoAgente(codigo)).toBe(etiqueta);
-  for (const [codigo, etiqueta] of [["nativa-general", "OpenCode · general"], ["nativa-agente", "OpenCode · agente"], ["nativa-final", "OpenCode · final"], ["denegacion-subagente", "OpenCode · denegación de subagente"], ["otra", "OpenCode"]] as const) expect(v.origenNativo(codigo)).toBe(etiqueta);
-  for (const [codigo, etiqueta] of [["presente", "presente"], ["ausente", "ausente"], ["no_observada", "no observada"], ["no_soportada", "no soportada"]] as const) expect(v.estadoVia(codigo)).toBe(etiqueta);
-  for (const [codigo, frase] of [["comando-compuesto", "El comando contiene varias operaciones; consultá cada una por separado."], ["fuera-del-arbol", "El objetivo está fuera del árbol observado."], ["eje-parcialmente-observado", "Este sujeto de permiso solo se observa parcialmente."], ["otro", "Frase del adaptador"]] as const) expect(v.motivoSinDecision(codigo, { otro: "Frase del adaptador" })).toBe(frase);
+  for (const [codigo, etiqueta] of [
+    ["primary", "Principal"],
+    ["subagent", "Subagente"],
+    ["all", "Principal y subagente"],
+    ["otro", "otro"],
+  ] as const) expect(v.modoAgente(codigo)).toBe(etiqueta);
+  for (const [codigo, etiqueta] of [
+    ["nativa-general", "OpenCode · general"],
+    ["nativa-agente", "OpenCode · agente"],
+    ["nativa-final", "OpenCode · final"],
+    ["denegacion-subagente", "OpenCode · denegación de subagente"],
+    ["otra", "OpenCode"],
+  ] as const) expect(v.origenNativo(codigo)).toBe(etiqueta);
+  for (const [codigo, etiqueta] of [
+    ["presente", "presente"],
+    ["ausente", "ausente"],
+    ["no_observada", "no observada"],
+    ["no_soportada", "no soportada"],
+  ] as const) expect(v.estadoVia(codigo)).toBe(etiqueta);
+  for (const [codigo, frase] of [
+    ["comando-compuesto", "El comando contiene varias operaciones; consultá cada una por separado."],
+    ["fuera-del-arbol", "El objetivo está fuera del árbol observado."],
+    ["eje-parcialmente-observado", "Este sujeto de permiso solo se observa parcialmente."],
+    ["otro", "Frase del adaptador"],
+  ] as const) expect(v.motivoSinDecision(codigo, { otro: "Frase del adaptador" })).toBe(frase);
   expect(v.motivoSinDecision(null, {})).toBe("No se pudo determinar el permiso para este objetivo.");
   expect(v.plural(1, "cambiada", "cambiadas")).toBe("cambiada");
   expect(v.plural(0, "cambiada", "cambiadas")).toBe("cambiadas");
@@ -87,30 +116,60 @@ test("T5-26 U-2 tabla completa del vocabulario", async () => {
   expect(v.motivoNoResolucion("forma-v2-no-incorporada")).toBe("forma v2 de OpenCode no incorporada");
 });
 
-test("T5-26 U-2 paridad de etiquetas para permiso, reglas y agentes", async () => {
+test("T5-26 U-2 paridad de etiquetas para permiso, reglas y agentes", () => {
   for (const efecto of ["allow", "ask", "deny"] as const) {
-    const r: RespuestaPermiso = { ...base, agente: "build", consulta: { sujeto: "read", objetivo: "*", objetivoEvaluado: "*", forma: "sujeto" }, decision: efecto, motivoSinDecision: null, determinante: 0, desplazadas: [], nativaAnulada: null, advertencias: [], porDefecto: false, explicacion: null,
-      cadena: [{ indice: 0, sujeto: "read", patron: "*", efecto, origen: { tipo: "nativo", regla: "denegacion-subagente" }, declaracion: null }] };
-    const web = textoHtml(await paginaPermiso(r).text()), cli = renderizarPermiso(r, contexto);
+    const r: RespuestaPermiso = {
+      ...base,
+      agente: "build",
+      consulta: { sujeto: "read", objetivo: "*", objetivoEvaluado: "*", forma: "sujeto" },
+      decision: efecto,
+      motivoSinDecision: null,
+      determinante: 0,
+      desplazadas: [],
+      nativaAnulada: null,
+      advertencias: [],
+      porDefecto: false,
+      explicacion: null,
+      cadena: [{ indice: 0, sujeto: "read", patron: "*", efecto, origen: { tipo: "nativo", regla: "denegacion-subagente" }, declaracion: null }],
+    };
+    const cli = renderizarPermiso(r, contexto);
     const decision = efecto === "allow" ? "Permitido" : efecto === "ask" ? "Pregunta antes" : "Denegado";
     const regla = efecto === "allow" ? "permitida" : efecto === "ask" ? "pregunta" : "denegada";
-    expect(web).toContain(decision); expect(cli).toContain(decision.toUpperCase());
-    for (const etiqueta of [regla, "OpenCode · denegación de subagente"]) { expect(web).toContain(etiqueta); expect(cli).toContain(etiqueta); }
-    const reglas: RespuestaReglas = { ...base, agente: "build", cadena: r.cadena.map(r => ({ ...r, indice: 1, prevalece: [] })), ejesParciales: [], advertencias: [], matriz: { sujetos: [], filas: [], motivos: [], noObservados: [] } };
+    expect(cli).toContain(decision.toUpperCase());
     for (const etiqueta of [regla, "OpenCode · denegación de subagente"]) {
-      expect(textoHtml(await paginaReglas(reglas, "1").text())).toContain(etiqueta);
+      expect(cli).toContain(etiqueta);
+    }
+    const reglas: RespuestaReglas = {
+      ...base,
+      agente: "build",
+      cadena: r.cadena.map(item => ({ ...item, indice: 1, prevalece: [] })),
+      ejesParciales: [],
+      advertencias: [],
+      matriz: { sujetos: [], filas: [], motivos: [], noObservados: [] },
+    };
+    for (const etiqueta of [regla, "OpenCode · denegación de subagente"]) {
       expect(renderizarReglas(reglas, contexto)).toContain(etiqueta);
     }
-    const sinDecision = { ...r, decision: null, motivoSinDecision: "comando-compuesto", reglas: { "comando-compuesto": "Texto (RF-08)" }, explicacion: ["Texto (RF-08)", "Otra explicación conservada"] };
-    for (const texto of [textoHtml((await paginaPermiso(sinDecision).text()).replace(/<script[^]*?<\/script>/g, "").replace(/<details id="ver-json">[^]*?<\/details>/g, "")), renderizarPermiso(sinDecision, { ...contexto, explicar: true })]) {
-      expect(texto).toContain("El comando contiene varias operaciones; consultá cada una por separado.");
-      expect(texto.split("Respuesta completa:")[0]).not.toContain("(RF-08)");
-      expect(texto).toContain("Otra explicación conservada");
-    }
+    const sinDecision = {
+      ...r,
+      decision: null,
+      motivoSinDecision: "comando-compuesto",
+      reglas: { "comando-compuesto": "Texto (RF-08)" },
+      explicacion: ["Texto (RF-08)", "Otra explicación conservada"],
+    };
+    const texto = renderizarPermiso(sinDecision, { ...contexto, explicar: true });
+    expect(texto).toContain("El comando contiene varias operaciones; consultá cada una por separado.");
+    expect(texto.split("Respuesta completa:")[0]).not.toContain("(RF-08)");
+    expect(texto).toContain("Otra explicación conservada");
   }
-  const agentes: RespuestaAgentes = { ...base, agentes: ["primary", "subagent", "all"].map(modo => ({ nombre: modo, modo, origen: "nativo", oculto: false })), eliminados: [], incompleta: false, motivos: [] };
+  const agentes: RespuestaAgentes = {
+    ...base,
+    agentes: ["primary", "subagent", "all"].map(modo => ({ nombre: modo, modo, origen: "nativo", oculto: false })),
+    eliminados: [],
+    incompleta: false,
+    motivos: [],
+  };
   for (const etiqueta of ["Principal", "Subagente", "Principal y subagente"]) {
-    expect(textoHtml(agentesProyecto(agentes, "1", {}).texto)).toContain(etiqueta);
     expect(renderizarAgentes(agentes, contexto)).toContain(etiqueta);
   }
 });
@@ -139,15 +198,7 @@ const codigosContratoProhibidos = [
 ];
 const regexContrato = new RegExp(`\\b(?:${codigosContratoProhibidos.join("|")})\\b`);
 
-const htmlVisible = (html: string) =>
-  textoHtml(
-    html
-      .replace(/<script[^]*?<\/script>/g, "")
-      .replace(/<details id="ver-json">[^]*?<\/details>/g, "")
-      .replace(/<style[^]*?<\/style>/g, "")
-  );
-
-test("T6-07 L-1 ninguna salida de texto (CLI ni HTML visible) de los escenarios contiene códigos internos del contrato", async () => {
+test("T6-07 L-1 ninguna salida de texto CLI de los escenarios contiene códigos internos del contrato", async () => {
   const dirEscenarios = resolve(import.meta.dir, "../../../../pruebas/escenarios");
   const escenarios = readdirSync(dirEscenarios, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
   expect(escenarios.length).toBeGreaterThan(0);
@@ -165,12 +216,10 @@ test("T6-07 L-1 ninguna salida de texto (CLI ni HTML visible) de los escenarios 
       const entradas = consultarEntradas(deps, e.proyecto);
       if (entradas.exito) {
         salidas.push({ fuente: `${nombreEscenario}/cli/entradas`, texto: renderizarEntradas(entradas.valor, contexto) });
-        salidas.push({ fuente: `${nombreEscenario}/web/entradas`, texto: htmlVisible(await paginaEntradas(entradas.valor).text()) });
       }
       const hallazgos = consultarHallazgos(deps, e.proyecto, { explicar: true });
       if (hallazgos.exito) {
         salidas.push({ fuente: `${nombreEscenario}/cli/hallazgos`, texto: renderizarHallazgos(hallazgos.valor, { ...contexto, explicar: true }) });
-        salidas.push({ fuente: `${nombreEscenario}/web/hallazgos`, texto: htmlVisible(await paginaHallazgos(hallazgos.valor).text()) });
       }
       const res1 = resolverProyecto(deps, e.proyecto);
       if (res1.exito) {
@@ -182,26 +231,21 @@ test("T6-07 L-1 ninguna salida de texto (CLI ni HTML visible) de los escenarios 
         const agenteObjetivo = agentes.exito && agentes.valor.agentes.length ? agentes.valor.agentes[0]!.nombre : "build";
         const valores = consultarResolucion(resoluciones, String(id), agenteObjetivo, "");
         if (valores.exito) {
-          const sobre = { id, instante: "2026-11-13T12:00:00Z", anteriores: [] };
           salidas.push({ fuente: `${nombreEscenario}/cli/valores`, texto: renderizarValores(valores.valor.respuesta, contexto) });
-          salidas.push({ fuente: `${nombreEscenario}/web/resolucion`, texto: htmlVisible(await paginaResolucion(valores.valor.respuesta, sobre).text()) });
         }
         const reglas = consultarReglas(deps, { proyecto: e.proyecto, agente: agenteObjetivo });
         if (reglas.exito) {
           salidas.push({ fuente: `${nombreEscenario}/cli/reglas`, texto: renderizarReglas(reglas.valor, contexto) });
-          salidas.push({ fuente: `${nombreEscenario}/web/reglas`, texto: htmlVisible(await paginaReglas(reglas.valor, String(id)).text()) });
         }
         const permiso = consultarPermiso(deps, { proyecto: e.proyecto, agente: agenteObjetivo, sujeto: "read", objetivo: "a.ts", explicar: true });
         if (permiso.exito) {
           salidas.push({ fuente: `${nombreEscenario}/cli/permiso`, texto: renderizarPermiso(permiso.valor, { ...contexto, explicar: true }) });
-          salidas.push({ fuente: `${nombreEscenario}/web/permiso`, texto: htmlVisible(await paginaPermiso(permiso.valor, String(id)).text()) });
         }
         const res2 = resolverProyecto(deps, e.proyecto);
         if (res2.exito) {
           const comp = compararResoluciones(deps, String(id), String(res2.valor.id));
           if (comp.exito) {
             salidas.push({ fuente: `${nombreEscenario}/cli/comparar`, texto: renderizarComparacion(comp.valor, contexto) });
-            salidas.push({ fuente: `${nombreEscenario}/web/comparar`, texto: htmlVisible(await paginaComparacion(comp.valor).text()) });
           }
         }
       }

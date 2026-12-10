@@ -1,5 +1,5 @@
 export type { ContextoPresentacion } from "./formato";
-export { tabla, recortar, pintar, quitarAnsi, codigosAnsi } from "./formato";
+export { tabla, recortar, pintar, quitarAnsi, codigosAnsi, seguro, normalizarAncho } from "./formato";
 export { renderizarValores } from "./valores";
 export { renderizarPermiso } from "./permiso";
 export { renderizarReglas } from "./reglas";

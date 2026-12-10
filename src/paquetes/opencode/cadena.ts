@@ -1,4 +1,5 @@
 import type { ErrorAnalisis } from "@rige/nucleo/contrato/adaptador";
+import { esPrefijo } from "@rige/nucleo/resolucion/proyectar";
 import type { Resultado } from "@rige/nucleo/resultado";
 import type { Cadena, ReglaCadena, Resolucion } from "@rige/nucleo/resolucion/tipos";
 import { agentesNativos } from "./vendor/agentes-nativos";
@@ -18,13 +19,11 @@ export function cadena(resolucion: Resolucion, agente: string, contexto: Context
       mensaje: `El agente ${nombre} ${efectivo ? "está deshabilitado" : "no existe"}.` } };
   }
   const path = { join: (...partes: string[]) => entorno.unir(...partes),
-    relative: (desde: string, hasta: string) => entorno.relativa(desde === "/" ? raizUnidad(contexto) : desde, hasta),
-    dirname: (ruta: string) => entorno.padre(ruta) };
+    relative: (desde: string, hasta: string) => entorno.relativa(desde === "/" ? raizUnidad(contexto) : desde, hasta) };
   const nativos = agentesNativos({ data, tmp, worktree, skillDirs: [], referenceDirs: [] }, path);
   const ambito = ["agent", agente];
-  const bajo = (ruta: readonly string[], prefijo: readonly string[]) => prefijo.every((s, i) => ruta[i] === s);
-  const afecta = resolucion.noResueltas.find(({ ruta }) => bajo(ruta, ["permission"]) || bajo(ruta, [...ambito, "permission"])
-    || (ruta.length <= ambito.length && bajo(ambito, ruta)));
+  const afecta = resolucion.noResueltas.find(({ ruta }) => esPrefijo(["permission"], ruta) || esPrefijo([...ambito, "permission"], ruta)
+    || esPrefijo(ruta, ambito));
   if (afecta) return { exito: false, error: { categoria: "uso", codigo: "cadena-incompleta",
     mensaje: `La cadena de ${agente} no se puede completar: ${afecta.regla}.` } };
   const reglas: ReglaCadena[] = [];
@@ -35,7 +34,7 @@ export function cadena(resolucion: Resolucion, agente: string, contexto: Context
   agregarNativas(nativos.defaults, "nativa-general");
   if (Object.hasOwn(nativos.agentes, agente)) agregarNativas(nativos.agentes[agente]!.permission, "nativa-agente");
   for (const prefijo of [["permission"], [...ambito, "permission"]]) {
-    for (const rastro of resolucion.valores.filter(v => bajo(v.ruta, prefijo)).toSorted((a, b) => a.indiceFusion - b.indiceFusion)) {
+    for (const rastro of resolucion.valores.filter(v => esPrefijo(prefijo, v.ruta)).toSorted((a, b) => a.indiceFusion - b.indiceFusion)) {
       const ruta = rastro.ruta.slice(prefijo.length);
       if (rastro.valor !== null && typeof rastro.valor === "object" && !Array.isArray(rastro.valor) && !Object.keys(rastro.valor).length) continue;
       if (typeof rastro.valor !== "string" || !["allow", "deny", "ask"].includes(rastro.valor) || !ruta.length || ruta.length > 2) {
@@ -58,7 +57,7 @@ export function cadena(resolucion: Resolucion, agente: string, contexto: Context
     }
   }
   const tienePrimaryTools = [...resolucion.valores, ...resolucion.noResueltas]
-    .some(v => bajo(v.ruta, ["experimental", "primary_tools"]));
+    .some(v => esPrefijo(["experimental", "primary_tools"], v.ruta));
   const tieneReferences = [...resolucion.valores, ...resolucion.noResueltas]
     .some(v => ["references", "reference"].includes(v.ruta[0] ?? ""));
   return { exito: true, valor: { agente, reglas, ejesParciales: ["external_directory"],

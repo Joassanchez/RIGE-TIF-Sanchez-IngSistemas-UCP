@@ -1,7 +1,9 @@
 # Salida de RIGE · esquema 2
 
-Contratos JSON Schema draft 2020-12: `valores.json`, `permiso.json`,
-`agentes.json`, `error.json` y `advertencia.json`. Cada objeto raiz exige `esquema: 2`.
+Contratos JSON Schema draft 2020-12: `valores.json`, `permiso.json`, `reglas.json`,
+`agentes.json`, `entradas.json`, `hallazgos.json`, `comparacion.json`,
+`proyectos-recientes.json`, `historial-proyecto.json`, `estado.json`, `error.json`,
+`advertencia.json` y `tiempos.json`. Cada objeto raiz exige `esquema: 2`.
 Los objetos de estructura fija rechazan campos extra; los diccionarios de
 reglas y valores JSON admiten nombres libres con contenido tipado.
 

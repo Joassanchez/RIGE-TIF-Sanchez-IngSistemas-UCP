@@ -2,7 +2,8 @@
 
 RIGE incorpora de OpenCode 1.18.25 (proyecto anomalyco/opencode) las funciones
 `evaluate`, `expand`, `fromConfig`, `merge` y `disabled` de la pila de permisos v1,
-y `match` de Wildcard. La copia esta en `permiso.ts` y `wildcard.ts`.
+`match` de Wildcard, y las definiciones y textos de agentes nativos. La copia esta
+en `permiso.ts`, `wildcard.ts`, `agentes-nativos.ts` y `textos-agentes.ts`.
 
 Copyright (c) 2025 opencode
 

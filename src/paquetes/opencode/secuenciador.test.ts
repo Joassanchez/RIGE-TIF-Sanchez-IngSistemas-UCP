@@ -52,7 +52,7 @@ describe("V1-03 S-4", () => {
       "salto-de-linea": "Comando compuesto: salto-de-línea.",
       "no-analizable": "Comando no-analizable: comilla, sustitución sin cerrar o escape final.",
       "git-no-encontrado": "No se encontró un archivo ejecutable git en PATH. Se usa / como árbol de trabajo, como OpenCode sin Git.",
-      "deteccion-git-aproximada": "Se detectó core.worktree, bare=true o safe.directory. La detección de Git mediante lectura no modela estas variantes (ADR-101 propuesto).",
+      "deteccion-git-aproximada": "Se detectó core.worktree o bare=true. La detección de Git mediante lectura no modela estas variantes.",
       "fuera-del-arbol": "El archivo queda fuera del árbol de trabajo: OpenCode pide antes external_directory, un eje parcialmente observado; no se informa una decisión.",
       "denegacion-subagente": "OpenCode agrega al final de la sesión hija una denegación cuando la cadena propia no contiene el sujeto exacto (RD-05).",
       "reglas-agente-lanzador-excluidas": "Las reglas del agente que lanza mediante task no se aplican al subagente (RD-05, ADR-081).",

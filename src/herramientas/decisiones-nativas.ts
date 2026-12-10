@@ -6,22 +6,14 @@ import { copiarEscenario, type OpcionesEscenario } from "../pruebas/utilidades/e
 import { entornoDeReferencia, type ReferenciaEntorno } from "../pruebas/utilidades/entorno-referencia";
 import type { Manifiesto } from "./cobertura";
 import { crearProveedor } from "./decisiones-nativas/proveedor";
+import { entornoAisladoHerramienta as entorno, hashesBinarioOpenCode } from "./referencias-nativas/binario";
 import { prepararGitReferencia } from "./referencias-nativas/git";
 import { extraerEvaluaciones, normalizarEvaluaciones, type DecisionNativa } from "./decisiones-nativas/registro";
 
 const hashes: Readonly<Record<string, readonly string[]>> = {
-  "win32-x64": ["ef06e41a35795066e95acde276a42fbbf85d7a683c2787f6a19ed20bcde9b6ff", "954f2869f9cc2131b03cb6aa7ee50c70601c1a56811fb5bcf749b827c970d290"],
-  "linux-x64": ["d91e0d33676d0839f7cde87924cd4127ea88c9d6784eea9f009a7d08bdc60eeb"],
+  "win32-x64": Object.values(hashesBinarioOpenCode["windows-x64"]!),
+  "linux-x64": Object.values(hashesBinarioOpenCode["linux-x64"]!),
 };
-function entorno(hogar: string): Record<string, string> {
-  const env = Object.fromEntries(Object.entries(process.env).filter(([k, v]) => v !== undefined && /^(PATH|SystemRoot)$/i.test(k))) as Record<string, string>;
-  for (const nombre of ["HOME", "USERPROFILE", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "APPDATA", "LOCALAPPDATA", "ProgramData"]) env[nombre] = hogar;
-  env.XDG_CONFIG_HOME = join(hogar, ".config");
-  env.RIGE_ALMACEN = join(hogar, "almacen");
-  for (const nombre of ["TEMP", "TMP", "TMPDIR"]) env[nombre] = join(hogar, "tmp");
-  mkdirSync(env.TEMP!, { recursive: true });
-  return env;
-}
 // Resuelve tambien los antecesores existentes para no admitir un cache enlazado al repositorio.
 function rutaFisica(ruta: string): string {
   const r = resolve(ruta);

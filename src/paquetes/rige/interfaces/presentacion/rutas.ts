@@ -1,6 +1,6 @@
 import { nombreVia } from "./vocabulario";
 
-interface RutaDescompuesta {
+export interface RutaDescompuesta {
   readonly raizComparar: string;
   readonly raizMostrar: string;
   readonly segmentos: readonly string[];
@@ -11,7 +11,7 @@ function normalizarSeparadores(ruta: string): string {
   return ruta.replace(/\\/g, "/");
 }
 
-function descomponerRuta(ruta: string): RutaDescompuesta | null {
+export function descomponerRuta(ruta: string): RutaDescompuesta | null {
   const normal = normalizarSeparadores(ruta);
   let raizComparar: string;
   let raizMostrar: string;

@@ -1,10 +1,11 @@
 import type { RespuestaHistorialProyecto, RespuestaProyectosRecientes } from "../../../aplicacion/respuestas/contrato-generado";
 import { fechaLocal } from "../../presentacion/fechas";
+import { dosSegmentos } from "../../presentacion/rutas";
 import {
   type CeldaTabla,
   type ContextoPresentacion,
+  pintar,
   tabla,
-  nombre,
   proyecto,
   terminar,
   unirBloques,
@@ -24,11 +25,11 @@ export function renderizarRecientes(r: RespuestaProyectosRecientes | RespuestaHi
   }
 
   if (!r.proyectos.length) {
-    return terminar(["Sin proyectos recientes"], c, [], { pieJson: false });
+    return terminar([`Sin proyectos recientes. Probá: ${pintar("pista", "rige servir", c)}`], c, [], { pieJson: false });
   }
 
   const filas: CeldaTabla[][] = r.proyectos.map(p => [
-    nombre(p.proyecto),
+    dosSegmentos(p.proyecto),
     { texto: String(p.id), rol: "estructura" },
     fechaLocal(p.instante),
     String(p.cantidad),

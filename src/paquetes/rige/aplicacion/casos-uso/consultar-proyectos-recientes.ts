@@ -1,8 +1,7 @@
-import type { Resultado } from "../respuestas/resultado";
+import type { Resultado } from "@rige/nucleo/resultado";
 import type { ErrorUso } from "../errores";
 import type { PuertoResoluciones, PuertoRutas } from "../puertos/resoluciones";
-import type { RespuestaHistorialProyecto, RespuestaProyectosRecientes } from "../respuestas/contrato-generado";
-import { versionEsquemaSalida } from "../respuestas/valores";
+import { versionEsquemaSalida, type RespuestaHistorialProyecto, type RespuestaProyectosRecientes } from "../respuestas/contrato-generado";
 import { resolverRutaProyecto } from "./analizar-proyecto";
 
 export type ConsultarProyectosRecientes = () => Resultado<RespuestaProyectosRecientes, ErrorUso>;

@@ -10,7 +10,7 @@ import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consu
 import { consultarValores } from "../../paquetes/rige/aplicacion/casos-uso/consultar-valores";
 import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
 import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import type { RespuestaValores } from "../../paquetes/rige/aplicacion/respuestas/valores";
+import type { RespuestaValores } from "../../paquetes/rige/aplicacion/respuestas/contrato-generado";
 
 const limpiezas: (() => void)[] = [];
 afterEach(() => { for (const borrar of limpiezas.splice(0)) borrar(); });

@@ -9,6 +9,7 @@ import { resolver } from "../../../../pruebas/utilidades/resolver";
 import { adaptadorFicticio } from "../../../../pruebas/utilidades/adaptador-ficticio";
 import { crearEntornoMemoria } from "../../../../pruebas/utilidades/entorno-memoria";
 import { AlmacenSqlite, abrirConexion } from "./esquema";
+import { conCacheResoluciones } from "../../aplicacion/cache-resoluciones";
 import { versionRige } from "../../aplicacion/respuestas/estado";
 
 const temporales: string[] = [];
@@ -234,5 +235,35 @@ describe("S-2 ADR-061", () => {
     const antes = await Bun.file(ruta).bytes();
     expect(repositorio.leer(1)).toMatchObject({ exito: false, error: { codigo: "almacen-sin-esquema" } });
     expect(await Bun.file(ruta).bytes()).toEqual(antes);
+  });
+});
+
+describe("Bloque B: caché LRU de resoluciones inmutables", () => {
+  test("evita releer en hit, expulsa el menos reciente al superar capacidad y no cachea errores", async () => {
+    const { repositorio } = await escenario();
+    const id1 = repositorio.guardar(documento("/p1"), instante);
+    const id2 = repositorio.guardar(documento("/p2"), instante);
+    if (!id1.exito || !id2.exito) throw new Error("Falló guardado");
+    let lecturas = 0;
+    const espia = {
+      guardar: repositorio.guardar.bind(repositorio),
+      listar: repositorio.listar.bind(repositorio),
+      listarProyectosRecientes: repositorio.listarProyectosRecientes.bind(repositorio),
+      leer(id: number) {
+        lecturas++;
+        return repositorio.leer(id);
+      },
+    };
+    const cacheado = conCacheResoluciones(espia, 1);
+    expect(cacheado.leer(id1.valor).exito).toBe(true);
+    expect(cacheado.leer(id1.valor).exito).toBe(true);
+    expect(lecturas).toBe(1);
+    expect(cacheado.leer(id2.valor).exito).toBe(true);
+    expect(lecturas).toBe(2);
+    expect(cacheado.leer(id1.valor).exito).toBe(true);
+    expect(lecturas).toBe(3);
+    expect(cacheado.leer(999).exito).toBe(false);
+    expect(cacheado.leer(999).exito).toBe(false);
+    expect(lecturas).toBe(5);
   });
 });

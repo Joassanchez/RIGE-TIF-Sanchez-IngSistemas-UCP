@@ -1,6 +1,6 @@
 import type { Resultado } from "@rige/nucleo/resultado";
 import { errorSolicitudInvalida, type ErrorUso } from "../errores";
-import type { RespuestaValores } from "../respuestas/valores";
+import type { RespuestaValores } from "../respuestas/contrato-generado";
 import { respuestaValores } from "./proyectar-valores";
 import { analizarProyecto, type DependenciasAnalisis } from "./analizar-proyecto";
 

@@ -47,3 +47,9 @@ Aceptado por el autor el 13/11/2026 («acepto todo»), después de revisar la we
 
 - Crítica de la CLI con Claude Fable 5.2, 12/11/2026: CLI-08 y CLI-16.
 - Pre-crítica de la ficha T6-19, 13/11/2026: `T5-23-json.test.ts:107`, `arranque/rige.ts:96-97`.
+
+### Modificación propuesta (02/12/2026)
+
+- Estado: propuesta (rama `feat/cambios-src`, evolución complementaria `v1.1.0`).
+- Origen: auditoría técnica de la CLI en el cierre de la defensa final. `rige recientes --proyecto <carpeta>` admite seleccionar otro proyecto, mientras `rige comparar` sin `--desde`/`--hasta` solo tomaba la carpeta actual.
+- Cambio propuesto: admitir `--proyecto <carpeta>` opcional en `rige comparar` cuando se omiten `--desde` y `--hasta`, rechazando su combinación explícita con `--desde` o `--hasta`. Se conservan sin cambios las salidas JSON y los mensajes de error cubiertos por `T5-23-json.test.ts`.

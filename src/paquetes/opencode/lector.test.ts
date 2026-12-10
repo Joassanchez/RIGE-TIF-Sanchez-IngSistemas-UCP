@@ -27,6 +27,12 @@ describe("T3-03 R-2", () => {
     expect(error.error.ilegible).toEqual({ posicion: { linea: 2, columna: 11 }, consecuencia: "falla" });
     expect(error.error.mensaje).toContain("OPENCODE_CONFIG_CONTENT");
   });
+
+  test("detecta frontmatter Markdown aunque el archivo tenga BOM UTF-8", () => {
+    const viaMd: ViaUbicada = { via: "markdown", referencia: "/p/.opencode/agent/a.md", condicion: "observada", elemento: ["agent", "a"] };
+    const res = leerAdaptador(viaMd, "\uFEFF---\nname: a\n---\n");
+    expect(res).toMatchObject({ exito: false, error: { codigo: "via-no-soportada" } });
+  });
 });
 
 describe("T3-03 R-3", () => {

@@ -90,3 +90,13 @@ Reemplaza el punto «fondos neutros» de este ADR y de la modificación anterior
 3. **Recorrido.** Tabla de valores simplificada: no repite el valor que rige, la explicación sale de la celda y la procedencia va como etiqueta de archivo coloreada por origen. Inicio, resumen y matriz de permisos pasan a un diseño más visual.
 
 **Condición que la invalidaría:** que algún par de texto y fondo no alcance 4,5:1 de contraste en cualquiera de los tres temas, o que el selector necesite JavaScript.
+
+### Tercera modificación propuesta (02/12/2026)
+
+Origen: auditoría visual en navegador real (claro, oscuro y 390 px) y revisión integral de `src/`. La acumulación de tarjetas anidadas agregaba ruido visual sin jerarquía de lectura, la tabla `#valores` desbordaba claves largas, la matriz `/reglas` repetía avisos por fila y `/resoluciones/:id/permisos` duplicaba el selector de agente.
+
+1. **Inspector plano sin tarjetas anidadas.** Reemplazo de grillas de cajas anidadas (`#cifras`, `.sujetos-permiso` en grilla, tarjetas de hallazgos y bandas pesadas) por franjas separadas por divisores finos, barra horizontal de métricas y listas/tablas compactas con acentos laterales semánticos.
+2. **Mayor visibilidad del estado y navegación coherente.** Pestaña `Historial` en la barra superior de navegación cuando hay análisis activos, migas de pan a nivel proyecto en `/hallazgos` y `/entradas` (sin agente fijo ni aviso repetido de foto guardada), cascada de capas/precedencia en el resumen del proyecto, ordenamiento de permisos privilegiando `deny`/`ask`/`parcial` sobre `allow`, agrupación de claves en el detalle de agente, filtro `?solo=declaradas` en `/reglas`, `Lugares revisados` plegables y badges de estado diferenciados en `/entradas`, y huella visible en el pie técnico.
+3. **Corrección de defectos de maquetación y estado.** Eliminación del estado mutable global `temaActivo` (pasado por contexto por solicitud), `<colgroup>` y ajuste de línea en `#valores`, columna fija con scroll horizontal en `/reglas` y eliminación del selector de agente duplicado en `/permisos`.
+
+**Condición que la invalidaría:** que alguna vista pierda legibilidad o contraste AA (< 4,5:1) en tema claro u oscuro, que introduzca JavaScript obligatorio o que no pueda verificarse visualmente sin solapamientos en navegador real a escritorio y ~390 px.

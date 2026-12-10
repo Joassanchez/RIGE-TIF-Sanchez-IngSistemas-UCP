@@ -23,7 +23,7 @@ test("T5-23 L-8 estado no crea directorio/base ni modifica esquema o datos; esqu
     const antes = inventario(e.raiz);
     const falta = cli(["estado", "--texto"]);
     expect(falta.codigo).toBe(0); expect(falta.error).toBe("");
-    expect(falta.salida).toContain("Probá: bun run rige -- esquema");
+    expect(falta.salida).toContain("Probá: rige esquema");
     expect(existsSync(almacen)).toBe(false); expect(inventario(e.raiz)).toEqual(antes);
     expect(cli(["esquema"]).codigo).toBe(0);
     const datos = inventario(almacen);

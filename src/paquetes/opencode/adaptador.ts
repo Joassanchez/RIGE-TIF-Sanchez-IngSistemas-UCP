@@ -29,13 +29,29 @@ export const adaptadorOpenCode: Adaptador<ContextoOpenCode> = {
   prepararConsulta,
   identidad: { herramienta: "opencode", version: versionSoportada },
   prefijoAgente: ["agent"],
+  clavePermisos: "permission",
+  motivosHallazgos: { parciales: "hallazgos-parciales", sustitucionSinValor: "wellknown-no-observada" },
+  esSujetoComodin: sujeto => /[*?]/.test(sujeto),
+  causaEntradaDescartada: entrada => entrada.via === "variable-permiso" ? "permiso-invalido" : "entrada-descartada",
+  resumirElementos(resolucion, entradas, contexto) {
+    const comandoExcluido = resolucion.noResueltas.some(n =>
+      n.ruta.length === 0 || (n.ruta.length === 1 && n.ruta[0] === "command"));
+    return {
+      agentes: listarAgentes(resolucion, contexto).agentes.filter(a => a.estado === "activo" || a.estado === "no-observado").length,
+      comandos: comandoExcluido
+        ? 0
+        : new Set([...resolucion.valores, ...resolucion.noResueltas].filter(v => v.ruta[0] === "command" && v.ruta.length >= 2).map(v => v.ruta[1]!)).size,
+      entradas: entradas.filter(e => e.condicion === "observada" || e.condicion === "definida").length,
+    };
+  },
   reglas: { ...reglas, ...reglasHallazgos },
   estrategias: {},
   ubicar,
   leer(via, texto, entorno, contexto) {
     if (via.via !== "markdown") return leerEntrada(via, texto, entorno, contexto);
-    if (texto.startsWith("---")) {
-      const lineas = texto.split(/\r?\n/);
+    const limpio = texto.replace(/^\uFEFF/, "");
+    if (limpio.startsWith("---")) {
+      const lineas = limpio.split(/\r?\n/);
       const cierre = lineas.findIndex((linea, indice) => indice > 0 && linea.trim() === "---");
       if (cierre > 0 && lineas.slice(1, cierre).some(linea => /^\s*name\s*:/.test(linea))) return { exito: false, error: { categoria: "uso",
         codigo: "via-no-soportada", mensaje: `RIGE no incorpora ${via.referencia.replaceAll("\\", "/")}.`,

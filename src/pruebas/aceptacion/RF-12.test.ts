@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { copiarEscenario, type OpcionesEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
 import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
@@ -204,10 +204,14 @@ describe("RF-12 CA-1 T3-07 R-5", () => {
 });
 describe("RF-12 CA-2 T3-07 R-6", () => {
   test("la misma declaracion tiene la misma localizacion en la CLI y en la web, y las paginas no arman .posicion.linea por su cuenta", async () => {
-    const dirPaginas = join(import.meta.dir, "../../paquetes/rige/interfaces/web/paginas");
-    for (const archivo of readdirSync(dirPaginas).filter(f => f.endsWith(".ts") && !f.endsWith(".test.ts"))) {
-      const codigo = readFileSync(join(dirPaginas, archivo), "utf8");
-      expect(codigo).not.toContain(".posicion.linea");
+    for (const dir of [
+      join(import.meta.dir, "../../paquetes/rige/interfaces/web"),
+      join(import.meta.dir, "../../paquetes/ui/componentes"),
+      join(import.meta.dir, "../../paquetes/ui/vistas"),
+    ]) {
+      for (const archivo of readdirSync(dir).filter(f => (f.endsWith(".ts") || f.endsWith(".tsx")) && !f.endsWith(".test.ts") && f !== "activos-ui.ts")) {
+        expect(readFileSync(join(dir, archivo), "utf8")).not.toContain(".posicion.linea");
+      }
     }
 
     const decision = preparar("v2-decision");
@@ -224,26 +228,26 @@ describe("RF-12 CA-2 T3-07 R-6", () => {
 
     const servidorDecision = await lanzarServidor(decision.raiz, decision.env);
     try {
-      const alta = await solicitarLocal({
-        host: "127.0.0.1",
-        puerto: servidorDecision.puerto,
-        ruta: `/resolver?proyecto=${encodeURIComponent(decision.proyecto)}&agente=build`,
-      });
-      expect(alta.estado).toBe(303);
-      const id = /\/resoluciones\/(\d+)/.exec(String(alta.cabeceras.location))![1]!;
+      const alta = await analizarPorApi(servidorDecision.puerto, decision.proyecto, "build");
+      expect(alta.estado).toBe(201);
+      const id = alta.datos.id!;
 
-      const pagValores = await solicitarLocal({ host: "127.0.0.1", puerto: servidorDecision.puerto, ruta: `/resoluciones/${id}?agente=build` });
+      const pagValores = await solicitarJsonLocal<{ respuesta: any; sobre: unknown }>(
+        servidorDecision.puerto,
+        `/api/v1/resoluciones/${id}/agentes/build`,
+      );
       expect(pagValores.estado).toBe(200);
-      const rWebValores = datosWeb(pagValores.cuerpo);
-      expect(rWebValores).toEqual(rCliValores);
+      expect(pagValores.datos.respuesta).toEqual(rCliValores);
       const tempDet = rCliValores.valores.find((v: { clave: string }) => v.clave === "temperature").rastro.determinante;
       expect(typeof tempDet.localizacion).toBe("string");
       expect(pagValores.cuerpo).toContain(tempDet.localizacion);
 
-      const pagPermiso = await solicitarLocal({ host: "127.0.0.1", puerto: servidorDecision.puerto, ruta: `/permiso?id=${id}&agente=build&sujeto=read&objetivo=.env` });
+      const pagPermiso = await solicitarJsonLocal(
+        servidorDecision.puerto,
+        `/api/v1/resoluciones/${id}/permiso?agente=build&sujeto=read&objetivo=.env`,
+      );
       expect(pagPermiso.estado).toBe(200);
-      const rWebPermiso = datosWeb(pagPermiso.cuerpo);
-      expect(rWebPermiso).toEqual(rCliPermiso);
+      expect(pagPermiso.datos).toEqual(rCliPermiso);
       const reglaDecl = rCliPermiso.cadena.find((r: { origen: { tipo: string } }) => r.origen.tipo === "declarado");
       expect(typeof reglaDecl.declaracion.localizacion).toBe("string");
       expect(pagPermiso.cuerpo).toContain(reglaDecl.declaracion.localizacion);
@@ -260,14 +264,12 @@ describe("RF-12 CA-2 T3-07 R-6", () => {
 
     const servidorHall = await lanzarServidor(sinEfecto.raiz, sinEfecto.env);
     try {
-      const pagHall = await solicitarLocal({
-        host: "127.0.0.1",
-        puerto: servidorHall.puerto,
-        ruta: `/hallazgos?proyecto=${encodeURIComponent(sinEfecto.proyecto)}`,
-      });
+      const pagHall = await solicitarJsonLocal(
+        servidorHall.puerto,
+        `/api/v1/hallazgos?proyecto=${encodeURIComponent(sinEfecto.proyecto)}`,
+      );
       expect(pagHall.estado).toBe(200);
-      const rWebHall = datosWeb(pagHall.cuerpo);
-      expect(rWebHall).toEqual(rCliHall);
+      expect(pagHall.datos).toEqual(rCliHall);
       for (const h of rCliHall.hallazgos) {
         expect(typeof h.localizacion).toBe("string");
         expect(pagHall.cuerpo).toContain(h.localizacion);

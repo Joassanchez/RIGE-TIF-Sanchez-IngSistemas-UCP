@@ -2,7 +2,6 @@ import { expect, test } from "bun:test";
 import { renderizarValores, renderizarPermiso, renderizarReglas, renderizarHallazgos, renderizarComparacion, type ContextoPresentacion } from "./index";
 import type { RespuestaValores, RespuestaPermiso, RespuestaReglas, RespuestaEntradas, RespuestaHallazgos, RespuestaComparacion } from "../../../aplicacion/respuestas/contrato-generado";
 import { versionRige } from "../../../aplicacion/respuestas/estado";
-import { paginaComparacion } from "../../web/paginas/comparacion";
 import * as textoCli from "./index";
 
 const contexto: ContextoPresentacion = { formato: "texto", ancho: 100, esConsola: false, colorHabilitado: false, todo: false, proyectoDesdeCarpetaActual: true, limitesGenerales: new Set() };
@@ -145,10 +144,14 @@ test("T5-26 U-3 comparar suma solo lo filtrado en CLI y web", async () => {
     agentes: { agregados: [], quitados: [], comunes: ["build", "plan"], inciertos: [] }, comparaciones: ["build", "plan"].map(agente => ({ agente, cambios: [], resumen })),
     resumen: { cambiadas: 4, agregadas: 6, quitadas: 8, sinCambio: 10 }, parcial: false, sustituciones: "solo-representacion-protegida" };
   for (const agente of [undefined, "build", "inexistente"]) {
-    const factor = agente === undefined ? 2 : agente === "build" ? 1 : 0;
-    expect(renderizarComparacion(r, { ...contexto, agente })).toContain(`${2 * factor} cambiadas · ${3 * factor} agregadas · ${4 * factor} quitadas · ${5 * factor} sin cambio`);
-    const web = await paginaComparacion(r, agente).text();
-    for (const etiqueta of [`${2 * factor} cambios`, `${3 * factor} claves nuevas`, `${4 * factor} quitadas`, `${5 * factor} claves sin cambio`]) expect(web).toContain(etiqueta);
+    const factor = agente === undefined ? 2 : 1;
+    const textoComp = renderizarComparacion(r, { ...contexto, agente });
+    if (agente === "inexistente") {
+      expect(textoComp).not.toContain("0 cambiadas");
+      expect(textoComp).toContain('Aviso: el agente "inexistente" no aparece en esta comparación.');
+    } else {
+      expect(textoComp).toContain(`${2 * factor} cambiadas · ${3 * factor} agregadas · ${4 * factor} quitadas · ${5 * factor} sin cambio`);
+    }
   }
   const unitario = { cambiadas: 1, agregadas: 1, quitadas: 1, sinCambio: 1 };
   const rUno: RespuestaComparacion = { ...r, comparaciones: [{ agente: "build", cambios: [], resumen: unitario }], resumen: unitario };

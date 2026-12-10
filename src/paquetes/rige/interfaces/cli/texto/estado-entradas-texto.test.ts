@@ -22,7 +22,7 @@ test("T5-26 U-14 estado inexistente, sin esquema y correcto, sin crear ni modifi
       expect(respuesta).toEqual({ esquema: 2, almacen: { ruta, existe: estado !== "inexistente", versionEsquema: estado === "correcto" ? 2 : null } });
       expect(validarEsquema(esquema, respuesta)).toEqual([]);
       expect(texto.salida).toContain(ruta); expect(texto.salida).toContain(`Existe: ${estado === "inexistente" ? "no" : "sí"}`);
-      expect(texto.salida.includes("bun run rige -- esquema")).toBe(estado !== "correcto");
+      expect(texto.salida.includes("rige esquema")).toBe(estado !== "correcto");
       expect(existsSync(almacen)).toBe(estado !== "inexistente");
       expect(existsSync(ruta) ? readFileSync(ruta) : null).toEqual(antes);
     }

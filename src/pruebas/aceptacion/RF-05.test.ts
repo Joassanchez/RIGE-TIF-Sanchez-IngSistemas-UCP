@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { crearInstalacionOpenCode } from "../utilidades/instalacion-opencode";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { crearResolucionGuardadaAnterior } from "../utilidades/resolucion-guardada";
 
@@ -79,13 +79,11 @@ describe("T3-01 R-10", () => {
     const antes = contar(base);
     const servidor = await lanzarServidor(escenario.temporal, escenario.variables);
     try {
-      const respuesta = await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto,
-        ruta: `/resolver?proyecto=${encodeURIComponent(escenario.proyecto)}&agente=build` });
+      const respuesta = await analizarPorApi(servidor.puerto, escenario.proyecto, "build");
       expect(respuesta.estado).toBe(422);
       expect(respuesta.cuerpo).toContain("1.18.24");
       expect(respuesta.cuerpo).toContain("1.18.25");
-      expect(respuesta.cuerpo).not.toContain("Valores efectivos");
-      expect(respuesta.cuerpo).not.toContain('id="respuesta"');
+      expect(respuesta.datos).toMatchObject({ esquema: 2, error: { codigo: expect.any(String), mensaje: expect.any(String) } });
       expect(contar(base)).toBe(antes);
     } finally { await servidor.detener(); }
   });
@@ -113,22 +111,20 @@ describe("C-3 T3-01 R-11", () => {
     expect(lanzar(escenario.temporal, ["esquema"], escenario.variables).codigo).toBe(0);
     const servidor = await lanzarServidor(escenario.temporal, escenario.variables);
     try {
-      const solicitar = (ruta: string) => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta });
-      const alta = await solicitar(`/resolver?proyecto=${encodeURIComponent(escenario.proyecto)}&agente=build`);
-      expect(alta.estado).toBe(303);
-      for (const ruta of [String(alta.cabeceras.location), "/agentes?id=1"]) {
-        const pagina = await solicitar(ruta);
+      const alta = await analizarPorApi(servidor.puerto, escenario.proyecto, "build");
+      expect(alta.estado).toBe(201);
+      const id = alta.datos.id;
+      for (const ruta of [`/api/v1/resoluciones/${id}/agentes/build`, `/api/v1/resoluciones/${id}/agentes`]) {
+        const pagina = await solicitarJsonLocal<any>(servidor.puerto, ruta);
         expect(pagina.estado).toBe(200);
-        const respuesta = datos(pagina.cuerpo);
-        const resultados = ruta === "/agentes?id=1" ? "tabla-agentes" : "valores";
-        seccionHtml(pagina.cuerpo, resultados);
-        const limites = seccionHtml(pagina.cuerpo, "limites-analisis");
-        if (resultados === "valores") expect(pagina.cuerpo.indexOf(`id="${resultados}"`)).toBeLessThan(pagina.cuerpo.indexOf('id="limites-analisis"'));
-        else expect(pagina.cuerpo).toContain("Estado actual de los archivos");
-        for (const texto of ["Versión instalada de OpenCode no determinada", "Ejecutable de OpenCode no encontrado en PATH"]) {
-          expect(limites).toContain(texto);
+        const respuesta = ruta.endsWith("/agentes") ? pagina.datos : pagina.datos.respuesta;
+        expect(respuesta.declaraciones).toContain("version-no-determinada");
+        expect(respuesta.declaraciones).toContain("ejecutable-no-encontrado");
+        for (const codigo of ["version-no-determinada", "ejecutable-no-encontrado"] as const) {
+          expect(typeof respuesta.reglas[codigo]).toBe("string");
+          expect(respuesta.reglas[codigo].length).toBeGreaterThan(0);
         }
-        if (ruta !== "/agentes?id=1") expect(respuesta).toEqual(valores);
+        if (!ruta.endsWith("/agentes")) expect(respuesta).toEqual(valores);
       }
     } finally { await servidor.detener(); }
   });
@@ -151,34 +147,33 @@ describe("T3-01 R-13", () => {
     const esquema = lanzar(escenario.temporal, ["esquema"], escenario.variables);
     expect(esquema.codigo).toBe(0);
     let servidor = await lanzarServidor(escenario.temporal, escenario.variables);
-    const solicitar = (ruta: string) => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta });
     const anteriores: unknown[] = [];
     try {
-      expect((await solicitar(`/resolver?proyecto=${encodeURIComponent(escenario.proyecto)}&agente=build`)).estado).toBe(303);
+      expect((await analizarPorApi(servidor.puerto, escenario.proyecto, "build")).estado).toBe(201);
     } finally { await servidor.detener(); }
     expect(crearResolucionGuardadaAnterior(escenario.variables.RIGE_ALMACEN, 1)).toBe(2);
     servidor = await lanzarServidor(escenario.temporal, { ...escenario.variables, PATH: join(escenario.temporal, "sin-ejecutable") });
     try {
-      expect((await solicitar(`/resolver?proyecto=${encodeURIComponent(escenario.proyecto)}&agente=build`)).estado).toBe(303);
-      for (const id of [2, 3]) for (const ruta of [`/resoluciones/${id}?agente=build`, `/agentes?id=${id}`,
-        `/permiso?id=${id}&agente=build&sujeto=bash&objetivo=ls`]) {
-        const pagina = await solicitar(ruta);
+      expect((await analizarPorApi(servidor.puerto, escenario.proyecto, "build")).estado).toBe(201);
+      for (const id of [2, 3]) for (const ruta of [`/api/v1/resoluciones/${id}/agentes/build`, `/api/v1/resoluciones/${id}/agentes`,
+        `/api/v1/resoluciones/${id}/permiso?agente=build&sujeto=bash&objetivo=ls`]) {
+        const pagina = await solicitarJsonLocal<any>(servidor.puerto, ruta);
         expect(pagina.estado).toBe(200);
-        const respuesta = datos(pagina.cuerpo);
+        const respuesta = "respuesta" in pagina.datos ? pagina.datos.respuesta : pagina.datos;
         expect(respuesta.declaraciones.includes("version-no-determinada")).toBe(id === 3);
         expect(Object.hasOwn(respuesta.reglas, "version-no-determinada")).toBe(id === 3);
-        anteriores.push(respuesta);
+        anteriores.push(pagina.datos);
       }
     } finally { await servidor.detener(); }
     crearInstalacionOpenCode(escenario.instalacion, "1.18.24");
     servidor = await lanzarServidor(escenario.temporal, escenario.variables);
     try {
       let indice = 0;
-      for (const id of [2, 3]) for (const ruta of [`/resoluciones/${id}?agente=build`, `/agentes?id=${id}`,
-        `/permiso?id=${id}&agente=build&sujeto=bash&objetivo=ls`]) {
-        const pagina = await solicitar(ruta);
+      for (const id of [2, 3]) for (const ruta of [`/api/v1/resoluciones/${id}/agentes/build`, `/api/v1/resoluciones/${id}/agentes`,
+        `/api/v1/resoluciones/${id}/permiso?agente=build&sujeto=bash&objetivo=ls`]) {
+        const pagina = await solicitarJsonLocal<any>(servidor.puerto, ruta);
         expect(pagina.estado).toBe(200);
-        expect(datos(pagina.cuerpo)).toEqual(anteriores[indice++]);
+        expect(pagina.datos).toEqual(anteriores[indice++]);
       }
     } finally { await servidor.detener(); }
   });

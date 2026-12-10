@@ -1,7 +1,7 @@
-import type { CausaRutaRegla, ReglaDeclarada, ResultadoElementosSinUso } from "@rige/nucleo/contrato/adaptador";
+import type { CausaRutaRegla, ListadoAgentes, ReglaDeclarada, ResultadoElementosSinUso } from "@rige/nucleo/contrato/adaptador";
 import type { Resolucion } from "@rige/nucleo/resolucion/tipos";
 import type { ContextoOpenCode } from "./contexto";
-import { baseRelativa, raizUnidad } from "./base-relativa";
+import { baseRelativa, resolverAbsoluta } from "./base-relativa";
 import { prepararConsulta } from "./objetivo";
 import { cadena } from "./cadena";
 import { listarAgentes } from "./agentes";
@@ -52,6 +52,7 @@ export function causaRutaRegla(
   resolucion: Resolucion,
   contexto: ContextoOpenCode,
   regla: ReglaDeclarada,
+  listado?: ListadoAgentes,
 ): CausaRutaRegla | null {
   if (regla.sujeto !== "read" && regla.sujeto !== "edit") return null;
   const { entorno } = contexto;
@@ -59,8 +60,7 @@ export function causaRutaRegla(
   if (!entorno.esAbsoluta(patron)) return null;
   // Una raiz sin unidad pertenece a la unidad del proyecto, incluso cuando
   // el proceso de RIGE se ejecuta desde otra unidad (ADR-101).
-  const absoluto = entorno.plataforma === "win32" && /^\/(?!\/)/.test(patron)
-    ? entorno.unir(raizUnidad(contexto), patron) : entorno.unir(patron);
+  const absoluto = resolverAbsoluta(patron, contexto);
   const ultimoSeparador = absoluto.replaceAll("\\", "/").lastIndexOf("/");
   if (/[*?]/.test(absoluto.slice(0, ultimoSeparador))) return null;
   const ultimoSegmento = absoluto.slice(ultimoSeparador + 1);
@@ -80,17 +80,17 @@ export function causaRutaRegla(
   if (conComodin && corte <= 0) return diagnostico;
   const prefijo = conComodin ? testigoRelativo.slice(0, corte + 1) : "";
   const formaRelativa = conComodin ? `${prefijo}${ultimoSegmento}` : testigoRelativo;
-  const agentes = listarAgentes(resolucion, contexto).agentes.filter(a => a.estado === "activo"
+  const agentes = (listado ?? listarAgentes(resolucion, contexto)).agentes.filter(a => a.estado === "activo"
     && (regla.agente === null || a.nombre === regla.agente));
   if (!agentes.length) return diagnostico;
+  const rastro = resolucion.valores.find(v => v.ruta.length === regla.clave.length && v.ruta.every((s, i) => s === regla.clave[i]));
+  if (!rastro) throw new Error("Regla sin rastro en la resolucion.");
   for (const agente of agentes) {
     const original = cadena(resolucion, agente.nombre, contexto);
     if (!original.exito) {
       if (original.error.codigo === "cadena-incompleta") return diagnostico;
       throw new Error(original.error.mensaje);
     }
-    const rastro = resolucion.valores.find(v => v.ruta.length === regla.clave.length && v.ruta.every((s, i) => s === regla.clave[i]));
-    if (!rastro) throw new Error("Regla sin rastro en la resolucion.");
     let reemplazos = 0;
     const reglas = original.valor.reglas.map(r => {
       // Identificar la declaracion, no el patron: otro bloque puede declarar
@@ -113,9 +113,7 @@ export function causaRutaRegla(
         if (!vistaDeterminante) continue;
         if (!match(regla.sujeto, r.sujeto, entorno.plataforma) || r.efecto === regla.efecto) continue;
         const pNorm = r.patron.replaceAll("\\", "/");
-        const pAbs = entorno.esAbsoluta(pNorm)
-          ? (entorno.plataforma === "win32" && /^\/(?!\/)/.test(pNorm) ? entorno.unir(raizUnidad(contexto), pNorm) : entorno.unir(pNorm))
-          : null;
+        const pAbs = entorno.esAbsoluta(pNorm) ? resolverAbsoluta(pNorm, contexto) : null;
         const patronOtra = (pAbs !== null ? entorno.relativa(base, pAbs) : pNorm).replaceAll("\\", "/");
         const compOtra = entorno.plataforma === "win32" ? patronOtra.toLowerCase() : patronOtra;
         const compPrefijo = entorno.plataforma === "win32" ? prefijo.toLowerCase() : prefijo;

@@ -55,6 +55,8 @@ function construirResolucion(
         efectos: { allow: "permitida", deny: "denegada", ask: "sujeta a confirmación" },
       },
     },
+    clavePermisos: "permission",
+    esSujetoComodin: sujeto => /[*?]/.test(sujeto),
     abarca: (posterior, anterior) => posterior === "*" || posterior === anterior,
     causaRutaRegla: (_, __, regla) => regla.patron.startsWith("/") ? { causa: "ruta-absoluta" } : null,
   };

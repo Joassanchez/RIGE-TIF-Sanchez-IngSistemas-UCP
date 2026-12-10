@@ -188,4 +188,23 @@ describe("C4-10", () => {
     }
     expect(readdirSync(temporal)).toEqual([]);
   });
+
+  test("ignora BOM UTF-8 al inicio de rige.env", () => {
+    const { temporal, rutaArchivo } = escenario("\uFEFFRIGE_PUERTO=5055\r\n");
+    expect(new ConfiguracionSistema({ rutaArchivo, plataforma: "linux", entorno: {
+      RIGE_ALMACEN: temporal,
+    } }).leer()).toEqual({ exito: true, valor: { puerto: 5055, directorioAlmacen: resolve(temporal) } });
+  });
+
+  test("Bloque B: unidad ausente en RIGE_ALMACEN devuelve configuracion-invalida", () => {
+    const { temporal } = escenario();
+    if (process.platform === "win32") {
+      const ausente = new ConfiguracionSistema({
+        rutaArchivo: join(temporal, "inexistente.env"),
+        plataforma: "win32",
+        entorno: { RIGE_ALMACEN: "Q:\\no-existe-unidad\\almacen" },
+      }).leer();
+      comprobarError(ausente, "RIGE_ALMACEN");
+    }
+  });
 });

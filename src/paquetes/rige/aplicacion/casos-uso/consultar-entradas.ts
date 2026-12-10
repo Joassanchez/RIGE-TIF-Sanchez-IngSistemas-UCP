@@ -1,7 +1,6 @@
-import type { Resultado } from "../respuestas/resultado";
+import type { Resultado } from "@rige/nucleo/resultado";
 import { errorDesdeAnalisis, type ErrorUso } from "../errores";
-import type { RespuestaEntradas } from "../respuestas/contrato-generado";
-import { versionEsquemaSalida } from "../respuestas/valores";
+import { versionEsquemaSalida, type RespuestaEntradas } from "../respuestas/contrato-generado";
 import { prepararProyecto, type DependenciasAnalisis } from "./analizar-proyecto";
 import { resumirEntradas } from "@rige/nucleo/resolucion/resumen-entradas";
 import type { ObservacionVia } from "@rige/nucleo/contrato/adaptador";

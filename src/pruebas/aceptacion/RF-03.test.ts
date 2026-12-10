@@ -7,8 +7,8 @@ import { isAbsolute, join } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { crearEntornoAislado } from "../utilidades/entorno-aislado";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
-import type { RespuestaValores } from "../../paquetes/rige/aplicacion/respuestas/valores";
+import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
+import type { RespuestaValores } from "../../paquetes/rige/aplicacion/respuestas/contrato-generado";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 import { validarEsquema } from "../utilidades/validar-esquema";
 
@@ -304,13 +304,18 @@ describe("S-1", () => {
     const servidor = await lanzarServidor(escenario.temporal, escenario.variables);
     try {
       const url = new URL(servidor.direccion);
-      const solicitar = (ruta: string) => solicitarLocal({ host: "127.0.0.1", puerto: Number(url.port), ruta });
-      const guardada = await solicitar(`/resolver?proyecto=${encodeURIComponent(escenario.proyecto)}&agente=build`);
-      expect(guardada.estado).toBe(303);
-      const pagina = await solicitar(String(guardada.cabeceras.location));
+      const puerto = Number(url.port);
+      const guardada = await analizarPorApi(puerto, escenario.proyecto, "build");
+      expect(guardada.estado).toBe(201);
+      const id = guardada.datos.id!;
+      expect(guardada.cabeceras.location).toBe(`/api/v1/resoluciones/${id}`);
+      const pagina = await solicitarJsonLocal(puerto, String(guardada.cabeceras.location));
       expect(pagina.estado).toBe(200);
       for (const clave of ["", "temperature", "inexistente"]) {
-      const puntual = await solicitar(`/resoluciones/1?agente=build${clave ? `&clave=${clave}` : ""}`);
+      const puntual = await solicitarJsonLocal<{ respuesta: RespuestaValores; sobre: unknown }>(
+        puerto,
+        `/api/v1/resoluciones/${id}/agentes/build${clave ? `?clave=${clave}` : ""}`,
+      );
       expect(puntual.estado).toBe(200);
       const codigo = `
         import { consultarResolucion } from ${JSON.stringify(new URL("../../paquetes/rige/aplicacion/casos-uso/consultar-resolucion.ts", import.meta.url).href)};
@@ -327,8 +332,9 @@ describe("S-1", () => {
       expect(proceso.stderr.toString()).toBe("");
       const web = JSON.parse(proceso.stdout.toString());
       expect(web.exito).toBe(true);
-      expect(web.valor.respuesta).toEqual(JSON.parse(escenario.consultar(...(clave ? ["--clave", clave] : [])).salida));
-      if (clave === "temperature") expect(puntual.cuerpo).toContain(`<td data-etiqueta="Valor">${web.valor.respuesta.valores[0].rastro.valor}</td>`);
+      expect(puntual.datos.respuesta).toEqual(JSON.parse(escenario.consultar(...(clave ? ["--clave", clave] : [])).salida));
+      expect(web.valor.respuesta).toEqual(puntual.datos.respuesta);
+      if (clave === "temperature") expect(puntual.datos.respuesta.valores[0]?.rastro.valor).toBe(web.valor.respuesta.valores[0].rastro.valor);
       if (clave === "inexistente") expect(puntual.cuerpo).toContain("clave-inexistente");
       expect(web.valor.sobre).toMatchObject({ id: 1, instante: expect.any(String), anteriores: [expect.objectContaining({ id: 1 })] });
       }
@@ -343,8 +349,7 @@ describe("A2-6", () => {
     const servidor = await lanzarServidor(escenario.temporal, escenario.variables);
     try {
       const url = new URL(servidor.direccion);
-      const resultado = await solicitarLocal({ host: "127.0.0.1", puerto: Number(url.port),
-        ruta: `/resolver?proyecto=${encodeURIComponent(escenario.proyecto)}&agente=ausente` });
+      const resultado = await analizarPorApi(Number(url.port), escenario.proyecto, "ausente");
       expect(resultado.estado).toBe(404);
       const base = new Database(escenario.base, { readonly: true });
       try { expect(base.query("SELECT count(*) AS n FROM resolucion").get()).toEqual({ n: 0 }); }

@@ -21,7 +21,7 @@ export interface PlantillasExplicacion {
 type Parametros = Partial<Record<"indice" | "sujeto" | "patron" | "efecto" | "archivo" | "localizacion" | "linea" | "origen" | "total" | "desplazadas", string | number>>;
 const marcadores = ["indice", "sujeto", "patron", "efecto", "archivo", "localizacion", "linea", "origen", "total", "desplazadas"];
 
-export function validarPlantilla(texto: string): void {
+function validarPlantilla(texto: string): void {
   if (/[{}]/.test(texto.replace(/\{[^{}]*\}/g, ""))) throw new Error("Marcador mal formado en plantilla.");
   for (const coincidencia of texto.matchAll(/\{([^{}]*)\}/g)) {
     if (!marcadores.includes(coincidencia[1]!)) throw new Error("Marcador desconocido en plantilla.");

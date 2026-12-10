@@ -15,6 +15,10 @@ La devolución de la AE4 queda incorporada y verificada en el informe, el Libro 
 - **Hoja de ruta posterior (`XI.2` / `XI.4`, E-06 y estudio de prevalencia):** quedan diseñados el experimento pareado `E-06` (`agente instruido para probar` vs `agente instruido para consultar RIGE`, `n = 12` en escenario base `0,50`) y los estudios de prevalencia en repositorios GitHub y piloto pasivo en EMSA (este último sujeto a conformidad `D2` y firma de constancia v3 tras la entrega).
 - **Portafolio y enlaces externos:** comprobar tablero de Trello y enlaces públicos en ventana de incógnito.
 
+### Pendientes previos al tag de `feat/cambios-src` (al 07/12/2026)
+
+- **Versión de la rama (`versionRige`, hoy `1.0.0`) · I (Autor):** antes de crear una etiqueta nueva sobre `feat/cambios-src`, decidir a qué versión pasar (`2.0.0` vs `2.0.0-rc.1`) evaluando primero si el cambio impacta o debe reflejarse en `informe/`. Si se actualiza, alinear `src/paquetes/rige/aplicacion/respuestas/estado.ts`, los cuatro `package.json`, `src/bun.lock`, `src/herramientas/auditoria-clonado.ps1`, `src/pruebas/arquitectura/version.test.ts` y `src/pruebas/arquitectura/manual.test.ts`.
+
 ---
 
 ### Historial de cierre AE4 (carga hasta el 17/11/2026, 23:59 h; coloquio 19 o 20/11/2026)

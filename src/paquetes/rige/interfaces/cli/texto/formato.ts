@@ -22,6 +22,7 @@ export interface ContextoPresentacion {
   readonly proyecto?: string | undefined;
   readonly hogar?: string | undefined;
   readonly limitesGenerales: ReadonlySet<string>;
+  readonly advertidasEmitidas?: ReadonlySet<string>;
 }
 
 export type Linea = string | { readonly tabla: string };
@@ -36,8 +37,24 @@ export const seguro = (texto: string): string =>
 export const valor = (dato: unknown): string =>
   seguro(typeof dato === "string" ? dato : JSON.stringify(dato));
 
-export const ancho = (c: ContextoPresentacion): number =>
-  Math.max(40, Number.isFinite(c.ancho) && c.ancho > 0 ? Math.floor(c.ancho) : 100);
+export const normalizarAncho = (valorAncho: number | undefined): number =>
+  Math.max(40, valorAncho !== undefined && Number.isFinite(valorAncho) && valorAncho > 0 ? Math.floor(valorAncho) : 100);
+
+export const ancho = (c: ContextoPresentacion): number => normalizarAncho(c.ancho);
+
+export const conProyecto = (
+  r: { readonly proyecto: string },
+  c: ContextoPresentacion
+): ContextoPresentacion => ({ ...c, proyecto: c.proyecto ?? r.proyecto });
+
+export function lineasIncompleta(
+  r: { readonly incompleta: boolean; readonly motivos: readonly string[]; readonly reglas: Readonly<Record<string, string>> },
+  c: ContextoPresentacion
+): string[] {
+  return r.incompleta
+    ? [`${pintar("pregunta", "Análisis incompleto:", c)} ${r.motivos.map(m => seguro(motivoNoResolucion(m, r.reglas))).join(", ")}`]
+    : [];
+}
 
 export const longitud = (s: string): number => Array.from(s).length;
 
@@ -125,9 +142,13 @@ function pintarCelda(
   return salida + (ultimoRol ? pintar(ultimoRol, "…", c) : "…");
 }
 
+export function pintarFragmentos(celda: readonly Fragmento[], c: ContextoPresentacion): string {
+  return pintarCelda(celda, undefined, c);
+}
+
 export interface ConfiguracionTabla {
   readonly elasticas?: readonly number[];
-  readonly apilado?: (fila: readonly string[]) => readonly string[];
+  readonly apilado?: (fila: readonly string[], celdas: readonly (readonly Fragmento[])[]) => readonly string[];
   readonly marcas?: readonly string[];
 }
 
@@ -138,6 +159,7 @@ export function tabla(
   configuracion: boolean | ConfiguracionTabla = true,
   marcas: readonly string[] = []
 ): Linea[] {
+  if (filas.length === 0) return [];
   const opciones: ConfiguracionTabla = typeof configuracion === "boolean"
     ? { elasticas: configuracion ? [cabecera.length - 1] : [] }
     : configuracion;
@@ -145,34 +167,48 @@ export function tabla(
   const marcasFinal = opciones.marcas ?? marcas;
   const maximoColumnas = Math.max(2, Math.floor((ancho(c) + 3) / 9));
 
-  if (elasticas.length === 0 && !opciones.apilado && cabecera.length > maximoColumnas) {
-    const bloques: Linea[] = [];
-    for (let inicio = 1; inicio < cabecera.length; inicio += maximoColumnas - 1) {
-      const fin = inicio + maximoColumnas - 1;
-      const subCabecera = [cabecera[0]!, ...cabecera.slice(inicio, fin)];
-      const subFilas = filas.map(f => [f[0]!, ...f.slice(inicio, fin)]);
-      if (bloques.length > 0) bloques.push("");
-      bloques.push(...tabla(subCabecera, subFilas, c, configuracion, marcasFinal));
-    }
-    return bloques;
-  }
-
   const todas = [cabecera.map(s => s.toUpperCase()), ...filas].map(fila => fila.map(normalizarCelda));
   const textos = todas.map(fila => fila.map(textoCelda));
   const tamanos = cabecera.map((_, i) => Math.max(...textos.map(fila => longitud(fila[i] ?? ""))));
   const separadores = Math.max(0, cabecera.length - 1) * 2;
-  const anchoTotal = tamanos.reduce((a, b) => a + b, 0) + separadores;
+  const anchoMarca = filas.reduce((max, _, i) => {
+    const m = marcasFinal[i];
+    return m ? Math.max(max, 2 + longitud(seguro(m))) : max;
+  }, 0);
+  const anchoTotal = tamanos.reduce((a, b) => a + b, 0) + separadores + anchoMarca;
+  const limite = ancho(c);
 
-  if (c.esConsola && anchoTotal > ancho(c) && (elasticas.length > 0 || opciones.apilado)) {
+  if (elasticas.length === 0 && !opciones.apilado && cabecera.length > 2 && (cabecera.length > maximoColumnas || (c.esConsola && anchoTotal > limite))) {
+    const bloques: Linea[] = [];
+    let inicio = 1;
+    while (inicio < cabecera.length) {
+      let fin = inicio + 1;
+      let anchoAcum = tamanos[0]! + 2 + tamanos[inicio]! + anchoMarca;
+      while (fin < cabecera.length && fin - inicio < maximoColumnas - 1) {
+        const sig = anchoAcum + 2 + tamanos[fin]!;
+        if (sig > limite) break;
+        anchoAcum = sig;
+        fin++;
+      }
+      const subCabecera = [cabecera[0]!, ...cabecera.slice(inicio, fin)];
+      const subFilas = filas.map(f => [f[0]!, ...f.slice(inicio, fin)]);
+      if (bloques.length > 0) bloques.push("");
+      bloques.push(...tabla(subCabecera, subFilas, c, configuracion, marcasFinal));
+      inicio = fin;
+    }
+    return bloques;
+  }
+
+  if (c.esConsola && anchoTotal > limite && (elasticas.length > 0 || opciones.apilado)) {
     const elasticasUnicas = [...new Set(elasticas.filter(i => i >= 0 && i < cabecera.length))];
     if (elasticasUnicas.length === 0 && opciones.apilado) {
-      return textos.slice(1).flatMap(fila => [...opciones.apilado!(fila)]);
+      return textos.slice(1).flatMap((fila, i) => [...opciones.apilado!(fila, todas[i + 1]!)]);
     }
     const anchoFijo = tamanos.reduce(
       (acum, tam, i) => (elasticasUnicas.includes(i) ? acum : acum + tam),
-      separadores,
+      separadores + anchoMarca,
     );
-    const disponible = ancho(c) - anchoFijo;
+    const disponible = limite - anchoFijo;
     const minimos = new Map(elasticasUnicas.map(i => [
       i,
       Math.min(tamanos[i]!, Math.max(longitud(cabecera[i]!), 6)),
@@ -180,7 +216,7 @@ export function tabla(
     const minNecesario = elasticasUnicas.reduce((acum, i) => acum + minimos.get(i)!, 0);
     if (disponible < minNecesario) {
       if (opciones.apilado) {
-        return textos.slice(1).flatMap(fila => [...opciones.apilado!(fila)]);
+        return textos.slice(1).flatMap((fila, i) => [...opciones.apilado!(fila, todas[i + 1]!)]);
       }
       for (const i of elasticasUnicas) {
         tamanos[i] = Math.max(
@@ -240,28 +276,34 @@ export function unirBloques(bloques: readonly (readonly Linea[])[]): Linea[] {
   return salida;
 }
 
+const origenesProtegidos = [
+  ...[
+    "nativa-general",
+    "nativa-agente",
+    "nativa-final",
+    "denegacion-subagente",
+  ].map(origenNativo),
+  origenImplicito(),
+];
+const efectosProtegidos = ["allow", "ask", "deny"].flatMap(e => [efecto(e), `→ ${efectoRegla(e)}`]);
+const protegidosBase = [...new Set([...origenesProtegidos, ...efectosProtegidos, efecto(null)])].filter(s => s.includes(" "));
+
+function estadoAnsiAlFinal(texto: string): string | null {
+  let activo: string | null = null;
+  for (const m of texto.matchAll(/\x1b\[([0-9;]*)m/g)) {
+    const codigo = m[1]!;
+    activo = codigo === "" || codigo === "0" ? null : m[0];
+  }
+  return activo;
+}
+
 export function terminar(
   lineas: readonly Linea[],
   c: ContextoPresentacion,
   indivisibles: readonly string[] = [],
   opciones: OpcionesTerminar = {}
 ): string {
-  const origenesProtegidos = [
-    ...[
-      "nativa-general",
-      "nativa-agente",
-      "nativa-final",
-      "denegacion-subagente",
-    ].map(origenNativo),
-    origenImplicito(),
-  ];
-  const efectosProtegidos = ["allow", "ask", "deny"].flatMap(e => [efecto(e), `→ ${efectoRegla(e)}`]);
-  const protegidos = [...new Set([
-    ...indivisibles,
-    ...origenesProtegidos,
-    ...efectosProtegidos,
-    efecto(null),
-  ])].filter(s => s.includes(" "));
+  const protegidos = [...new Set([...indivisibles, ...protegidosBase])].filter(s => s.includes(" "));
 
   function envolver(linea: string): string[] {
     const plana = quitarAnsi(linea);
@@ -306,8 +348,10 @@ export function terminar(
       const largoPalabra = longitud(quitarAnsi(palabra));
       const separador = largoActual > longitud(prefijo) ? 1 : 0;
       if (largoActual > longitud(prefijo) && largoActual + separador + largoPalabra > ancho(c)) {
-        partes.push(actual);
-        actual = longitud(sangria) + largoPalabra <= ancho(c) ? sangria + palabra : palabra;
+        const ansiActivo = estadoAnsiAlFinal(actual);
+        partes.push(ansiActivo ? `${actual}\x1b[0m` : actual);
+        const nuevaSangria = longitud(sangria) + largoPalabra <= ancho(c) ? sangria : "";
+        actual = `${nuevaSangria}${ansiActivo ?? ""}${palabra}`;
       } else {
         actual += (separador ? " " : "") + palabra;
       }
@@ -386,7 +430,7 @@ export function limites(
   c: ContextoPresentacion
 ): string[] {
   return r.declaraciones
-    .filter(codigo => c.explicar || !c.limitesGenerales.has(codigo))
+    .filter(codigo => !c.advertidasEmitidas?.has(codigo) && (c.explicar || !c.limitesGenerales.has(codigo)))
     .map(codigo => `${pintar("pregunta", "Aviso:", c)} ${seguro(motivoNoResolucion(codigo, r.reglas))}`);
 }
 

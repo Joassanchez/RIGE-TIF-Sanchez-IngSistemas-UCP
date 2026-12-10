@@ -1,5 +1,5 @@
 import { localizacion } from "../respuestas/localizacion";
-import type { Resultado } from "../respuestas/resultado";
+import type { Resultado } from "@rige/nucleo/resultado";
 import { errorDesdeAnalisis, type ErrorUso } from "../errores";
 import { versionEsquemaSalida, type RespuestaHallazgos } from "../respuestas/contrato-generado";
 import { prepararProyecto, type DependenciasAnalisis } from "./analizar-proyecto";
@@ -31,10 +31,14 @@ export function consultarHallazgos(dependencias: Omit<DependenciasAnalisis, "res
   const leidas = leerEntradas(adaptador, entorno, ubicacion.valor, contexto, dependencias.medicion);
   if (!leidas.exito) return leidas;
   const { entradas, huellas, analizadas, lecturas, sustituciones } = leidas.valor;
-  const hallazgos = detectarEntradas(analizadas);
+  const hallazgos = detectarEntradas(analizadas, adaptador);
   const incompleta = analizadas.some(a => a.ilegible?.consecuencia === "falla");
-  const motivos: string[] = incompleta ? ["hallazgos-parciales"] : [];
-  if (hallazgos.some(h => h.tipo === "sustitucion-sin-valor")) motivos.push("wellknown-no-observada");
+  const motivos: string[] = incompleta && adaptador.motivosHallazgos?.parciales
+    ? [adaptador.motivosHallazgos.parciales]
+    : [];
+  if (hallazgos.some(h => h.tipo === "sustitucion-sin-valor") && adaptador.motivosHallazgos?.sustitucionSinValor) {
+    motivos.push(adaptador.motivosHallazgos.sustitucionSinValor);
+  }
   let elementosResumen: RespuestaHallazgos["resumen"]["elementos"] = null;
   let reglasResolucion: Readonly<Record<string, string>> = {};
   if (!incompleta) {
@@ -48,15 +52,7 @@ export function consultarHallazgos(dependencias: Omit<DependenciasAnalisis, "res
       motivos.push(...elementos.motivos);
     }
     const resolucion = resuelta.valor;
-    const comandoExcluido = resolucion.noResueltas.some(n =>
-      n.ruta.length === 0 || (n.ruta.length === 1 && n.ruta[0] === "command"));
-    elementosResumen = {
-      agentes: adaptador.listarAgentes(resolucion, contexto).agentes.filter(a => a.estado === "activo" || a.estado === "no-observado").length,
-      comandos: comandoExcluido
-        ? 0
-        : new Set([...resolucion.valores, ...resolucion.noResueltas].filter(v => v.ruta[0] === "command" && v.ruta.length >= 2).map(v => v.ruta[1]!)).size,
-      entradas: entradas.filter(e => e.condicion === "observada" || e.condicion === "definida").length,
-    };
+    elementosResumen = adaptador.resumirElementos?.(resolucion, entradas, contexto) ?? null;
     reglasResolucion = resolucion.reglas;
   }
   const declaraciones = [...contexto.declaraciones];

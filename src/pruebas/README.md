@@ -1,5 +1,25 @@
 # Mapa de pruebas
 
+## Pirámide de pruebas (5 niveles)
+
+| Nivel | Nombre | Script | Alcance incluido | Límites del nivel |
+|---|---|---|---|---|
+| 1 | Unidad | `bun run test:unidad` | `paquetes/nucleo`, `paquetes/opencode`, `paquetes/rige/aplicacion`, `paquetes/rige/adaptadores`, `paquetes/rige/interfaces/cli`, `paquetes/rige/interfaces/presentacion` | Verifica reglas de dominio, casos de uso, adaptadores y presentación CLI en aislamiento; no levanta servidor HTTP ni navegador real. |
+| 2 | Contrato e Integración | `bun run test:integracion` | `pruebas/integracion` y `paquetes/rige/interfaces/web` | Comprueba contratos JSON `/api/v1/*`, OpenAPI, enrutador HTTP, SSE, origen/cabeceras de seguridad y persistencia SQLite integrada; no renderiza la SPA en un motor de navegador. |
+| 3 | Oráculos y Requisitos | `bun run test:aceptacion` | `pruebas/aceptacion` y `pruebas/regresion` | Acredita los criterios del catálogo (`RF-*`, `RNF-*`), paridad CLI/Web y regresión contra referencias congeladas/nativas; las mediciones en vivo contra el binario oficial o contenedor sin red usan arneses dedicados. |
+| 4 | Arquitectura e Invariantes | `bun run test:arquitectura` | `pruebas/arquitectura` | Impone invariantes estáticas (hexagonalidad, cero clientes de red, sustituciones, licencia MIT, consistencia de `MANIFIESTO.json`, `README.md` y `MANUAL.md`); no sustituye pruebas funcionales en ejecución. |
+| 5 | E2E en Navegador | `bun run test:e2e` | `herramientas/prueba-e2e.ts` | Ejecuta Chrome real (`playwright-core`, `channel: "chrome", headless: true`) sobre un servidor local efímero (`iniciarServidor(0, ...)`) y SQLite temporal, recorriendo Inicio, Agentes (enmascarado, `/`, Drawer de procedencia), Permisos (`read .env` y anulación nativa), Reglas y Matriz, Hallazgos redactados + Historial, tema Claro/Oscuro y vista móvil `390×844` con 0 errores de consola y 0 HTTP `>= 400`. Requiere Chrome instalado en el equipo. |
+
+### Arneses dedicados
+
+- `bun run cobertura`: contrasta el catálogo externo (`03-requisitos/libro/catalogo`), `escenarios/COBERTURA.json` y `escenarios/MANIFIESTO.json` (integridad SHA-256 y vínculos `describe`), sin ejecutar `bun test`.
+- `bun run diferencial --raiz <dir-global-npm>`: contrasta en vivo casos límite `v6-*` y aleatorios con semilla fija contra el binario oficial de OpenCode 1.18.25.
+- `bun run medir:rnf07` (y `--estricto`): mide latencia por etapa (`arranqueMs`, `lecturaMs`, `resolucionMs`, `salidaMs`, `totalMs` e `invocacionMs`) en 10 corridas de `valores` y 10 de `permiso` sobre `openchamber-doble`.
+- `bun run sin-red` (`--salida`, `--comparar`, `--strace`): verifica ejecución fuera de línea con intercepción de sockets y trazado opcional `strace` en Linux.
+- `bun run verificar` y `bun run prueba:lenta`: compilan la SPA embebida, ejecutan `tsc --noEmit` estricto por proyecto, validan el bundle de arranque y corren pruebas lentas de mutación/oráculo.
+
+## Detalle de oráculos y criterios
+
 T2-14 agrega `escenarios/MANIFIESTO.json` y `COBERTURA.json` (ADR-080).
 Cada directorio figura con SHA-256 de todos sus archivos y de la referencia,
 agentes, claves, consultas y comprobaciones con archivo/`describe`/fuente.

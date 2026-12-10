@@ -1,4 +1,4 @@
-import type { Resultado } from "../respuestas/resultado";
+import type { Resultado } from "@rige/nucleo/resultado";
 import type { SolicitudPermiso } from "@rige/nucleo/contrato/adaptador";
 import { errorSolicitudInvalida, type ErrorUso } from "../errores";
 import type { PuertoResoluciones } from "../puertos/resoluciones";

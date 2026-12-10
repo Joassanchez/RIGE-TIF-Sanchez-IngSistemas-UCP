@@ -5,7 +5,9 @@ import {
   type CeldaTabla,
   type ContextoPresentacion,
   ancho,
+  conProyecto,
   pintar,
+  pintarFragmentos,
   proyecto,
   atenuar,
   seguro,
@@ -20,7 +22,7 @@ import {
 } from "./formato";
 
 export function renderizarComparacion(r: RespuestaComparacion, c: ContextoPresentacion): string {
-  const ctx: ContextoPresentacion = { ...c, proyecto: c.proyecto ?? r.proyecto };
+  const ctx = conProyecto(r, c);
   const agentes = r.comparaciones.filter(a => !ctx.agente || a.agente === ctx.agente);
   const existeAgenteEnComparacion = !ctx.agente
     || agentes.length > 0
@@ -82,27 +84,42 @@ export function renderizarComparacion(r: RespuestaComparacion, c: ContextoPresen
         seguro(a.agente),
         ...tabla(["CLAVE", "ANTES", "DESPUÉS", "LO DETERMINA"], filas, ctx, {
           elasticas: [1, 2],
-          apilado: ([clave, antes, despues, determina]) => {
-            const soloProcedencia = antes !== "—" && despues !== "—" && antes === despues;
+          apilado: ([clave, antes, despues], celdas) => {
+            const sinAntes = celdas[1]?.[0]?.rol === "estructura";
+            const sinDespues = celdas[2]?.[0]?.rol === "estructura";
+            const soloProcedencia = !sinAntes && !sinDespues && antes === despues;
             return [
               clave!,
-              `  ${pintar(antes === "—" ? "estructura" : soloProcedencia ? "pregunta" : "denegada", `antes: ${recortar(antes!, Math.max(1, limiteAncho - 9))}`, ctx)}`,
-              `  ${pintar(despues === "—" ? "estructura" : soloProcedencia ? "pregunta" : "permitida", `después: ${recortar(despues!, Math.max(1, limiteAncho - 11))}`, ctx)}`,
-              `  ← ${determina!}`,
+              `  ${pintar(sinAntes ? "estructura" : soloProcedencia ? "pregunta" : "denegada", `antes: ${recortar(antes!, Math.max(1, limiteAncho - 9))}`, ctx)}`,
+              `  ${pintar(sinDespues ? "estructura" : soloProcedencia ? "pregunta" : "permitida", `después: ${recortar(despues!, Math.max(1, limiteAncho - 11))}`, ctx)}`,
+              `  ← ${pintarFragmentos(celdas[3]!, ctx)}`,
             ];
           },
         }),
       ];
     });
 
-  const lineasNoComparables = [r.desde, r.hasta].flatMap(f => [
-    ...noResueltas(f.noComparables, f.reglas),
-    ...f.motivosAgentes.map(m => seguro(motivoNoResolucion(m, f.reglas))),
-  ]);
+  const etiquetasPorMensaje = new Map<string, number[]>();
+  const agregarNoComparable = (id: number, mensaje: string) => {
+    const lista = etiquetasPorMensaje.get(mensaje) ?? [];
+    if (!lista.includes(id)) lista.push(id);
+    etiquetasPorMensaje.set(mensaje, lista);
+  };
+  for (const f of [r.desde, r.hasta]) {
+    for (const msg of noResueltas(f.noComparables, f.reglas)) agregarNoComparable(f.id, msg);
+    for (const m of f.motivosAgentes) agregarNoComparable(f.id, seguro(motivoNoResolucion(m, f.reglas)));
+  }
+  const lineasNoComparables = [...etiquetasPorMensaje.entries()].map(
+    ([mensaje, ids]) => `${atenuar(ids.map(id => `#${id}`).join(", "), ctx)}: ${mensaje}`
+  );
+
+  const encabezadoPrincipal = !existeAgenteEnComparacion && ctx.agente
+    ? [rangoInstantes, ...avisoAgenteInexistente, ...avisoParcial]
+    : [rangoInstantes, lineaResumen, ...avisoParcial, ...avisoAgenteInexistente, ...lineasAgentesEstado, ...lineasSinCambios];
 
   const lineas = unirBloques([
     proyecto(r, { ...ctx, proyectoDesdeCarpetaActual: false }),
-    [rangoInstantes, lineaResumen, ...avisoParcial, ...avisoAgenteInexistente, ...lineasAgentesEstado, ...lineasSinCambios],
+    encabezadoPrincipal,
     ...bloquesPorAgente,
     lineasNoComparables,
   ]);

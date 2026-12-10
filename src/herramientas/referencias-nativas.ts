@@ -6,6 +6,7 @@ import { entornoDeReferencia, type ReferenciaEntorno } from "../pruebas/utilidad
 import { copiarEscenario, type OpcionesEscenario } from "../pruebas/utilidades/escenario";
 import { comparar, marcadorRelativoRaiz, normalizar, normalizarRutas } from "./referencias-nativas/comparar";
 import { comprobarAislamiento } from "./referencias-nativas/aislamiento";
+import { entornoAisladoHerramienta as entornoAislado, hashesBinarioOpenCode as hashes } from "./referencias-nativas/binario";
 import { prepararGitReferencia } from "./referencias-nativas/git";
 
 type Referencia = {
@@ -22,22 +23,6 @@ type Referencia = {
   readonly registro?: { readonly codigo: number; readonly diagnosticoVisible: boolean; readonly avisoEnRegistro: boolean };
   readonly falla?: { readonly codigo: number; readonly tipo?: "configuracion-invalida"; readonly archivo?: string; readonly linea?: number; readonly columna?: number };
 };
-// Variantes oficiales de opencode-ai@1.18.25 por plataforma: en Windows el postinstall elige la baseline
-// si no detecta AVX2; en Linux las dos variantes son el mismo binario.
-const hashes: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  "linux-x64": {
-    "opencode-linux-x64": "d91e0d33676d0839f7cde87924cd4127ea88c9d6784eea9f009a7d08bdc60eeb",
-  },
-  "windows-x64": {
-    "opencode-windows-x64": "ef06e41a35795066e95acde276a42fbbf85d7a683c2787f6a19ed20bcde9b6ff",
-    "opencode-windows-x64-baseline": "954f2869f9cc2131b03cb6aa7ee50c70601c1a56811fb5bcf749b827c970d290",
-  },
-};
-
-function entornoBase(): Record<string, string> {
-  return Object.fromEntries(Object.entries(process.env).filter(([nombre, valor]) => valor !== undefined
-    && /^(PATH|SystemRoot)$/i.test(nombre))) as Record<string, string>;
-}
 
 const herramientasAccion = ["read", "edit", "write", "apply_patch", "bash", "glob", "grep", "webfetch", "task", "todowrite", "skill"];
 const agentesNativos = ["build", "plan", "general", "explore", "compaction", "title", "summary"];
@@ -49,16 +34,6 @@ function comprobarProteccion(valor: unknown, referencia: Referencia, env: Record
     .some(nombre => env[nombre] && !agentesNativos.includes(env[nombre]!) && texto.includes(env[nombre]!))) {
     throw new Error("Contenido sustituido detectado; se omite el diagnostico para protegerlo.");
   }
-}
-
-function entornoAislado(hogar: string): Record<string, string> {
-  const env = entornoBase();
-  for (const nombre of ["HOME", "USERPROFILE", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "APPDATA", "LOCALAPPDATA", "ProgramData"]) env[nombre] = hogar;
-  env.XDG_CONFIG_HOME = join(hogar, ".config");
-  env.RIGE_ALMACEN = join(hogar, "almacen");
-  for (const nombre of ["TEMP", "TMP", "TMPDIR"]) env[nombre] = join(hogar, "tmp");
-  mkdirSync(env.TEMP!, { recursive: true });
-  return env;
 }
 
 function ejecutar(): number {

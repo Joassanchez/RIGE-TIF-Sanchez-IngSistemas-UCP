@@ -5,7 +5,7 @@ import { consultarAgente } from "@rige/nucleo/resolucion/proyectar";
 import { rutaDesdeTexto } from "./claves";
 import { errorDesdeAnalisis, errorSolicitudInvalida, type ErrorUso } from "../errores";
 import { versionRige } from "../respuestas/estado";
-import { versionEsquemaSalida, type RespuestaValores } from "../respuestas/valores";
+import { versionEsquemaSalida, type RespuestaValores } from "../respuestas/contrato-generado";
 
 export function respuestaValores(resolucion: Resolucion, agente: string, clave: string | undefined): Resultado<RespuestaValores, ErrorUso> {
   if (!agente.trim()) return { exito: false, error: errorSolicitudInvalida("el agente está vacío") };

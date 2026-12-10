@@ -2,6 +2,7 @@ import type { Resultado } from "@rige/nucleo/resultado";
 import type { ErrorUso } from "../errores";
 import type { PuertoReloj, PuertoResoluciones } from "../puertos/resoluciones";
 import { analizarProyecto, type DependenciasAnalisis } from "./analizar-proyecto";
+import { serializarCanonico } from "./canonico";
 import { respuestaValores } from "./proyectar-valores";
 
 export interface DependenciasResolver extends DependenciasAnalisis {
@@ -10,20 +11,6 @@ export interface DependenciasResolver extends DependenciasAnalisis {
 }
 
 export type ResolverProyecto = (proyecto: string, agente?: string) => Resultado<{ readonly id: number }, ErrorUso>;
-
-const compararTexto = (a: string, b: string): number => a === b ? 0 : a < b ? -1 : 1;
-
-function serializarCanonico(valor: unknown): string {
-  if (Array.isArray(valor)) return `[${valor.map((elemento: unknown) => elemento === undefined ? "null" : serializarCanonico(elemento)).join(",")}]`;
-  if (valor !== null && typeof valor === "object") {
-    const registro = valor as Record<string, unknown>;
-    return `{${Object.keys(registro).sort(compararTexto)
-      .filter(clave => registro[clave] !== undefined)
-      .map(clave => `${JSON.stringify(clave)}:${serializarCanonico(registro[clave])}`)
-      .join(",")}}`;
-  }
-  return JSON.stringify(valor);
-}
 
 export function resolverProyecto(dependencias: DependenciasResolver, proyecto: string, agente?: string): Resultado<{ readonly id: number }, ErrorUso> {
   const analisis = analizarProyecto(dependencias, proyecto);

@@ -60,14 +60,15 @@ export function ubicar(proyecto: string, entorno: EntornoLectura, contexto: Cont
   for (const nombre of ["config.json", "opencode.json", "opencode.jsonc"]) agregar("global", entorno.unir(global, nombre));
   if (config !== undefined) agregar("variable-config", entorno.unir(config));
 
-  function subir(via: string, objetivos: readonly string[], desde: string, hasta: string): string[] {
+  function subir(via: string, objetivos: readonly string[], desde: string, hasta: string, soloTipo?: "archivo" | "directorio"): string[] {
     const rutas: string[] = [];
     let actual = desde;
     while (true) {
       for (const objetivo of objetivos) {
         const ruta = entorno.unir(actual, objetivo);
         if (via === "directorio-opencode") registrar("markdown", ruta);
-        if (revisar(via, ruta) !== "inexistente") rutas.push(ruta);
+        const tipo = revisar(via, ruta);
+        if (soloTipo ? tipo === soloTipo : tipo !== "inexistente") rutas.push(ruta);
       }
       if (hasta === actual) break;
       const superior = entorno.padre(actual);
@@ -77,7 +78,9 @@ export function ubicar(proyecto: string, entorno: EntornoLectura, contexto: Cont
     return rutas;
   }
   // Invertir la lista completa conserva json antes de jsonc dentro de cada nivel.
-  for (const ruta of subir("proyecto", ["opencode.jsonc", "opencode.json"], proyecto, worktree).reverse()) agregar("proyecto", ruta);
+  for (const ruta of subir("proyecto", ["opencode.jsonc", "opencode.json"], proyecto, worktree, "archivo").reverse()) {
+    vias.push({ via: "proyecto", referencia: normalizar(ruta), condicion: "observada" });
+  }
   const directorioVariable = variable("OPENCODE_CONFIG_DIR");
   const directorios = [...new Set([global, ...subir("directorio-opencode", [".opencode"], proyecto, worktree), entorno.unir(hogar, ".opencode"),
     ...(directorioVariable ? [directorioVariable] : [])])];
@@ -91,23 +94,35 @@ export function ubicar(proyecto: string, entorno: EntornoLectura, contexto: Cont
       for (const nombre of ["opencode.json", "opencode.jsonc"]) agregar("directorio-opencode", entorno.unir(directorio, nombre));
     }
     const markdown: string[] = [];
-    function buscar(directorioMarkdown: string, recursivo: boolean): void {
+    const MAX_PROFUNDIDAD_MARKDOWN = 32;
+    const visitados = new Set<string>();
+    function buscar(directorioMarkdown: string, recursivo: boolean, profundidad = 0): void {
+      if (profundidad > MAX_PROFUNDIDAD_MARKDOWN) return;
       if (revisar("markdown", directorioMarkdown) !== "directorio") return;
+      let canonico = normalizar(directorioMarkdown);
+      try {
+        canonico = normalizar(entorno.real(directorioMarkdown));
+      } catch {
+        /* Usar ruta normalizada si real() no puede resolver un enlace */
+      }
+      if (visitados.has(canonico)) return;
+      visitados.add(canonico);
       for (const nombre of entorno.listar(directorioMarkdown)) {
         const ruta = entorno.unir(directorioMarkdown, nombre);
         const tipo = revisar("markdown", ruta);
         if (tipo === "archivo" && nombre.endsWith(".md")) markdown.push(ruta);
-        else if (tipo === "directorio" && recursivo) buscar(ruta, true);
+        else if (tipo === "directorio" && recursivo) buscar(ruta, true, profundidad + 1);
       }
     }
     for (const nombre of ["command", "commands", "agent", "agents", "mode", "modes"]) {
       buscar(entorno.unir(directorio, nombre), !["mode", "modes"].includes(nombre));
     }
-    const esComando = (ruta: string) => /^commands?\//.test(normalizar(ruta).slice(normalizar(directorio).length + 1));
+    const relativaA = (ruta: string) => normalizar(entorno.relativa(directorio, ruta));
+    const esComando = (ruta: string) => /^commands?\//.test(relativaA(ruta));
     markdown.sort((a, b) => Number(esComando(b)) - Number(esComando(a))
       || (normalizar(a) < normalizar(b) ? -1 : normalizar(a) > normalizar(b) ? 1 : 0));
     for (const ruta of markdown) {
-      const relativa = normalizar(ruta).slice(normalizar(directorio).length + 1);
+      const relativa = relativaA(ruta);
       const elemento = [esComando(ruta) ? "command" : "agent", relativa.split("/").slice(1).join("/").slice(0, -3)];
       vias.push({ via: "markdown", referencia: normalizar(ruta), condicion: "observada", elemento });
     }

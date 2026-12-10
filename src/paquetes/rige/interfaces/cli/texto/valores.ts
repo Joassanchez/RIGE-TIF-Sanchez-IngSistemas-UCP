@@ -3,7 +3,9 @@ import { motivoNoResolucion, plural } from "../../presentacion/vocabulario";
 import {
   type ContextoPresentacion,
   ancho,
+  conProyecto,
   pintar,
+  pintarFragmentos,
   proyecto,
   tabla,
   valor,
@@ -19,7 +21,7 @@ import {
 } from "./formato";
 
 export function renderizarValores(r: RespuestaValores, c: ContextoPresentacion): string {
-  const ctx: ContextoPresentacion = { ...c, proyecto: c.proyecto ?? r.proyecto };
+  const ctx = conProyecto(r, c);
   const visibles = r.valores.filter(
     v => ctx.todo || r.ruta !== null || v.rastro.determinante.origen.tipo === "declarado"
   );
@@ -31,7 +33,7 @@ export function renderizarValores(r: RespuestaValores, c: ContextoPresentacion):
     return [
       v.clave,
       { texto: valor(v.rastro.valor), rol: "rige" as const },
-      { texto: antes, rol: antes === "—" ? ("estructura" as const) : ("desplazado" as const) },
+      { texto: antes, rol: desplazadas.length === 0 ? ("estructura" as const) : ("desplazado" as const) },
       ubicacionFragmentos(v.rastro.determinante, undefined, ctx),
     ];
   });
@@ -54,11 +56,11 @@ export function renderizarValores(r: RespuestaValores, c: ContextoPresentacion):
     ? []
     : tabla(["CLAVE", "VALOR", "ANTES", "LO DETERMINA"], filas, ctx, {
         elasticas: [1, 2],
-        apilado: ([clave, val, antes, determina]) => [
+        apilado: ([clave, val, antes], celdas) => [
           clave!,
           `  ${pintar("rige", recortar(val!, Math.max(1, limiteAncho - 2)), ctx)}`,
-          ...(antes === "—" ? [] : [`  ${pintar("desplazado", `antes: ${recortar(antes!, Math.max(1, limiteAncho - 9))}`, ctx)}`]),
-          `  ← ${determina!}`,
+          ...(celdas[2]?.[0]?.rol === "estructura" ? [] : [`  ${pintar("desplazado", `antes: ${recortar(antes!, Math.max(1, limiteAncho - 9))}`, ctx)}`]),
+          `  ← ${pintarFragmentos(celdas[3]!, ctx)}`,
         ],
       });
   const lineas = unirBloques([

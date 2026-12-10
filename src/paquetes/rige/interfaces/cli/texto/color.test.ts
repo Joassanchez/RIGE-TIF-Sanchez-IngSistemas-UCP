@@ -23,6 +23,7 @@ import {
   renderizarValores,
   type ContextoPresentacion,
 } from "./index";
+import { terminar } from "./formato";
 import { renderizarRecientes } from "./recientes";
 import { renderizarEstado } from "./estado";
 import { renderizarServidor } from "./servidor";
@@ -349,5 +350,15 @@ describe("T6-09 paleta y reglas C-1, C-2, C-3, C-6", () => {
     const salida = renderizarValores(r, { ...baseCtx, colorHabilitado: true });
     expect(salida).not.toContain("INYECCION\x1b[0m");
     expect(salida).toContain("\\u001b[31mINYECCION\\u001b[0m");
+  });
+
+  test("terminar cierra y reabre SGR ANSI activo al envolver lineas largas", () => {
+    const linea = pintar("declarado", "uno dos tres cuatro cinco seis siete ocho nueve diez", { colorHabilitado: true });
+    const salida = terminar([linea], { ...baseCtx, ancho: 40, colorHabilitado: true }, [], { pieJson: false });
+    const partes = salida.trimEnd().split("\n");
+    expect(partes.length).toBeGreaterThan(1);
+    expect(partes[0]).toEndWith("\x1b[0m");
+    expect(partes[1]).toStartWith("  \x1b[36m");
+    expect(partes.at(-1)).toEndWith("\x1b[0m");
   });
 });

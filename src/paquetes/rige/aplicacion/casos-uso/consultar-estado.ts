@@ -2,7 +2,7 @@ import type { PuertoAlmacen, PuertoExistenciaAlmacen } from "../puertos/almacen"
 import type { Resultado } from "@rige/nucleo/resultado";
 import type { ErrorUso } from "../errores";
 import { respuestaEstado, type RespuestaEstado, type RespuestaEstadoCli } from "../respuestas/estado";
-import { versionEsquemaSalida } from "../respuestas/valores";
+import { versionEsquemaSalida } from "../respuestas/contrato-generado";
 
 export type ConsultarEstado = () => Resultado<RespuestaEstado, ErrorUso>;
 

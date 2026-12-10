@@ -1,9 +1,10 @@
 import type { RespuestaReglas } from "../../../aplicacion/respuestas/contrato-generado";
 import { rolEfecto } from "../../presentacion/roles";
-import { decisionTexto as efecto, efectoRegla, motivoNoResolucion } from "../../presentacion/vocabulario";
+import { efectoRegla, glifoEfecto, motivoNoResolucion, plural } from "../../presentacion/vocabulario";
 import {
   type CeldaTabla,
   type ContextoPresentacion,
+  conProyecto,
   pintar,
   proyecto,
   tabla,
@@ -15,9 +16,9 @@ import {
 } from "./formato";
 
 export function renderizarReglas(r: RespuestaReglas, c: ContextoPresentacion): string {
-  const ctx: ContextoPresentacion = { ...c, proyecto: c.proyecto ?? r.proyecto };
+  const ctx = conProyecto(r, c);
   const explicarCodigo = (codigo: string) => seguro(motivoNoResolucion(codigo, r.reglas));
-  const visible = (codigo: string) => ctx.explicar || !ctx.limitesGenerales.has(codigo);
+  const visible = (codigo: string) => !ctx.advertidasEmitidas?.has(codigo) && (ctx.explicar || !ctx.limitesGenerales.has(codigo));
 
   const comunes = (obtener: (f: RespuestaReglas["matriz"]["filas"][number]) => readonly string[]) =>
     r.matriz.filas.length
@@ -42,12 +43,12 @@ export function renderizarReglas(r: RespuestaReglas, c: ContextoPresentacion): s
       }
       return f.ejesParciales.includes(s)
         ? { texto: "◐", rol: "parcial" }
-        : { texto: efecto(celda.efecto).split(" ")[0]!, rol: rolEfecto(celda.efecto) };
+        : { texto: glifoEfecto(celda.efecto), rol: rolEfecto(celda.efecto) };
     }),
   ]);
 
   const leyendaEfectos = ["allow", "ask", "deny"]
-    .map(e => `${pintar(rolEfecto(e), efecto(e).split(" ")[0]!, ctx)} ${efectoRegla(e)}`)
+    .map(e => `${pintar(rolEfecto(e), glifoEfecto(e), ctx)} ${efectoRegla(e)}`)
     .join(" · ");
   const leyendaSimbolos = `${pintar("parcial", "◐", ctx)} ${pintar("parcial", "parcial", ctx)}, sin decisión sobre un objetivo · ${pintar("estructura", "—", ctx)} sin decisión`;
 
@@ -79,14 +80,23 @@ export function renderizarReglas(r: RespuestaReglas, c: ContextoPresentacion): s
     .filter(m => !r.matriz.noObservados.some(a => a.motivo === m))
     .map(explicarCodigo);
 
-  const lineasCadena = ctx.todo ? [`Cadena de ${seguro(r.agente)}:`, ...r.cadena.map(reg => regla(reg, 1, ctx))] : [];
+  const lineasCadena = ctx.todo
+    ? [`Cadena de ${seguro(r.agente)}:`, ...r.cadena.map(reg => regla(reg, 1, ctx))]
+    : r.cadena.length
+      ? [pintar("estructura", `Cadena de ${seguro(r.agente)}: ${r.cadena.length} ${plural(r.cadena.length, "regla", "reglas")} (--todo)`, ctx)]
+      : [];
 
   const lineasAvisosGenerales = [...new Set([...r.declaraciones, ...r.advertencias])]
     .filter(a => visible(a) && !r.matriz.filas.some(f => f.declaraciones.includes(a) || f.advertencias.includes(a)))
-    .map(a => `Aviso: ${explicarCodigo(a)}`);
+    .map(a => `${pintar("pregunta", "Aviso:", ctx)} ${explicarCodigo(a)}`);
+
+  const cabecera = [
+    ...proyecto(r, ctx),
+    ...(r.lanzadoPor !== undefined ? [`Lanzado por: ${seguro(r.lanzadoPor)}`] : []),
+  ];
 
   const lineas = unirBloques([
-    proyecto(r, ctx),
+    cabecera,
     [pintar("rige", "Matriz", ctx), ...tabla(["AGENTE", ...r.matriz.sujetos], filas, ctx, false)],
     [leyendaEfectos, leyendaSimbolos],
     [

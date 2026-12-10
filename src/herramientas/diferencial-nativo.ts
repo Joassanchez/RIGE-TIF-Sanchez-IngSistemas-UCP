@@ -3,9 +3,9 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { copiarEscenario } from "../pruebas/utilidades/escenario";
-import { crearEntornoAislado } from "../pruebas/utilidades/entorno-aislado";
 import { entornoDeReferencia, type ReferenciaEntorno } from "../pruebas/utilidades/entorno-referencia";
 import { comparar, marcadorRelativoRaiz, normalizarRutas } from "./referencias-nativas/comparar";
+import { entornoAisladoHerramienta, hashesBinarioOpenCode as hashes } from "./referencias-nativas/binario";
 import { prepararGitReferencia } from "./referencias-nativas/git";
 import { crearProveedor } from "./decisiones-nativas/proveedor";
 import { extraerEvaluaciones, normalizarEvaluaciones } from "./decisiones-nativas/registro";
@@ -16,30 +16,7 @@ interface ReglaPlano {
   readonly action: string;
 }
 
-const hashes: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  "linux-x64": {
-    "opencode-linux-x64": "d91e0d33676d0839f7cde87924cd4127ea88c9d6784eea9f009a7d08bdc60eeb",
-  },
-  "windows-x64": {
-    "opencode-windows-x64": "ef06e41a35795066e95acde276a42fbbf85d7a683c2787f6a19ed20bcde9b6ff",
-    "opencode-windows-x64-baseline": "954f2869f9cc2131b03cb6aa7ee50c70601c1a56811fb5bcf749b827c970d290",
-  },
-};
-
-function entornoAislado(hogar: string): Record<string, string> {
-  const env = {
-    ...crearEntornoAislado(hogar, process.env),
-    XDG_CONFIG_HOME: join(hogar, ".config"),
-    RIGE_ALMACEN: join(hogar, "almacen"),
-    ProgramData: hogar,
-    TEMP: join(hogar, "tmp"),
-    TMP: join(hogar, "tmp"),
-    TMPDIR: join(hogar, "tmp"),
-    OPENCODE_DISABLE_EXTERNAL_SKILLS: "true",
-  };
-  mkdirSync(env.TEMP, { recursive: true });
-  return env;
-}
+const entornoAislado = (hogar: string) => entornoAisladoHerramienta(hogar, { OPENCODE_DISABLE_EXTERNAL_SKILLS: "true" });
 
 function normalizarReglas(reglas: readonly ReglaPlano[], directorio: string, hogar: string): readonly ReglaPlano[] {
   const rel = marcadorRelativoRaiz(directorio, hogar);

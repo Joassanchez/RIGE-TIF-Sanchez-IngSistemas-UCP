@@ -1,22 +1,61 @@
-import { html } from "../plantillas";
-import { responderHtml } from "../respuesta";
-import { diseno } from "../diseno";
+import { errorSolicitudInvalida } from "../../../aplicacion/errores";
+import { responderHtmlSpa, responderJson } from "../respuesta";
+import { respuestaErrorApi, type ManejadorHttp } from "./errores";
 
-function rechazar(estado: 403 | 405): Response {
-  const pagina = diseno("Solicitud rechazada", html`<section class="tarjeta pagina-error"><h1>Solicitud rechazada</h1><p>Solicitud rechazada.</p><a class="boton" href="/">Volver a Inicio</a></section>`, { minimo: true });
-  return responderHtml(estado, pagina, estado === 405 ? { Allow: "GET" } : undefined);
+const rutaAlta = "/api/v1/resoluciones";
+
+function rechazar(solicitud: Request, estado: 403 | 405, permitidos = "GET"): Response {
+  const cabeceras = estado === 405 ? { Allow: permitidos } : undefined;
+  let api = false;
+  try {
+    api = new URL(solicitud.url).pathname.startsWith("/api/");
+  } catch {
+    api = false;
+  }
+  if (api) {
+    return responderJson(
+      estado,
+      { esquema: 2, error: { codigo: estado === 403 ? "origen-rechazado" : "metodo-no-permitido", mensaje: "Solicitud rechazada." } },
+      cabeceras,
+    );
+  }
+  const html =
+    '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Solicitud rechazada · RIGE</title></head><body><section><h1>Solicitud rechazada</h1><p>Solicitud rechazada.</p><a href="/">Volver a Inicio</a></section></body></html>';
+  return responderHtmlSpa(estado, html, cabeceras);
 }
 
 export function conVerificacionDeOrigen(
   puerto: number,
-  manejador: (solicitud: Request) => Response,
-): (solicitud: Request) => Response {
+  manejador: ManejadorHttp,
+): ManejadorHttp {
   return (solicitud) => {
     const host = solicitud.headers.get("Host")?.toLowerCase();
-    if (host !== `127.0.0.1:${puerto}` && host !== `localhost:${puerto}`) return rechazar(403);
+    if (host !== `127.0.0.1:${puerto}` && host !== `localhost:${puerto}`) {
+      return rechazar(solicitud, 403);
+    }
     const sitio = solicitud.headers.get("Sec-Fetch-Site");
-    if (sitio !== null && sitio !== "same-origin" && sitio !== "none") return rechazar(403);
-    if (solicitud.method !== "GET") return rechazar(405);
+    if (sitio !== null && sitio !== "same-origin" && sitio !== "none") {
+      return rechazar(solicitud, 403);
+    }
+    const pathname = new URL(solicitud.url).pathname;
+    const esAlta = pathname === rutaAlta;
+    if (solicitud.method === "POST") {
+      const origin = solicitud.headers.get("Origin")?.toLowerCase();
+      if (origin !== undefined && origin !== `http://127.0.0.1:${puerto}` && origin !== `http://localhost:${puerto}`) {
+        return rechazar(solicitud, 403);
+      }
+      if (!esAlta) {
+        return rechazar(solicitud, 405, "GET");
+      }
+      const tipo = solicitud.headers.get("Content-Type")?.split(";")[0]?.trim().toLowerCase();
+      if (tipo !== "application/json") {
+        return respuestaErrorApi(errorSolicitudInvalida("Content-Type debe ser application/json"));
+      }
+      return manejador(solicitud);
+    }
+    if (solicitud.method !== "GET") {
+      return rechazar(solicitud, 405, esAlta ? "GET, POST" : "GET");
+    }
     return manejador(solicitud);
   };
 }

@@ -4,8 +4,7 @@ import type { Resultado } from "@rige/nucleo/resultado";
 import { decidir } from "@rige/nucleo/permisos/decidir";
 import { explicar } from "@rige/nucleo/permisos/explicar";
 import { errorDesdeAnalisis, errorSolicitudInvalida, type ErrorUso } from "../errores";
-import { versionEsquemaSalida } from "../respuestas/valores";
-import type { RespuestaPermiso } from "../respuestas/contrato-generado";
+import { versionEsquemaSalida, type RespuestaPermiso } from "../respuestas/contrato-generado";
 import { prepararAnalisis, type DependenciasAnalisis } from "./analizar-proyecto";
 import { plantillasDe } from "./plantillas";
 

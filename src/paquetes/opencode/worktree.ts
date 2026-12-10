@@ -5,7 +5,7 @@ import { buscarEjecutable, nombresEjecutable } from "./ejecutables";
 
 export interface Worktree { readonly worktree: string; readonly declaraciones: readonly string[] }
 
-/** Aproximacion autorizada en T2-08 (ADR-101 propuesto): solo lectura, nunca ejecuta git. */
+/** Aproximación autorizada en T2-08 (ADR-101): solo lectura, nunca ejecuta git. */
 export function descubrirWorktree(proyecto: string, entorno: EntornoLectura): Resultado<Worktree, ErrorAnalisis> {
   for (const nombre of ["GIT_DIR", "GIT_WORK_TREE", "GIT_CEILING_DIRECTORIES", "GIT_COMMON_DIR"]) {
     if (entorno.variable(nombre) !== undefined) return { exito: false, error: { categoria: "uso",

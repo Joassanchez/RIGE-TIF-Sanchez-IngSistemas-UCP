@@ -17,7 +17,8 @@ export class ConfiguracionSistema implements PuertoConfiguracion {
     const { entorno, rutaArchivo, plataforma } = this.opciones;
     const archivo = new Map<string, string>();
     if (existsSync(rutaArchivo)) {
-      const lineas = readFileSync(rutaArchivo, "utf8").split(/\r\n|\n|\r/);
+      const contenido = readFileSync(rutaArchivo, "utf8");
+      const lineas = contenido.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/);
       for (const [indice, original] of lineas.entries()) {
         const linea = original.trim();
         if (!linea || linea.startsWith("#")) continue;
@@ -64,10 +65,18 @@ export class ConfiguracionSistema implements PuertoConfiguracion {
     let existente = directorioAlmacen;
     while (!existsSync(existente)) {
       const padre = dirname(existente);
-      if (padre === existente) throw new Error("No se pudo observar un ancestro del almacén.");
+      if (padre === existente) {
+        return { exito: false, error: errorConfiguracionInvalida("RIGE_ALMACEN", "no se encontró una unidad o directorio raíz existente") };
+      }
       existente = padre;
     }
-    if (!statSync(existente).isDirectory()) {
+    let esDirectorio = false;
+    try {
+      esDirectorio = statSync(existente).isDirectory();
+    } catch {
+      return { exito: false, error: errorConfiguracionInvalida("RIGE_ALMACEN", "no se puede inspeccionar la ruta del almacén") };
+    }
+    if (!esDirectorio) {
       return { exito: false, error: errorConfiguracionInvalida("RIGE_ALMACEN", "la ruta o su primer ancestro existente no es un directorio") };
     }
     return { exito: true, valor: { puerto, directorioAlmacen } };

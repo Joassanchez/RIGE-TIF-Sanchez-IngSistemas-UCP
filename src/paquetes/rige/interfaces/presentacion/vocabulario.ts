@@ -174,7 +174,7 @@ const limitesLlanos: Readonly<Record<string, string>> = {
   "wellknown-no-observada": "Credenciales y fuentes remotas (auth.json / wellknown): RIGE no lee secretos ni orígenes remotos",
   "elementos-sin-uso-no-evaluados": "Elementos sin uso omitidos: hay agentes o comandos con contenido no observado o sustituciones, por lo que no se evalúan elementos sin uso",
   "git-no-encontrado": "Detección del proyecto sin Git: no se encontró git en PATH y se usó / como raíz del árbol, igual que OpenCode sin Git",
-  "deteccion-git-aproximada": "Variantes avanzadas de Git (core.worktree, bare=true, safe.directory): la detección por lectura de archivos no las modela por completo",
+  "deteccion-git-aproximada": "Variantes avanzadas de Git (core.worktree o bare=true): la detección por lectura de archivos no las modela por completo",
   "cadena-incompleta": "Cadena de reglas incompleta: no se pudieron resolver todas las entradas de permiso del agente",
   "eje-parcialmente-observado": "Sujeto de permiso parcial: RIGE no puede decidirlo sin conocer el objetivo concreto",
   "version-no-determinada": "Versión instalada de OpenCode no determinada: los resultados corresponden a la versión soportada de OpenCode",

@@ -154,13 +154,13 @@ Los límites y ejes son comunes solo cuando aparecen en todas las filas de la ma
 
 `entradas --todo --texto` agrega los lugares revisados de cada vía. Sus estados se leen como presente, ausente, no observada o no soportada. Los modos se presentan como Principal, Subagente y Principal y subagente.
 
-`estado --texto` muestra siempre la ruta en uso. Si la base no existe, incluye `Existe: no`, `Versión de esquema: sin esquema` y la sugerencia `bun run rige -- esquema`, con código 0. Si existe sin esquema, muestra `Existe: sí`; en ambos casos el JSON informa `versionEsquema: null`. Con esquema válido, informa versión 2 y omite la sugerencia.
+`estado --texto` muestra siempre la ruta en uso. Si la base no existe, incluye `Existe: no`, `Versión de esquema: sin esquema` y la sugerencia `rige esquema`, con código 0. Si existe sin esquema, muestra `Existe: sí`; en ambos casos el JSON informa `versionEsquema: null`. Con esquema válido, informa versión 2 y omite la sugerencia.
 
 La CLI elige **texto breve con tablas** si stdout es una consola interactiva; en una **tubería** o redirección devuelve el **JSON completo** de siempre. `--json` y `--texto` fuerzan el formato y son excluyentes. Sin `--proyecto`, las consultas usan la **carpeta actual**, indicada en el encabezado textual; un argumento vacío sigue siendo inválido. `--todo` amplía `valores` (incluye valores de fábrica) y `reglas` (cadena completa); con JSON no cambia nada. `permiso --explicar` agrega la explicación y las reglas coincidentes. `comparar --agente` filtra solo el texto, conservando el JSON íntegro.
 
-`rige --help`, `rige -h` y `rige <subcomando> --help` muestran uso, opciones y ejemplos sin abrir configuración ni almacén. `rige --version` informa ambas versiones; con `--json` devuelve un objeto esquema 2. `rige estado` consulta ruta, existencia y versión del almacén sin crear directorio/base ni modificar datos o esquema (puede haber auxiliares SQLite). Si falta o no tiene esquema, termina con código 0, muestra la ruta en uso y sugiere `bun run rige -- esquema`. En texto, los errores conservan sus códigos y se muestran por stderr; `--depurar` conserva el stack de fallas internas. `rige --help` lista también los códigos de salida 0, 1, 2, 3 y 70. En consola (`--texto`), un subcomando u opción desconocidos sugieren el candidato cercano (`¿Quisiste decir valores?`), y en JSON el error no cambia.
+`rige --help`, `rige -h`, `rige help [subcomando]` y `rige <subcomando> --help` muestran uso, opciones (obligatorias primero) y ejemplos sin abrir configuración ni almacén. `rige --version` (`-v`, `-V`) informa ambas versiones sin aceptar valores extra; con `--json` devuelve un objeto esquema 2. `rige estado` consulta ruta, existencia y versión del almacén sin crear directorio/base ni modificar datos o esquema (puede haber auxiliares SQLite). Si falta o no tiene esquema, termina con código 0, muestra la ruta en uso y sugiere `rige esquema`. En texto, los errores conservan sus códigos y se muestran por stderr; `--depurar` conserva el stack de fallas internas. `rige --help` lista también los códigos de salida 0, 1, 2, 3 y 70, junto con las variables de entorno (`RIGE_ALMACEN`, `RIGE_PUERTO`, `FORCE_COLOR`, `NO_COLOR`, `TERM=dumb`). En consola (`--texto`), un subcomando u opción desconocidos sugieren el candidato cercano (`¿Quisiste decir valores?`) con desempate por distancia de edición, y en JSON el error no cambia.
 
-El color ANSI solo se habilita en consola y si **NO_COLOR** no está definida; incluso `NO_COLOR=` lo deshabilita. Texto por tubería nunca lleva color. Las tablas separan columnas con espacios y subrayan sus encabezados atenuados. Solo la última columna variable se trunca con elipsis al ancho conocido (100 por defecto, mínimo 40); nombres y decisiones se conservan completos. Los párrafos se ajustan solo en espacios: una ruta o palabra larga va entera. Las ubicaciones se acortan a archivo y posición. El pie recuerda «Respuesta completa: --json».
+El color ANSI se habilita en consola si `NO_COLOR` no está definida (incluso `NO_COLOR=` lo deshabilita) y `TERM` no es `dumb`; `FORCE_COLOR` no vacía y distinta de `0` lo habilita también por tubería. Sin `FORCE_COLOR`, texto por tubería nunca lleva color. Las tablas separan columnas con espacios y subrayan sus encabezados atenuados. Solo la última columna variable se trunca con elipsis al ancho conocido (100 por defecto, mínimo 40); nombres y decisiones se conservan completos. Las tablas anchas en consola se reparten en bloques horizontales cuando superan el ancho disponible. Los párrafos se ajustan solo en espacios y conservan los códigos ANSI entre líneas: una ruta o palabra larga va entera. Las ubicaciones se acortan a archivo y posición. El pie recuerda «Respuesta completa: --json».
 
 En `permiso` y `reglas`, los avisos generales (aprobaciones permanentes, sesión no interactiva e índices de directorios externos) se leen con `--explicar`; las advertencias propias, rutas no resueltas y análisis incompletos siguen visibles. Para pedirlos por tubería: `rige reglas --agente build --explicar --texto`. La matriz agrupa, una sola vez: «external_directory: parcial en todos los agentes; no hay decisión sin un objetivo concreto». Los modos de agente son Principal, Subagente y Principal y subagente; «oculto» es una marca atenuada en la fila.
 
@@ -219,15 +219,15 @@ try {
 } finally { Set-Location <raíz-del-repositorio>\src; subst R: /d }
 ```
 
-Recorrido final: **Inicio → resumen → agente → permiso / hallazgos**. En Inicio, los recientes son filas compactas con fecha y cantidad a la derecha, ruta con elipsis (completa en la ayuda) y **Analizar de nuevo**; en móvil se apilan. El campo muestra el ejemplo `C:\proyectos\mi-app` como marcador atenuado.
+Recorrido final: **Inicio → resumen → agente → permiso / hallazgos**. En Inicio, los recientes son filas planas y compactas con nombre, fecha y cantidad a la derecha, ruta con elipsis (completa en la ayuda) y **Analizar de nuevo**; en móvil se apilan. El campo muestra el ejemplo `C:\proyectos\mi-app` como marcador atenuado.
 
-En **Permiso**, elegí agente, herramienta y **Acción u objetivo**, y pulsá **Consultar**. Las sugerencias de herramienta no son exhaustivas. **Opciones avanzadas** reúne los formularios independientes **Como subagente de…** y **Por sujeto**; cada envío usa solo herramienta o sujeto y solo el de subagente envía lanzador. Debajo quedan las consultas rápidas. El resultado destaca **Permitido**, **Pregunta antes** o **Denegado** y **Regla que decide**, con patrón, carácter y procedencia enlazada a VS Code. **Explicación completa** conserva todas las oraciones; **Ver reglas coincidentes (n)** pliega la cadena de esa consulta, con índices desde 1. La cadena completa está en **Todas las reglas**, después de la matriz, con límites comunes una sola vez. Un comando compuesto muestra Sin decisión y su motivo; una cadena incompleta conserva el error 422.
+En **Permiso**, elegí agente, herramienta y **Acción u objetivo**, y pulsá **Consultar**. Las sugerencias de herramienta no son exhaustivas. **Opciones avanzadas** reúne los formularios independientes **Como subagente de…** y **Por sujeto**; cada envío usa solo herramienta o sujeto y solo el de subagente envía lanzador. Debajo quedan las consultas rápidas; cuando el agente llega en la ruta (`/resoluciones/<id>/permisos`), no se duplica el selector de agente en la cabecera. El resultado destaca **Permitido**, **Pregunta antes** o **Denegado** y **Regla que decide**, con patrón, carácter y procedencia enlazada a VS Code. **Explicación completa** conserva todas las oraciones; **Ver reglas coincidentes (n)** pliega la cadena de esa consulta, con índices desde 1. La cadena completa está en **Todas las reglas**, después de la matriz, con límites comunes una sola vez y filtro `?solo=declaradas` para ver solo reglas del proyecto. Un comando compuesto muestra Sin decisión y su motivo; una cadena incompleta conserva el error 422.
 
-**Hallazgos** muestra **Estado actual de los archivos**, parcialidad y motivos, y tarjetas agrupadas por tipo con causa, ubicación enlazada y acción solo cuando se desprende del tipo. Las anclas del resumen corresponden al orden original del diagnóstico, no identifican un hallazgo entre análisis. **Comparar** titula con ambas fechas locales y muestra **Clave / Antes / Después**, con procedencias enlazadas y agentes sin cambios en una línea. **Entradas** ordena por precedencia (**la de abajo prevalece**) y agrupa el mapa en **Presentes**, **Ausentes** y **No observadas**, con lugares revisados plegados.
+**Hallazgos** (sin agente en las migas de pan) muestra **Estado actual de los archivos**, parcialidad y motivos, y filas agrupadas por tipo con borde lateral de severidad, causa, ubicación enlazada y acción solo cuando se desprende del tipo. Las anclas del resumen corresponden al orden original del diagnóstico, no identifican un hallazgo entre análisis. **Comparar** titula con ambas fechas locales y muestra **Clave / Antes / Después**, con procedencias enlazadas y agentes sin cambios en una línea. **Entradas** (también sin agente en las migas de pan) ordena por precedencia (**la de abajo prevalece**) y agrupa el mapa en **Presentes**, **Ausentes** y **No observadas**, con lugares revisados plegados e insignias diferenciadas (`observada`, `definida`, `no observada`, `legible`, `ilegible`).
 
 En **Entradas**, el mapa agrupa **Presentes**, **Ausentes** y **No observadas**, conservando el orden de revisión dentro de cada grupo. Los límites de la matriz completa se consultan en **Reglas**.
 
-El encabezado del resumen reúne ruta, fecha y versión en una línea. Las cifras distinguen la foto guardada del **Estado actual**; **Foto guardada** y **Estado actual de los archivos** rotulan sus bloques. En el agente y en permiso, hallazgos, reglas y entradas, el selector compacto queda junto al título. En el agente, **Buscar clave** forma una barra con **Filtrar**. Primero aparecen las claves declaradas, en orden de clave; **Valores de fábrica (n)** agrupa al final los valores implícitos y nativos, cerrado. **¿Qué significa?** reúne las explicaciones de precedencia e implícitos. Las **Desplazadas** muestran valor tachado y ubicación en una línea, sin numeración. Los **Sujetos de permiso** forman una cuadrícula con efecto, índice de regla en la ayuda y una leyenda común para **parcial**. **Límites del análisis** reúne las restricciones. **Ver todas las reglas de <agente>**, **Consultar permiso** y **Ver hallazgos** son botones secundarios de tamaño menor que **Analizar** o **Consultar**. **Ver entradas actuales** queda en el resumen del proyecto, accesible por la miga. En el agente, el detalle de **Entradas leídas** de la foto se conserva dentro de **Ver en la consola**.
+El encabezado del resumen reúne ruta, fecha y versión en una línea, seguido por la banda de métricas en línea y la cascada visual de capas. Las cifras distinguen la foto guardada del **Estado actual**; **Foto guardada** y **Estado actual de los archivos** rotulan sus bloques. En el agente y en hallazgos, reglas y entradas, el selector compacto queda junto al título. En el agente, **Buscar clave** forma una barra con **Filtrar**. Primero aparecen las claves declaradas agrupadas entre **Configuración general** y **Permisos**, en orden de clave; **Valores de fábrica (n)** agrupa al final los valores implícitos y nativos, cerrado. **¿Qué significa?** reúne las explicaciones de precedencia e implícitos. Las **Desplazadas** muestran valor desplazado y ubicación en una línea, sin numeración. Los **Sujetos de permiso** forman una tabla plana ordenada (`deny`, `ask` y `parcial` primero) con efecto, índice de regla en la ayuda y una leyenda común para **parcial**. **Límites del análisis** reúne las restricciones. **Ver todas las reglas de <agente>**, **Consultar permiso** y **Ver hallazgos** son botones secundarios de tamaño menor que **Analizar** o **Consultar**. **Ver entradas actuales** queda en el resumen del proyecto, accesible por la miga. En el agente, el detalle de **Entradas leídas** de la foto se conserva dentro de **Ver en la consola**.
 
 El aviso de agentes dice «Este proyecto no define agentes nuevos: usa los de OpenCode» solo con una lista completa, no vacía y sin agentes declarados. Hallazgos muestra cifras solo para tipos presentes; los demás van en una línea «Sin hallazgos de: …». Agentes, comandos y entradas se cuentan en una línea; un conteo desconocido dice «sin dato». En permiso, la frase de decisión enlaza al editor con el nombre corto del archivo y la ruta completa en la ayuda. La advertencia de protección nativa aparece destacada una vez; su texto equivalente se conserva en **Notas del análisis**, y las demás advertencias siguen visibles. **Ver la cadena completa en Todas las reglas** es un botón secundario junto a **Ver reglas coincidentes**.
 
@@ -235,9 +235,9 @@ El aviso de agentes dice «Este proyecto no define agentes nuevos: usa los de Op
 
 El resumen usa el nombre del proyecto y fecha local absoluta. Si no se puede obtener el sobre porque no hay agentes o sus valores no son consultables, abre los demás bloques con «Fecha no disponible» y «Historial no disponible para este análisis» atenuados; la cifra de análisis dice «sin dato» y se omiten enlaces de historial y comparación. Una lista vacía dice «Sin agentes activos» y conserva los eliminados. El aviso sobre agentes de fábrica solo aparece con lista completa, no vacía y sin declarados. «Sin hallazgos» verde requiere análisis completo; en caso parcial se muestran los motivos.
 
-La web usa superficies blancas sobre fondo neutro claro, tema oscuro carbón automático y un acento índigo. La tipografía del sistema parte de 16 px; las tablas pasan a tarjetas en móvil. El encabezado muestra **RIGE** y migas de proyecto, agente y vista. El pie dice «Local · solo lectura · sin red · RIGE 1.0.0».
+La web adopta un diseño plano tipo inspector con superficies blancas sobre fondo neutro claro, tema oscuro carbón automático y un acento índigo. La tipografía del sistema parte de 16 px; las tablas pasan a bloques apilados en móvil. El encabezado muestra **RIGE** y migas de proyecto, agente y vista. El pie dice «Local · solo lectura · sin red · RIGE 1.0.0» e incluye la huella del análisis cuando existe.
 
-Inicio pregunta «¿Qué configuración rige en tu proyecto?», pide **Carpeta del proyecto** y ofrece **Analizar**. Toda la tarjeta de **Proyectos recientes** abre la última foto; **Analizar de nuevo** relee las entradas. Las fotos se nombran «proyecto · fecha», con fecha local absoluta `dd/mm/aaaa hh:mm` en las vistas guardadas para que el HTML siga estable al reiniciar. Si una consulta de Agentes, Permisos o Reglas no puede obtener el sobre por valores pendientes o sin declaraciones, conserva su respuesta y avisa **Fecha no disponible** sin inventar metadatos; en Permisos y Reglas se conserva también el código técnico. Solo Inicio usa «hoy hh:mm» o «ayer hh:mm»; para otras fechas usa la absoluta. Los identificadores quedan en las direcciones y en el JSON. La ayuda larga está en **¿Qué significa?**, cerrado. Un proyecto inexistente sugiere revisar que la ruta corresponda a esta máquina. Los rechazos de origen o método no muestran migas, ruta ni versión; los errores internos mantienen un mensaje fijo.
+Inicio pregunta «¿Qué configuración rige en tu proyecto?», pide **Carpeta del proyecto** y ofrece **Analizar**. Toda la fila de **Proyectos recientes** abre la última foto; **Analizar de nuevo** relee las entradas. Las fotos se nombran «proyecto · fecha», con fecha local absoluta `dd/mm/aaaa hh:mm` en las vistas guardadas para que el HTML siga estable al reiniciar. Si una consulta de Agentes, Permisos o Reglas no puede obtener el sobre por valores pendientes o sin declaraciones, conserva su respuesta y avisa **Fecha no disponible** sin inventar metadatos; en Permisos y Reglas se conserva también el código técnico. Solo Inicio usa «hoy hh:mm» o «ayer hh:mm»; para otras fechas usa la absoluta. Los identificadores quedan en las direcciones y en el JSON. La ayuda larga está en **¿Qué significa?**, cerrado. Un proyecto inexistente sugiere revisar que la ruta corresponda a esta máquina. Los rechazos de origen o método no muestran migas, ruta ni versión; los errores internos mantienen un mensaje fijo.
 
 
 Todos los comandos se ejecutan desde `src/`. Para las verificaciones se aísla el almacén en un directorio temporal nuevo y se conserva esa variable en la misma terminal durante el recorrido y el reinicio del servidor.
@@ -284,28 +284,24 @@ Los marcadores entre `<…>` se reemplazan por valores propios; los corchetes in
 | Capacidad adicional · cadena y matriz | `bun herramientas/demostracion.ts v2-decision -- reglas --agente build` | Cadena en orden, índices desde 1 y matriz con prevalencia por sujeto; no agrega un Must |
 | Capacidad adicional · comparación y recientes | `bun run rige -- comparar --desde <id1> --hasta <id2>`; `bun run rige -- recientes` | Fotos del mismo proyecto, cambios y procedencias; Proyectos recientes en Inicio; fuera de los Must y de la medición ADR-098 |
 
-`comparar` y `recientes` leen solo el almacén indicado por `RIGE_ALMACEN`; no lo crean ni releen las entradas. Requieren `bun run esquema`. `/comparar?desde=<id1>&hasta=<id2>[&agente=<nombre>]` comparte el JSON íntegro con la CLI (`esquema: 2`). `--agente <nombre>` conserva ese objeto en CLI; en web filtra la presentación y sus conteos. Desde Valores, **Comparar con la anterior** y **comparar con esta** fijan la dirección temporal. Inicio lista hasta diez proyectos con su última foto, cantidad retenida y **Analizar de nuevo**, que usa el recorrido existente de resolver y guardar. Las rutas no resueltas producen comparación parcial; sustituciones solo por representación protegida, sin afirmar igualdad de contenido. Cadenas de permisos fuera de alcance. Detalles y errores en MANUAL §6 y §8.
+`comparar` y `recientes` leen solo el almacén indicado por `RIGE_ALMACEN`; no lo crean ni releen las entradas. Requieren `bun run esquema`. `rige comparar` admite `--proyecto <carpeta>` (excluyente con `--desde`/`--hasta`) para comparar los dos últimos análisis de otra carpeta. `/comparar?desde=<id1>&hasta=<id2>[&agente=<nombre>]` comparte el JSON íntegro con la CLI (`esquema: 2`). `--agente <nombre>` conserva ese objeto en CLI; en web filtra la presentación y sus conteos. Desde Valores, **Comparar con la anterior** y **comparar con esta** fijan la dirección temporal. Inicio lista hasta diez proyectos con su última foto, cantidad retenida y **Analizar de nuevo**, que usa el recorrido existente de resolver y guardar. Las rutas no resueltas producen comparación parcial; sustituciones solo por representación protegida, sin afirmar igualdad de contenido. Cadenas de permisos fuera de alcance. Detalles y errores en MANUAL §6 y §8.
 
 En **Comparar**, el resumen destaca las cantidades con insignias y las fotos **Antes** y **Después** muestran fecha local absoluta. Los agentes sin diferencias se reúnen en **Sin cambios:**; los demás mantienen su sección. El filtro de agente usa pestañas con desplazamiento propio. Las columnas **Antes → Después** se apilan en móvil. La clave se lee como `a › b`; el arreglo literal queda en su `title`.
 
-En **Proyectos recientes**, toda la tarjeta abre la última foto; **Analizar de nuevo** es el enlace secundario. El nombre destacado es el último segmento de la ruta, que aparece debajo. «Último análisis: hoy 10:42 · 3 análisis guardados» resume la actividad. Sin proyectos, una línea invita a ingresar la carpeta y pulsar Analizar. La ayuda está en el plegable cerrado **¿Qué significa?**.
+En **Proyectos recientes**, toda la fila abre la última foto; **Analizar de nuevo** es el enlace secundario. El nombre destacado es el último segmento de la ruta, que aparece debajo. «Último análisis: hoy 10:42 · 3 análisis guardados» resume la actividad. Sin proyectos, una línea invita a ingresar la carpeta y pulsar Analizar. La ayuda está en el plegable cerrado **¿Qué significa?**.
 
 ```bash
 bun test pruebas/regresion/T5-14.test.ts paquetes/rige/aplicacion/casos-uso/comparar-resoluciones.test.ts paquetes/rige/adaptadores/almacen-sqlite/resoluciones.test.ts
-bun test ./paquetes/rige/interfaces/web/estilos.test.ts
-bun test ./paquetes/rige/interfaces/web/recorrido-proyecto.test.ts
-bun test ./paquetes/rige/interfaces/web/paginas/permiso.test.ts
-bun test ./paquetes/rige/interfaces/web/panel.test.ts ./paquetes/rige/interfaces/web/diseno.test.ts
+bun test ./paquetes/rige/interfaces/web/api.test.ts
+bun test ./paquetes/rige/interfaces/web/servidor.test.ts
 bun test pruebas/aceptacion/recorrido-v1.test.ts pruebas/regresion/T5-13-web.test.ts
 bun test
 bun run verificar
 ```
 
-Para el pulido T5-20, `bun test ./paquetes/rige/interfaces/web/paginas/resolucion.test.ts` comprueba U-1 a U-12; agregar `-t U-7`, por ejemplo, selecciona una regla. Para revisar la presentación en navegador, recorrer Inicio, resumen, agente, formulario y resultado de permiso, hallazgos, reglas, comparar, entradas y errores: emular `prefers-color-scheme: light` y `dark`, a 1440 y 360 px, con los plegables cerrados y abiertos. Comprobar contraste AA, foco y ausencia de desbordamiento.
+Para la revisión visual de la SPA en navegador, recorrer Inicio, resumen, agente, formulario y resultado de permiso, hallazgos, reglas, comparar, entradas y errores: alternar los temas claro y oscuro, a 1440 y 360 px, con paneles y cajones cerrados y abiertos. Comprobar contraste AA, foco y ausencia de desbordamiento.
 
-Durante TDD, `bun test ./paquetes/rige/interfaces/web/` corre solo las pruebas web; `bun test ./paquetes/rige/interfaces/web/panel.test.ts -t T5-17` filtra las de nombres y fechas. Las pruebas de aceptación que leen el HTML conservan las comprobaciones de paridad y seguridad.
-
-Pruebas de T5-21 (F-1 a F-7), con `RIGE_ALMACEN` temporal: `bun test ./paquetes/rige/interfaces/web/paginas/resumen-proyecto.test.ts`.
+Durante TDD, `bun test ./paquetes/rige/interfaces/web/` corre solo las pruebas web; `bun test ./paquetes/rige/interfaces/web/api.test.ts` verifica los contratos JSON `/api/v1/*` y OpenAPI 3.1. Las pruebas de aceptación comprueban la paridad directa con la CLI y la seguridad HTTP.
 
 Comprobación de Windows con unidad alternativa y TEMP/TMP en nombre corto 8.3 (PowerShell, desde `src/`; `R:` debe estar libre):
 
@@ -341,16 +337,23 @@ Para reproducir un temporal 8.3 concreto, asignar a `$rigeCorto` la ruta corta d
 Regresión de textos y maquetación (T5-22, B-1 a B-6 y M-1 a M-6), con `RIGE_ALMACEN` temporal:
 
 ```bash
-bun test paquetes/rige/interfaces/web/estilos.test.ts
+bun test paquetes/rige/interfaces/web/api.test.ts
 ```
 
-La prueba comprueba el HTML y las reglas CSS; la medición geométrica a 360–1920 px queda a cargo del ingeniero con Chrome.
+La prueba comprueba la API JSON v1, OpenAPI 3.1 y las cabeceras de seguridad; la medición geométrica a 360–1920 px en tema claro y oscuro queda a cargo del ingeniero con navegador.
 
 Pruebas del pulido de presentación (Z-1 a Z-11), con `RIGE_ALMACEN` temporal:
 
 ```bash
-bun test paquetes/rige/interfaces/web/panel.test.ts
+bun test paquetes/rige/interfaces/web/servidor.test.ts
 bun test pruebas/regresion/T5-13-web.test.ts pruebas/regresion/T5-13-cli.test.ts pruebas/regresion/T5-14.test.ts
+```
+
+Compilación de la SPA (`src/paquetes/ui/`) y servidor web de demostración:
+
+```bash
+bun run build:ui
+bun run dev:web
 ```
 
 Pruebas auxiliares de la capacidad (sin CA nuevos del catálogo):
@@ -420,6 +423,16 @@ Todos deben terminar con código 0. La prueba unitaria optimizada de combinatori
 
 ```bash
 bun run prueba:rapida
+```
+
+Pirámide de verificación por niveles (alcance, límites y arneses en [pruebas/README.md](pruebas/README.md)):
+
+```bash
+bun run test:unidad
+bun run test:integracion
+bun run test:aceptacion
+bun run test:arquitectura
+bun run test:e2e
 ```
 
 El grupo de web y aceptación se ejecuta con `bun test paquetes/rige/interfaces/web pruebas/aceptacion`.
@@ -539,6 +552,7 @@ La tabla resume el uso de herramientas sobre el código de `src/`.
 | Mejoras · T6-01 a T6-24 | Antigravity CLI `agy` (Gemini 4 Hydrogen y Gemini 3.8 Flash); Claude Code (`claude-opus-5-5`) y Claude Fable 5.2 | Escritura, crítica y revisión de fidelidad, CLI, web y documentación | `afce507` a `30362b0` | Diff y pruebas revisados por Claude Code; suites en Windows y Ubuntu, `verificar`, 37 referencias nativas en `ok`; capturas revisadas por Claude Code y el autor |
 | Revisión de entrega · T7-01 y T7-02 | Codex (`gpt-6.1-sol`) | Corrección de README y MANUAL y regeneración de la referencia de `apply_patch` | rama `v1.0.0-docs` (T7-01 y T7-02) | Suite en Windows 11: 1665 aprobadas y 0 fallidas, `verificar`, `cobertura` y `decisiones` sin diferencias, ejecutados por Claude Code porque el sandbox del escritor no resolvía las dependencias del workspace; revisión del diff por Claude Code |
 | Cierre AE4 · `diferencial-nativo` | Antigravity (Gemini) | Prueba diferencial permanente en CI (`herramientas/diferencial-nativo.ts`), ajuste de `package.json`, `.github/workflows/ci.yml`, `pruebas/arquitectura/entorno.test.ts` y `README.md` | cierre AE4 (`v1.0.0+ci.1`, sin cambios en `paquetes/`) | `bun run verificar`, `bun run diferencial` (25/25 aprobados) y `bun test` en Windows 11 |
+| Evolución post-entrega · `feat/cambios-src` | Antigravity (Gemini) | Optimización y limpieza del núcleo/adaptadores (`CORE-1..5`), mejoras de ergonomía y ayuda en CLI (`CLI-1..5`), rediseño plano tipo inspector de la interfaz web (`UI-1..5`) con verificación visual en navegador y sincronización documental | rama `feat/cambios-src` (propuesta `v1.1.0`; `v1.0.0+ci.1` congelada para la defensa) | `bun run verificar`, `bun test` (0 fallas), `bun run cobertura`, paridad JSON `T5-23` e inspección visual en navegador (Claro, Oscuro y 390 px) |
 
 El detalle por sesión, la revisión de cada diff y el uso de herramientas en documentación y gestión constan en la bitácora individual.
 

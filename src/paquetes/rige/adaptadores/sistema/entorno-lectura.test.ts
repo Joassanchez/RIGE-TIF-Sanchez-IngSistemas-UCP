@@ -5,6 +5,8 @@ import { mkdirSync, mkdtempSync, realpathSync, symlinkSync, writeFileSync } from
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { detectarVersion } from "../../../opencode/version";
+import { leerVia } from "@rige/nucleo/resolucion/leer-via";
+import { adaptadorOpenCode } from "@rige/opencode/adaptador";
 import { EntornoLecturaSistema } from "./entorno-lectura";
 
 const temporales: string[] = [];
@@ -85,5 +87,26 @@ describe("E-1 V1-08 F-2", () => {
     expect(() => entorno.leer(join(temporal, "no-existe"))).toThrow();
     expect(() => entorno.leer(temporal)).toThrow();
     expect(entorno.listar(temporal)).toEqual(["a.txt", "directorio", "z.txt"]);
+  });
+
+  test("Bloque B: cota maxBytesArchivo controlada en leer y traducida por leerVia a entrada-ilegible", () => {
+    const temporal = mkdtempSync(join(tmpdir(), "rige-tamano-"));
+    temporales.push(temporal);
+    const ruta = join(temporal, "grande.json");
+    writeFileSync(ruta, '{"a": 1234567890}');
+    const entorno = new EntornoLecturaSistema({ plataforma: process.platform, entorno: {}, maxBytesArchivo: 10 });
+    expect(() => entorno.leer(ruta)).toThrow(/supera el límite/);
+    const via = { via: "proyecto", referencia: ruta, condicion: "observada" as const };
+    const res = leerVia(adaptadorOpenCode, entorno, via, 0, {
+      proyecto: temporal,
+      entorno,
+      declaraciones: [],
+      parametros: { hogar: temporal, config: temporal, data: temporal, tmp: temporal, worktree: temporal },
+    });
+    expect(res.exito).toBe(false);
+    if (!res.exito) {
+      expect(res.error.codigo).toBe("entrada-ilegible");
+      expect(res.error.ilegible?.consecuencia).toBe("falla");
+    }
   });
 });

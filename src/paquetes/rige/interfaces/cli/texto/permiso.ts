@@ -1,8 +1,9 @@
 import type { RespuestaPermiso } from "../../../aplicacion/respuestas/contrato-generado";
 import { rolEfecto } from "../../presentacion/roles";
-import { decisionTexto as efecto, motivoNoResolucion, motivoSinDecision } from "../../presentacion/vocabulario";
+import { decisionTexto as efecto, motivoNoResolucion, motivoSinDecision, plural } from "../../presentacion/vocabulario";
 import {
   type ContextoPresentacion,
+  conProyecto,
   pintar,
   proyecto,
   seguro,
@@ -14,7 +15,7 @@ import {
 } from "./formato";
 
 export function renderizarPermiso(r: RespuestaPermiso, c: ContextoPresentacion): string {
-  const ctx: ContextoPresentacion = { ...c, proyecto: c.proyecto ?? r.proyecto };
+  const ctx = conProyecto(r, c);
   const determinante = r.cadena.find(reg => reg.indice === r.determinante);
   const desplazadas = r.cadena.filter(
     reg => r.desplazadas.includes(reg.indice) && (r.determinante === null || reg.indice < r.determinante)
@@ -23,9 +24,23 @@ export function renderizarPermiso(r: RespuestaPermiso, c: ContextoPresentacion):
   const lineaDecision = r.decision === null
     ? `${pintar("pregunta", efecto(null), ctx)}: ${seguro(motivoSinDecision(r.motivoSinDecision, r.reglas))}`
     : pintar(rolEfecto(r.decision), efecto(r.decision), ctx);
+  const lineaHerramienta = r.consulta.forma === "herramienta"
+    ? (() => {
+        const nombreHerramienta = r.herramienta?.nombre ?? r.consulta.herramienta ?? r.consulta.sujeto;
+        const ofrecida = r.herramienta?.ofrecida !== false;
+        const avisoNoOfrecida = ofrecida ? "" : ` (${pintar("pregunta", "no ofrecida al agente", ctx)})`;
+        return [`Herramienta: ${seguro(nombreHerramienta)} → ${seguro(r.consulta.sujeto)}${avisoNoOfrecida}`];
+      })()
+    : [];
   const lineaConsulta = `Consulta: ${seguro(r.consulta.sujeto)} · ${seguro(r.consulta.objetivo)}`;
+  const lineaObjetivoEvaluado = r.consulta.objetivoEvaluado && r.consulta.objetivoEvaluado !== r.consulta.objetivo
+    ? [`Objetivo evaluado: ${seguro(r.consulta.objetivoEvaluado)}`]
+    : [];
   const lineaDecide = `${pintar("rige", "Decide:", ctx)} ${determinante ? regla(determinante, 0, ctx, "rige") : "ninguna"}`;
   const lineaDesplaza = `${pintar("desplazado", "Desplaza:", ctx)} ${desplazadas.length ? regla(desplazadas.at(-1)!, 0, ctx, "desplazado") : "ninguna"}`;
+  const avisoMasDesplazadas = !ctx.explicar && desplazadas.length > 1
+    ? [pintar("estructura", `+ ${desplazadas.length - 1} ${plural(desplazadas.length - 1, "desplazada", "desplazadas")} más (--explicar)`, ctx)]
+    : [];
 
   const lineaNativaAnulada = r.nativaAnulada
     ? [`${pintar("pregunta", "Protección nativa anulada:", ctx)} #${r.nativaAnulada.regla + 1} por #${r.nativaAnulada.por + 1}`]
@@ -52,29 +67,29 @@ export function renderizarPermiso(r: RespuestaPermiso, c: ContextoPresentacion):
       return true;
     });
 
-  const lineasExplicacion = ctx.explicar
+  const reglasCoincidentes = r.cadena.filter(reg => reg.indice === r.determinante || r.desplazadas.includes(reg.indice));
+  const bloqueCadena = reglasCoincidentes.length
     ? [
-        ...explicaciones,
         "Cadena coincidente:",
-        ...r.cadena
-          .filter(reg => reg.indice === r.determinante || r.desplazadas.includes(reg.indice))
-          .map(reg => regla(reg, 0, ctx, reg.indice === r.determinante ? "rige" : "desplazado")),
+        ...reglasCoincidentes.map(reg => regla(reg, 0, ctx, reg.indice === r.determinante ? "rige" : "desplazado")),
       ]
     : [];
+  const lineasExplicacion = ctx.explicar ? [...explicaciones, ...bloqueCadena] : [];
 
   const lineasAdvertencias = r.advertencias
-    .filter(a => ctx.explicar || !ctx.limitesGenerales.has(a))
+    .filter(a => !ctx.advertidasEmitidas?.has(a) && (ctx.explicar || !ctx.limitesGenerales.has(a)))
     .map(a => `${pintar("pregunta", "Advertencia:", ctx)} ${seguro(motivoNoResolucion(a, r.reglas))}`);
 
   const lineas = unirBloques([
-    [lineaDecision, ...proyecto(r, ctx), lineaConsulta],
-    [lineaDecide, lineaDesplaza, ...lineaNativaAnulada],
+    [lineaDecision, ...proyecto(r, ctx), ...lineaHerramienta, lineaConsulta, ...lineaObjetivoEvaluado],
+    [lineaDecide, lineaDesplaza, ...avisoMasDesplazadas, ...lineaNativaAnulada],
     lineasExplicacion,
     [...lineasAdvertencias, ...limites(r, ctx)],
   ]);
 
   const indivisibles = [
     seguro(r.consulta.objetivo),
+    ...(r.consulta.objetivoEvaluado ? [seguro(r.consulta.objetivoEvaluado)] : []),
     ...r.cadena.map(reg => seguro(reg.patron)),
     ...referencias(r.cadena.map(reg => reg.declaracion), ctx),
   ];

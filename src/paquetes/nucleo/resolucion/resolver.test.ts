@@ -213,4 +213,19 @@ describe("N-7", () => {
       aplicaciones: [], noResueltas: [{ ruta, regla: "ausente" }],
     } }) }, "/proyecto", entorno)).rejects.toThrow("Regla sin plantilla");
   });
+
+  test("clona sustituciones fusionadas y registra la regla de la segunda ocurrencia no resuelta", async () => {
+    const { adaptador, entorno } = escenario([[hoja(ruta, 1)]]);
+    const s = (orden: number, columna: number) => ({ tipo: "variable" as const, origen: `X${orden}`, definido: true,
+      posicion: { linea: 1, columna }, orden, referencia: `/entrada-${orden}` });
+    const origen = [s(2, 5)];
+    const r = await obtener({ ...adaptador, reglas: { ...adaptador.reglas, primera: "Primera.", segunda: "Segunda." },
+      secuenciar: () => ({ exito: true, valor: {
+        aplicaciones: [],
+        noResueltas: [{ ruta, regla: "primera", sustituciones: [s(1, 2)] }, { ruta, regla: "segunda", sustituciones: origen }],
+      } }) }, entorno);
+    origen[0]!.origen = "MUTADA";
+    expect(r.reglas.segunda).toBe("Segunda.");
+    expect(r.noResueltas[0]?.sustituciones?.map(x => x.origen)).toEqual(["X1", "X2"]);
+  });
 });

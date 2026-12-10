@@ -512,7 +512,7 @@ describe("T6-09 C-4, C-5, C-7 detección por canal y color en errores", () => {
     });
     expect(codigoUso).toBe(1);
     expect(errorUso).toContain("\x1b[1;31mError:\x1b[0m");
-    expect(errorUso).toContain("Probá: \x1b[1mbun run rige -- esquema\x1b[0m");
+    expect(errorUso).toContain("Probá: \x1b[1mrige esquema\x1b[0m");
 
     const deps = {
       adaptador: adaptadorFicticio,
@@ -680,9 +680,75 @@ describe("T6-19 hallazgos --estricto y CLI-08", () => {
     expect(ejecutar(["recientes", "--proyecto", ""], dobles).codigo).toBe(2);
 
     expect(ejecutar(["comparar"], dobles).codigo).toBe(1);
+    expect(ejecutar(["comparar", "--proyecto", "/otro"], dobles).codigo).toBe(1);
     expect(ejecutar(["comparar", "--desde", "1", "--hasta", "2"], dobles).codigo).toBe(1);
-    expect(llamadasComparar).toEqual([[undefined, undefined, "/p"], ["1", "2", undefined]]);
+    expect(llamadasComparar).toEqual([
+      [undefined, undefined, "/p"],
+      [undefined, undefined, "/otro"],
+      ["1", "2", undefined],
+    ]);
     expect(ejecutar(["comparar", "--desde", "1"], dobles).codigo).toBe(2);
     expect(ejecutar(["comparar", "--hasta", "2"], dobles).codigo).toBe(2);
+    expect(ejecutar(["comparar", "--desde", "1", "--hasta", "2", "--proyecto", "/otro"], dobles).codigo).toBe(2);
+  });
+
+  test("endurecimiento CLI: --version invalido, boolean con valor, valor --json literal y pistas", () => {
+    const baseDobles = () => ({ ...noWeb, prepararAlmacen: noWeb.consultarEstado });
+    expect(ejecutar(["--version", "--invalida"], baseDobles).codigo).toBe(2);
+    expect(ejecutar(["valores", "--version"], baseDobles).codigo).toBe(2);
+
+    const boolConValor = ejecutar(["valores", "--agente", "build", "--todo=si", "--texto"], baseDobles);
+    expect(boolConValor.codigo).toBe(2);
+    expect(boolConValor.error).toContain("--todo no admite valor.");
+
+    const esConsolaTexto = {
+      esConsola: true,
+      carpetaActual: "/p",
+    };
+    let salida = "";
+    let error = "";
+    const codigoObj = ejecutarCli(
+      ["permiso", "--agente", "build", "--sujeto", "read", "--objetivo=--json"],
+      () => ({
+        ...noWeb,
+        prepararAlmacen: noWeb.consultarEstado,
+        consultarPermiso: () => ({ exito: false, error: { codigo: "resolucion-inexistente", mensaje: "Falta la resolución 9." } }),
+      }),
+      { ...esConsolaTexto, escribirSalida: t => { salida += t; }, escribirError: t => { error += t; } },
+    );
+    expect(codigoObj).toBe(1);
+    expect(salida).toBe("");
+    expect(error).toContain("Probá: rige recientes");
+    expect(ejecutar(["valores", "--agente", "build", "--", "--help"], baseDobles).codigo).toBe(2);
+
+    let errorPuerto = "";
+    const codigoPuerto = ejecutarCli(
+      ["servir", "--texto"],
+      () => ({
+        ...noWeb,
+        prepararAlmacen: noWeb.consultarEstado,
+        consultarEstado: () => ({ exito: true, valor: { esquema: 2 as const, versionRige, almacen: { ruta: "/tmp/rige.db", existe: true, versionEsquema: 2 } } }),
+        iniciarServidor: () => ({ exito: false, error: { codigo: "puerto-ocupado", mensaje: "Puerto ocupado." } }),
+      }),
+      { escribirSalida: () => {}, escribirError: t => { errorPuerto += t; } },
+    );
+    expect(codigoPuerto).toBe(1);
+    expect(errorPuerto).toContain("RIGE_PUERTO");
+
+    let recibidoObjetivo = "";
+    const codigoObjetivoHelp = ejecutarCli(
+      ["permiso", "--agente", "build", "--sujeto", "bash", "--objetivo", "--help", "--json"],
+      () => ({
+        ...noWeb,
+        prepararAlmacen: noWeb.consultarEstado,
+        consultarPermiso: (s) => {
+          recibidoObjetivo = s.objetivo;
+          return { exito: false, error: { codigo: "agente-sin-declaraciones", mensaje: "Falta." } };
+        },
+      }),
+      { carpetaActual: "/p", escribirSalida: () => {}, escribirError: () => {} },
+    );
+    expect(codigoObjetivoHelp).toBe(1);
+    expect(recibidoObjetivo).toBe("--help");
   });
 });

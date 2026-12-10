@@ -10,3 +10,14 @@ export function raizUnidad(contexto: Pick<ContextoOpenCode, "proyecto" | "entorn
   for (let padre = contexto.entorno.padre(raiz); padre !== raiz; padre = contexto.entorno.padre(raiz)) raiz = padre;
   return raiz;
 }
+
+/** Resuelve rutas absolutas con raiz "/" en win32 sobre la unidad del proyecto (ADR-101). */
+export function resolverAbsoluta(
+  patron: string,
+  contexto: Pick<ContextoOpenCode, "proyecto" | "entorno">,
+): string {
+  const { entorno } = contexto;
+  return entorno.plataforma === "win32" && /^\/(?!\/)/.test(patron)
+    ? entorno.unir(raizUnidad(contexto), patron)
+    : entorno.unir(patron);
+}

@@ -61,4 +61,9 @@ describe("T5-33 sugerir", () => {
   test("lista de candidatos vacia devuelve undefined", () => {
     expect(sugerir("valores", [])).toBeUndefined();
   });
+
+  test("normaliza mayusculas y desempata prefijos por menor distancia real", () => {
+    expect(sugerir("VALORES", subcomandos)).toBe("valores");
+    expect(sugerir("esqu", ["esquema-largo", "esquema"])).toBe("esquema");
+  });
 });

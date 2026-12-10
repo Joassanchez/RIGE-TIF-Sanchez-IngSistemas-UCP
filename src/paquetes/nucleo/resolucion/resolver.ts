@@ -12,7 +12,7 @@ const normalizar = (ruta: string) => ruta.replaceAll("\\", "/");
 // Primitiva de copia pura del runtime, sin E/S.
 declare function structuredClone<T>(valor: T): T;
 
-export function resolver(adaptador: Adaptador, proyecto: string, entorno: EntornoLectura, contexto: ContextoConsulta,
+export function resolver<C extends ContextoConsulta = ContextoConsulta>(adaptador: Adaptador<C>, proyecto: string, entorno: EntornoLectura, contexto: C,
   alFinalizarLectura?: () => void): Resultado<Resolucion, ErrorAnalisis> {
   const ubicacion = adaptador.ubicar(proyecto, entorno, contexto);
   if (!ubicacion.exito) return ubicacion;
@@ -38,8 +38,8 @@ export function resolver(adaptador: Adaptador, proyecto: string, entorno: Entorn
 }
 
 /** Ejecuta la resolucion sobre una captura ya leida; no vuelve a ubicar ni a leer vias. */
-export function resolverDesdeLecturas(adaptador: Adaptador, proyecto: string, entorno: EntornoLectura,
-  contexto: ContextoConsulta, entradas: readonly EntradaLeida[], lecturas: readonly LecturaEntrada[],
+export function resolverDesdeLecturas<C extends ContextoConsulta = ContextoConsulta>(adaptador: Adaptador<C>, proyecto: string, entorno: EntornoLectura,
+  contexto: C, entradas: readonly EntradaLeida[], lecturas: readonly LecturaEntrada[],
   huellas: readonly (string | null)[]): Resultado<Resolucion, ErrorAnalisis> {
   const secuencia = adaptador.secuenciar(lecturas);
   if (!secuencia.exito) return secuencia;
@@ -72,8 +72,9 @@ export function resolverDesdeLecturas(adaptador: Adaptador, proyecto: string, en
       usarRegla(pendiente.regla);
       pendientes.set(identificador, structuredClone(pendiente));
     } else if (pendiente.sustituciones?.length) {
+      usarRegla(pendiente.regla);
       const anterior = pendientes.get(identificador)!;
-      pendientes.set(identificador, { ...anterior, sustituciones: acumularSustituciones(anterior.sustituciones, pendiente.sustituciones) });
+      pendientes.set(identificador, { ...anterior, sustituciones: acumularSustituciones(anterior.sustituciones, structuredClone(pendiente.sustituciones)) });
     }
   }
   const declaraciones = [...contexto.declaraciones];

@@ -6,7 +6,7 @@ import { copiarEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
 import { consultarCadenas } from "../utilidades/cadenas";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
 import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
@@ -201,15 +201,17 @@ describe("T3-03 R-6", () => {
     if (process.platform !== "win32") writeFileSync(rutaMaliciosa, "Comando");
     const servidor = await lanzarServidor(escenario.raiz, escenario.env);
     try {
-      const ruta = `/entradas?proyecto=${encodeURIComponent(escenario.proyecto)}`;
-      const solicitar = (opciones: object = {}) => solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta, ...opciones });
-      const pagina = await solicitar();
+      const ruta = `/api/v1/entradas?proyecto=${encodeURIComponent(escenario.proyecto)}`;
+      const pagina = await solicitarJsonLocal(servidor.puerto, ruta);
       expect(pagina.estado).toBe(200);
-      expect(datos(pagina.cuerpo)).toEqual(JSON.parse(cli(escenario).salida));
+      expect(pagina.cabeceras["content-type"]).toContain("application/json");
+      expect(pagina.datos).toEqual(JSON.parse(cli(escenario).salida));
       expect(pagina.cuerpo).not.toContain("<script>.md");
-      for (const sitio of ["cross-site", "same-site"]) expect((await solicitar({ cabeceras: { "Sec-Fetch-Site": sitio } })).estado).toBe(403);
-      expect((await solicitar({ metodo: "POST" })).estado).toBe(405);
-      expect((await solicitar({ cabeceras: { Host: "ajeno.example" } })).estado).toBe(403);
+      for (const sitio of ["cross-site", "same-site"]) {
+        expect((await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta, cabeceras: { "Sec-Fetch-Site": sitio } })).estado).toBe(403);
+      }
+      expect((await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta, metodo: "POST" })).estado).toBe(405);
+      expect((await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta, cabeceras: { Host: "ajeno.example" } })).estado).toBe(403);
     } finally { await servidor.detener(); }
   });
 });
@@ -311,10 +313,13 @@ describe("T3-03 R-10 T3-03-c1 R-7", () => {
     expect(lanzar(escenario.raiz, ["esquema"], escenario.env).codigo).toBe(0);
     const servidor = await lanzarServidor(escenario.raiz, escenario.env);
     try {
-      for (const ruta of [`/entradas?proyecto=${encodeURIComponent(escenario.proyecto)}`, `/resolver?proyecto=${encodeURIComponent(escenario.proyecto)}&agente=build`, "/resoluciones/1?agente=build"]) {
-        const pagina = await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta });
+      const alta = await analizarPorApi(servidor.puerto, escenario.proyecto, "build");
+      expect(alta.cuerpo).not.toContain(marca);
+      expect(alta.estado).toBe(201);
+      for (const ruta of [`/api/v1/entradas?proyecto=${encodeURIComponent(escenario.proyecto)}`, `/api/v1/resoluciones/${alta.datos.id}/agentes/build`]) {
+        const pagina = await solicitarJsonLocal(servidor.puerto, ruta);
         expect(pagina.cuerpo).not.toContain(marca);
-        expect([200, 303]).toContain(pagina.estado);
+        expect(pagina.estado).toBe(200);
       }
     } finally { await servidor.detener(); }
     for (const ruta of new Bun.Glob("**/*").scanSync({ cwd: escenario.env.RIGE_ALMACEN!, onlyFiles: true }))
@@ -336,16 +341,16 @@ describe("T3-03 R-10 T3-03-c1 R-7", () => {
     expect(lanzar(escenario.raiz, ["esquema"], escenario.env).codigo).toBe(0);
     let servidor = await lanzarServidor(escenario.raiz, escenario.env);
     try {
-      const alta = await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/resolver?proyecto=${encodeURIComponent(escenario.proyecto)}&agente=build` });
-      expect(alta.estado).toBe(303);
+      const alta = await analizarPorApi(servidor.puerto, escenario.proyecto, "build");
+      expect(alta.estado).toBe(201);
     } finally { await servidor.detener(); }
     const id = crearResolucionGuardadaAnterior(escenario.env.RIGE_ALMACEN!, 1);
     escenario.env.OPENCODE_CONFIG_CONTENT = 'INVALIDO';
     servidor = await lanzarServidor(escenario.raiz, escenario.env);
     try {
-      const pagina = await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta: `/agentes?id=${id}` });
+      const pagina = await solicitarJsonLocal(servidor.puerto, `/api/v1/resoluciones/${id}/agentes`);
       expect(pagina.estado).toBe(200);
-      expect(datos(pagina.cuerpo)).toEqual(respuesta);
+      expect(pagina.datos).toEqual(respuesta);
     } finally { await servidor.detener(); }
   });
 });

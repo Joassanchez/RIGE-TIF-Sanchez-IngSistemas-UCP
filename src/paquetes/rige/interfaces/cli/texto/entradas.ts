@@ -1,9 +1,10 @@
 import type { RespuestaEntradas } from "../../../aplicacion/respuestas/contrato-generado";
-import { rutaVisible } from "../../presentacion/rutas";
+import { descomponerRuta, rutaVisible } from "../../presentacion/rutas";
 import { condicionEntrada, estadoVia, nombreVia, plural } from "../../presentacion/vocabulario";
 import {
   type CeldaTabla,
   type ContextoPresentacion,
+  conProyecto,
   pintar,
   proyecto,
   tabla,
@@ -14,25 +15,20 @@ import {
 } from "./formato";
 
 function carpetaAncestro(rutaNorm: string, proyectoNorm: string): string | null {
-  const proy = proyectoNorm.replace(/\/+$/, "") || "/";
-  let carpeta: string;
-  if (rutaNorm.endsWith("/.opencode")) {
-    carpeta = rutaNorm.slice(0, -"/.opencode".length) || "/";
-  } else {
-    const idx = rutaNorm.lastIndexOf("/");
-    if (idx === -1) return null;
-    carpeta = rutaNorm.slice(0, idx) || "/";
+  const proy = descomponerRuta(proyectoNorm);
+  const sinOpenCode = rutaNorm.endsWith("/.opencode") ? rutaNorm.slice(0, -"/.opencode".length) || "/" : null;
+  const ref = descomponerRuta(sinOpenCode ?? rutaNorm);
+  if (!proy || !ref || proy.raizComparar !== ref.raizComparar) return null;
+  const segsCarpeta = sinOpenCode !== null ? ref.segmentos : ref.segmentos.slice(0, -1);
+  if (segsCarpeta.length >= proy.segmentos.length) return null;
+  for (let i = 0; i < segsCarpeta.length; i++) {
+    if (segsCarpeta[i] !== proy.segmentos[i]) return null;
   }
-  const norm = (s: string) => s.replace(/^([a-zA-Z]):/, (_, u: string) => `${u.toLowerCase()}:`);
-  const cComp = norm(carpeta);
-  const pComp = norm(proy);
-  if (cComp === pComp) return null;
-  if (cComp === "/" ? pComp.startsWith("/") : pComp.startsWith(`${cComp}/`)) return carpeta;
-  return null;
+  return segsCarpeta.length === 0 ? ref.raizMostrar : `${ref.raizMostrar}${segsCarpeta.join("/")}`;
 }
 
 export function renderizarEntradas(r: RespuestaEntradas, c: ContextoPresentacion): string {
-  const ctx: ContextoPresentacion = { ...c, proyecto: c.proyecto ?? r.proyecto };
+  const ctx = conProyecto(r, c);
   const proyNorm = ctx.proyecto ? ctx.proyecto.replaceAll("\\", "/") : undefined;
   const filas: CeldaTabla[][] = r.entradas.map(e => [
     nombreVia(e.via),
@@ -78,6 +74,8 @@ export function renderizarEntradas(r: RespuestaEntradas, c: ContextoPresentacion
     }
     return [cabecera, ...lineasRev];
   });
+  const conRevisadosOcultos = !ctx.todo && viasOrdenadas.some(v => v.estado === "presente" && v.revisados.length > 0);
+  const avisoRevisados = conRevisadosOcultos ? [pintar("estructura", "+ lugares revisados (--todo)", ctx)] : [];
 
   const lineas = unirBloques([
     proyecto(r, ctx),
@@ -91,7 +89,7 @@ export function renderizarEntradas(r: RespuestaEntradas, c: ContextoPresentacion
         ],
       }),
     ],
-    lineasVias,
+    [...lineasVias, ...avisoRevisados],
     limites(r, ctx),
   ]);
 

@@ -1,7 +1,7 @@
 import type { Resultado } from "../resultado";
 import type { Estrategia } from "../resolucion/estrategias";
 import type { EntornoLectura } from "./entorno";
-import type { Cadena, DeclaracionUbicada, Resolucion } from "../resolucion/tipos";
+import type { Cadena, DeclaracionUbicada, EntradaLeida, Resolucion } from "../resolucion/tipos";
 import type { Permisos } from "../permisos/tipos";
 import type { Hallazgo } from "../hallazgos/tipos";
 
@@ -141,12 +141,25 @@ export interface ResumenPermisos {
   readonly filas: readonly { readonly agente: string; readonly celdas: readonly CeldaPermisoGeneral[] }[];
 }
 
+export interface MotivosHallazgos {
+  readonly parciales?: string;
+  readonly sustitucionSinValor?: string;
+}
+
+export interface ResumenElementos {
+  readonly agentes: number;
+  readonly comandos: number;
+  readonly entradas: number;
+}
+
 export interface Adaptador<C extends ContextoConsulta = ContextoConsulta> {
   readonly referencias: readonly ReferenciaElemento[];
   readonly plantillasHallazgo: Readonly<Record<string, string>>;
   readonly permisos: Permisos;
   readonly identidad: Identidad;
   readonly prefijoAgente: readonly string[];
+  readonly clavePermisos?: string;
+  readonly motivosHallazgos?: MotivosHallazgos;
   readonly reglas: Readonly<Record<string, string>>;
   readonly estrategias: Readonly<Record<string, Estrategia>>;
   contexto(proyecto: string, entorno: EntornoLectura): Resultado<C, ErrorAnalisis>;
@@ -159,6 +172,9 @@ export interface Adaptador<C extends ContextoConsulta = ContextoConsulta> {
   listarAgentes(resolucion: Resolucion, contexto: C): ListadoAgentes;
   resumirPermisos(cadenas: readonly Cadena[], contexto: C): ResumenPermisos;
   abarca?(posterior: string, anterior: string): boolean;
+  esSujetoComodin?(sujeto: string): boolean;
+  causaEntradaDescartada?(entrada: EntradaLeida): string;
   causaRutaRegla?(resolucion: Resolucion, contexto: C, regla: ReglaDeclarada): CausaRutaRegla | null;
   elementosSinUso?(resolucion: Resolucion, contexto: C): ResultadoElementosSinUso;
+  resumirElementos?(resolucion: Resolucion, entradas: readonly EntradaLeida[], contexto: C): ResumenElementos;
 }
