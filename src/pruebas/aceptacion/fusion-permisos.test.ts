@@ -6,11 +6,11 @@ import { join } from "node:path";
 import { borrarTemporal } from "../utilidades/borrar-temporal";
 import { copiarEscenario } from "../utilidades/escenario";
 import { crearEntornoAislado } from "../utilidades/entorno-aislado";
-import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consultar-permiso";
-import { consultarValores } from "../../paquetes/rige/aplicacion/casos-uso/consultar-valores";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import type { RespuestaValores } from "../../paquetes/rige/aplicacion/respuestas/contrato-generado";
+import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
+import { consultarValores } from "../../paquetes/rige/aplicacion/consultas";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import type { RespuestaValores } from "../../paquetes/rige/aplicacion/respuestas";
 
 const limpiezas: (() => void)[] = [];
 afterEach(() => { for (const borrar of limpiezas.splice(0)) borrar(); });

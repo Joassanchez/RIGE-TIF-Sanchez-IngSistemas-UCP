@@ -1,26 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  analizarProyecto,
-  obtenerCredenciales,
-  obtenerEntradas,
-  obtenerHallazgos,
-  obtenerRecientes,
-  obtenerResumenResolucion,
-  suscribirCambiosDisco,
-  type ErrorApi,
-  type EventoCambioDisco,
-  type RespuestaCredenciales,
-  type ResumenResolucionApi,
-} from "./api/cliente";
 import { ErrorBanner } from "./componentes/ErrorBanner";
 import { PaletaComandos, type ElementoComando } from "./componentes/PaletaComandos";
-import { Sidebar, type VistaWorkspace } from "./componentes/Sidebar";
+import { Sidebar } from "./componentes/Sidebar";
 import { Toast } from "./componentes/Toast";
-import type {
-  RespuestaEntradas,
-  RespuestaHallazgos,
-  RespuestaProyectosRecientes,
-} from "../rige/aplicacion/respuestas/contrato-generado";
+import { useRutaApp } from "./hooks/rutas";
+import { useObservadorDisco } from "./hooks/useObservadorDisco";
+import { useWorkspace } from "./hooks/useWorkspace";
 import { usarTema } from "./tema/tema";
 import { fechaLocal, nombreCortoProyecto } from "./utilidades/formato";
 import { VistaAgentes } from "./vistas/Agentes";
@@ -32,97 +17,6 @@ import { VistaPermisos, type ConsultaPermisoEstado } from "./vistas/Permisos";
 import { VistaReglas } from "./vistas/Reglas";
 import { VistaResumen } from "./vistas/Resumen";
 
-interface RutaApp {
-  readonly modo: "inicio" | "workspace";
-  readonly analisisId: number;
-  readonly vista: VistaWorkspace;
-  readonly agente?: string;
-  readonly q: string;
-  readonly sujeto: string;
-  readonly forma: "sujeto" | "herramienta";
-  readonly objetivo: string;
-  readonly lanzadoPor: string;
-}
-
-const vistasValidas = new Set<VistaWorkspace>([
-  "resumen",
-  "agentes",
-  "permisos",
-  "reglas",
-  "historial",
-  "hallazgos",
-  "entradas",
-]);
-
-function analizarUrl(loc: Location): RutaApp {
-  const params = new URLSearchParams(loc.search);
-  const q = params.get("q") ?? "";
-  const herramienta = params.get("herramienta");
-  const sujeto = herramienta ?? params.get("sujeto") ?? "read";
-  const forma: "sujeto" | "herramienta" = herramienta !== null ? "herramienta" : "sujeto";
-  const objetivo = params.get("objetivo") ?? ".env";
-  const lanzadoPor = params.get("lanzadoPor") ?? "";
-  const agenteParam = params.get("agente") ?? undefined;
-
-  const match = /^\/analisis\/([0-9]+)(?:\/([^/]+)(?:\/([^/]+))?)?$/.exec(loc.pathname);
-  if (!match?.[1]) {
-    return {
-      modo: "inicio",
-      analisisId: 0,
-      vista: "resumen",
-      q,
-      sujeto,
-      forma,
-      objetivo,
-      lanzadoPor,
-    };
-  }
-  const analisisId = Number(match[1]);
-  const segVista = (match[2] ?? "resumen") as VistaWorkspace;
-  const vista: VistaWorkspace = vistasValidas.has(segVista) ? segVista : "resumen";
-  let agenteRuta: string | undefined;
-  if (match[3] !== undefined) {
-    try {
-      agenteRuta = decodeURIComponent(match[3]);
-    } catch {
-      agenteRuta = undefined;
-    }
-  }
-  const agente = agenteRuta ?? agenteParam;
-  return {
-    modo: "workspace",
-    analisisId,
-    vista,
-    ...(agente === undefined ? {} : { agente }),
-    q,
-    sujeto,
-    forma,
-    objetivo,
-    lanzadoPor,
-  };
-}
-
-function construirUrl(ruta: RutaApp): string {
-  if (ruta.modo === "inicio") return "/";
-  const base =
-    ruta.vista === "resumen"
-      ? `/analisis/${ruta.analisisId}`
-      : ruta.vista === "agentes" && ruta.agente
-        ? `/analisis/${ruta.analisisId}/agentes/${encodeURIComponent(ruta.agente)}`
-        : `/analisis/${ruta.analisisId}/${ruta.vista}`;
-
-  const params = new URLSearchParams();
-  if (ruta.agente && !(ruta.vista === "agentes")) params.set("agente", ruta.agente);
-  if (ruta.q && ruta.vista === "agentes") params.set("q", ruta.q);
-  if (ruta.vista === "permisos") {
-    params.set(ruta.forma, ruta.sujeto);
-    if (ruta.objetivo) params.set("objetivo", ruta.objetivo);
-    if (ruta.lanzadoPor) params.set("lanzadoPor", ruta.lanzadoPor);
-  }
-  const qs = params.toString();
-  return qs ? `${base}?${qs}` : base;
-}
-
 export function App({
   versionRige,
   versionHerramienta,
@@ -131,31 +25,13 @@ export function App({
   readonly versionHerramienta: string;
 }) {
   const [tema, cambiarTema] = usarTema();
-  const [ruta, setRuta] = useState<RutaApp>(() => analizarUrl(window.location));
-
-  const [recientes, setRecientes] = useState<RespuestaProyectosRecientes["proyectos"]>([]);
-  const [resumen, setResumen] = useState<ResumenResolucionApi | null>(null);
-  const [errorResumen, setErrorResumen] = useState<ErrorApi | null>(null);
-  const [cargandoResumen, setCargandoResumen] = useState(false);
-
-  const [entradas, setEntradas] = useState<RespuestaEntradas | null>(null);
-  const [errorEntradas, setErrorEntradas] = useState<ErrorApi | null>(null);
-  const [cargandoEntradas, setCargandoEntradas] = useState(false);
-
-  const [hallazgos, setHallazgos] = useState<RespuestaHallazgos | null>(null);
-  const [errorHallazgos, setErrorHallazgos] = useState<ErrorApi | null>(null);
-  const [cargandoHallazgos, setCargandoHallazgos] = useState(false);
-
-  const [credenciales, setCredenciales] = useState<RespuestaCredenciales | null>(null);
-  const [errorCredenciales, setErrorCredenciales] = useState<ErrorApi | null>(null);
-  const [cambioDisco, setCambioDisco] = useState<EventoCambioDisco | null>(null);
-  const [reanalizandoWatch, setReanalizandoWatch] = useState(false);
-  const [revisionDisco, setRevisionDisco] = useState(0);
-
   const [sidebarAbierta, setSidebarAbierta] = useState(false);
   const [cmdkAbierto, setCmdkAbierto] = useState(false);
   const [toastTexto, setToastTexto] = useState("");
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cerrarSidebar = useCallback(() => setSidebarAbierta(false), []);
+  const { ruta, navegar } = useRutaApp(cerrarSidebar);
 
   const notificar = useCallback((texto: string) => {
     setToastTexto(texto);
@@ -163,28 +39,60 @@ export function App({
     toastTimer.current = setTimeout(() => setToastTexto(""), 2400);
   }, []);
 
-  const navegar = useCallback((nueva: RutaApp, reemplazar = false) => {
-    setRuta(nueva);
-    const destino = construirUrl(nueva);
-    const actual = `${window.location.pathname}${window.location.search}`;
-    if (destino !== actual) {
-      if (reemplazar) {
-        window.history.replaceState(null, "", destino);
-      } else {
-        window.history.pushState(null, "", destino);
+  const {
+    recientes,
+    resumen,
+    errorResumen,
+    cargandoResumen,
+    entradas,
+    errorEntradas,
+    cargandoEntradas,
+    hallazgos,
+    errorHallazgos,
+    cargandoHallazgos,
+    credenciales,
+    errorCredenciales,
+    proyectoUrl,
+    recargarWorkspace,
+  } = useWorkspace(ruta.modo, ruta.analisisId);
+
+  const limpiarRef = useRef<() => void>(() => {});
+  const abrirAnalisis = useCallback(
+    (id: number, mensaje?: string) => {
+      limpiarRef.current();
+      if (ruta.modo === "workspace" && id === ruta.analisisId) {
+        recargarWorkspace();
       }
-    }
-    setSidebarAbierta(false);
-  }, []);
+      const { agente: _omitido, ...rutaSinAgente } = ruta;
+      navegar({
+        ...rutaSinAgente,
+        modo: "workspace",
+        analisisId: id,
+        vista: "resumen",
+        q: "",
+        lanzadoPor: "",
+      });
+      if (mensaje) notificar(mensaje);
+    },
+    [navegar, notificar, recargarWorkspace, ruta],
+  );
+
+  const {
+    cambioDisco,
+    reanalizandoWatch,
+    limpiarCambioDisco,
+    reanalizarDesdeWatch,
+  } = useObservadorDisco({
+    modo: ruta.modo,
+    proyectoUrl,
+    resumenId: resumen?.id,
+    onAbrirAnalisis: abrirAnalisis,
+    onNotificar: notificar,
+  });
 
   useEffect(() => {
-    const manejarPop = () => {
-      setRuta(analizarUrl(window.location));
-      setSidebarAbierta(false);
-    };
-    window.addEventListener("popstate", manejarPop);
-    return () => window.removeEventListener("popstate", manejarPop);
-  }, []);
+    limpiarRef.current = limpiarCambioDisco;
+  }, [limpiarCambioDisco]);
 
   useEffect(() => {
     const manejarTecla = (ev: KeyboardEvent) => {
@@ -192,126 +100,18 @@ export function App({
         ev.preventDefault();
         setCmdkAbierto((ab) => !ab);
       } else if (ev.key === "Escape") {
-        if (cmdkAbierto) setCmdkAbierto(false);
-        else if (sidebarAbierta) setSidebarAbierta(false);
+        if (cmdkAbierto) {
+          ev.preventDefault();
+          setCmdkAbierto(false);
+        } else if (sidebarAbierta) {
+          ev.preventDefault();
+          setSidebarAbierta(false);
+        }
       }
     };
-    window.addEventListener("keydown", manejarTecla);
-    return () => window.removeEventListener("keydown", manejarTecla);
+    window.addEventListener("keydown", manejarTecla, { capture: true });
+    return () => window.removeEventListener("keydown", manejarTecla, { capture: true });
   }, [cmdkAbierto, sidebarAbierta]);
-
-  useEffect(() => {
-    if (ruta.modo !== "workspace" || !ruta.analisisId) {
-      setResumen(null);
-      setEntradas(null);
-      setHallazgos(null);
-      setCredenciales(null);
-      setCambioDisco(null);
-      return undefined;
-    }
-    const controller = new AbortController();
-    setCargandoResumen(true);
-    setErrorResumen(null);
-
-    Promise.all([
-      obtenerResumenResolucion(ruta.analisisId, controller.signal),
-      obtenerRecientes(controller.signal),
-    ])
-      .then(([resRes, resRec]) => {
-        if (controller.signal.aborted) return;
-        if (resRec.ok) setRecientes(resRec.valor.proyectos);
-        if (!resRes.ok) {
-          setErrorResumen(resRes.error);
-          setResumen(null);
-        } else {
-          setResumen(resRes.valor);
-        }
-        setCargandoResumen(false);
-      })
-      .catch((err) => {
-        if (err instanceof DOMException && err.name === "AbortError") return;
-        setCargandoResumen(false);
-      });
-
-    return () => controller.abort();
-  }, [ruta.modo, ruta.analisisId]);
-
-  const proyectoUrl = resumen?.agentes.proyecto;
-  useEffect(() => {
-    if (!proyectoUrl) return undefined;
-    const controller = new AbortController();
-    setCargandoEntradas(true);
-    setCargandoHallazgos(true);
-    setErrorEntradas(null);
-    setErrorHallazgos(null);
-    setErrorCredenciales(null);
-
-    Promise.all([
-      obtenerEntradas(proyectoUrl, controller.signal),
-      obtenerHallazgos(proyectoUrl, controller.signal),
-      obtenerCredenciales(proyectoUrl, controller.signal),
-    ])
-      .then(([resEnt, resHal, resCred]) => {
-        if (controller.signal.aborted) return;
-        if (resEnt.ok) setEntradas(resEnt.valor);
-        else setErrorEntradas(resEnt.error);
-        setCargandoEntradas(false);
-
-        if (resHal.ok) setHallazgos(resHal.valor);
-        else setErrorHallazgos(resHal.error);
-        setCargandoHallazgos(false);
-
-        if (resCred.ok) setCredenciales(resCred.valor);
-        else setErrorCredenciales(resCred.error);
-      })
-      .catch((err) => {
-        if (err instanceof DOMException && err.name === "AbortError") return;
-        setCargandoEntradas(false);
-        setCargandoHallazgos(false);
-      });
-
-    return () => controller.abort();
-  }, [proyectoUrl, revisionDisco]);
-
-  useEffect(() => {
-    setCambioDisco(null);
-    if (ruta.modo !== "workspace" || !proyectoUrl) return undefined;
-    return suscribirCambiosDisco(proyectoUrl, (evento) => {
-      setCambioDisco(evento);
-    });
-  }, [ruta.modo, proyectoUrl]);
-
-  const abrirAnalisis = useCallback(
-    (id: number, mensaje?: string) => {
-      setCambioDisco(null);
-      setRevisionDisco((n) => n + 1);
-      navegar({
-        ...ruta,
-        modo: "workspace",
-        analisisId: id,
-        vista: "resumen",
-        q: "",
-      });
-      if (mensaje) notificar(mensaje);
-    },
-    [navegar, notificar, ruta],
-  );
-
-  const reanalizarDesdeWatch = useCallback(async () => {
-    if (!proyectoUrl || reanalizandoWatch) return;
-    setReanalizandoWatch(true);
-    const res = await analizarProyecto(proyectoUrl);
-    setReanalizandoWatch(false);
-    if (!res.ok) {
-      notificar(res.error.mensaje);
-      return;
-    }
-    setCambioDisco(null);
-    abrirAnalisis(
-      res.valor.id,
-      res.valor.id === resumen?.id ? "Sin cambios efectivos en disco" : `Nuevo análisis #${res.valor.id}`,
-    );
-  }, [abrirAnalisis, notificar, proyectoUrl, reanalizandoWatch, resumen?.id]);
 
   const listaAgentes = resumen?.agentes.agentes ?? [];
   const agenteActivo =
@@ -392,7 +192,7 @@ export function App({
       <div className="workspace">
         <Sidebar
           abierta={sidebarAbierta}
-          alCerrar={() => setSidebarAbierta(false)}
+          alCerrar={cerrarSidebar}
           alAbrir={() => setSidebarAbierta(true)}
           versionRige={versionRige}
           vista={ruta.vista}
@@ -455,7 +255,7 @@ export function App({
                 <button
                   type="button"
                   className="btn btn--ghost btn--xs"
-                  onClick={() => setCambioDisco(null)}
+                  onClick={limpiarCambioDisco}
                 >
                   Ignorar
                 </button>

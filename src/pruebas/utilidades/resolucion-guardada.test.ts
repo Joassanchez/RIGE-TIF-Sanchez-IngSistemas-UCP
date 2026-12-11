@@ -4,10 +4,10 @@ import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { crearResolucionGuardadaAnterior } from "./resolucion-guardada";
-import { AlmacenSqlite } from "../../paquetes/rige/adaptadores/almacen-sqlite/esquema";
-import { RepositorioResolucionesSqlite } from "../../paquetes/rige/adaptadores/almacen-sqlite/resoluciones";
-import { versionRige } from "../../paquetes/rige/aplicacion/respuestas/estado";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
+import { AlmacenSqlite } from "../../paquetes/rige/infraestructura/sqlite/esquema";
+import { RepositorioResolucionesSqlite } from "../../paquetes/rige/infraestructura/sqlite/resoluciones";
+import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
 import { crearEntornoMemoria } from "./entorno-memoria";
 import { resolver } from "./resolver";
 

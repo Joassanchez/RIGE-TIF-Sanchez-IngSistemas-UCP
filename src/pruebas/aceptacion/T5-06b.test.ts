@@ -6,10 +6,10 @@ import { normalizarRutaTemporal } from "../../herramientas/decisiones-nativas/re
 import { compararConCapturaNativa } from "../utilidades/comparacion-nativa";
 import { copiarEscenario, type OpcionesEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consultar-permiso";
-import { consultarHallazgos } from "../../paquetes/rige/aplicacion/casos-uso/consultar-hallazgos";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
+import { consultarHallazgos } from "../../paquetes/rige/aplicacion/diagnostico";
 
 const escenarios = join(import.meta.dir, "../escenarios");
 const manifiesto = JSON.parse(readFileSync(join(escenarios, "MANIFIESTO.json"), "utf8")) as Manifiesto;

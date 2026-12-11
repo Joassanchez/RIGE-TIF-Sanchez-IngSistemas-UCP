@@ -3,8 +3,8 @@
   "compilerOptions": { "types": ["bun"] },
   "include": ["pruebas/**/*.ts", "paquetes/**/*.test.ts", "herramientas/**/*.ts"],
   "references": [
-    { "path": "./paquetes/nucleo" },
-    { "path": "./paquetes/opencode" },
+    { "path": "./paquetes/contratos" },
+    { "path": "./paquetes/rige/tsconfig.dominio.json" },
     { "path": "./paquetes/rige" },
     { "path": "./paquetes/ui" }
   ]

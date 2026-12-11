@@ -84,7 +84,7 @@ function ejecutar(): number {
         const traza = join(copia.raiz, "strace.log");
         const proceso = Bun.spawnSync([
           ...(strace ? ["strace", "-f", "-yy", "-e", "trace=connect,sendto,sendmsg", "-o", traza] : []),
-          process.execPath, "paquetes/rige/arranque/rige.ts", ...comando.args, "--proyecto", proyecto,
+          process.execPath, "paquetes/rige/arranque.ts", ...comando.args, "--proyecto", proyecto,
         ], { cwd: raiz, env, stdout: "pipe", stderr: "pipe", timeout: 30000 });
         if (proceso.signalCode || proceso.exitCode === 70) throw new Error(`Falla interna: ${escenario.id}/${comando.id}`);
         if (strace) {

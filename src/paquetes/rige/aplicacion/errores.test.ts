@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { errorDesdeAnalisis } from "./errores";
-import { ejecutarCli, type CasosUsoCli } from "../interfaces/cli/ejecutar";
+import { ejecutarCli, type CasosUsoCli } from "../cli/ejecutar";
 
 describe("S-4 ADR-058", () => {
   test.each([

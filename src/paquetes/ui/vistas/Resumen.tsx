@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { analizarProyecto, type ErrorApi, type RespuestaCredenciales, type ResumenResolucionApi } from "../api/cliente";
 import { Badge } from "../componentes/Badge";
 import { ErrorBanner } from "../componentes/ErrorBanner";
 import type { VistaWorkspace } from "../componentes/Sidebar";
-import type { RespuestaEntradas, RespuestaHallazgos } from "../../rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaEntradas, RespuestaHallazgos } from "@rige/contratos/salidas";
 import { descargarJson, etiquetaEstadoVia, etiquetaModo, etiquetaVia, fechaLocal, nombreCortoProyecto } from "../utilidades/formato";
 
 export function VistaResumen({
@@ -31,8 +31,16 @@ export function VistaResumen({
 }) {
   const [reanalizando, setReanalizando] = useState(false);
   const [errorReanalisis, setErrorReanalisis] = useState<ErrorApi | null>(null);
+  const reanalisisAbortRef = useRef<AbortController | null>(null);
 
   const { agentes, sobre, id, versionHerramienta } = resumen;
+
+  useEffect(() => {
+    return () => {
+      reanalisisAbortRef.current?.abort();
+      reanalisisAbortRef.current = null;
+    };
+  }, [id, agentes.proyecto]);
   const nombreProyecto = nombreCortoProyecto(agentes.proyecto);
   const declarados = agentes.agentes.filter((a) => a.origen === "declarado").length;
   const totalHallazgos = hallazgos ? hallazgos.hallazgos.length : null;
@@ -48,15 +56,24 @@ export function VistaResumen({
   const activosOrdenados = [...agentes.agentes.filter((a) => !a.oculto), ...agentes.agentes.filter((a) => a.oculto)];
 
   const manejarReanalizar = async () => {
+    reanalisisAbortRef.current?.abort();
+    const controller = new AbortController();
+    reanalisisAbortRef.current = controller;
     setReanalizando(true);
     setErrorReanalisis(null);
-    const res = await analizarProyecto(agentes.proyecto);
-    setReanalizando(false);
-    if (!res.ok) {
-      setErrorReanalisis(res.error);
-      return;
+    try {
+      const res = await analizarProyecto(agentes.proyecto, undefined, controller.signal);
+      if (controller.signal.aborted) return;
+      setReanalizando(false);
+      if (!res.ok) {
+        setErrorReanalisis(res.error);
+        return;
+      }
+      alAbrirAnalisis(res.valor.id, res.valor.id === id ? "Sin cambios en disco (foto vigente reutilizada)" : `Nuevo análisis #${res.valor.id}`);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      if (!controller.signal.aborted) setReanalizando(false);
     }
-    alAbrirAnalisis(res.valor.id, res.valor.id === id ? "Sin cambios en disco (foto vigente reutilizada)" : `Nuevo análisis #${res.valor.id}`);
   };
 
   return (
@@ -145,24 +162,24 @@ export function VistaResumen({
           <div className="metric">
             <dt className="metric__label">Agentes activos</dt>
             <dd className="metric__value">{agentes.agentes.length}</dd>
-            <span className="metric__hint">{declarados} declarado(s)</span>
+            <dd className="metric__hint">{declarados} declarado(s)</dd>
           </div>
           <div className="metric">
             <dt className="metric__label">Análisis guardados</dt>
             <dd className="metric__value">{analisisGuardados ?? "—"}</dd>
-            <span className="metric__hint">retención máxima 20</span>
+            <dd className="metric__hint">retención máxima 20</dd>
           </div>
           <div className="metric">
             <dt className="metric__label">Entradas leídas</dt>
             <dd className="metric__value">{entradasObservadas.length}</dd>
-            <span className="metric__hint">{ilegibles} ilegibles</span>
+            <dd className="metric__hint">{ilegibles} ilegibles</dd>
           </div>
           <div className="metric">
             <dt className="metric__label">Hallazgos en vivo</dt>
             <dd className="metric__value">{totalHallazgos ?? "—"}</dd>
-            <span className="metric__hint">
+            <dd className="metric__hint">
               {totalHallazgos === null ? "sin dato" : totalHallazgos > 0 ? "requieren atención" : "estado limpio"}
-            </span>
+            </dd>
           </div>
         </dl>
       </section>
@@ -191,7 +208,18 @@ export function VistaResumen({
                 </tr>
               ) : (
                 activosOrdenados.map((a) => (
-                  <tr key={a.nombre} className="row-clickable" onClick={() => alAbrirAgente(a.nombre)}>
+                  <tr
+                    key={a.nombre}
+                    className="row-clickable"
+                    tabIndex={0}
+                    onClick={() => alAbrirAgente(a.nombre)}
+                    onKeyDown={(ev) => {
+                      if (ev.key === "Enter" || ev.key === " ") {
+                        ev.preventDefault();
+                        alAbrirAgente(a.nombre);
+                      }
+                    }}
+                  >
                     <td>
                       <div className="cell-badges">
                         <strong>{a.nombre}</strong>

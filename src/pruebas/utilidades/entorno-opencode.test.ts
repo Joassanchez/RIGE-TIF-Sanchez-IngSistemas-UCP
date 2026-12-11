@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { crearEntornoOpenCode } from "./entorno-opencode";
-import { contextoOpenCode } from "../../paquetes/opencode/contexto";
+import { contextoOpenCode } from "../../paquetes/rige/opencode/contexto";
 
 describe("T3-01-c1 P-6 entorno soportado por defecto", () => {
   test("incluye 1.18.25, conserva entradas y git del PATH, y admite las rutas de cada prueba", () => {

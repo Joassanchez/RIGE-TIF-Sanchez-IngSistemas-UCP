@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Respuesta de valores por agente HTTP de RIGE v2",
+  "type": "object",
+  "properties": {
+    "respuesta": { "type": "object" },
+    "sobre": { "type": "object" }
+  },
+  "required": ["respuesta", "sobre"],
+  "additionalProperties": false
+}

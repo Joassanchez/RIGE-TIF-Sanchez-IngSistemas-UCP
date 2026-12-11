@@ -19,11 +19,15 @@ export interface Token {
 
 const raiz = resolve(import.meta.dir, "../..");
 const normalizar = (ruta: string) => posix.normalize(ruta.replaceAll("\\", "/"));
-const directorioEsquemas = normalizar(resolve(raiz, "esquemas/almacen"));
+const directorioSqlite = normalizar(resolve(raiz, "paquetes/rige/infraestructura/sqlite"));
 const modulo = (ruta: string) => {
   const partes = normalizar(ruta).split("/");
   if (partes[0] !== "paquetes") return "fuera";
-  return partes[1] === "rige" ? `rige/${partes[2]}` : partes[1] ?? "fuera";
+  if (partes[1] === "rige") {
+    if (partes[2] === "arranque.ts") return "rige/arranque";
+    return `rige/${partes[2]}`;
+  }
+  return partes[1] ?? "fuera";
 };
 const runtime = new Set(builtinModules.map((nombre) => nombre.replace(/^node:/, "")));
 const red = new Set(["http", "https", "http2", "net", "tls", "dgram", "dns"]);
@@ -139,17 +143,20 @@ function permitidoLocal(origen: string, destino: string): boolean {
   const desde = modulo(origen);
   const hacia = modulo(destino);
   if (/\.test(?:\.[cm]?[jt]sx?)?$/.test(destino)) return false;
-  if (desde === "nucleo") return hacia === "nucleo";
-  if (desde === "opencode") return hacia === "opencode" || hacia === "nucleo";
-  if (desde === "rige/aplicacion") return hacia === "rige/aplicacion" || hacia === "nucleo";
-  if (desde === "rige/adaptadores") {
-    return hacia === "nucleo" || destino.startsWith("paquetes/rige/aplicacion/puertos/")
+  if (desde === "contratos") return hacia === "contratos";
+  if (desde === "rige/dominio") return hacia === "rige/dominio";
+  if (desde === "rige/opencode") return hacia === "rige/opencode" || hacia === "rige/dominio";
+  if (desde === "rige/aplicacion") return hacia === "rige/aplicacion" || hacia === "rige/dominio" || hacia === "contratos";
+  if (desde === "rige/infraestructura") {
+    return hacia === "rige/dominio"
+      || /^paquetes\/rige\/aplicacion\/(?:puertos|limites)(?:\.|$)/.test(destino)
       || (hacia === desde && origen.split("/")[3] === destino.split("/")[3]);
   }
-  if (desde === "rige/interfaces") {
-    return hacia === desde || /^paquetes\/rige\/aplicacion\/(casos-uso\/|respuestas\/|errores(?:\.|$))/.test(destino);
+  if (desde === "rige/cli" || desde === "rige/web") {
+    return hacia === desde || hacia === "contratos"
+      || /^paquetes\/rige\/aplicacion\/(?:analisis|consultas|diagnostico|historial|observacion|respuestas|errores)(?:\.|$)/.test(destino);
   }
-  if (desde === "ui") return hacia === "ui";
+  if (desde === "ui") return hacia === "ui" || hacia === "contratos";
   return desde === "rige/arranque" && hacia !== "fuera";
 }
 
@@ -163,14 +170,14 @@ function nombresImportados(clausula: Token[]): string[] {
 }
 
 function permitidoSql(origen: string, destino: string, literal: string): boolean {
-  if (!origen.startsWith("paquetes/rige/adaptadores/almacen-sqlite/")
-    || !/^esquemas\/almacen\/.+\.sql$/.test(destino)
+  if (!origen.startsWith("paquetes/rige/infraestructura/sqlite/")
+    || !/^paquetes\/rige\/infraestructura\/sqlite\/.+\.sql$/.test(destino)
     || (!literal.startsWith(".") && literal === destino)) return false;
   const ruta = resolve(raiz, destino);
   if (!existsSync(ruta)) return false;
   // El destino fisico tambien debe quedar dentro del directorio autorizado.
   const real = normalizar(realpathSync(ruta));
-  return real.startsWith(`${directorioEsquemas}/`) && real.endsWith(".sql") && statSync(real).isFile();
+  return real.startsWith(`${directorioSqlite}/`) && real.endsWith(".sql") && statSync(real).isFile();
 }
 
 export function analizarFuente(archivo: string, codigo: string, opciones: OpcionesAnalisis = {}): HallazgoDependencia[] {
@@ -193,9 +200,9 @@ export function analizarFuente(archivo: string, codigo: string, opciones: Opcion
   }
   const hallazgos: HallazgoDependencia[] = [];
   for (const { destino } of imports) {
-    if (destinos(archivo, destino).some(d => /^paquetes\/opencode\/sustituciones(?:\.[cm]?[jt]s)?$/.test(d))
+    if (destinos(archivo, destino).some(d => /^paquetes\/rige\/opencode\/sustituciones(?:\.[cm]?[jt]s)?$/.test(d))
       && !archivo.startsWith("pruebas/")
-      && !["paquetes/opencode/lector.ts", "paquetes/opencode/sustituciones-oraculo.ts"].includes(archivo)) {
+      && !["paquetes/rige/opencode/lector.ts", "paquetes/rige/opencode/sustituciones-oraculo.ts"].includes(archivo)) {
       hallazgos.push({ archivo, motivo: `Importacion del motor privado no autorizada: ${destino}` });
     }
     if (/(?:^|\/)sustituciones-oraculo(?:\.[cm]?[jt]s)?$/.test(destino.replaceAll("\\", "/"))
@@ -222,36 +229,31 @@ export function analizarFuente(archivo: string, codigo: string, opciones: Opcion
       let permitido = false;
       let motivo = `Dependencia no permitida: ${entrada.destino} -> ${destino}`;
       const nombreRuntime = destino.replace(/^node:/, "");
-      if (destino.endsWith(".sql") || entrada.destino.endsWith(".sql")) {
+      if (/\.sql(?:\/|$)/.test(destino) || /\.sql(?:\/|$)/.test(entrada.destino)) {
         permitido = permitidoSql(archivo, destino, entrada.destino);
-        if (!archivo.startsWith("paquetes/rige/adaptadores/almacen-sqlite/")) {
+        if (!archivo.startsWith("paquetes/rige/infraestructura/sqlite/")) {
           motivo = `Origen SQL no autorizado: ${entrada.destino} -> ${destino}`;
         }
       } else if (destino.startsWith("paquetes/")) {
-        const soloTipoUi = modulo(archivo) === "ui"
-          && /^paquetes\/rige\/aplicacion\/respuestas\//.test(destino)
-          && !scanner.some((s) => s.path === entrada.destino)
-          && entrada.clausula[0]?.valor === "import"
-          && entrada.clausula[1]?.valor === "type";
-        permitido = soloTipoUi || (permitidoLocal(archivo, destino)
-          && !(entrada.destino.startsWith(".") && archivo.split("/")[1] !== destino.split("/")[1]));
+        permitido = permitidoLocal(archivo, destino)
+          && !(entrada.destino.startsWith(".") && archivo.split("/")[1] !== destino.split("/")[1]);
         const origenPaquete = archivo.split("/")[1];
         const destinoPaquete = destino.split("/")[1];
-        if (!soloTipoUi && opciones.dependencias && origenPaquete !== destinoPaquete
+        if (opciones.dependencias && origenPaquete !== destinoPaquete
           && opciones.dependencias[`@rige/${destinoPaquete}`] !== "workspace:*") permitido = false;
       } else if (nombreRuntime === "fs") {
         const nombres = nombresImportados(entrada.clausula);
-        permitido = nombres.length > 0 && (archivo.startsWith("paquetes/rige/adaptadores/sistema/")
+        permitido = nombres.length > 0 && (archivo.startsWith("paquetes/rige/infraestructura/sistema/")
           ? nombres.every((nombre) => lecturas.has(nombre))
-          : archivo.startsWith("paquetes/rige/adaptadores/almacen-sqlite/") && nombres.every((nombre) => nombre === "mkdirSync"));
+          : archivo.startsWith("paquetes/rige/infraestructura/sqlite/") && nombres.every((nombre) => nombre === "mkdirSync"));
       } else if (destino === "bun:sqlite") {
-        permitido = archivo.startsWith("paquetes/rige/adaptadores/almacen-sqlite/");
+        permitido = archivo.startsWith("paquetes/rige/infraestructura/sqlite/");
       } else if (runtime.has(nombreRuntime)) {
         permitido = auxiliaresRuntime.has(nombreRuntime.split("/")[0]!) && !red.has(nombreRuntime.split("/")[0]!)
-          && ["rige/adaptadores", "rige/interfaces", "rige/arranque"].includes(modulo(archivo))
+          && ["rige/infraestructura", "rige/cli", "rige/web", "rige/arranque"].includes(modulo(archivo))
           && nombreRuntime !== "fs/promises";
       } else if (destino === "jsonc-parser") {
-        permitido = modulo(archivo) === "opencode" && opciones.dependencias?.[destino] === "3.3.1";
+        permitido = modulo(archivo) === "rige/opencode" && opciones.dependencias?.[destino] === "3.3.1";
       } else if (["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime"].includes(destino)) {
         permitido = modulo(archivo) === "ui"
           && opciones.dependencias?.react === "19.3.1"
@@ -272,9 +274,9 @@ interface Manifiesto {
 
 export function analizarManifiesto(paquete: string, manifiesto: Manifiesto): HallazgoDependencia[] {
   const permitidas: Record<string, Record<string, string>> = {
-    nucleo: {}, opencode: { "@rige/nucleo": "workspace:*", "jsonc-parser": "3.3.1" },
-    rige: { "@rige/nucleo": "workspace:*", "@rige/opencode": "workspace:*" },
-    ui: { react: "19.3.1", "react-dom": "19.3.1" },
+    contratos: {},
+    rige: { "@rige/contratos": "workspace:*", "jsonc-parser": "3.3.1" },
+    ui: { "@rige/contratos": "workspace:*", react: "19.3.1", "react-dom": "19.3.1" },
   };
   const permitidasDev: Record<string, Record<string, string>> = {
     ui: { "@types/react": "19.3.3", "@types/react-dom": "19.3.0" },
@@ -313,7 +315,7 @@ export function listarFuentes(directorio: string): string[] {
 
 export async function comprobarDependencias(): Promise<HallazgoDependencia[]> {
   const hallazgos: HallazgoDependencia[] = [];
-  for (const paquete of ["nucleo", "opencode", "rige", "ui"]) {
+  for (const paquete of ["contratos", "rige", "ui"]) {
     const manifiesto: Manifiesto = await Bun.file(resolve(raiz, "paquetes", paquete, "package.json")).json();
     hallazgos.push(...analizarManifiesto(paquete, manifiesto));
     for (const ruta of listarFuentes(resolve(raiz, "paquetes", paquete))) {
@@ -328,15 +330,17 @@ export async function comprobarDependencias(): Promise<HallazgoDependencia[]> {
 
 export function analizarIdentificaciones(archivo: string, codigo: string): HallazgoDependencia[] {
   archivo = normalizar(archivo);
-  return archivo.startsWith("paquetes/nucleo/") && /opencode/i.test(codigo)
+  return (archivo.startsWith("paquetes/rige/dominio/") || archivo.startsWith("paquetes/contratos/")) && /opencode/i.test(codigo)
     ? [{ archivo, motivo: "Identificacion de herramienta en la fuente original del nucleo" }] : [];
 }
 
 export async function comprobarIdentificaciones(): Promise<HallazgoDependencia[]> {
   const hallazgos: HallazgoDependencia[] = [];
-  for (const ruta of listarFuentes(resolve(raiz, "paquetes/nucleo"))) {
-    const archivo = `paquetes/nucleo/${normalizar(ruta)}`;
-    hallazgos.push(...analizarIdentificaciones(archivo, await Bun.file(resolve(raiz, archivo)).text()));
+  for (const paquete of ["rige/dominio", "contratos"]) {
+    for (const ruta of listarFuentes(resolve(raiz, "paquetes", paquete))) {
+      const archivo = `paquetes/${paquete}/${normalizar(ruta)}`;
+      hallazgos.push(...analizarIdentificaciones(archivo, await Bun.file(resolve(raiz, archivo)).text()));
+    }
   }
   return hallazgos.sort((a, b) => a.archivo.localeCompare(b.archivo));
 }
@@ -359,9 +363,9 @@ export function analizarGlobales(archivo: string, codigo: string): HallazgoDepen
       && [".", "?."].includes(lista[indice - 1]?.valor ?? ""));
     const asignacion = !token.cadena && lista[indice - 1]?.valor === "=";
     if (![".", "[", "?."].includes(acceso ?? "") && !global && !asignacion) continue;
-    if (token.valor === "process" && archivo === "paquetes/rige/arranque/rige.ts") continue;
+    if (token.valor === "process" && archivo === "paquetes/rige/arranque.ts") continue;
     if (token.valor === "Bun" && acceso === "." && lista[indice + 2]?.valor === "serve"
-      && archivo === "paquetes/rige/interfaces/web/servidor.ts") continue;
+      && archivo === "paquetes/rige/web/servidor.ts") continue;
     hallazgos.push({ archivo, motivo: `Global no permitido: ${token.valor}` });
   }
   return hallazgos;

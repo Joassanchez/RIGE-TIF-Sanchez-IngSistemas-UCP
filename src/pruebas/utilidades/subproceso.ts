@@ -13,7 +13,7 @@ export function puertoLibre(): number {
 
 export function lanzar(temporal: string, argumentos: readonly string[], variables: Record<string, string> = {}, carpetaActual = raiz):
   { codigo: number | null; salida: string; error: string } {
-  const proceso = Bun.spawnSync([process.execPath, resolve(raiz, "paquetes/rige/arranque/rige.ts"), ...argumentos], {
+  const proceso = Bun.spawnSync([process.execPath, resolve(raiz, "paquetes/rige/arranque.ts"), ...argumentos], {
     cwd: carpetaActual,
     env: { ...crearEntornoAislado(temporal, process.env), BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0", RIGE_PUERTO: String(puertoLibre()), ...variables },
     stdout: "pipe", stderr: "pipe", timeout: 10000,
@@ -46,7 +46,7 @@ export async function lanzarServidor(temporal: string, variables: Record<string,
     if (esquema.codigo !== 0) throw new Error(`No se pudo preparar el almacén de prueba: ${esquema.error}`);
   }
   const puerto = Number(variables.RIGE_PUERTO ?? puertoLibre());
-  const proceso = Bun.spawn([process.execPath, "paquetes/rige/arranque/rige.ts", "servir"], {
+  const proceso = Bun.spawn([process.execPath, "paquetes/rige/arranque.ts", "servir"], {
     cwd: raiz,
     env: { ...crearEntornoAislado(temporal, process.env), BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0", RIGE_PUERTO: String(puerto), ...variables },
     stdout: "pipe", stderr: "pipe",

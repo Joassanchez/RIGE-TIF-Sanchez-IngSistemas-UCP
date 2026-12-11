@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { RespuestaPermiso } from "../../paquetes/rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaPermiso } from "../../paquetes/rige/aplicacion/respuestas";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
 import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal, type RespuestaJsonLocal } from "./seguir-redireccion";

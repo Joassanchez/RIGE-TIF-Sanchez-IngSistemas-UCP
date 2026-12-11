@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { borrarTemporal } from "../pruebas/utilidades/borrar-temporal";
 import { copiarEscenario } from "../pruebas/utilidades/escenario";
 import { entornoDeReferencia, type ReferenciaEntorno } from "../pruebas/utilidades/entorno-referencia";
 import { comparar, marcadorRelativoRaiz, normalizarRutas } from "./referencias-nativas/comparar";
@@ -35,7 +36,7 @@ function normalizarReglas(reglas: readonly ReglaPlano[], directorio: string, hog
 }
 
 function ejecutarRigeReglas(raizSrc: string, proyecto: string, agente: string, env: Record<string, string>): { codigo: number; cadena?: ReglaPlano[]; error: string } {
-  const proc = Bun.spawnSync([process.execPath, "./paquetes/rige/arranque/rige.ts", "reglas", "--proyecto", proyecto, "--agente", agente, "--json"], {
+  const proc = Bun.spawnSync([process.execPath, "./paquetes/rige/arranque.ts", "reglas", "--proyecto", proyecto, "--agente", agente, "--json"], {
     cwd: raizSrc,
     env,
     stdout: "pipe",
@@ -55,7 +56,7 @@ function ejecutarRigeReglas(raizSrc: string, proyecto: string, agente: string, e
 
 function ejecutarRigePermiso(raizSrc: string, proyecto: string, agente: string, herramienta: string, objetivo: string, env: Record<string, string>): { decision: string; ofrecida: boolean } {
   const proc = Bun.spawnSync([
-    process.execPath, "./paquetes/rige/arranque/rige.ts", "permiso",
+    process.execPath, "./paquetes/rige/arranque.ts", "permiso",
     "--proyecto", proyecto, "--agente", agente, "--herramienta", herramienta, "--objetivo", objetivo, "--json",
   ], { cwd: raizSrc, env, stdout: "pipe", stderr: "pipe", timeout: 60000 });
   if (proc.exitCode !== 0) throw new Error(`rige permiso fallo (${proc.exitCode}): ${proc.stderr.toString().trim()}`);
@@ -256,14 +257,14 @@ async function ejecutar(): Promise<number> {
     : undefined;
   if (!variante) throw new Error(`Binario no verificado (${plataforma}); SHA-256: ${hash}`);
 
-  const hogarVer = mkdtempSync(join(tmpdir(), "rige-dif-ver-"));
+  const hogarVer = realpathSync.native(mkdtempSync(join(tmpdir(), "rige-dif-ver-")));
   try {
     const v = Bun.spawnSync([binario, "--version"], { env: entornoAislado(hogarVer), stdout: "pipe", stderr: "pipe", timeout: 120000 });
     if (v.exitCode !== 0 || v.stdout.toString().trim() !== "1.18.25") {
       throw new Error(`Version nativa inesperada: ${v.stdout.toString().trim()}`);
     }
   } finally {
-    rmSync(hogarVer, { recursive: true, force: true });
+    borrarTemporal(hogarVer);
   }
 
   console.log(`diferencial binario: ${variante}@1.18.25 | semilla=${semilla}`);
@@ -327,7 +328,7 @@ async function ejecutar(): Promise<number> {
   // Bloque B: 20 casos limite generados deterministamente con semilla fija
   const generados = generarCasos(semilla, 20);
   for (const caso of generados) {
-    const rootTmp = mkdtempSync(join(tmpdir(), `rige-dif-${caso.id}-`));
+    const rootTmp = realpathSync.native(mkdtempSync(join(tmpdir(), `rige-dif-${caso.id}-`)));
     try {
       const hogar = join(rootTmp, "hogar");
       const cfgDir = join(hogar, ".config/opencode");
@@ -359,7 +360,7 @@ async function ejecutar(): Promise<number> {
       console.error(`  [B] ${caso.id}: FALLO -> ${e instanceof Error ? e.message : String(e)}`);
       fallos++;
     } finally {
-      rmSync(rootTmp, { recursive: true, force: true });
+      borrarTemporal(rootTmp);
     }
   }
 

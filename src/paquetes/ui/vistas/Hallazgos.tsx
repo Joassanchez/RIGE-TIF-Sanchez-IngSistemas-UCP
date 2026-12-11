@@ -1,7 +1,7 @@
 import type { ErrorApi, RespuestaCredenciales } from "../api/cliente";
 import { Badge } from "../componentes/Badge";
 import { ErrorBanner } from "../componentes/ErrorBanner";
-import type { RespuestaHallazgos } from "../../rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaHallazgos } from "@rige/contratos/salidas";
 import {
   copiarAlPortapapeles,
   descargarJson,

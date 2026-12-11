@@ -8,15 +8,15 @@ import { consultarCadenas } from "../utilidades/cadenas";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
 import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
 import { validarEsquema } from "../utilidades/validar-esquema";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { resolver } from "../../paquetes/nucleo/resolucion/resolver";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { resolver } from "../../paquetes/rige/dominio/resolucion/resolver";
 import { crearResolucionGuardadaAnterior } from "../utilidades/resolucion-guardada";
 import { crearInstalacionOpenCode } from "../utilidades/instalacion-opencode";
-import { consultarEntradas } from "../../paquetes/rige/aplicacion/casos-uso/consultar-entradas";
-import { consultarValores } from "../../paquetes/rige/aplicacion/casos-uso/consultar-valores";
-import { consultarAgentes } from "../../paquetes/rige/aplicacion/casos-uso/consultar-agentes";
-import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consultar-permiso";
+import { consultarEntradas } from "../../paquetes/rige/aplicacion/diagnostico";
+import { consultarValores } from "../../paquetes/rige/aplicacion/consultas";
+import { consultarAgentes } from "../../paquetes/rige/aplicacion/consultas";
+import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
 
 function dependencias(escenario: ReturnType<typeof preparar>) {
   return { adaptador: adaptadorOpenCode, entorno: new EntornoLecturaSistema({ plataforma: process.platform, entorno: escenario.env }),

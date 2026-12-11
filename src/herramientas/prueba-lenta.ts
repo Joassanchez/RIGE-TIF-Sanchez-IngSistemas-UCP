@@ -5,7 +5,7 @@ import { copiarProyectoTemporal } from "../pruebas/utilidades/proyecto-temporal"
 import { crearEntornoAislado } from "../pruebas/utilidades/entorno-aislado";
 
 const raizReal = resolve(import.meta.dir, "..");
-const relativa = "paquetes/rige/aplicacion/puertos/almacen.ts";
+const relativa = "paquetes/rige/aplicacion/puertos.ts";
 const resumenReal = () => new Bun.CryptoHasher("sha256").update(readFileSync(join(raizReal, relativa))).digest("hex");
 const resumen = resumenReal();
 const copia = copiarProyectoTemporal(raizReal);

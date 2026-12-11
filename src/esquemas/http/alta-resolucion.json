@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Alta de resolución HTTP de RIGE v2",
+  "type": "object",
+  "properties": {
+    "esquema": { "const": 2 },
+    "id": { "type": "integer", "minimum": 1 }
+  },
+  "required": ["esquema", "id"],
+  "additionalProperties": false
+}

@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { ErrorApi } from "../api/cliente";
 import { Badge } from "../componentes/Badge";
 import { ErrorBanner } from "../componentes/ErrorBanner";
-import type { RespuestaEntradas } from "../../rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaEntradas } from "@rige/contratos/salidas";
 import {
   descargarJson,
   etiquetaEstadoVia,

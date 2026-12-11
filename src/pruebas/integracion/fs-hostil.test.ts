@@ -2,8 +2,8 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { EntornoLecturaSistema, ErrorLecturaArchivo } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { ObservadorEntradasSistema } from "../../paquetes/rige/adaptadores/sistema/observador-entradas";
+import { EntornoLecturaSistema, ErrorLecturaArchivo } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { ObservadorEntradasSistema } from "../../paquetes/rige/infraestructura/sistema/observador-entradas";
 import { borrarTemporal } from "../utilidades/borrar-temporal";
 
 const temporales: string[] = [];

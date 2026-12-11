@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { borrarTemporal } from "../pruebas/utilidades/borrar-temporal";
 import { copiarEscenario, type OpcionesEscenario } from "../pruebas/utilidades/escenario";
 import { entornoDeReferencia, type ReferenciaEntorno } from "../pruebas/utilidades/entorno-referencia";
 import type { Manifiesto } from "./cobertura";
@@ -51,7 +52,7 @@ async function ejecutar(): Promise<number> {
   try {
     const version = Bun.spawnSync([binario, "--version"], { env: entorno(hogarVersion), stdout: "pipe", stderr: "pipe", timeout: 120000 });
     if (version.exitCode !== 0 || version.stdout.toString().trim() !== "1.18.25") throw new Error(`Version no verificada; SHA-256: ${hash}`);
-  } finally { rmSync(hogarVersion, { recursive: true, force: true }); }
+  } finally { borrarTemporal(hogarVersion); }
   if (cache) mkdirSync(cache, { recursive: true });
   const pendientes: { archivo: string; referencia: Record<string, unknown>; decisiones: DecisionNativa[] }[] = [];
   let codigo = 0;

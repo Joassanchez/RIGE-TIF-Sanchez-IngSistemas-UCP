@@ -8,9 +8,9 @@ Los objetos de estructura fija rechazan campos extra; los diccionarios de
 reglas y valores JSON admiten nombres libres con contenido tipado.
 
 Estos esquemas son la fuente de verdad de los tipos publicos. El comando
-`bun herramientas/tipos-salida.ts` genera
-`paquetes/rige/aplicacion/respuestas/contrato-generado.ts`; una prueba exige
-que el archivo versionado coincida con la generacion. No se edita a mano.
+`bun herramientas/tipos-salida.ts` genera `paquetes/contratos/salidas.ts` y
+`paquetes/contratos/http.ts` (desde `esquemas/http/*.json`); una prueba exige
+que los archivos versionados coincidan con la generacion. No se editan a mano.
 
 `pruebas/utilidades/validar-esquema.ts` valida el subconjunto utilizado sin
 dependencias y lanza ante keywords desconocidas. `$ref` solo admite punteros

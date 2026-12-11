@@ -71,7 +71,7 @@ try {
 
     Write-Host '==> 7. Comprobando hallazgos.test.ts (< 500 ms) ...'
     $reloj = [System.Diagnostics.Stopwatch]::StartNew()
-    & $bun test paquetes/opencode/hallazgos.test.ts
+    & $bun test paquetes/rige/opencode/hallazgos.test.ts
     $codigoPrueba = $LASTEXITCODE
     $reloj.Stop()
     if ($codigoPrueba -ne 0) { throw "hallazgos.test.ts termino con codigo $codigoPrueba." }
@@ -99,7 +99,7 @@ try {
     finally { $reserva.Stop() }
     $env:RIGE_PUERTO = [string] $puertoPrueba
     # Es el punto de entrada de bun run servir; un unico PID permite detenerlo completo.
-    $servidorProceso = Start-Process -FilePath $bun -ArgumentList './paquetes/rige/arranque/rige.ts', 'servir' `
+    $servidorProceso = Start-Process -FilePath $bun -ArgumentList './paquetes/rige/arranque.ts', 'servir' `
         -WorkingDirectory (Get-Location).Path -WindowStyle Hidden -PassThru `
         -RedirectStandardOutput (Join-Path $temporal 'servidor-salida.log') `
         -RedirectStandardError (Join-Path $temporal 'servidor-error.log')

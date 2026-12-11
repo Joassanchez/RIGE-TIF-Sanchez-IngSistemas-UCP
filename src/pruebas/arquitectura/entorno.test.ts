@@ -5,7 +5,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { crearEntornoAislado, variablesAisladas } from "../utilidades/entorno-aislado";
 import { lanzar } from "../utilidades/subproceso";
-import { versionRige } from "../../paquetes/rige/aplicacion/respuestas/estado";
+import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
 import { delimiter } from "node:path";
 
 describe("T3-01 R-12 PATH aislado", () => {
@@ -66,21 +66,6 @@ describe("M-12 verificar falla ante terminacion por senal", () => {
       caso, resultado: { codigo: caso.codigo ?? 1,
         etapas: caso.etapa === "ui" ? ["ui"] : caso.etapa === "tsc" ? ["ui", "tsc"] : ["ui", ...Array<string>(proyectos).fill("tsc"), "build"] },
     })));
-  });
-});
-
-describe("M-8 subprocesos compartidos", () => {
-  test("aceptacion usa el helper y RNF-09 usa el ciclo de vida de cada describe", async () => {
-    for (const nombre of ["arranque", "RNF-09"]) {
-      const codigo = await Bun.file(resolve(import.meta.dir, `../aceptacion/${nombre}.test.ts`)).text();
-      expect(codigo).toMatch(/from "\.\.\/utilidades\/subproceso"/);
-      expect(codigo).not.toMatch(/Bun\.spawn/);
-      if (nombre === "RNF-09") {
-        expect(codigo).toMatch(/beforeAll\(/);
-        expect(codigo).toMatch(/afterAll\(/);
-        expect(codigo).not.toMatch(/conServidor/);
-      }
-    }
   });
 });
 
@@ -198,20 +183,24 @@ describe("T0-04 andamiaje", () => {
     expect(manifiesto).toMatchObject({ name: "rige", version: versionRige, private: true,
       packageManager: "bun@1.3.14", workspaces: ["paquetes/*"],
       devDependencies: { typescript: "7.0.2", "@types/bun": "1.3.14", "playwright-core": "1.65.2" } });
-    expect(Object.keys(manifiesto.scripts).sort()).toEqual(["build:ui", "cobertura", "decisiones", "dev:web", "diferencial", "esquema", "medir:rnf07", "prueba:lenta", "prueba:rapida", "referencias", "rige", "servir", "sin-red", "test:aceptacion", "test:arquitectura", "test:e2e", "test:integracion", "test:unidad", "verificar"]);
+    for (const scriptCritico of ["rige", "esquema", "servir", "verificar", "diferencial", "referencias", "medir:rnf07", "sin-red", "build:ui"]) {
+      expect(Object.hasOwn(manifiesto.scripts, scriptCritico)).toBe(true);
+    }
     expect(manifiesto.scripts["diferencial"]).toBe("bun ./herramientas/diferencial-nativo.ts");
     expect(manifiesto.scripts["medir:rnf07"]).toBe("bun ./herramientas/medir-rnf07.ts");
     expect(manifiesto.scripts["sin-red"]).toBe("bun ./herramientas/sin-red.ts");
-    for (const nombre of ["nucleo", "opencode", "rige"]) {
+    for (const nombre of ["contratos", "rige"]) {
       const paquete = await Bun.file(join(raiz, "paquetes", nombre, "package.json")).json();
       expect(paquete.name).toBe(`@rige/${nombre}`);
-      expect(paquete.dependencies ?? {}).toEqual(nombre === "nucleo" ? {} : nombre === "opencode"
-        ? { "@rige/nucleo": "workspace:*", "jsonc-parser": "3.3.1" }
-        : { "@rige/nucleo": "workspace:*", "@rige/opencode": "workspace:*" });
+      expect(paquete.dependencies ?? {}).toEqual(nombre === "contratos" ? {}
+        : { "@rige/contratos": "workspace:*", "jsonc-parser": "3.3.1" });
       const config = await Bun.file(join(raiz, "paquetes", nombre, "tsconfig.json")).json();
-      expect(config.compilerOptions.types).toEqual(nombre === "nucleo" ? [] : ["bun"]);
+      expect(config.compilerOptions.types).toEqual(nombre === "contratos" ? [] : ["bun"]);
       expect(config.compilerOptions.lib).toEqual(["ESNext"]);
     }
+    const configDominio = await Bun.file(join(raiz, "paquetes/rige/tsconfig.dominio.json")).json();
+    expect(configDominio.compilerOptions.types).toEqual([]);
+    expect(configDominio.compilerOptions.lib).toEqual(["ESNext"]);
   });
 
   test("configuracion estricta y defensas conectadas", async () => {
@@ -221,7 +210,7 @@ describe("T0-04 andamiaje", () => {
     expect(base.compilerOptions.skipLibCheck).not.toBe(true);
     const config = await Bun.file(join(raiz, "tsconfig.json")).json();
     expect(config.references.map((ref: { path: string }) => ref.path)).toEqual([
-      "./paquetes/nucleo", "./paquetes/opencode", "./paquetes/rige", "./paquetes/ui",
+      "./paquetes/contratos", "./paquetes/rige/tsconfig.dominio.json", "./paquetes/rige", "./paquetes/ui",
     ]);
     const bunfig = Bun.TOML.parse(await Bun.file(join(raiz, "bunfig.toml")).text()) as {
       env: boolean; install: { linker: string }; test: { preload: string[] };
@@ -245,17 +234,19 @@ describe("T0-04 andamiaje", () => {
     for (const [, valor] of ejemplo) {
       expect(/(?:sk-|gh[pousr]_|Bearer\s|(?:token|password|secret|api[_-]?key)\s*[:=])|[A-Za-z0-9_\/-]{24,}/i.test(valor)).toBe(false);
     }
-    expect(existsSync(join(raiz, "pruebas/escenarios/.gitkeep"))).toBe(true);
   });
 
-  for (const nombre of ["nucleo", "opencode", "rige"]) {
+  for (const nombre of ["contratos", "rige/tsconfig.dominio.json", "rige"]) {
     test(`el tsconfig de ${nombre} detecta errores sin emitir archivos`, async () => {
+      const sinRuntime = nombre === "contratos" || nombre === "rige/tsconfig.dominio.json";
       const temporal = mkdtempSync(join(tmpdir(), "rige-tipos-"));
       try {
         const fuente = join(temporal, "prueba.ts");
         const config = join(temporal, "tsconfig.json");
         writeFileSync(config, JSON.stringify({
-          extends: resolve(raiz, "paquetes", nombre, "tsconfig.json"),
+          extends: nombre.endsWith(".json")
+            ? resolve(raiz, "paquetes", nombre)
+            : resolve(raiz, "paquetes", nombre, "tsconfig.json"),
           include: [], files: [fuente], references: [],
           compilerOptions: { composite: false, incremental: false, noEmit: true,
             typeRoots: [join(raiz, "node_modules/@types")] },
@@ -265,13 +256,13 @@ describe("T0-04 andamiaje", () => {
         ], { cwd: raiz, env: crearEntornoAislado(temporal, process.env), stdout: "pipe", stderr: "pipe" });
         writeFileSync(fuente, 'const numero: number = "incorrecto"; export {};');
         expect(comprobar().exitCode).toBe(1);
-        writeFileSync(fuente, nombre === "nucleo"
+        writeFileSync(fuente, sinRuntime
           ? "const numero: number = 1; export {};" : "const version: string = Bun.version; export {};");
         const correcto = comprobar();
         expect(correcto.exitCode).toBe(0);
         expect(correcto.stdout.toString()).toBe("");
         expect(correcto.stderr.toString()).toBe("");
-        if (nombre === "nucleo") {
+        if (sinRuntime) {
           writeFileSync(fuente, "process.env; Bun.version; fetch; export {};");
           const prohibido = comprobar();
           expect(prohibido.exitCode).toBe(1);

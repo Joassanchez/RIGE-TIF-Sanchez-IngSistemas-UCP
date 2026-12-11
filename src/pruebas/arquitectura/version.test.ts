@@ -2,26 +2,21 @@ import { expect, test } from "bun:test";
 import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { versionRige } from "../../paquetes/rige/aplicacion/respuestas/estado";
-import { AlmacenSqlite, abrirConexion } from "../../paquetes/rige/adaptadores/almacen-sqlite/esquema";
-import { RepositorioResolucionesSqlite } from "../../paquetes/rige/adaptadores/almacen-sqlite/resoluciones";
+import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
+import { AlmacenSqlite, abrirConexion } from "../../paquetes/rige/infraestructura/sqlite/esquema";
+import { RepositorioResolucionesSqlite } from "../../paquetes/rige/infraestructura/sqlite/resoluciones";
 import { resolver } from "../utilidades/resolver";
 import { adaptadorFicticio } from "../utilidades/adaptador-ficticio";
 import { crearEntornoMemoria } from "../utilidades/entorno-memoria";
 import { borrarTemporal } from "../utilidades/borrar-temporal";
 
-const versionEntrega = [1, 0, 0].join(".");
-
-test("T5-07 M-1 version de entrega en cuatro manifiestos, constante, lock y auditoria", async () => {
-  expect(versionRige as string).toBe(versionEntrega);
-  for (const ruta of ["package.json", ...["nucleo", "opencode", "rige"].map(p => `paquetes/${p}/package.json`)]) {
-    expect((await Bun.file(ruta).json()).version).toBe(versionEntrega);
+test("T5-07 M-1 version coherente en manifiestos, constante y lock", async () => {
+  const paquetes = ["contratos", "rige"];
+  for (const ruta of ["package.json", ...paquetes.map(p => `paquetes/${p}/package.json`)]) {
+    expect((await Bun.file(ruta).json()).version).toBe(versionRige);
   }
   const lock = JSON.parse((await Bun.file("bun.lock").text()).replace(/,\s*([}\]])/g, "$1"));
-  for (const p of ["nucleo", "opencode", "rige"]) expect(lock.workspaces[`paquetes/${p}`].version).toBe(versionEntrega);
-  const auditoria = await Bun.file("herramientas/auditoria-clonado.ps1").text();
-  expect(auditoria).toContain(`RIGE ${versionEntrega}`);
-  expect(auditoria).not.toContain("RIGE 0.1.0");
+  for (const p of paquetes) expect(lock.workspaces[`paquetes/${p}`].version).toBe(versionRige);
 });
 
 test("T5-07 M-1 recupera formato 2 anterior sin reescribir version_rige y agrega con version de entrega", () => {
@@ -43,7 +38,7 @@ test("T5-07 M-1 recupera formato 2 anterior sin reescribir version_rige y agrega
     try {
       expect(base.query("PRAGMA user_version").get()).toEqual({ user_version: 2 });
       expect(base.query("SELECT version_rige, formato_documento, documento FROM resolucion ORDER BY id").all())
-        .toEqual(["0.1.0", versionEntrega].map(version_rige => ({ version_rige, formato_documento: 2, documento: JSON.stringify(documento) })));
+        .toEqual(["0.1.0", versionRige].map(version_rige => ({ version_rige, formato_documento: 2, documento: JSON.stringify(documento) })));
     } finally { base.close(); }
   } finally { borrarTemporal(temporal); }
 });

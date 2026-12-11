@@ -1,12 +1,12 @@
 import { copyFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { RespuestaPermiso } from "../../paquetes/rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaPermiso } from "../../paquetes/rige/aplicacion/respuestas";
 import { copiarEscenario, type OpcionesEscenario } from "./escenario";
 import { crearEntornoAislado } from "./entorno-aislado";
 import type { DecisionNativa } from "../../herramientas/decisiones-nativas/registro";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consultar-permiso";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
 
 export interface ConsultaPermiso { agente: string; sujeto?: string; herramienta?: string; objetivo: string; lanzadoPor?: string; explicar?: boolean }
 export interface DecisionReferencia extends ConsultaPermiso {

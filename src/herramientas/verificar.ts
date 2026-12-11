@@ -1,6 +1,7 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { borrarTemporal } from "../pruebas/utilidades/borrar-temporal";
 
 const temporal = mkdtempSync(join(tmpdir(), "rige-verificar-"));
 let codigo = 0;
@@ -15,9 +16,11 @@ try {
   // La configuracion derivada conserva las opciones e inclusiones del original.
   if (!codigo) {
     for (const ruta of [".", ...raiz.references.map((referencia) => referencia.path)]) {
-      const original = resolve(ruta, "tsconfig.json");
+      const esArchivo = ruta.endsWith(".json");
+      const original = esArchivo ? resolve(ruta) : resolve(ruta, "tsconfig.json");
+      const dirFuentes = ruta === "." ? "pruebas" : esArchivo ? dirname(ruta) : ruta;
       const fuentes = [...new Bun.Glob("**/*.{ts,tsx}").scanSync({
-        cwd: resolve(ruta === "." ? "pruebas" : ruta), onlyFiles: true,
+        cwd: resolve(dirFuentes), onlyFiles: true,
       })].filter((archivo) => !archivo.replaceAll("\\", "/").split("/").includes("node_modules"));
       if (!fuentes.length) {
         console.error(`Typecheck pendiente (sin fuentes): ${ruta}`);
@@ -41,11 +44,11 @@ try {
   // El bundle comprueba el ensamblado, pero nunca se imprime ni queda en src/.
   if (!codigo) {
     codigo = Bun.spawnSync([
-      process.execPath, "build", "./paquetes/rige/arranque/rige.ts", "--target=bun",
+      process.execPath, "build", "./paquetes/rige/arranque.ts", "--target=bun",
       "--outdir", join(temporal, "bundle"),
     ], { stdout: "inherit", stderr: "inherit" }).exitCode ?? 1;
   }
 } finally {
-  rmSync(temporal, { recursive: true, force: true });
+  borrarTemporal(temporal);
 }
 process.exit(codigo);

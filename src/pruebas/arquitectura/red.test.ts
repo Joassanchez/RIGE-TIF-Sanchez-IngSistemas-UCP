@@ -59,15 +59,15 @@ async function comprobarRed(): Promise<HallazgoDependencia[]> {
 
 describe("T0-07 sin clientes de red", () => {
   test("T5-23 L-10 shebang permite analizar y conserva la deteccion de clientes", () => {
-    expect(analizarRed("paquetes/rige/arranque/rige.ts", '#!/usr/bin/env bun\nconst dato = 1;')).toEqual([]);
-    expect(analizarRed("paquetes/rige/arranque/rige.ts", '#!/usr/bin/env bun\nfetch("url");').length).toBeGreaterThan(0);
+    expect(analizarRed("paquetes/rige/arranque.ts", '#!/usr/bin/env bun\nconst dato = 1;')).toEqual([]);
+    expect(analizarRed("paquetes/rige/arranque.ts", '#!/usr/bin/env bun\nfetch("url");').length).toBeGreaterThan(0);
   });
   const modulos = ["node:http", "node:https", "node:net", "node:tls", "node:dgram", "undici"];
   const imports = modulos.flatMap(modulo => [`import "${modulo}";`, `import type { Cliente } from "${modulo}";`,
     `export type { Cliente } from "${modulo}";`, `type T = import("${modulo}").Cliente;`,
     `const cargar = () => import("${modulo}");`, `const cliente = require("${modulo}");`]);
   test("rechaza todas las formas de importar clientes de red", () => {
-    expect(imports.map(caso => ({ caso, resultado: analizarRed("paquetes/rige/interfaces/cli/sonda.ts", caso).length > 0 })))
+    expect(imports.map(caso => ({ caso, resultado: analizarRed("paquetes/rige/cli/sonda.ts", caso).length > 0 })))
       .toEqual(imports.map(caso => ({ caso, resultado: true })));
   });
   const globales = ['fetch("http://127.0.0.1:1");', 'globalThis.fetch("http://127.0.0.1:1");',
@@ -75,14 +75,14 @@ describe("T0-07 sin clientes de red", () => {
     'globalThis["fetch"]("http://127.0.0.1:1");',
     'fetch.preconnect("http://127.0.0.1:1");', 'const solicitud = fetch; solicitud("http://127.0.0.1:1");'];
   test("rechaza todos los clientes globales", () => {
-    expect(globales.map(caso => ({ caso, resultado: analizarRed("paquetes/rige/interfaces/web/sonda.ts", caso).length > 0 })))
+    expect(globales.map(caso => ({ caso, resultado: analizarRed("paquetes/rige/web/sonda.ts", caso).length > 0 })))
       .toEqual(globales.map(caso => ({ caso, resultado: true })));
   });
   test("permite servidor local y texto inerte sin interpretar comentarios o regex", () => {
     const casos = ['const ejemplo = \'fetch("url"); WebSocket\';', '// fetch("url"); WebSocket',
       'const patron = () => /fetch("external") WebSocket/;',
       'Bun.serve({hostname: "127.0.0.1", fetch: () => new Response("fija")});'];
-    expect(casos.map(caso => ({ caso, resultado: analizarRed("paquetes/rige/interfaces/web/servidor.ts", caso) })))
+    expect(casos.map(caso => ({ caso, resultado: analizarRed("paquetes/rige/web/servidor.ts", caso) })))
       .toEqual(casos.map(caso => ({ caso, resultado: [] })));
   });
   test("solo la ruta exacta reservada puede importar node:http", () => {
@@ -106,8 +106,8 @@ describe("T0-07 sin clientes de red", () => {
     expect(analizarRed(preloadReservado, 'import "node:https";').length).toBeGreaterThan(0);
   });
   test("no deja pasar imports calculados ni módulos sin prefijo node", () => {
-    expect(() => analizarRed("paquetes/nucleo/sonda.ts", 'import(destino);')).toThrow("no analizable");
-    expect(analizarRed("paquetes/rige/interfaces/sonda.ts", 'import "https";').length).toBeGreaterThan(0);
+    expect(() => analizarRed("paquetes/rige/dominio/sonda.ts", 'import(destino);')).toThrow("no analizable");
+    expect(analizarRed("paquetes/rige/web/sonda.ts", 'import "https";').length).toBeGreaterThan(0);
   });
   test("producto y arnes real no importan clientes fuera de la ruta reservada", async () => {
     expect(await comprobarRed()).toEqual([]);

@@ -3,10 +3,10 @@ import { mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { comparar, normalizarRutas } from "../../herramientas/referencias-nativas/comparar";
-import type { Resolucion } from "../../paquetes/nucleo/resolucion/tipos";
-import { consultarAgente, rutaDesdeTexto } from "../../paquetes/nucleo/resolucion/proyectar";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { ConfiguracionSistema } from "../../paquetes/rige/adaptadores/sistema/configuracion";
+import type { Resolucion } from "../../paquetes/rige/dominio/resolucion/tipos";
+import { consultarAgente, rutaDesdeTexto } from "../../paquetes/rige/dominio/resolucion/proyectar";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { ConfiguracionSistema } from "../../paquetes/rige/infraestructura/sistema/configuracion";
 import { borrarTemporal } from "../utilidades/borrar-temporal";
 import { crearEntornoMemoria } from "../utilidades/entorno-memoria";
 import { copiarEscenario } from "../utilidades/escenario";
@@ -160,7 +160,7 @@ describe("RNF-06 CA-2 T5-04 W-3", () => {
 
 describe("RNF-06 CA-3", () => {
   test("scripts sin elevacion, almacen en espacio de usuario y README de instalacion local sin privilegios", () => {
-    for (const archivo of ["package.json", "paquetes/nucleo/package.json", "paquetes/opencode/package.json", "paquetes/rige/package.json"]) {
+    for (const archivo of ["package.json", "paquetes/contratos/package.json", "paquetes/rige/package.json", "paquetes/ui/package.json"]) {
       const paquete = JSON.parse(readFileSync(join(import.meta.dir, "../..", archivo), "utf8")) as { scripts?: Record<string, string> };
       for (const comando of Object.values(paquete.scripts ?? {})) {
         expect(comando).not.toMatch(/\b(sudo|doas|runas|gsudo)(?:\.exe)?\b/i);

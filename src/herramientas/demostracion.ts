@@ -50,7 +50,7 @@ try {
   } else {
     const comando = separador < 0 ? [] : argumentos.slice(separador + 1);
     if (!comando.length) throw new Error("Use --preparar o -- <subcomando y opciones de RIGE>.");
-    const ejecutar = (args: string[]) => Bun.spawn([process.execPath, join(fuente, "paquetes/rige/arranque/rige.ts"), ...args], {
+    const ejecutar = (args: string[]) => Bun.spawn([process.execPath, join(fuente, "paquetes/rige/arranque.ts"), ...args], {
       cwd: fuente, env: entorno, stdout: "inherit", stderr: "inherit",
     });
     if (comando[0] === "servir") {

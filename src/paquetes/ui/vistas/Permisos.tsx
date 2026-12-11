@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { consultarPermisoApi, type ErrorApi } from "../api/cliente";
 import { BadgeEfecto } from "../componentes/Badge";
 import { ErrorBanner } from "../componentes/ErrorBanner";
-import type { RespuestaAgentes, RespuestaPermiso } from "../../rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaAgentes, RespuestaPermiso } from "@rige/contratos/salidas";
 import {
   comandoCliPermiso,
   copiarAlPortapapeles,
@@ -173,7 +173,14 @@ export function VistaPermisos({
               className="select"
               id="perm-agente"
               value={consulta.agente}
-              onChange={(ev) => alCambiarConsulta({ ...consulta, agente: ev.target.value })}
+              onChange={(ev) => {
+                const nuevoAgente = ev.target.value;
+                alCambiarConsulta({
+                  ...consulta,
+                  agente: nuevoAgente,
+                  lanzadoPor: consulta.lanzadoPor === nuevoAgente ? "" : consulta.lanzadoPor,
+                });
+              }}
             >
               {agentes.agentes.map((a) => (
                 <option key={a.nombre} value={a.nombre}>
@@ -184,8 +191,8 @@ export function VistaPermisos({
           </div>
 
           <div className="field">
-            <label>Forma de consulta</label>
-            <div className="segmented" role="group" aria-label="Forma de consulta">
+            <span id="perm-forma-label" className="field-label">Forma de consulta</span>
+            <div className="segmented" role="group" aria-labelledby="perm-forma-label">
               {(
                 [
                   ["sujeto", "Sujeto"],
@@ -263,7 +270,10 @@ export function VistaPermisos({
                   key={preset.etiqueta}
                   type="button"
                   className="chip-btn"
-                  onClick={() => alCambiarConsulta({ ...preset.datos, lanzadoPor: consulta.lanzadoPor })}
+                  onClick={() => alCambiarConsulta({
+                    ...preset.datos,
+                    lanzadoPor: consulta.lanzadoPor === preset.datos.agente ? "" : consulta.lanzadoPor,
+                  })}
                 >
                   {preset.etiqueta}
                 </button>

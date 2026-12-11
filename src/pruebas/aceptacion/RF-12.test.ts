@@ -4,18 +4,18 @@ import { join } from "node:path";
 import { copiarEscenario, type OpcionesEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
 import { validarEsquema } from "../utilidades/validar-esquema";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
 import { crearEntornoMemoria } from "../utilidades/entorno-memoria";
-import { consultarValores } from "../../paquetes/rige/aplicacion/casos-uso/consultar-valores";
-import { respuestaValores } from "../../paquetes/rige/aplicacion/casos-uso/proyectar-valores";
-import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consultar-permiso";
-import { consultarAgentes } from "../../paquetes/rige/aplicacion/casos-uso/consultar-agentes";
-import { consultarEntradas } from "../../paquetes/rige/aplicacion/casos-uso/consultar-entradas";
-import { consultarHallazgos } from "../../paquetes/rige/aplicacion/casos-uso/consultar-hallazgos";
-import type { DeclaracionUbicada, Resolucion } from "../../paquetes/nucleo/resolucion/tipos";
+import { consultarValores } from "../../paquetes/rige/aplicacion/consultas";
+import { respuestaValores } from "../../paquetes/rige/aplicacion/analisis";
+import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
+import { consultarAgentes } from "../../paquetes/rige/aplicacion/consultas";
+import { consultarEntradas } from "../../paquetes/rige/aplicacion/diagnostico";
+import { consultarHallazgos } from "../../paquetes/rige/aplicacion/diagnostico";
+import type { DeclaracionUbicada, Resolucion } from "../../paquetes/rige/dominio/resolucion/tipos";
 import { clavesOriginales, coordenadasOriginales, type ClaveOriginal } from "../utilidades/claves-originales";
 import type { Manifiesto } from "../../herramientas/cobertura";
 
@@ -205,7 +205,7 @@ describe("RF-12 CA-1 T3-07 R-5", () => {
 describe("RF-12 CA-2 T3-07 R-6", () => {
   test("la misma declaracion tiene la misma localizacion en la CLI y en la web, y las paginas no arman .posicion.linea por su cuenta", async () => {
     for (const dir of [
-      join(import.meta.dir, "../../paquetes/rige/interfaces/web"),
+      join(import.meta.dir, "../../paquetes/rige/web"),
       join(import.meta.dir, "../../paquetes/ui/componentes"),
       join(import.meta.dir, "../../paquetes/ui/vistas"),
     ]) {

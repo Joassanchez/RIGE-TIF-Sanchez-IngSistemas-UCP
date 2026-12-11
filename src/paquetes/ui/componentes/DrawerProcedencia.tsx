@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { RespuestaValores } from "../../rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaValores } from "@rige/contratos/salidas";
 import { contieneCredencialValor, enmascararValorCredencial } from "../utilidades/credenciales";
 import { etiquetaVia, formatearValor, nombreCortoProyecto, textoCortoUbicacion, vscodeHref } from "../utilidades/formato";
 import { Badge } from "./Badge";
@@ -57,7 +57,7 @@ export function DrawerProcedencia({
         if (ev.target === ev.currentTarget) alCerrar();
       }}
     >
-      <aside className="drawer" role="dialog" aria-label={`Procedencia de ${item.clave}`}>
+      <aside className="drawer" role="dialog" aria-modal="true" aria-label={`Procedencia de ${item.clave}`}>
         <div className="drawer__head">
           <div>
             <div className="drawer__meta">

@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { seccionHtml, textoHtml } from "../utilidades/html";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, posix, win32 } from "node:path";
 import { copiarEscenario, type OpcionesEscenario } from "../utilidades/escenario";
@@ -10,17 +9,17 @@ import { solicitarLocal } from "../utilidades/cliente-http-local";
 import { solicitarJsonLocal } from "./seguir-redireccion";
 import { decisionNativa } from "../utilidades/decision-nativa";
 import { validarEsquema } from "../utilidades/validar-esquema";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { abarca } from "../../paquetes/opencode/hallazgos";
-import { consultarEntradas } from "../../paquetes/rige/aplicacion/casos-uso/consultar-entradas";
-import { consultarHallazgos } from "../../paquetes/rige/aplicacion/casos-uso/consultar-hallazgos";
-import type { RespuestaHallazgos } from "../../paquetes/rige/aplicacion/respuestas/contrato-generado";
-import { rutaVisible } from "../../paquetes/rige/interfaces/presentacion/rutas";
-import { nombresHallazgos } from "../../paquetes/rige/interfaces/presentacion/vocabulario";
-import type { TipoHallazgo } from "../../paquetes/nucleo/hallazgos/tipos";
-import { explicarHallazgo } from "../../paquetes/nucleo/hallazgos/explicar";
-import { plantillasExplicacion, plantillasHallazgo } from "../../paquetes/opencode/reglas";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { abarca } from "../../paquetes/rige/opencode/hallazgos";
+import { consultarEntradas } from "../../paquetes/rige/aplicacion/diagnostico";
+import { consultarHallazgos } from "../../paquetes/rige/aplicacion/diagnostico";
+import type { RespuestaHallazgos } from "../../paquetes/rige/aplicacion/respuestas";
+import { rutaVisible } from "../../paquetes/rige/cli/presentacion/rutas";
+import { nombresHallazgos } from "../../paquetes/rige/cli/presentacion/vocabulario";
+import type { TipoHallazgo } from "../../paquetes/rige/dominio/hallazgos/tipos";
+import { explicarHallazgo } from "../../paquetes/rige/dominio/hallazgos/explicar";
+import { plantillasExplicacion, plantillasHallazgo } from "../../paquetes/rige/opencode/reglas";
 import type { DefectoSembrado, Manifiesto } from "../../herramientas/cobertura";
 
 const raiz = join(import.meta.dir, "../escenarios");
@@ -943,11 +942,6 @@ describe("T3-06 R-8", () => {
 
 function cliHallazgos(e: { raiz: string; proyecto: string; env: Record<string, string> }, opciones: readonly string[] = []) {
   return lanzar(e.raiz, ["hallazgos", "--proyecto", e.proyecto, ...opciones], e.env);
-}
-function datosWeb(cuerpo: string) {
-  const bloque = /<script type="application\/json" id="respuesta">([^]*?)<\/script>/.exec(cuerpo);
-  expect(bloque).not.toBeNull();
-  return JSON.parse(bloque![1]!);
 }
 const escaparHtml = (texto: string) => texto.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");

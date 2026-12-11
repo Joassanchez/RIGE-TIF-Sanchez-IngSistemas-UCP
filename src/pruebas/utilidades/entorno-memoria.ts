@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { posix, win32 } from "node:path";
-import type { EntornoLectura } from "../../paquetes/nucleo/contrato/entorno";
+import type { EntornoLectura } from "../../paquetes/rige/dominio/contrato/entorno";
 
 export function crearEntornoMemoria(opciones: {
   readonly archivos: Readonly<Record<string, string>>;

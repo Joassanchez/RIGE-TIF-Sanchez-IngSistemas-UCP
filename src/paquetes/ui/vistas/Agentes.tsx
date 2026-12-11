@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { obtenerValoresAgente, type ErrorApi, type ValoresAgenteApi } from "../api/cliente";
 import { Badge } from "../componentes/Badge";
 import { DrawerProcedencia } from "../componentes/DrawerProcedencia";
 import { ErrorBanner } from "../componentes/ErrorBanner";
-import type { RespuestaAgentes } from "../../rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaAgentes } from "@rige/contratos/salidas";
 import { usarFocoSlash } from "../utilidades/atajoBusqueda";
 import { contieneCredencialValor, enmascararValorCredencial } from "../utilidades/credenciales";
 import {
@@ -43,13 +43,19 @@ export function VistaAgentes({
   const [busqueda, setBusqueda] = useState(busquedaInicial);
   const [claveDrawer, setClaveDrawer] = useState<string | null>(null);
   const [reveladas, setReveladas] = useState<ReadonlySet<string>>(() => new Set());
+  const busquedaRef = useRef(busqueda);
   const { inputRef, manejarCambio } = usarFocoSlash((valor) => {
     setBusqueda(valor);
     alCambiarBusqueda(valor);
   });
 
   useEffect(() => {
+    busquedaRef.current = busqueda;
+  }, [busqueda]);
+
+  useEffect(() => {
     setBusqueda(busquedaInicial);
+    busquedaRef.current = busquedaInicial;
   }, [busquedaInicial]);
 
   useEffect(() => {
@@ -82,7 +88,7 @@ export function VistaAgentes({
           const tieneDeclaradas = res.valor.respuesta.valores.some(
             (item) => item.rastro.determinante.origen.tipo === "declarado",
           );
-          if (busquedaInicial.trim() === "" && tieneDeclaradas) {
+          if (busquedaRef.current.trim() === "" && tieneDeclaradas) {
             setFiltroGrupo("declaradas");
           } else {
             setFiltroGrupo("todas");
@@ -99,7 +105,7 @@ export function VistaAgentes({
 
   useEffect(() => {
     const manejarEscape = (ev: KeyboardEvent) => {
-      if (ev.key === "Escape" && claveDrawer !== null) {
+      if (!ev.defaultPrevented && ev.key === "Escape" && claveDrawer !== null) {
         setClaveDrawer(null);
       }
     };
@@ -121,8 +127,11 @@ export function VistaAgentes({
     if (filtroGrupo === "declaradas" && item.rastro.determinante.origen.tipo !== "declarado") return false;
     if (filtroGrupo === "fabrica" && item.rastro.determinante.origen.tipo === "declarado") return false;
     if (q) {
-      const valStr = formatearValor(item.rastro.valor).toLowerCase();
-      if (!item.clave.toLowerCase().includes(q) && !valStr.includes(q)) return false;
+      const estaRevelada = reveladas.has(item.clave);
+      const textoVisible = !estaRevelada && contieneCredencialValor(item.rastro.valor)
+        ? enmascararValorCredencial(item.rastro.valor)
+        : formatearValor(item.rastro.valor);
+      if (!item.clave.toLowerCase().includes(q) && !textoVisible.toLowerCase().includes(q)) return false;
     }
     return true;
   });
@@ -257,7 +266,18 @@ export function VistaAgentes({
                           : formatearValor(anterior.valor)
                         : null;
                       return (
-                        <tr key={item.clave} className="row-clickable" onClick={() => setClaveDrawer(item.clave)}>
+                        <tr
+                          key={item.clave}
+                          className="row-clickable"
+                          tabIndex={0}
+                          onClick={() => setClaveDrawer(item.clave)}
+                          onKeyDown={(ev) => {
+                            if (ev.target === ev.currentTarget && (ev.key === "Enter" || ev.key === " ")) {
+                              ev.preventDefault();
+                              setClaveDrawer(item.clave);
+                            }
+                          }}
+                        >
                           <td className="cell-key">{item.clave}</td>
                           <td className="cell-mono">
                             {esCredencial ? (

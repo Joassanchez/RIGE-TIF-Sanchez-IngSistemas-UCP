@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "dependencies": { "@rige/nucleo": "workspace:*", "@rige/opencode": "workspace:*" }
+  "dependencies": { "@rige/contratos": "workspace:*", "jsonc-parser": "3.3.1" }
 }

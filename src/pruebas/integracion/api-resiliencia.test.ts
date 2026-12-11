@@ -2,18 +2,15 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { versionSoportada } from "../../paquetes/opencode/descriptor";
-import { advertidas, limitesGenerales } from "../../paquetes/opencode/reglas";
-import { AlmacenSqlite } from "../../paquetes/rige/adaptadores/almacen-sqlite/esquema";
-import { RepositorioResolucionesSqlite } from "../../paquetes/rige/adaptadores/almacen-sqlite/resoluciones";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { ExistenciaSistema } from "../../paquetes/rige/adaptadores/sistema/existencia";
-import { RegistroAdaptadores } from "../../paquetes/rige/aplicacion/registro-adaptadores";
-import { versionRige } from "../../paquetes/rige/aplicacion/respuestas/estado";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { versionSoportada } from "../../paquetes/rige/opencode/descriptor";
+import { AlmacenSqlite } from "../../paquetes/rige/infraestructura/sqlite/esquema";
+import { crearPersistenciaSqlite } from "../../paquetes/rige/infraestructura/sqlite/resoluciones";
+import { EntornoLecturaSistema, existenciaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
 import { ServicioRige } from "../../paquetes/rige/aplicacion/servicio";
-import { crearGestorEventos } from "../../paquetes/rige/interfaces/web/eventos";
-import { crearManejador, type CasosWeb } from "../../paquetes/rige/interfaces/web/servidor";
+import { crearGestorEventos } from "../../paquetes/rige/web/eventos";
+import { crearManejador, type CasosWeb } from "../../paquetes/rige/web/servidor";
 import { borrarTemporal } from "../utilidades/borrar-temporal";
 
 const temporales: string[] = [];
@@ -54,29 +51,21 @@ function prepararEntornoWeb() {
     "utf8",
   );
 
-  const adaptadores = new RegistroAdaptadores().registrar(
-    adaptadorOpenCode,
-    { advertidas, limitesGenerales, agentePorDefecto: "build", etiquetaHerramienta: `OpenCode ${versionSoportada}` },
-    true,
-  );
   const entorno = new EntornoLecturaSistema({
     entorno: { HOME: hogar, USERPROFILE: hogar, LOCALAPPDATA: almacenDir },
     plataforma: process.platform,
   });
-  const existencia = new ExistenciaSistema();
   let paso = 0;
   const reloj = { ahora: () => new Date(Date.UTC(2026, 11, 7, 10, paso++, 0)).toISOString() };
-  new AlmacenSqlite(almacenDir, existencia).preparar();
+  new AlmacenSqlite(almacenDir, existenciaSistema).preparar();
 
   const servicio = new ServicioRige({
-    adaptadores,
+    adaptador: adaptadorOpenCode,
     entorno,
     configuracion: { leer: () => ({ exito: true, valor: { puerto: 4747, directorioAlmacen: almacenDir } }) },
-    existencia,
+    existencia: existenciaSistema,
     reloj,
-    crearAlmacen: (dir, lectura) => new AlmacenSqlite(dir, lectura),
-    crearRepositorio: (dir, lectura, alm, lim) =>
-      new RepositorioResolucionesSqlite(dir, lectura, versionRige, alm instanceof AlmacenSqlite ? alm : undefined, lim),
+    crearPersistencia: (dir, lectura, lim) => crearPersistenciaSqlite(dir, lectura, versionRige, lim),
   });
 
   const web = servicio.casosWeb();
@@ -87,8 +76,6 @@ function prepararEntornoWeb() {
   const construirManejador = (casos: CasosWeb) =>
     crearManejador(puerto, casos, {
       versionHerramienta: versionSoportada,
-      reloj,
-      hogar,
       gestorEventos,
     });
 

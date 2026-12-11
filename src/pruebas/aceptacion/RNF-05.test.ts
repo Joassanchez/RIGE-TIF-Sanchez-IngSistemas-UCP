@@ -8,7 +8,7 @@ import { entornoDeReferencia, type ReferenciaEntorno } from "../utilidades/entor
 import { politicaStrace } from "../utilidades/politica-strace";
 
 const raiz = resolve(import.meta.dir, "../..");
-const rutaRige = "paquetes/rige/arranque/rige.ts";
+const rutaRige = "paquetes/rige/arranque.ts";
 const rutaPreload = "./pruebas/utilidades/sin-red-preload.ts";
 
 function comprobarCodigo(proc: Bun.SyncSubprocess<"pipe", "pipe">, esperado: number): void {

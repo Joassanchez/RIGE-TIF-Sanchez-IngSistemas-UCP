@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resumen de resolución HTTP de RIGE v2",
+  "type": "object",
+  "$defs": {
+    "ResumenResolucion": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "instante": { "type": "string" },
+        "resumenEntradas": { "type": "string" }
+      },
+      "required": ["id", "instante", "resumenEntradas"],
+      "additionalProperties": false
+    },
+    "SobreAlmacen": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "instante": { "type": "string" },
+        "anteriores": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ResumenResolucion" }
+        }
+      },
+      "required": ["id", "instante", "anteriores"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "esquema": { "const": 2 },
+    "id": { "type": "integer", "minimum": 1 },
+    "versionHerramienta": { "type": "string" },
+    "agentes": { "type": "object" },
+    "sobre": {
+      "anyOf": [
+        { "$ref": "#/$defs/SobreAlmacen" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "required": ["esquema", "id", "versionHerramienta", "agentes", "sobre"],
+  "additionalProperties": false
+}

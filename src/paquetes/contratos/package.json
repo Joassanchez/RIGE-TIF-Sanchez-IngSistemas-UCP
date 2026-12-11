@@ -1,0 +1,12 @@
+{
+  "name": "@rige/contratos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./salidas": "./salidas.ts",
+    "./http": "./http.ts",
+    "./credenciales": "./credenciales.ts",
+    "./formato": "./formato.ts"
+  }
+}

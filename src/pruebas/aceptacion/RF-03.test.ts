@@ -7,8 +7,8 @@ import { isAbsolute, join } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { crearEntornoAislado } from "../utilidades/entorno-aislado";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
-import type { RespuestaValores } from "../../paquetes/rige/aplicacion/respuestas/contrato-generado";
+import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
+import type { RespuestaValores } from "../../paquetes/rige/aplicacion/respuestas";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 import { validarEsquema } from "../utilidades/validar-esquema";
 
@@ -155,7 +155,7 @@ describe("C-2 RF-03 CA-5 (CLI v2)", () => {
         if (String(args[0]).endsWith("opencode.json")) throw new Error("Falla de lectura simulada");
         return fs.readFileSync(...args);
       } }));`);
-    const proceso = Bun.spawnSync([process.execPath, "--preload", precarga, "paquetes/rige/arranque/rige.ts",
+    const proceso = Bun.spawnSync([process.execPath, "--preload", precarga, "paquetes/rige/arranque.ts",
       comando, "--proyecto", escenario.proyecto, ...opciones], { env: { ...crearEntornoAislado(escenario.raiz, process.env),
         ...escenario.variables }, stdout: "pipe", stderr: "pipe" });
     await errorUnico({ codigo: proceso.exitCode, salida: proceso.stdout.toString(), error: proceso.stderr.toString() }, 70, "interno");
@@ -286,7 +286,7 @@ describe("S-2 ADR-061", () => {
     const escenario = preparar();
     mkdirSync(escenario.variables.RIGE_ALMACEN);
     const base = new Database(escenario.base, { create: true });
-    base.exec(readFileSync(new URL("../../esquemas/almacen/001_inicial.sql", import.meta.url), "utf8"));
+    base.exec(readFileSync(new URL("../../paquetes/rige/infraestructura/sqlite/001_inicial.sql", import.meta.url), "utf8"));
     base.close();
     const bytes = readFileSync(escenario.base);
     const resultado = lanzar(escenario.temporal, ["servir"], escenario.variables);
@@ -318,9 +318,9 @@ describe("S-1", () => {
       );
       expect(puntual.estado).toBe(200);
       const codigo = `
-        import { consultarResolucion } from ${JSON.stringify(new URL("../../paquetes/rige/aplicacion/casos-uso/consultar-resolucion.ts", import.meta.url).href)};
-        import { RepositorioResolucionesSqlite } from ${JSON.stringify(new URL("../../paquetes/rige/adaptadores/almacen-sqlite/resoluciones.ts", import.meta.url).href)};
-        import { versionRige } from ${JSON.stringify(new URL("../../paquetes/rige/aplicacion/respuestas/estado.ts", import.meta.url).href)};
+        import { consultarResolucion } from ${JSON.stringify(new URL("../../paquetes/rige/aplicacion/consultas.ts", import.meta.url).href)};
+        import { RepositorioResolucionesSqlite } from ${JSON.stringify(new URL("../../paquetes/rige/infraestructura/sqlite/resoluciones.ts", import.meta.url).href)};
+        import { versionRige } from ${JSON.stringify(new URL("../../paquetes/rige/aplicacion/respuestas.ts", import.meta.url).href)};
         import { existsSync } from "node:fs";
         const repositorio = new RepositorioResolucionesSqlite(process.env.RIGE_ALMACEN, { existe: existsSync }, versionRige);
         console.log(JSON.stringify(consultarResolucion(repositorio, "1", "build", ${JSON.stringify(clave)})));

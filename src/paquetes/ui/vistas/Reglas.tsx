@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { obtenerReglas, type ErrorApi } from "../api/cliente";
 import { Badge, BadgeEfecto } from "../componentes/Badge";
 import { ErrorBanner } from "../componentes/ErrorBanner";
-import type { RespuestaAgentes, RespuestaReglas } from "../../rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaAgentes, RespuestaReglas } from "@rige/contratos/salidas";
 import { usarFocoSlash } from "../utilidades/atajoBusqueda";
 import {
   descargarJson,
@@ -157,7 +157,16 @@ export function VistaReglas({
                             <td
                               key={sujeto}
                               className="row-clickable"
+                              role="button"
+                              tabIndex={0}
+                              aria-label={`Simular ${fila.agente} ${sujeto}`}
                               onClick={() => alSimularCelda(fila.agente, sujeto)}
+                              onKeyDown={(ev) => {
+                                if (ev.key === "Enter" || ev.key === " ") {
+                                  ev.preventDefault();
+                                  alSimularCelda(fila.agente, sujeto);
+                                }
+                              }}
                             >
                               <BadgeEfecto efecto={estado} />
                             </td>

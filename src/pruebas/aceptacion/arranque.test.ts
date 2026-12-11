@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
 import { solicitarLocal } from "../utilidades/cliente-http-local";
-import { versionRige } from "../../paquetes/rige/aplicacion/respuestas/estado";
+import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
 
 const temporales: string[] = [];
 function escenario() {

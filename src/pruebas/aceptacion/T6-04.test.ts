@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
 import { borrarTemporal } from "../utilidades/borrar-temporal";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 import { crearEntornoMemoria } from "../utilidades/entorno-memoria";

@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
-import { RepositorioResolucionesSqlite } from "../../paquetes/rige/adaptadores/almacen-sqlite/resoluciones";
-import { versionRige } from "../../paquetes/rige/aplicacion/respuestas/estado";
+import { RepositorioResolucionesSqlite } from "../../paquetes/rige/infraestructura/sqlite/resoluciones";
+import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
 
 /** Inserta un documento de formato 2 anterior a T3-01 sin modificar la resolucion original. */
 export function crearResolucionGuardadaAnterior(directorio: string, origen: number): number {

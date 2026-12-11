@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const raiz = resolve(import.meta.dir, "../..");
-const vendor = resolve(raiz, "paquetes/opencode/vendor");
+const vendor = resolve(raiz, "paquetes/rige/opencode/vendor");
 const leer = (archivo: string) => readFileSync(resolve(vendor, archivo));
 const sha = (contenido: Uint8Array) => createHash("sha256").update(contenido).digest("hex");
 
@@ -14,7 +14,7 @@ describe("RNF-10 CA-1", () => {
     expect(archivos).toContain("permiso.ts");
     expect(archivos).toContain("wildcard.ts");
     expect(archivos).toContain("textos-agentes.ts");
-    const metadatos = readFileSync(resolve(raiz, "paquetes/opencode/valores-implicitos.ts"), "utf8");
+    const metadatos = readFileSync(resolve(raiz, "paquetes/rige/opencode/valores-implicitos.ts"), "utf8");
     expect(metadatos).not.toContain('"description": "');
     for (const archivo of archivos) expect(leer(archivo).toString().startsWith("// Copyright (c) 2025 opencode. Licencia MIT: ver ./LICENSE.\n")).toBe(true);
   });
@@ -25,7 +25,7 @@ describe("RNF-10 CA-2", () => {
     const avisos = leer("AVISOS.md").toString();
     for (const texto of ["OpenCode", "1.18.25", "MIT", "Copyright (c) 2025 opencode"]) expect(avisos).toContain(texto);
     const readme = readFileSync(resolve(raiz, "README.md"), "utf8");
-    for (const archivo of ["LICENSE", "AVISOS.md"]) expect(readme).toContain(`paquetes/opencode/vendor/${archivo}`);
+    for (const archivo of ["LICENSE", "AVISOS.md"]) expect(readme).toContain(`paquetes/rige/opencode/vendor/${archivo}`);
   });
 });
 describe("RNF-10 CA-3", () => {

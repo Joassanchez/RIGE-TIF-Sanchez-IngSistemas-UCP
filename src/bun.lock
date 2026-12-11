@@ -10,30 +10,23 @@
         "typescript": "7.0.2",
       },
     },
-    "paquetes/nucleo": {
-      "name": "@rige/nucleo",
+    "paquetes/contratos": {
+      "name": "@rige/contratos",
       "version": "1.0.0",
-    },
-    "paquetes/opencode": {
-      "name": "@rige/opencode",
-      "version": "1.0.0",
-      "dependencies": {
-        "@rige/nucleo": "workspace:*",
-        "jsonc-parser": "3.3.1",
-      },
     },
     "paquetes/rige": {
       "name": "@rige/rige",
       "version": "1.0.0",
       "dependencies": {
-        "@rige/nucleo": "workspace:*",
-        "@rige/opencode": "workspace:*",
+        "@rige/contratos": "workspace:*",
+        "jsonc-parser": "3.3.1",
       },
     },
     "paquetes/ui": {
       "name": "@rige/ui",
       "version": "2.0.0",
       "dependencies": {
+        "@rige/contratos": "workspace:*",
         "react": "19.3.1",
         "react-dom": "19.3.1",
       },
@@ -44,9 +37,7 @@
     },
   },
   "packages": {
-    "@rige/nucleo": ["@rige/nucleo@workspace:paquetes/nucleo"],
-
-    "@rige/opencode": ["@rige/opencode@workspace:paquetes/opencode"],
+    "@rige/contratos": ["@rige/contratos@workspace:paquetes/contratos"],
 
     "@rige/rige": ["@rige/rige@workspace:paquetes/rige"],
 

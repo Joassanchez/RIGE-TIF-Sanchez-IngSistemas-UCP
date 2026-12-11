@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Estado del servicio y almacén HTTP de RIGE v2",
+  "type": "object",
+  "properties": {
+    "esquema": { "const": 2 },
+    "versionRige": { "type": "string" },
+    "versionHerramienta": { "type": "string" },
+    "almacen": {
+      "type": "object",
+      "properties": {
+        "versionEsquema": { "type": ["integer", "null"] },
+        "disponible": { "type": "boolean" }
+      },
+      "required": ["versionEsquema", "disponible"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["esquema", "versionRige", "versionHerramienta", "almacen"],
+  "additionalProperties": false
+}

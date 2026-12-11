@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Cadena } from "../../paquetes/nucleo/resolucion/tipos";
+import type { Cadena } from "../../paquetes/rige/dominio/resolucion/tipos";
 import { copiarEscenario, type OpcionesEscenario } from "./escenario";
 import { entornoDeReferencia, type ReferenciaEntorno } from "./entorno-referencia";
 import { marcadorRelativoRaiz, normalizarRutas } from "../../herramientas/referencias-nativas/comparar";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { resolver } from "../../paquetes/nucleo/resolucion/resolver";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { resolver } from "../../paquetes/rige/dominio/resolucion/resolver";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
 
 export interface ReferenciaCadenas extends ReferenciaEntorno {
   procedencia: ReferenciaEntorno["procedencia"] & { directorio: string; git?: OpcionesEscenario["git"] };

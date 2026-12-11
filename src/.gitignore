@@ -1,5 +1,4 @@
 node_modules/
 rige.env
 *.tsbuildinfo
-src\AGENTS.md
-
+paquetes/rige/web/activos-ui.ts

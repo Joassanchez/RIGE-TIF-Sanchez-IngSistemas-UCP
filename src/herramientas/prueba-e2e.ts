@@ -5,20 +5,15 @@ import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium, type Browser, type Page } from "playwright-core";
-import { adaptadorOpenCode } from "../paquetes/opencode/adaptador";
-import { versionSoportada } from "../paquetes/opencode/descriptor";
-import { advertidas, limitesGenerales } from "../paquetes/opencode/reglas";
-import { AlmacenSqlite } from "../paquetes/rige/adaptadores/almacen-sqlite/esquema";
-import { RepositorioResolucionesSqlite } from "../paquetes/rige/adaptadores/almacen-sqlite/resoluciones";
-import { ConfiguracionSistema } from "../paquetes/rige/adaptadores/sistema/configuracion";
-import { EntornoLecturaSistema } from "../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { ExistenciaSistema } from "../paquetes/rige/adaptadores/sistema/existencia";
-import { ObservadorEntradasSistema } from "../paquetes/rige/adaptadores/sistema/observador-entradas";
-import { RelojSistema } from "../paquetes/rige/adaptadores/sistema/reloj";
-import { RegistroAdaptadores } from "../paquetes/rige/aplicacion/registro-adaptadores";
-import { versionRige } from "../paquetes/rige/aplicacion/respuestas/estado";
+import { adaptadorOpenCode } from "../paquetes/rige/opencode/adaptador";
+import { versionSoportada } from "../paquetes/rige/opencode/descriptor";
+import { ConfiguracionSistema } from "../paquetes/rige/infraestructura/sistema/configuracion";
+import { EntornoLecturaSistema, existenciaSistema, relojSistema } from "../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { ObservadorEntradasSistema } from "../paquetes/rige/infraestructura/sistema/observador-entradas";
+import { crearPersistenciaSqlite } from "../paquetes/rige/infraestructura/sqlite/resoluciones";
+import { versionRige } from "../paquetes/rige/aplicacion/respuestas";
 import { ServicioRige } from "../paquetes/rige/aplicacion/servicio";
-import { iniciarServidor, type ServidorIniciado } from "../paquetes/rige/interfaces/web/servidor";
+import { iniciarServidor, type ServidorIniciado } from "../paquetes/rige/web/servidor";
 import { borrarTemporal } from "../pruebas/utilidades/borrar-temporal";
 import { crearEntornoAislado } from "../pruebas/utilidades/entorno-aislado";
 import { crearInstalacionOpenCode } from "../pruebas/utilidades/instalacion-opencode";
@@ -36,136 +31,120 @@ interface ParametrosNavegador {
 
 function prepararEntornoE2e() {
   const temporal = realpathSync.native(mkdtempSync(join(tmpdir(), "rige-e2e-")));
-  const hogar = join(temporal, "hogar");
-  const administrada = join(temporal, "administrada");
-  const almacen = join(temporal, "almacen");
-  const instalacion = join(temporal, "opencode-bin");
-  const proyecto = join(temporal, "proyecto-e2e");
+  try {
+    const hogar = join(temporal, "hogar");
+    const administrada = join(temporal, "administrada");
+    const almacen = join(temporal, "almacen");
+    const instalacion = join(temporal, "opencode-bin");
+    const proyecto = join(temporal, "proyecto-e2e");
 
-  mkdirSync(hogar, { recursive: true });
-  mkdirSync(administrada, { recursive: true });
-  mkdirSync(almacen, { recursive: true });
-  mkdirSync(proyecto, { recursive: true });
+    mkdirSync(hogar, { recursive: true });
+    mkdirSync(administrada, { recursive: true });
+    mkdirSync(almacen, { recursive: true });
+    mkdirSync(proyecto, { recursive: true });
 
-  crearInstalacionOpenCode(instalacion, versionSoportada);
+    crearInstalacionOpenCode(instalacion, versionSoportada);
 
-  writeFileSync(
-    join(proyecto, "opencode.json"),
-    JSON.stringify(
-      {
-        $schema: "https://opencode.ai/config.json",
-        provider: {
-          openai: {
-            options: {
-              apiKey: TOKEN_OPENAI_SINTETICO,
+    writeFileSync(
+      join(proyecto, "opencode.json"),
+      JSON.stringify(
+        {
+          $schema: "https://opencode.ai/config.json",
+          provider: {
+            openai: {
+              options: {
+                apiKey: TOKEN_OPENAI_SINTETICO,
+              },
+            },
+          },
+          agent: {
+            build: {
+              temperature: 0.1,
             },
           },
         },
-        agent: {
-          build: {
-            temperature: 0.1,
-          },
-        },
-      },
-      null,
-      2,
-    ),
-    "utf8",
-  );
-
-  writeFileSync(
-    join(proyecto, "opencode.jsonc"),
-    [
-      "// Configuración principal para verificación E2E",
-      "{",
-      '  "$schema": "https://opencode.ai/config.json",',
-      '  "agent": {',
-      '    "build": {',
-      '      "temperature": 0.3,',
-      '      "options": {',
-      `        "token": "${TOKEN_GITHUB_SINTETICO}",`,
-      "      },",
-      "    },",
-      "  },",
-      '  "permission": {',
-      '    "read": {',
-      '      "*.env": "allow",',
-      "    },",
-      "  },",
-      "}",
-      "",
-    ].join("\n"),
-    "utf8",
-  );
-
-  const entornoMapa: Record<string, string> = {
-    ...crearEntornoAislado(hogar, process.env),
-    PATH: `${instalacion}${delimiter}${process.env.PATH ?? ""}`,
-    ProgramData: administrada,
-    RIGE_ALMACEN: almacen,
-    RIGE_PUERTO: "4747",
-  };
-
-  const adaptadores = new RegistroAdaptadores().registrar(
-    adaptadorOpenCode,
-    {
-      advertidas,
-      limitesGenerales,
-      agentePorDefecto: "build",
-      etiquetaHerramienta: `OpenCode ${versionSoportada}`,
-    },
-    true,
-  );
-  const configuracion = new ConfiguracionSistema({
-    entorno: entornoMapa,
-    plataforma: process.platform,
-    rutaArchivo: join(temporal, "rige-ausente.env"),
-  });
-  const entorno = new EntornoLecturaSistema({ entorno: entornoMapa, plataforma: process.platform });
-  const existencia = new ExistenciaSistema();
-  const reloj = new RelojSistema();
-  const observador = new ObservadorEntradasSistema({ reloj, plataforma: process.platform });
-
-  const servicio = new ServicioRige({
-    adaptadores,
-    entorno,
-    configuracion,
-    existencia,
-    reloj,
-    observador,
-    crearAlmacen: (directorio, lectura) => new AlmacenSqlite(directorio, lectura),
-    crearRepositorio: (directorio, lectura, almacenDir, limites) =>
-      new RepositorioResolucionesSqlite(
-        directorio,
-        lectura,
-        versionRige,
-        almacenDir instanceof AlmacenSqlite ? almacenDir : undefined,
-        limites,
+        null,
+        2,
       ),
-  });
+      "utf8",
+    );
 
-  const preparacion = servicio.consultasBase().prepararAlmacen();
-  if (!preparacion.exito) {
-    throw new Error(`No se pudo preparar el almacén E2E: ${preparacion.error.mensaje}`);
-  }
-  const web = servicio.casosWeb();
-  if (!web.exito) {
-    throw new Error(`No se pudieron inicializar los casos web E2E: ${web.error.mensaje}`);
-  }
-  const iniciado = iniciarServidor(0, web.valor.casos, {
-    versionHerramienta: versionSoportada,
-    reloj,
-    hogar,
-  });
-  if (!iniciado.exito) {
-    throw new Error(`No se pudo iniciar el servidor E2E: ${iniciado.error.mensaje}`);
-  }
+    writeFileSync(
+      join(proyecto, "opencode.jsonc"),
+      [
+        "// Configuración principal para verificación E2E",
+        "{",
+        '  "$schema": "https://opencode.ai/config.json",',
+        '  "agent": {',
+        '    "build": {',
+        '      "temperature": 0.3,',
+        '      "options": {',
+        `        "token": "${TOKEN_GITHUB_SINTETICO}",`,
+        "      },",
+        "    },",
+        "  },",
+        '  "permission": {',
+        '    "read": {',
+        '      "*.env": "allow",',
+        "    },",
+        "  },",
+        "}",
+        "",
+      ].join("\n"),
+      "utf8",
+    );
 
-  return {
-    temporal,
-    proyecto,
-    servidor: iniciado.valor,
-  };
+    const entornoMapa: Record<string, string> = {
+      ...crearEntornoAislado(hogar, process.env),
+      PATH: `${instalacion}${delimiter}${process.env.PATH ?? ""}`,
+      ProgramData: administrada,
+      RIGE_ALMACEN: almacen,
+      RIGE_PUERTO: "4747",
+    };
+
+    const configuracion = new ConfiguracionSistema({
+      entorno: entornoMapa,
+      plataforma: process.platform,
+      rutaArchivo: join(temporal, "rige-ausente.env"),
+    });
+    const entorno = new EntornoLecturaSistema({ entorno: entornoMapa, plataforma: process.platform });
+    const observador = new ObservadorEntradasSistema({ reloj: relojSistema, plataforma: process.platform });
+
+    const servicio = new ServicioRige({
+      adaptador: adaptadorOpenCode,
+      entorno,
+      configuracion,
+      existencia: existenciaSistema,
+      reloj: relojSistema,
+      observador,
+      crearPersistencia: (directorio, lectura, limites) =>
+        crearPersistenciaSqlite(directorio, lectura, versionRige, limites),
+    });
+
+    const preparacion = servicio.consultasBase().prepararAlmacen();
+    if (!preparacion.exito) {
+      throw new Error(`No se pudo preparar el almacén E2E: ${preparacion.error.mensaje}`);
+    }
+    const web = servicio.casosWeb();
+    if (!web.exito) {
+      throw new Error(`No se pudieron inicializar los casos web E2E: ${web.error.mensaje}`);
+    }
+    const iniciado = iniciarServidor(0, web.valor.casos, {
+      versionHerramienta: versionSoportada,
+    });
+    if (!iniciado.exito) {
+      throw new Error(`No se pudo iniciar el servidor E2E: ${iniciado.error.mensaje}`);
+    }
+
+    return {
+      temporal,
+      proyecto,
+      servidor: iniciado.valor,
+    };
+  } catch (error) {
+    borrarTemporal(temporal);
+    throw error;
+  }
 }
 
 async function ejecutarFlujosNavegador(params: ParametrosNavegador): Promise<void> {

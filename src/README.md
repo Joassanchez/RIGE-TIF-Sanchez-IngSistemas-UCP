@@ -198,7 +198,7 @@ bun run rige -- estado --texto
 Pruebas de esta interfaz (incluyen enlace aislado en Windows desde PowerShell y cmd):
 
 ```bash
-bun test paquetes/rige/interfaces/cli/ejecutar.test.ts paquetes/rige/interfaces/cli/presentacion.test.ts paquetes/rige/interfaces/cli/texto/texto.test.ts pruebas/regresion/T5-23-json.test.ts pruebas/regresion/T5-23-uso.test.ts
+bun test paquetes/rige/interfaces/cli/ejecutar.test.ts paquetes/rige/interfaces/cli/presentacion.test.ts paquetes/rige/interfaces/cli/texto/texto.test.ts pruebas/regresion/cli-json-byte-a-byte.test.ts pruebas/regresion/cli-uso-instalacion.test.ts
 bun test paquetes/rige/interfaces/cli/texto/presentacion-tablas.test.ts paquetes/rige/interfaces/cli/texto/estado-entradas-texto.test.ts
 bun test pruebas/arquitectura/dependencias.test.ts pruebas/arquitectura/red.test.ts pruebas/arquitectura/sustituciones.test.ts pruebas/aceptacion/RNF-03.test.ts
 ```
@@ -291,10 +291,10 @@ En **Comparar**, el resumen destaca las cantidades con insignias y las fotos **A
 En **Proyectos recientes**, toda la fila abre la última foto; **Analizar de nuevo** es el enlace secundario. El nombre destacado es el último segmento de la ruta, que aparece debajo. «Último análisis: hoy 10:42 · 3 análisis guardados» resume la actividad. Sin proyectos, una línea invita a ingresar la carpeta y pulsar Analizar. La ayuda está en el plegable cerrado **¿Qué significa?**.
 
 ```bash
-bun test pruebas/regresion/T5-14.test.ts paquetes/rige/aplicacion/casos-uso/comparar-resoluciones.test.ts paquetes/rige/adaptadores/almacen-sqlite/resoluciones.test.ts
+bun test pruebas/regresion/comparacion-historial.test.ts paquetes/rige/aplicacion/casos-uso/comparar-resoluciones.test.ts paquetes/rige/adaptadores/almacen-sqlite/resoluciones.test.ts
 bun test ./paquetes/rige/interfaces/web/api.test.ts
 bun test ./paquetes/rige/interfaces/web/servidor.test.ts
-bun test pruebas/aceptacion/recorrido-v1.test.ts pruebas/regresion/T5-13-web.test.ts
+bun test pruebas/aceptacion/recorrido-v1.test.ts pruebas/regresion/reglas-web.test.ts
 bun test
 bun run verificar
 ```
@@ -346,7 +346,7 @@ Pruebas del pulido de presentación (Z-1 a Z-11), con `RIGE_ALMACEN` temporal:
 
 ```bash
 bun test paquetes/rige/interfaces/web/servidor.test.ts
-bun test pruebas/regresion/T5-13-web.test.ts pruebas/regresion/T5-13-cli.test.ts pruebas/regresion/T5-14.test.ts
+bun test pruebas/regresion/reglas-web.test.ts pruebas/regresion/reglas-cli.test.ts pruebas/regresion/comparacion-historial.test.ts
 ```
 
 Compilación de la SPA (`src/paquetes/ui/`) y servidor web de demostración:
@@ -359,7 +359,7 @@ bun run dev:web
 Pruebas auxiliares de la capacidad (sin CA nuevos del catálogo):
 
 ```bash
-bun test pruebas/regresion/T5-13.test.ts pruebas/regresion/T5-13-cli.test.ts pruebas/regresion/T5-13-web.test.ts
+bun test pruebas/regresion/reglas-cadena-matriz.test.ts pruebas/regresion/reglas-cli.test.ts pruebas/regresion/reglas-web.test.ts
 ```
 
 Ejemplo ejecutable de la consulta de valores:
@@ -564,8 +564,8 @@ Uso conforme al Protocolo de Uso Autorizado, en los períodos declarados en la t
 
 RIGE incorpora las funciones puras del evaluador de permisos v1 y Wildcard de
 OpenCode 1.18.25, Copyright (c) 2025 opencode, bajo licencia MIT. Se distribuyen
-el texto completo en [LICENSE](paquetes/opencode/vendor/LICENSE) y el archivo de
-[avisos](paquetes/opencode/vendor/AVISOS.md). La
-[procedencia](paquetes/opencode/vendor/PROCEDENCIA.md) registra los orígenes,
+el texto completo en [LICENSE](paquetes/rige/opencode/vendor/LICENSE) y el archivo de
+[avisos](paquetes/rige/opencode/vendor/AVISOS.md). La
+[procedencia](paquetes/rige/opencode/vendor/PROCEDENCIA.md) registra los orígenes,
 los cambios de envoltorio y los SHA-256. Esta copia no es el oráculo de las
 pruebas de aceptación.

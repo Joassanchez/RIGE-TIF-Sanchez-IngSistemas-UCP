@@ -26,6 +26,7 @@ export const CATALOGO_ERRORES: Readonly<Record<string, MetadatosErrorUso>> = Obj
   "proyecto-inexistente": { httpStatus: 404, exitCodeCli: 1, categoria: "recurso" },
   "resolucion-inexistente": { httpStatus: 404, exitCodeCli: 1, categoria: "recurso" },
   "agente-sin-declaraciones": { httpStatus: 404, exitCodeCli: 1, categoria: "recurso" },
+  "agente-inexistente": { httpStatus: 404, exitCodeCli: 1, categoria: "recurso" },
   "analisis-insuficientes": { httpStatus: 422, exitCodeCli: 1, categoria: "recurso" },
   "resoluciones-de-otro-proyecto": { httpStatus: 422, exitCodeCli: 1, categoria: "solicitud" },
   "clave-no-resuelta": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
@@ -33,6 +34,7 @@ export const CATALOGO_ERRORES: Readonly<Record<string, MetadatosErrorUso>> = Obj
   "version-no-soportada": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
   "contenido-no-soportado": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
   "entrada-ilegible": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
+  "cadena-incompleta": { httpStatus: 422, exitCodeCli: 1, categoria: "analisis" },
   "entorno-incompleto": { httpStatus: 500, exitCodeCli: 1, categoria: "entorno" },
 });
 

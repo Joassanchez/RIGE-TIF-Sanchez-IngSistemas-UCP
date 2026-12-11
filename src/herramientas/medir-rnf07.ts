@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { copiarEscenario } from "../pruebas/utilidades/escenario";
 import { crearEntornoAislado } from "../pruebas/utilidades/entorno-aislado";
 import { validarEsquema } from "../pruebas/utilidades/validar-esquema";
-import type { RespuestaTiempos } from "../paquetes/rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaTiempos } from "../paquetes/rige/aplicacion/respuestas";
 import { archivosConfiguracion, generarReglas, multiplicarEscenario } from "./generar-escala";
 
 type Tiempos = RespuestaTiempos["tiempos"];

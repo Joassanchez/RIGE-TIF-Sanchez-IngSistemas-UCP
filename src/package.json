@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "bin": {
-    "rige": "./paquetes/rige/arranque/rige.ts"
+    "rige": "./paquetes/rige/arranque.ts"
   },
   "packageManager": "bun@1.3.14",
   "workspaces": ["paquetes/*"],
   "scripts": {
-    "esquema": "bun ./paquetes/rige/arranque/rige.ts esquema",
-    "servir": "bun ./paquetes/rige/arranque/rige.ts servir",
-    "rige": "bun ./paquetes/rige/arranque/rige.ts",
+    "esquema": "bun ./paquetes/rige/arranque.ts esquema",
+    "servir": "bun ./paquetes/rige/arranque.ts servir",
+    "rige": "bun ./paquetes/rige/arranque.ts",
     "build:ui": "bun ./herramientas/compilar-ui.ts",
     "dev:web": "bun ./herramientas/compilar-ui.ts --watch",
     "verificar": "bun ./herramientas/verificar.ts",
@@ -23,10 +23,11 @@
     "decisiones": "bun ./herramientas/decisiones-nativas.ts",
     "cobertura": "bun ./herramientas/cobertura.ts",
     "sin-red": "bun ./herramientas/sin-red.ts",
-    "test:unidad": "bun test paquetes/nucleo paquetes/opencode paquetes/rige/aplicacion paquetes/rige/adaptadores paquetes/rige/interfaces/cli paquetes/rige/interfaces/presentacion",
-    "test:integracion": "bun test pruebas/integracion paquetes/rige/interfaces/web",
+    "test:unidad": "bun test paquetes/contratos paquetes/ui paquetes/rige/dominio paquetes/rige/opencode paquetes/rige/aplicacion paquetes/rige/infraestructura paquetes/rige/cli",
+    "test:integracion": "bun test pruebas/integracion paquetes/rige/web",
     "test:aceptacion": "bun test pruebas/aceptacion pruebas/regresion",
     "test:arquitectura": "bun test pruebas/arquitectura",
+    "test:herramientas": "bun test herramientas pruebas/utilidades",
     "test:e2e": "bun ./herramientas/prueba-e2e.ts"
   },
   "devDependencies": {

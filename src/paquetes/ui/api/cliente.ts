@@ -1,5 +1,14 @@
 import type {
-  RespuestaAgentes,
+  AltaResolucionApi,
+  CredencialDetectada,
+  ErrorApi,
+  EstadoApi,
+  EventoCambioDisco,
+  RespuestaCredenciales,
+  ResumenResolucionApi,
+  ValoresAgenteApi,
+} from "@rige/contratos/http";
+import type {
   RespuestaComparacion,
   RespuestaEntradas,
   RespuestaHallazgos,
@@ -7,81 +16,38 @@ import type {
   RespuestaPermiso,
   RespuestaProyectosRecientes,
   RespuestaReglas,
-  RespuestaValores,
-} from "../../rige/aplicacion/respuestas/contrato-generado";
-import type { CredencialDetectada, RespuestaCredenciales } from "../../rige/aplicacion/respuestas/credenciales";
-import type { SobreAlmacen } from "../../rige/aplicacion/respuestas/sobre";
+} from "@rige/contratos/salidas";
 
-export type { CredencialDetectada, RespuestaCredenciales };
-
-export interface ErrorApi {
-  readonly codigo: string;
-  readonly mensaje: string;
-  readonly ubicacion?: {
-    readonly archivo: string;
-    readonly linea?: number;
-    readonly columna?: number;
-  };
-  readonly pista?: string;
-}
+export type {
+  AltaResolucionApi,
+  CredencialDetectada,
+  ErrorApi,
+  EstadoApi,
+  EventoCambioDisco,
+  RespuestaCredenciales,
+  ResumenResolucionApi,
+  ValoresAgenteApi,
+};
 
 export type ResultadoApi<T> =
   | { readonly ok: true; readonly valor: T }
   | { readonly ok: false; readonly status: number; readonly error: ErrorApi };
 
-export interface EstadoApi {
-  readonly esquema: number;
-  readonly versionRige: string;
-  readonly versionHerramienta: string;
-  readonly almacen: {
-    readonly versionEsquema: number | null;
-    readonly disponible: boolean;
-  };
-}
-
-export interface ResumenResolucionApi {
-  readonly esquema: number;
-  readonly id: number;
-  readonly versionHerramienta: string;
-  readonly agentes: RespuestaAgentes;
-  readonly sobre: SobreAlmacen | null;
-}
-
-export interface ValoresAgenteApi {
-  readonly respuesta: RespuestaValores;
-  readonly sobre: SobreAlmacen;
-}
-
-export interface AltaResolucionApi {
-  readonly esquema: number;
-  readonly id: number;
+function esErrorApi(valor: unknown): valor is ErrorApi {
+  return (
+    typeof valor === "object"
+    && valor !== null
+    && "codigo" in valor
+    && typeof (valor as { codigo: unknown }).codigo === "string"
+    && "mensaje" in valor
+    && typeof (valor as { mensaje: unknown }).mensaje === "string"
+  );
 }
 
 async function solicitar<T>(rutaRelativaApi: string, init?: RequestInit): Promise<ResultadoApi<T>> {
+  let respuesta: Response;
   try {
-    const respuesta = await fetch(rutaRelativaApi, init);
-    const cuerpo = (await respuesta.json()) as unknown;
-    if (respuesta.ok) {
-      return { ok: true, valor: cuerpo as T };
-    }
-    if (
-      typeof cuerpo === "object"
-      && cuerpo !== null
-      && "error" in cuerpo
-      && typeof (cuerpo as { error: unknown }).error === "object"
-      && (cuerpo as { error: unknown }).error !== null
-    ) {
-      return {
-        ok: false,
-        status: respuesta.status,
-        error: (cuerpo as { error: ErrorApi }).error,
-      };
-    }
-    return {
-      ok: false,
-      status: respuesta.status,
-      error: { codigo: "error-http", mensaje: `Error HTTP ${respuesta.status}.` },
-    };
+    respuesta = await fetch(rutaRelativaApi, init);
   } catch (falla) {
     if (falla instanceof DOMException && falla.name === "AbortError") {
       throw falla;
@@ -95,6 +61,48 @@ async function solicitar<T>(rutaRelativaApi: string, init?: RequestInit): Promis
       },
     };
   }
+
+  let cuerpo: unknown;
+  let jsonValido = true;
+  try {
+    cuerpo = (await respuesta.json()) as unknown;
+  } catch (falla) {
+    if (falla instanceof DOMException && falla.name === "AbortError") {
+      throw falla;
+    }
+    jsonValido = false;
+  }
+
+  if (respuesta.ok) {
+    if (!jsonValido) {
+      return {
+        ok: false,
+        status: respuesta.status,
+        error: { codigo: "respuesta-invalida", mensaje: "El servidor local devolvió una respuesta no válida." },
+      };
+    }
+    return { ok: true, valor: cuerpo as T };
+  }
+
+  if (
+    jsonValido
+    && typeof cuerpo === "object"
+    && cuerpo !== null
+    && "error" in cuerpo
+    && esErrorApi((cuerpo as { error: unknown }).error)
+  ) {
+    return {
+      ok: false,
+      status: respuesta.status,
+      error: (cuerpo as { error: ErrorApi }).error,
+    };
+  }
+
+  return {
+    ok: false,
+    status: respuesta.status,
+    error: { codigo: "error-http", mensaje: `Error HTTP ${respuesta.status}.` },
+  };
 }
 
 export function obtenerEstado(signal?: AbortSignal): Promise<ResultadoApi<EstadoApi>> {
@@ -131,10 +139,6 @@ export function obtenerResumenResolucion(
   signal?: AbortSignal,
 ): Promise<ResultadoApi<ResumenResolucionApi>> {
   return solicitar<ResumenResolucionApi>(`/api/v1/resoluciones/${id}`, signal ? { signal } : undefined);
-}
-
-export function obtenerAgentes(id: number, signal?: AbortSignal): Promise<ResultadoApi<RespuestaAgentes>> {
-  return solicitar<RespuestaAgentes>(`/api/v1/resoluciones/${id}/agentes`, signal ? { signal } : undefined);
 }
 
 export function obtenerValoresAgente(
@@ -220,12 +224,6 @@ export function obtenerCredenciales(
 ): Promise<ResultadoApi<RespuestaCredenciales>> {
   const qs = new URLSearchParams({ proyecto });
   return solicitar<RespuestaCredenciales>(`/api/v1/credenciales?${qs}`, signal ? { signal } : undefined);
-}
-
-export interface EventoCambioDisco {
-  readonly proyecto: string;
-  readonly archivo: string;
-  readonly instante: string;
 }
 
 export function suscribirCambiosDisco(

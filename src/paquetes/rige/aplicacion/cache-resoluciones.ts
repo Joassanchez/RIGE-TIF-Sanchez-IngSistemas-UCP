@@ -1,9 +1,11 @@
-import type { Resultado } from "@rige/nucleo/resultado";
-import type { ErrorUso, ProyectoReciente, PuertoResoluciones, ResolucionGuardada, ResumenResolucion } from "./puertos/resoluciones";
+import type { Resultado } from "../dominio/resultado";
+import type { ErrorUso, ProyectoReciente, PuertoResoluciones, ResolucionGuardada, ResumenResolucion } from "./puertos";
 import { limitesPorDefecto } from "./limites";
 
 /**
- * Caché LRU en memoria para resoluciones guardadas (inmutables por triggers SQLite).
+ * Caché LRU en memoria para resoluciones guardadas (los triggers SQLite impiden UPDATE,
+ * pero guardar() puede ejecutar DELETE por retención por proyecto, por lo que invalida
+ * las entradas cacheadas de ese proyecto al persistir una nueva foto).
  * Nunca cachea errores ni listados mutables entre análisis.
  */
 export function conCacheResoluciones(
@@ -15,7 +17,15 @@ export function conCacheResoluciones(
 
   return {
     guardar(resolucion, instante) {
-      return repositorio.guardar(resolucion, instante);
+      const resultado = repositorio.guardar(resolucion, instante);
+      if (resultado.exito && limite > 0) {
+        for (const [id, guardada] of cache) {
+          if (guardada.resolucion.proyecto === resolucion.proyecto) {
+            cache.delete(id);
+          }
+        }
+      }
+      return resultado;
     },
     leer(id): Resultado<ResolucionGuardada, ErrorUso> {
       if (limite > 0) {

@@ -1,29 +1,42 @@
-import type { EntornoLectura } from "@rige/nucleo/contrato/entorno";
-import type { Resultado } from "@rige/nucleo/resultado";
-import type { ErrorUso } from "./errores";
-import type { MedicionAnalisis } from "./casos-uso/analizar-proyecto";
-import { compararResoluciones, compararUltimasResoluciones } from "./casos-uso/comparar-resoluciones";
-import { consultarAgentes } from "./casos-uso/consultar-agentes";
-import { consultarCredenciales } from "./casos-uso/consultar-credenciales";
-import { consultarEntradas } from "./casos-uso/consultar-entradas";
-import { consultarEstado, describirAlmacen } from "./casos-uso/consultar-estado";
-import { consultarAgentesGuardados, consultarPermisoGuardado, consultarReglasGuardadas } from "./casos-uso/consultar-guardada";
-import { consultarHallazgos } from "./casos-uso/consultar-hallazgos";
-import { consultarPermiso } from "./casos-uso/consultar-permiso";
-import { consultarProyectosRecientes } from "./casos-uso/consultar-proyectos-recientes";
-import { consultarReglas } from "./casos-uso/consultar-reglas";
-import { consultarResolucion } from "./casos-uso/consultar-resolucion";
-import { consultarValores } from "./casos-uso/consultar-valores";
-import { observarProyecto, type CambioObservado } from "./casos-uso/observar-proyecto";
-import { prepararAlmacen } from "./casos-uso/preparar-almacen";
-import { resolverProyecto, type DependenciasResolver } from "./casos-uso/resolver-proyecto";
+import type { Adaptador } from "../dominio/contrato/adaptador";
+import type { EntornoLectura } from "../dominio/contrato/entorno";
+import type { Resultado } from "../dominio/resultado";
+import { type MedicionAnalisis } from "./analisis";
 import { conCacheResoluciones } from "./cache-resoluciones";
+import {
+  consultarAgentes,
+  consultarAgentesGuardados,
+  consultarPermiso,
+  consultarPermisoGuardado,
+  consultarReglas,
+  consultarReglasGuardadas,
+  consultarResolucion,
+  consultarResumenResolucion,
+  consultarValores,
+} from "./consultas";
+import { consultarCredenciales, consultarEntradas, consultarHallazgos } from "./diagnostico";
+import type { ErrorUso } from "./errores";
+import {
+  compararResoluciones,
+  compararUltimasResoluciones,
+  consultarEstado,
+  consultarProyectosRecientes,
+  describirAlmacen,
+  prepararAlmacen,
+  resolverProyecto,
+  type DependenciasResolver,
+} from "./historial";
 import { limitesPorDefecto, type LimitesEjecucion } from "./limites";
-import type { DescriptorPresentacionAdaptador, RegistroAdaptadores } from "./registro-adaptadores";
-import type { PuertoAlmacen, PuertoExistenciaAlmacen } from "./puertos/almacen";
-import type { PuertoConfiguracion } from "./puertos/configuracion";
-import type { PuertoObservador } from "./puertos/observador";
-import type { PuertoResoluciones, PuertoRutas } from "./puertos/resoluciones";
+import { observarProyecto, type CambioObservado } from "./observacion";
+import type {
+  PersistenciaRige,
+  PuertoAlmacen,
+  PuertoConfiguracion,
+  PuertoExistenciaAlmacen,
+  PuertoObservador,
+  PuertoResoluciones,
+  PuertoRutas,
+} from "./puertos";
 
 export interface AlmacenCargado {
   readonly almacen: PuertoAlmacen;
@@ -35,28 +48,22 @@ export interface AlmacenCargado {
 }
 
 export interface DependenciasServicioRige {
-  readonly adaptadores: RegistroAdaptadores;
+  readonly adaptador: Adaptador;
   readonly entorno: EntornoLectura & PuertoRutas;
   readonly configuracion: PuertoConfiguracion;
   readonly existencia: PuertoExistenciaAlmacen;
   readonly reloj: DependenciasResolver["reloj"];
-  readonly crearAlmacen: (
+  readonly crearPersistencia: (
     directorio: string,
     existencia: PuertoExistenciaAlmacen,
     limites: LimitesEjecucion,
-  ) => PuertoAlmacen & { rutaArchivo(): string };
-  readonly crearRepositorio: (
-    directorio: string,
-    existencia: PuertoExistenciaAlmacen,
-    almacen: PuertoAlmacen,
-    limites: LimitesEjecucion,
-  ) => PuertoResoluciones;
+  ) => PersistenciaRige;
   readonly observador?: PuertoObservador;
   readonly limites?: LimitesEjecucion;
 }
 
 /**
- * Fachada única de aplicación reutilizable por CLI, API HTTP / servidor web y futuro MCP.
+ * Fachada única de aplicación reutilizable por CLI y API HTTP / servidor web.
  */
 export class ServicioRige {
   private readonly limites: LimitesEjecucion;
@@ -64,14 +71,6 @@ export class ServicioRige {
 
   constructor(private readonly deps: DependenciasServicioRige) {
     this.limites = deps.limites ?? limitesPorDefecto;
-  }
-
-  principal() {
-    return this.deps.adaptadores.principal();
-  }
-
-  presentacion(): DescriptorPresentacionAdaptador {
-    return this.principal().presentacion;
   }
 
   obtenerAlmacen(): Resultado<AlmacenCargado, ErrorUso> {
@@ -82,12 +81,10 @@ export class ServicioRige {
       return this.almacenCargado;
     }
     const { directorioAlmacen, puerto } = config.valor;
-    const almacen = this.deps.crearAlmacen(directorioAlmacen, this.deps.existencia, this.limites);
-    const repositorioBase = this.deps.crearRepositorio(directorioAlmacen, this.deps.existencia, almacen, this.limites);
-    const resoluciones = conCacheResoluciones(repositorioBase, this.limites.maxCacheResoluciones);
-    const adaptador = this.principal().adaptador;
+    const persistencia = this.deps.crearPersistencia(directorioAlmacen, this.deps.existencia, this.limites);
+    const resoluciones = conCacheResoluciones(persistencia.resoluciones, this.limites.maxCacheResoluciones);
     const dependencias: DependenciasResolver = {
-      adaptador,
+      adaptador: this.deps.adaptador,
       entorno: this.deps.entorno,
       rutas: this.deps.entorno,
       resoluciones,
@@ -96,9 +93,9 @@ export class ServicioRige {
     this.almacenCargado = {
       exito: true,
       valor: {
-        almacen,
+        almacen: persistencia.almacen,
         resoluciones,
-        rutaArchivo: almacen.rutaArchivo(),
+        rutaArchivo: persistencia.almacen.rutaArchivo(),
         dependencias,
         directorioAlmacen,
         puerto,
@@ -113,8 +110,7 @@ export class ServicioRige {
   }
 
   consultasBase(medicion?: MedicionAnalisis) {
-    const { adaptador } = this.principal();
-    const consultas = { adaptador, entorno: this.deps.entorno, rutas: this.deps.entorno, medicion };
+    const consultas = { adaptador: this.deps.adaptador, entorno: this.deps.entorno, rutas: this.deps.entorno, medicion };
     return {
       consultarReglas: (solicitud: Parameters<typeof consultarReglas>[1]) => consultarReglas(consultas, solicitud),
       consultarValores: (proyecto: string, agente: string, clave?: string) => consultarValores(consultas, proyecto, agente, clave),
@@ -139,8 +135,7 @@ export class ServicioRige {
   }
 
   casosWeb() {
-    const { adaptador } = this.principal();
-    const consultas = { adaptador, entorno: this.deps.entorno, rutas: this.deps.entorno };
+    const consultas = { adaptador: this.deps.adaptador, entorno: this.deps.entorno, rutas: this.deps.entorno };
     return this.conAlmacen(({ dependencias, resoluciones, almacen, puerto }) => ({
       exito: true as const,
       valor: {
@@ -153,6 +148,7 @@ export class ServicioRige {
           consultarEstado: () => consultarEstado(almacen),
           resolverProyecto: (proyecto: string, agente?: string) => resolverProyecto(dependencias, proyecto, agente),
           consultarResolucion: (id: string, agente: string, clave: string) => consultarResolucion(resoluciones, id, agente, clave),
+          consultarResumenResolucion: (id: string) => consultarResumenResolucion(dependencias, id),
           consultarPermiso: (id: string, solicitud: Parameters<typeof consultarPermisoGuardado>[2]) =>
             consultarPermisoGuardado(dependencias, id, solicitud),
           consultarAgentes: (id: string) => consultarAgentesGuardados(dependencias, id),

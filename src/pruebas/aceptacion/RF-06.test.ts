@@ -4,12 +4,12 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
-import { consultarAgente } from "../../paquetes/nucleo/resolucion/proyectar";
-import type { Resolucion } from "../../paquetes/nucleo/resolucion/tipos";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { resolver } from "../../paquetes/nucleo/resolucion/resolver";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { resumenesExpandidos } from "../../paquetes/opencode/sustituciones-oraculo";
+import { consultarAgente } from "../../paquetes/rige/dominio/resolucion/proyectar";
+import type { Resolucion } from "../../paquetes/rige/dominio/resolucion/tipos";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { resolver } from "../../paquetes/rige/dominio/resolucion/resolver";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { resumenesExpandidos } from "../../paquetes/rige/opencode/sustituciones-oraculo";
 
 function valores(nombre: string) {
   const referencia = JSON.parse(readFileSync(join(import.meta.dir, "../escenarios", nombre, "REFERENCIA.json"), "utf8"));

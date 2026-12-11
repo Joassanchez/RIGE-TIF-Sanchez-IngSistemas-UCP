@@ -26,7 +26,7 @@ function crearSonda(temporal: string, trazado: boolean): string {
             Bun.which = (nombre, opciones) => nombre === "strace" ? "/sonda/strace" : buscar(nombre, opciones);
           }
           Bun.spawnSync = (args, opciones) => {
-            if (args.includes("paquetes/rige/arranque/rige.ts")) {
+            if (args.includes("paquetes/rige/arranque.ts")) {
               if (trazado) {
                 if (args[0] !== "strace") throw Error("CLI sin strace");
                 if (!args.includes("-yy") || args[args.indexOf("-e") + 1] !== "trace=connect,sendto,sendmsg") {

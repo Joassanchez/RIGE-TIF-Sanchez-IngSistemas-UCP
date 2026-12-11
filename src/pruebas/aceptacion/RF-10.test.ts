@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { copiarEscenario, type OpcionesEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consultar-permiso";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
 import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
 

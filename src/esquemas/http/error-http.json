@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Error HTTP de RIGE v2",
+  "type": "object",
+  "$defs": {
+    "UbicacionError": {
+      "type": "object",
+      "properties": {
+        "archivo": { "type": "string" },
+        "linea": { "type": "integer", "minimum": 1 },
+        "columna": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["archivo"],
+      "additionalProperties": false
+    },
+    "ErrorApi": {
+      "type": "object",
+      "properties": {
+        "codigo": { "type": "string" },
+        "mensaje": { "type": "string" },
+        "ubicacion": { "$ref": "#/$defs/UbicacionError" },
+        "parametros": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "number"] }
+        },
+        "pista": { "type": "string" }
+      },
+      "required": ["codigo", "mensaje"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "esquema": { "const": 2 },
+    "error": { "$ref": "#/$defs/ErrorApi" }
+  },
+  "required": ["esquema", "error"],
+  "additionalProperties": false
+}

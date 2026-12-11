@@ -1,5 +1,5 @@
-import type { Adaptador, Declaracion, ValorJson } from "../../paquetes/nucleo/contrato/adaptador";
-import type { Estrategia } from "../../paquetes/nucleo/resolucion/estrategias";
+import type { Adaptador, Declaracion, ValorJson } from "../../paquetes/rige/dominio/contrato/adaptador";
+import type { Estrategia } from "../../paquetes/rige/dominio/resolucion/estrategias";
 
 const primera: Estrategia = (estado, nueva, ruta) => {
   const anterior = estado.obtener(ruta);

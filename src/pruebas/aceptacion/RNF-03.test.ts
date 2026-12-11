@@ -18,7 +18,7 @@ describe("RNF-03 CA-3", () => {
   test("un adaptador ficticio cambia capas, estrategia y prefijo solo con el contrato", async () => {
     const { adaptadorFicticio } = await import("../utilidades/adaptador-ficticio");
     const { resolver } = await import("../utilidades/resolver");
-    const { consultarAgente } = await import("../../paquetes/nucleo/resolucion/proyectar");
+    const { consultarAgente } = await import("../../paquetes/rige/dominio/resolucion/proyectar");
     const entorno = crearEntornoMemoria({
       archivos: { "/proyecto/capa-a.json": '{"temperatura":0.1}', "/proyecto/capa-b.json": '{"temperatura":0.2}' },
       directorios: ["/proyecto"],
@@ -50,7 +50,7 @@ describe("RNF-03 CA-3", () => {
 describe("T5-12 M-1 M-5 RNF-03 PC-02", () => {
   test("entradas acepta observacion con nombres ajenos y adaptadores anteriores sin mapa", async () => {
     const { adaptadorFicticio } = await import("../utilidades/adaptador-ficticio");
-    const { consultarEntradas } = await import("../../paquetes/rige/aplicacion/casos-uso/consultar-entradas");
+    const { consultarEntradas } = await import("../../paquetes/rige/aplicacion/diagnostico");
     const entorno = crearEntornoMemoria({ archivos: { "/p/capa-a.json": "{}", "/p/capa-b.json": "{}" }, directorios: ["/p"] });
     const deps = { adaptador: adaptadorFicticio, entorno, rutas: { canonica: (ruta: string) => ruta } };
     const anterior = consultarEntradas(deps, "/p");

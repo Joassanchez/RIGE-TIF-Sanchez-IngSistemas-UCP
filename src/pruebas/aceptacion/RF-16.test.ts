@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { resolver } from "../../paquetes/nucleo/resolucion/resolver";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
+import { resolver } from "../../paquetes/rige/dominio/resolucion/resolver";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 
 const limpiezas: (() => void)[] = [];

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
 import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
 import { solicitarLocal, type SolicitudLocal } from "../utilidades/cliente-http-local";
-import { versionRige } from "../../paquetes/rige/aplicacion/respuestas/estado";
+import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
 
 function prepararServidor(carpeta = "almacen") {
   let temporal: string;
@@ -64,7 +64,12 @@ describe("RNF-09 CA-2", () => {
       expect(respuesta.cabeceras.allow).toBe("GET");
     }
     expect((await solicitar(puerto, { ruta: "/api/v1/estado", metodo: "POST" })).estado).toBe(405);
-    expect((await solicitar(puerto, { ruta: "/api/v1/resoluciones", metodo: "PUT" })).estado).toBe(405);
+    const putResoluciones = await solicitar(puerto, { ruta: "/api/v1/resoluciones", metodo: "PUT" });
+    expect(putResoluciones.estado).toBe(405);
+    expect(putResoluciones.cabeceras.allow).toBe("POST");
+    const getResoluciones = await solicitar(puerto, { ruta: "/api/v1/resoluciones", metodo: "GET" });
+    expect(getResoluciones.estado).toBe(405);
+    expect(getResoluciones.cabeceras.allow).toBe("POST");
     expect((await solicitar(puerto, {
       ruta: "/api/v1/resoluciones",
       metodo: "POST",

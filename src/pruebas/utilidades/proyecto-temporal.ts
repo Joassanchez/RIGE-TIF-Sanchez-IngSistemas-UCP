@@ -1,7 +1,11 @@
 import { borrarTemporal } from "./borrar-temporal";
 import { cpSync, mkdirSync, mkdtempSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
+
+export function estaDentroDeTemporal(ruta: string, base: string): boolean {
+  return dirname(resolve(ruta)) === resolve(base);
+}
 
 export function copiarProyectoTemporal(origen: string): { raiz: string; borrar(): void } {
   const temporal = mkdtempSync(join(tmpdir(), "rige-proyecto-"));
@@ -9,16 +13,18 @@ export function copiarProyectoTemporal(origen: string): { raiz: string; borrar()
   cpSync(origen, raiz, { recursive: true, filter: ruta => !["node_modules", ".git"].includes(basename(ruta)) });
   const enlazar = (desde: string, hasta: string) => symlinkSync(desde, hasta, process.platform === "win32" ? "junction" : "dir");
   enlazar(join(origen, "node_modules"), join(raiz, "node_modules"));
-  for (const paquete of ["rige", "opencode"]) {
-    const modulos = join(raiz, "paquetes", paquete, "node_modules");
-    mkdirSync(join(modulos, "@rige"), { recursive: true });
-    for (const dependencia of paquete === "rige" ? ["nucleo", "opencode"] : ["nucleo"]) {
-      enlazar(join(raiz, "paquetes", dependencia), join(modulos, "@rige", dependencia));
-    }
-    if (paquete === "opencode") enlazar(join(origen, "paquetes/opencode/node_modules/jsonc-parser"), join(modulos, "jsonc-parser"));
+  const modulos = join(raiz, "paquetes/rige/node_modules");
+  mkdirSync(join(modulos, "@rige"), { recursive: true });
+  enlazar(join(raiz, "paquetes/contratos"), join(modulos, "@rige/contratos"));
+  enlazar(join(origen, "paquetes/rige/node_modules/jsonc-parser"), join(modulos, "jsonc-parser"));
+  const modulosUi = join(raiz, "paquetes/ui/node_modules");
+  mkdirSync(join(modulosUi, "@rige"), { recursive: true });
+  enlazar(join(raiz, "paquetes/contratos"), join(modulosUi, "@rige/contratos"));
+  for (const dep of ["react", "react-dom", "@types"]) {
+    enlazar(join(origen, "paquetes/ui/node_modules", dep), join(modulosUi, dep));
   }
   return { raiz, borrar: () => {
-    if (!resolve(temporal).startsWith(resolve(tmpdir()) + (process.platform === "win32" ? "\\" : "/"))) throw new Error("Copia fuera del temporal");
+    if (!estaDentroDeTemporal(temporal, tmpdir())) throw new Error("Copia fuera del temporal");
     borrarTemporal(temporal);
   } };
 }

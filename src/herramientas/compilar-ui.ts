@@ -5,9 +5,14 @@ const raiz = resolve(import.meta.dir, "..");
 const carpetaUi = resolve(raiz, "paquetes/ui");
 const entrada = resolve(carpetaUi, "entrada.tsx");
 const rutaTokens = resolve(carpetaUi, "tema/tokens.css");
-const rutaEstilos = resolve(carpetaUi, "tema/estilos.css");
+const rutasEstilos = [
+  resolve(carpetaUi, "tema/base.css"),
+  resolve(carpetaUi, "tema/layout.css"),
+  resolve(carpetaUi, "tema/componentes.css"),
+  resolve(carpetaUi, "tema/vistas.css"),
+];
 const rutaTemaInicial = resolve(carpetaUi, "tema/tema-inicial.js");
-const destino = resolve(raiz, "paquetes/rige/interfaces/web/activos-ui.ts");
+const destino = resolve(raiz, "paquetes/rige/web/activos-ui.ts");
 
 export async function compilarUi(): Promise<void> {
   if (!existsSync(entrada)) {
@@ -32,7 +37,7 @@ export async function compilarUi(): Promise<void> {
   const appJs = await salidaJs.text();
   const temaInicialJs = readFileSync(rutaTemaInicial, "utf8");
   const tokensCss = readFileSync(rutaTokens, "utf8");
-  const estilosCss = readFileSync(rutaEstilos, "utf8");
+  const estilosCss = rutasEstilos.map((ruta) => readFileSync(ruta, "utf8")).join("\n");
 
   const contenido = `// Generado por herramientas/compilar-ui.ts. No editar a mano.
 export const uiTemaInicialJs = ${JSON.stringify(temaInicialJs)};
@@ -47,7 +52,7 @@ export const uiEstilosCss = ${JSON.stringify(estilosCss)};
 
 if (import.meta.main) {
   await compilarUi();
-  console.log("UI compilada en paquetes/rige/interfaces/web/activos-ui.ts");
+  console.log("UI compilada en paquetes/rige/web/activos-ui.ts");
 
   if (process.argv.includes("--watch")) {
     console.log("Observando cambios en paquetes/ui...");

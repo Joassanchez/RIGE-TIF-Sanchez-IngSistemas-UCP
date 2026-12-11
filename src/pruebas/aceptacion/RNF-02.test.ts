@@ -3,15 +3,15 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { resumenesExpandidos } from "../../paquetes/opencode/sustituciones-oraculo";
-import { resolver } from "../../paquetes/nucleo/resolucion/resolver";
-import { consultarAgente } from "../../paquetes/nucleo/resolucion/proyectar";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { resumenesExpandidos } from "../../paquetes/rige/opencode/sustituciones-oraculo";
+import { resolver } from "../../paquetes/rige/dominio/resolucion/resolver";
+import { consultarAgente } from "../../paquetes/rige/dominio/resolucion/proyectar";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
 import { exclusionValor } from "../utilidades/exclusiones-valores";
 import { decisionNativa, evidenciaDecision } from "../utilidades/decision-nativa";
 import { normalizarRutaTemporal } from "../../herramientas/decisiones-nativas/registro";
-import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consultar-permiso";
+import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
 import type { Manifiesto, ConsultaNativa } from "../../herramientas/cobertura";
 
 describe("RNF-02 CA-1 T3-04 R-10 T5-04 W-3", () => {

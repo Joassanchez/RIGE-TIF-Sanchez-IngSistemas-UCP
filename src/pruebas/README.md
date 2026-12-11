@@ -4,13 +4,15 @@
 
 | Nivel | Nombre | Script | Alcance incluido | Límites del nivel |
 |---|---|---|---|---|
-| 1 | Unidad | `bun run test:unidad` | `paquetes/nucleo`, `paquetes/opencode`, `paquetes/rige/aplicacion`, `paquetes/rige/adaptadores`, `paquetes/rige/interfaces/cli`, `paquetes/rige/interfaces/presentacion` | Verifica reglas de dominio, casos de uso, adaptadores y presentación CLI en aislamiento; no levanta servidor HTTP ni navegador real. |
-| 2 | Contrato e Integración | `bun run test:integracion` | `pruebas/integracion` y `paquetes/rige/interfaces/web` | Comprueba contratos JSON `/api/v1/*`, OpenAPI, enrutador HTTP, SSE, origen/cabeceras de seguridad y persistencia SQLite integrada; no renderiza la SPA en un motor de navegador. |
+| 1 | Unidad | `bun run test:unidad` | `paquetes/contratos`, `paquetes/ui`, `paquetes/rige/dominio`, `paquetes/rige/opencode`, `paquetes/rige/aplicacion`, `paquetes/rige/infraestructura`, `paquetes/rige/cli` | Verifica contratos, reglas de dominio, adaptador OpenCode, casos de uso, infraestructura, presentación CLI y utilidades/hooks de UI en aislamiento; no levanta servidor HTTP ni navegador real. |
+| 2 | Contrato e Integración | `bun run test:integracion` | `pruebas/integracion` y `paquetes/rige/web` | Comprueba contratos JSON `/api/v1/*`, OpenAPI, enrutador HTTP, SSE, origen/cabeceras de seguridad y persistencia SQLite integrada; no renderiza la SPA en un motor de navegador. |
 | 3 | Oráculos y Requisitos | `bun run test:aceptacion` | `pruebas/aceptacion` y `pruebas/regresion` | Acredita los criterios del catálogo (`RF-*`, `RNF-*`), paridad CLI/Web y regresión contra referencias congeladas/nativas; las mediciones en vivo contra el binario oficial o contenedor sin red usan arneses dedicados. |
-| 4 | Arquitectura e Invariantes | `bun run test:arquitectura` | `pruebas/arquitectura` | Impone invariantes estáticas (hexagonalidad, cero clientes de red, sustituciones, licencia MIT, consistencia de `MANIFIESTO.json`, `README.md` y `MANUAL.md`); no sustituye pruebas funcionales en ejecución. |
+| 4 | Arquitectura e Invariantes | `bun run test:arquitectura` | `pruebas/arquitectura` | Impone invariantes estáticas (dependencias entre paquetes y capas, cero clientes de red, sustituciones, licencia MIT, consistencia de `MANIFIESTO.json`, `README.md` y `MANUAL.md`); no sustituye pruebas funcionales en ejecución. |
 | 5 | E2E en Navegador | `bun run test:e2e` | `herramientas/prueba-e2e.ts` | Ejecuta Chrome real (`playwright-core`, `channel: "chrome", headless: true`) sobre un servidor local efímero (`iniciarServidor(0, ...)`) y SQLite temporal, recorriendo Inicio, Agentes (enmascarado, `/`, Drawer de procedencia), Permisos (`read .env` y anulación nativa), Reglas y Matriz, Hallazgos redactados + Historial, tema Claro/Oscuro y vista móvil `390×844` con 0 errores de consola y 0 HTTP `>= 400`. Requiere Chrome instalado en el equipo. |
 
 ### Arneses dedicados
+
+- `bun run test:herramientas`: ejecuta las pruebas unitarias de los scripts en `herramientas/` y de las utilidades compartidas en `pruebas/utilidades/`.
 
 - `bun run cobertura`: contrasta el catálogo externo (`03-requisitos/libro/catalogo`), `escenarios/COBERTURA.json` y `escenarios/MANIFIESTO.json` (integridad SHA-256 y vínculos `describe`), sin ejecutar `bun test`.
 - `bun run diferencial --raiz <dir-global-npm>`: contrasta en vivo casos límite `v6-*` y aleatorios con semilla fija contra el binario oficial de OpenCode 1.18.25.

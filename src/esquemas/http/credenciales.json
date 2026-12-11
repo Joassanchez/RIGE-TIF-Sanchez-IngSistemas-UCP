@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Detección de credenciales literales HTTP de RIGE v2",
+  "type": "object",
+  "$defs": {
+    "CredencialDetectada": {
+      "type": "object",
+      "properties": {
+        "patron": { "type": "string" },
+        "etiqueta": { "type": "string" },
+        "clave": { "type": "string" },
+        "via": { "type": "string" },
+        "referencia": { "type": "string" },
+        "localizacion": { "type": "string" },
+        "vistaPrevia": { "type": "string" }
+      },
+      "required": ["patron", "etiqueta", "clave", "via", "referencia", "localizacion", "vistaPrevia"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "esquema": { "const": 2 },
+    "proyecto": { "type": "string" },
+    "advertencia": { "type": "string" },
+    "credenciales": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CredencialDetectada" }
+    }
+  },
+  "required": ["esquema", "proyecto", "advertencia", "credenciales"],
+  "additionalProperties": false
+}

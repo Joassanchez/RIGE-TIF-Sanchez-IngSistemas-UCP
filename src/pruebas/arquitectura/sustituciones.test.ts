@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { ValorSustituido } from "../../paquetes/nucleo/contrato/adaptador";
+import type { ValorSustituido } from "../../paquetes/rige/dominio/contrato/adaptador";
 import { analizarFuente, extraerImports } from "../utilidades/analisis-arquitectura";
 
 // Tambien lo comprueba tsc: no hay ningun campo de contenido ni de resumen.
@@ -9,11 +9,11 @@ type Claves = "tipo" | "origen" | "definido" | "posicion";
 const clavesExactas: [Exclude<keyof ValorSustituido, Claves>, Exclude<Claves, keyof ValorSustituido>] extends [never, never] ? true : never = true;
 describe("T3-04-c1 R-1", () => {
   test("el motor privado solo admite lector y oraculo, con sonda en memoria", () => {
-    for (const destino of ["./sustituciones", "./sustituciones.js", "./sustituciones.ts", "@rige/opencode/sustituciones"]) {
+    for (const destino of ["./sustituciones", "./sustituciones.js", "./sustituciones.ts", "../opencode/sustituciones"]) {
       for (const fuente of [`import { expandir } from "${destino}";`, `export * from "${destino}";`, `import("${destino}");`]) {
-        expect(analizarFuente("paquetes/opencode/sonda.ts", fuente).some(h => h.motivo.includes("motor privado"))).toBe(true);
+        expect(analizarFuente("paquetes/rige/opencode/sonda.ts", fuente).some(h => h.motivo.includes("motor privado"))).toBe(true);
         for (const archivo of ["lector.ts", "sustituciones-oraculo.ts", "sonda.test.ts"])
-          expect(analizarFuente(`paquetes/opencode/${archivo}`, fuente)).toEqual([]);
+          expect(analizarFuente(`paquetes/rige/opencode/${archivo}`, fuente)).toEqual([]);
       }
     }
     const raiz = resolve(import.meta.dir, "../..");
@@ -35,10 +35,10 @@ describe("T3-04-c1 R-7", () => {
 describe("T3-04 R-9", () => {
   test("solo pruebas y herramientas pueden importar el oraculo, tambien con aliases y reexports", () => {
     expect(clavesExactas).toBe(true);
-    for (const destino of ["./sustituciones-oraculo", "./sustituciones-oraculo.ts", "./sustituciones-oraculo.js", "@rige/opencode/sustituciones-oraculo"]) {
+    for (const destino of ["./sustituciones-oraculo", "./sustituciones-oraculo.ts", "./sustituciones-oraculo.js", "../opencode/sustituciones-oraculo"]) {
       for (const fuente of [`import { resumenesExpandidos } from "${destino}";`, `export * from "${destino}";`, `import("${destino}");`]) {
-        expect(analizarFuente("paquetes/opencode/sonda.ts", fuente).some(h => h.motivo.includes("oraculo"))).toBe(true);
-        expect(analizarFuente("paquetes/opencode/sonda.test.ts", fuente)).toEqual([]);
+        expect(analizarFuente("paquetes/rige/opencode/sonda.ts", fuente).some(h => h.motivo.includes("oraculo"))).toBe(true);
+        expect(analizarFuente("paquetes/rige/opencode/sonda.test.ts", fuente)).toEqual([]);
       }
     }
     const raiz = resolve(import.meta.dir, "../..");

@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { copiarEscenario, type OpcionesEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { consultarHallazgos } from "../../paquetes/rige/aplicacion/casos-uso/consultar-hallazgos";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { consultarHallazgos } from "../../paquetes/rige/aplicacion/diagnostico";
 import type { Manifiesto } from "../../herramientas/cobertura";
-import type { TipoHallazgo } from "../../paquetes/nucleo/hallazgos/tipos";
+import type { TipoHallazgo } from "../../paquetes/rige/dominio/hallazgos/tipos";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
 import { solicitarJsonLocal } from "./seguir-redireccion";
 

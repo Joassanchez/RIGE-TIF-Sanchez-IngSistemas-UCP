@@ -1,9 +1,10 @@
-import type { RespuestaProyectosRecientes } from "../../rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaProyectosRecientes } from "@rige/contratos/salidas";
+import type { VistaWorkspace } from "../hooks/rutas";
 import type { Tema } from "../tema/tema";
 import { nombreCortoProyecto } from "../utilidades/formato";
 import { SelectorTema } from "./SelectorTema";
 
-export type VistaWorkspace = "resumen" | "agentes" | "permisos" | "reglas" | "historial" | "hallazgos" | "entradas";
+export type { VistaWorkspace };
 
 const vistasGuardadas: readonly (readonly [VistaWorkspace, string])[] = [
   ["resumen", "Resumen"],

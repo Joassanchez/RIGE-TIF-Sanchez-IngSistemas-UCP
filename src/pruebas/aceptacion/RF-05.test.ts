@@ -1,5 +1,4 @@
 import { borrarTemporal } from "../utilidades/borrar-temporal";
-import { seccionHtml } from "../utilidades/html";
 import { afterEach, describe, expect, test } from "bun:test";
 import { Database } from "bun:sqlite";
 import { mkdtempSync } from "node:fs";
@@ -8,7 +7,7 @@ import { join } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { crearInstalacionOpenCode } from "../utilidades/instalacion-opencode";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { crearResolucionGuardadaAnterior } from "../utilidades/resolucion-guardada";
 
@@ -32,11 +31,6 @@ const consultas = [
 async function validar(nombre: string, valor: unknown) {
   const esquema = await Bun.file(new URL(`../../esquemas/salida/${nombre}.json`, import.meta.url)).json();
   expect(validarEsquema(esquema, valor)).toEqual([]);
-}
-function datos(cuerpo: string) {
-  const bloque = cuerpo.match(/<script type="application\/json" id="respuesta">([^]*?)<\/script>/);
-  expect(bloque).not.toBeNull();
-  return JSON.parse(bloque![1]!);
 }
 function contar(base: string): number {
   const db = new Database(base, { readonly: true });

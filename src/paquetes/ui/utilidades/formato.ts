@@ -1,24 +1,7 @@
-import type { RespuestaHallazgos, RespuestaPermiso } from "../../rige/aplicacion/respuestas/contrato-generado";
+import { fechaLocal, formatearValor, nombreCortoProyecto } from "@rige/contratos/formato";
+import type { RespuestaHallazgos, RespuestaPermiso } from "@rige/contratos/salidas";
 
-export function nombreCortoProyecto(ruta: string): string {
-  const limpia = ruta.replaceAll("\\", "/").replace(/\/+$/, "");
-  const partes = limpia.split("/").filter(Boolean);
-  return partes.at(-1) || limpia || ruta;
-}
-
-export function fechaLocal(iso: string): string {
-  const fecha = new Date(iso);
-  if (Number.isNaN(fecha.getTime())) return iso;
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${pad(fecha.getDate())}/${pad(fecha.getMonth() + 1)}/${fecha.getFullYear()} ${pad(fecha.getHours())}:${pad(fecha.getMinutes())}`;
-}
-
-export function formatearValor(valor: unknown): string {
-  if (valor === undefined) return "—";
-  if (typeof valor === "string") return valor;
-  if (typeof valor === "number" || typeof valor === "boolean" || valor === null) return String(valor);
-  return JSON.stringify(valor);
-}
+export { fechaLocal, formatearValor, nombreCortoProyecto };
 
 export function vscodeHref(
   referencia: string | null | undefined,

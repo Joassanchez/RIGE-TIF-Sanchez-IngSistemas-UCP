@@ -3,11 +3,11 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { copiarEscenario, type OpcionesEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
-import { EntornoLecturaSistema } from "../../paquetes/rige/adaptadores/sistema/entorno-lectura";
-import { adaptadorOpenCode } from "../../paquetes/opencode/adaptador";
-import { consultarValores } from "../../paquetes/rige/aplicacion/casos-uso/consultar-valores";
-import { consultarPermiso } from "../../paquetes/rige/aplicacion/casos-uso/consultar-permiso";
-import { consultarAgentes } from "../../paquetes/rige/aplicacion/casos-uso/consultar-agentes";
+import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
+import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
+import { consultarValores } from "../../paquetes/rige/aplicacion/consultas";
+import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
+import { consultarAgentes } from "../../paquetes/rige/aplicacion/consultas";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { capturarRegresionT512 } from "../utilidades/regresion-t5-12";
 

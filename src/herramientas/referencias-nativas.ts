@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir, userInfo } from "node:os";
 import { join, relative, resolve } from "node:path";
+import { borrarTemporal } from "../pruebas/utilidades/borrar-temporal";
 import { entornoDeReferencia, type ReferenciaEntorno } from "../pruebas/utilidades/entorno-referencia";
 import { copiarEscenario, type OpcionesEscenario } from "../pruebas/utilidades/escenario";
 import { comparar, marcadorRelativoRaiz, normalizar, normalizarRutas } from "./referencias-nativas/comparar";
@@ -82,7 +83,7 @@ function ejecutar(): number {
     });
     obtenida = version.stdout.toString().trim();
     codigoVersion = version.exitCode;
-  } finally { rmSync(hogarVersion, { recursive: true, force: true }); }
+  } finally { borrarTemporal(hogarVersion); }
   if (codigoVersion !== 0 || referencias.some(({ referencia }) => referencia.procedencia.version !== obtenida)) {
     throw new Error(`Version nativa inesperada: ${obtenida}; SHA-256 obtenido: ${hash}.`);
   }

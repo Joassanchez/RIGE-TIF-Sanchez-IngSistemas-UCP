@@ -1,9 +1,9 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { analizarProyecto, obtenerEstado, obtenerRecientes, type ErrorApi, type EstadoApi } from "../api/cliente";
 import { Badge } from "../componentes/Badge";
 import { ErrorBanner } from "../componentes/ErrorBanner";
 import { SelectorTema } from "../componentes/SelectorTema";
-import type { RespuestaProyectosRecientes } from "../../rige/aplicacion/respuestas/contrato-generado";
+import type { RespuestaProyectosRecientes } from "@rige/contratos/salidas";
 import type { Tema } from "../tema/tema";
 import { fechaLocal, nombreCortoProyecto } from "../utilidades/formato";
 
@@ -29,13 +29,18 @@ export function VistaInicio({
   const [errorEnvio, setErrorEnvio] = useState<ErrorApi | null>(null);
   const [cargando, setCargando] = useState(true);
   const [enviando, setEnviando] = useState(false);
+  const cargaAbortRef = useRef<AbortController | null>(null);
+  const analisisAbortRef = useRef<AbortController | null>(null);
 
-  const cargar = (signal?: AbortSignal) => {
+  const cargar = (notificarExito = false) => {
+    cargaAbortRef.current?.abort();
+    const controller = new AbortController();
+    cargaAbortRef.current = controller;
     setCargando(true);
     setErrorCarga(null);
-    Promise.all([obtenerEstado(signal), obtenerRecientes(signal)])
+    Promise.all([obtenerEstado(controller.signal), obtenerRecientes(controller.signal)])
       .then(([resEstado, resRecientes]) => {
-        if (signal?.aborted) return;
+        if (controller.signal.aborted) return;
         if (!resEstado.ok) {
           setErrorCarga(resEstado.error);
           setCargando(false);
@@ -47,19 +52,22 @@ export function VistaInicio({
         } else {
           setRecientes(resRecientes.valor.proyectos);
           setCarpeta((prev) => prev || resRecientes.valor.proyectos[0]?.proyecto || "");
+          if (notificarExito) alNotificar("Estado actualizado");
         }
         setCargando(false);
       })
       .catch((err) => {
         if (err instanceof DOMException && err.name === "AbortError") return;
-        setCargando(false);
+        if (!controller.signal.aborted) setCargando(false);
       });
   };
 
   useEffect(() => {
-    const controller = new AbortController();
-    cargar(controller.signal);
-    return () => controller.abort();
+    cargar();
+    return () => {
+      cargaAbortRef.current?.abort();
+      analisisAbortRef.current?.abort();
+    };
   }, []);
 
   const ejecutarAnalisis = async (proyectoRuta: string) => {
@@ -68,15 +76,24 @@ export function VistaInicio({
       setErrorEnvio({ codigo: "solicitud-invalida", mensaje: "Ingresá la ruta de una carpeta de proyecto." });
       return;
     }
+    analisisAbortRef.current?.abort();
+    const controller = new AbortController();
+    analisisAbortRef.current = controller;
     setEnviando(true);
     setErrorEnvio(null);
-    const res = await analizarProyecto(limpia);
-    setEnviando(false);
-    if (!res.ok) {
-      setErrorEnvio(res.error);
-      return;
+    try {
+      const res = await analizarProyecto(limpia, undefined, controller.signal);
+      if (controller.signal.aborted) return;
+      setEnviando(false);
+      if (!res.ok) {
+        setErrorEnvio(res.error);
+        return;
+      }
+      alAbrirAnalisis(res.valor.id, `Análisis #${res.valor.id} listo`);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      if (!controller.signal.aborted) setEnviando(false);
     }
-    alAbrirAnalisis(res.valor.id, `Análisis #${res.valor.id} listo`);
   };
 
   const manejarSubmit = (ev: FormEvent) => {
@@ -94,8 +111,7 @@ export function VistaInicio({
           className="brand"
           onClick={(ev) => {
             ev.preventDefault();
-            cargar();
-            alNotificar("Estado actualizado");
+            cargar(true);
           }}
         >
           <span className="brand-mark">R</span>
@@ -173,7 +189,7 @@ export function VistaInicio({
                   </div>
                   <div className="recent-row__actions">
                     <span className="recent-row__meta">
-                      {fechaLocal(p.instante)} · {p.cantidad} {p.cantidad === 1 ? "análisis" : "análisis"}
+                      {fechaLocal(p.instante)} · {p.cantidad} análisis
                     </span>
                     <button
                       type="button"

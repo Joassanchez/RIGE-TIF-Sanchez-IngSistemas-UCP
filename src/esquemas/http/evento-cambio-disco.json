@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evento SSE de cambio en disco de RIGE",
+  "type": "object",
+  "properties": {
+    "proyecto": { "type": "string" },
+    "archivo": { "type": "string" },
+    "instante": { "type": "string" }
+  },
+  "required": ["proyecto", "archivo", "instante"],
+  "additionalProperties": false
+}
