@@ -16,7 +16,7 @@ Desarrollar RIGE para resolver el estado efectivo de la configuración de OpenCo
 
 El objetivo general se descompone en cuatro objetivos específicos, identificados mediante los códigos OE-1 a OE-4 que utiliza el resto del informe. Los tres primeros se verifican mediante conjuntos de prueba propios. El OE-4 mide el resultado conjunto sobre la versión que cumple OE-1 a OE-3; cada objetivo se evalúa por separado. Los tres primeros se verifican por ambas interfaces.
 
-La aceptación de OE-1 a OE-3 exige cero fallas y cobertura completa sobre el conjunto de aceptación de la versión final `v1.0.0`. Este conjunto versionado de escenarios y defectos sembrados rechaza retiros y modificaciones que reduzcan sus comprobaciones sin causa documentada (Anexo III, D-64). La Tabla 1 detalla cada objetivo con su indicador, plazo y sustento.
+La aceptación de OE-1 a OE-3 exige cero fallas y cobertura completa sobre el conjunto de aceptación de la versión medida `v1.0.0`. Este conjunto versionado de escenarios y defectos sembrados rechaza retiros y modificaciones que reduzcan sus comprobaciones sin causa documentada (Anexo III, D-64). La Tabla 1 detalla cada objetivo con su indicador, plazo y sustento.
 
 | **Cód.** | **Objetivo específico** | **Indicador de verificación** | **Plazo** | **Sustento** |
 |----------|-------------------------|-------------------------------|-----------|--------------|

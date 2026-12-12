@@ -112,13 +112,17 @@ Ley N.º 27.570. Régimen de Promoción de la Economía del Conocimiento: Ley N.
 
 Matplotlib Development Team. (s. f.). *License agreement* (Versión 3.11.2) [Documentación de software]. Recuperado el 24 de octubre de 2026, de https://matplotlib.org/stable/project/license.html
 
+Meta Platforms. (s. f.). *React* (Versión 19.3.1) [Software]. GitHub. https://github.com/facebook/react
+
 Microsoft. (s. f.-a). *Debug chat interactions* [Documentación de software]. Recuperado el 1 de octubre de 2026, de https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view
 
 Microsoft. (s. f.-b). jsonc-parser (Versión 3.3.1) [Software]. GitHub. https://github.com/microsoft/node-jsonc-parser/tree/v3.3.1
 
-Microsoft. (s. f.-c). TypeScript [Software]. GitHub. Recuperado el 28 de septiembre de 2026, de https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt
+Microsoft. (s. f.-c). *playwright-core* (Versión 1.65.2) [Software]. GitHub. https://github.com/microsoft/playwright
 
-Microsoft. (s. f.-d). *What is the Windows Subsystem for Linux?* [Documentación]. Microsoft Learn. Recuperado el 28 de septiembre de 2026, de https://learn.microsoft.com/en-us/windows/wsl/about
+Microsoft. (s. f.-d). TypeScript [Software]. GitHub. Recuperado el 28 de septiembre de 2026, de https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt
+
+Microsoft. (s. f.-e). *What is the Windows Subsystem for Linux?* [Documentación]. Microsoft Learn. Recuperado el 28 de septiembre de 2026, de https://learn.microsoft.com/en-us/windows/wsl/about
 
 Naciones Unidas. (2015). *Transformar nuestro mundo: la Agenda 2030 para el Desarrollo Sostenible* (Resolución A/RES/70/1). Asamblea General de las Naciones Unidas.
 
@@ -151,6 +155,8 @@ OpenAI. (s. f.-a). *Pricing*. ChatGPT Learn. Recuperado el 1 de octubre de 2026,
 OpenAI. (s. f.-b). *Pricing*. OpenAI API. Recuperado el 1 de octubre de 2026, de https://developers.openai.com/api/docs/pricing
 
 OpenAI. (2026). Codex (Versión 0.159.3) [Software]. GitHub. https://github.com/openai/codex/releases/tag/rust-v0.159.3
+
+OpenAPI Initiative. (2021). *OpenAPI Specification* (Versión 3.1.0). https://spec.openapis.org/oas/v3.1.0.html
 
 openchamber. (2026). openchamber (Commit fc012ae0029fa2ac8d1d52b4af37040fc536258e) [Software]. GitHub. https://github.com/openchamber/openchamber/tree/fc012ae0029fa2ac8d1d52b4af37040fc536258e/.opencode
 
@@ -201,5 +207,7 @@ Tienda oficial MUDI. (s. f.). *Notebook Samsung Galaxy Np750 Book3 15.6, Intel I
 Universidad de la Cuenca del Plata. (2023). *Resolución Rectoral N.º 97/23. Reglamento General del Proyecto Integrador Final*.
 
 Winning, S. (2026, 3 de junio). *Expose effective config provenance from the CLI* (Incidencia n.º 26255) [Incidencia de GitHub]. GitHub. https://github.com/openai/codex/issues/26255
+
+World Wide Web Consortium. (2025). *Web Content Accessibility Guidelines (WCAG) 2.1*. https://www.w3.org/TR/WCAG21/
 
 ZhukovLabs. (2026, 2 de septiembre). *Legacy agent tools config overrides user permission rules in 1.18.26* (Incidencia n.º 46873) [Incidencia de GitHub]. GitHub. https://github.com/anomalyco/opencode/issues/46873

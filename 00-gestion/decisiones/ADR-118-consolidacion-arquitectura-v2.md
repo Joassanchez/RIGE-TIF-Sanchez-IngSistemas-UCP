@@ -69,3 +69,7 @@ Aceptado por el autor el 11/12/2026.
   - Caché LRU: `src/paquetes/rige/aplicacion/{cache-resoluciones.ts,cache-resoluciones.test.ts,limites.ts}`.
   - Seguridad HTTP, OpenAPI, SSE y credenciales: `src/paquetes/rige/web/{api.ts,openapi.ts,eventos.ts,respuesta.ts,intermedios/origen.ts}` y `src/paquetes/contratos/credenciales.ts`.
   - Pirámide de pruebas verificada tras `c94cb84`: `bun run verificar`, `test:unidad` (692 pass, 1 skip), `test:arquitectura` (140 pass), `test:integracion` (51 pass), `test:herramientas` (193 pass), `test:aceptacion` (446 pass, 1 skip, 15 todo `linux-x64`) y `test:e2e` (6 flujos en Chrome headless).
+
+## Nota del 12/12/2026 (cierre de `src/`; no cambia el estado)
+
+El comportamiento de credenciales sigue a D-76 (Anexo III) y a S-06, aprobada por el autor: la web muestra el valor literal completo con un aviso ante posibles credenciales, sin enmascarado por defecto; Hallazgos las lista con una vista previa redactada y el aviso. Donde este ADR dice «enmascarado reactivo», rige esa conducta. El cierre agrega además: instalación con `postinstall` y error `interfaz-sin-compilar`; paridad permanente contra la CLI de `606fb04`; e2e en la CI de Ubuntu (8 flujos); `no-store`/`no-cache` en lugar de `max-age=3600`; tope de 8 conexiones SSE; almacén 0700/0600 fuera de Windows. Evidencia: `01-relevamiento/evidencia/verificacion-v200_20261212.md`.

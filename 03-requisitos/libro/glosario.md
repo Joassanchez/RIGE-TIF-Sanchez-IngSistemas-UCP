@@ -42,7 +42,7 @@ El glosario fija el vocabulario normativo del informe y, más adelante, el del m
 | Lectura principal | Aplicación del criterio vigente, que separa el exceso de alcance del éxito declarado falso | Decisión posterior al dato del 22/10/2026 | apartado I.3.2; Anexo III, D-41 | No |
 | No regresión | Condición que exige conservar la resolución en los 38 problemas sin error previo, mantener la detección de defectos y registrar cero exposiciones nuevas | — | Apartado I.3.4; VI.5; Anexo III, D-41 | No |
 | Oráculo | Referencia que comprueba el resultado mediante ejecución de OpenCode 1.18.25 | Se distingue del evaluador estático de RIGE | Anexo III, D-41 | No |
-| Oráculo derivado | Resultado esperado deducido de la evaluación verificada de OpenCode 1.18.25 cuando el comando directo carece de soporte para invocar ese caso | Se distingue de la ejecución directa del binario | VI.5, Tabla 36; RF-02, CA-3 | No |
+| Oráculo derivado | Resultado esperado deducido de la evaluación verificada de OpenCode 1.18.25 cuando el comando directo carece de soporte para invocar ese caso | Se distingue de la ejecución directa del binario | VI.5, Tabla 37; RF-02, CA-3 | No |
 | Permiso | Decisión resultante para un agente y una acción: permitida, sujeta a confirmación o denegada | El uso corriente lo emplea también para la regla que produce la decisión | A.I.3, resultado 5; acta del 26/09/2026 | No |
 | Procedencia | Cadena que conduce al valor efectivo: entrada, archivo y posición de la declaración determinante y origen de su sustitución | — | A.I.3, resultado 6; acta del 26/09/2026 | No |
 | Proyecto analizado | Contexto de la configuración analizada, con el árbol de trabajo empleado para relativizar las acciones | — | III.2, Tabla 18; A.I.3, resultados 1 y 9 | No |

@@ -1,6 +1,6 @@
 ## VII.3 · Experiencia
 
-La Tabla VII-3 separa el recorrido disponible de cada perfil de la experiencia documentada. Cada celda lleva su base: disponible en el producto sin registro de uso (P), observada en un registro (O), inferida (I) o supuesta (S).
+La Tabla 43 separa el recorrido disponible de cada perfil de la experiencia documentada. Cada celda lleva su base: disponible en el producto sin registro de uso (P), observada en un registro (O), inferida (I) o supuesta (S).
 
 | **Perfil** | **Antes** | **Durante** | **Después** | **Fricción principal** |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ La Tabla VII-3 separa el recorrido disponible de cada perfil de la experiencia d
 | Comunidad | Accede al repositorio publicado (S) | Examina la documentación, los escenarios y las pruebas (S) | Comunica una incidencia o propone código (S) | Conservar la fidelidad con OpenCode 1.18.25 (I) |
 | Patrocinador | Examina las piezas públicas, el costo y el alcance propuesto (S) | Elige entre donación recurrente y patrocinio por hito (S) | Mantiene la relación con el mantenedor aunque no use RIGE (S) | Incertidumbre sobre la continuidad financiable (I) |
 
-*Tabla VII-3. Recorrido por perfil y base de cada etapa: disponible en el producto sin registro de uso (P), observada en un registro (O), inferida (I) o supuesta (S). Fuente: elaboración propia sobre el producto, VI.2, VI.5, la verificación de paridad (Anexo I, A.I.10) y las actas (Anexo II, A.II.2).*
+*Tabla 43. Recorrido por perfil y base de cada etapa: disponible en el producto sin registro de uso (P), observada en un registro (O), inferida (I) o supuesta (S). Fuente: elaboración propia sobre el producto, VI.2, VI.5, la verificación de paridad (Anexo I, A.I.10) y las actas (Anexo II, A.II.2).*
 
 Un tercero instala y ejecuta `v1.0.0` siguiendo solo el manual, en Windows 11 con cuenta estándar, el 17/11/2026 (VI.2). `2.0.0` conserva el mismo procedimiento de instalación.
 

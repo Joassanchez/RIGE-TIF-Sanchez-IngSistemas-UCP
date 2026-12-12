@@ -14,7 +14,7 @@ El desarrollador decide la adopción en su entorno; dentro de una organización,
 | Comunidad, aportante | Comunica incidencias o contribuye código; condiciona las correcciones y la evolución | Previsto tras publicar | — | Participación (S) |
 | Patrocinador, financiador | Financia la continuidad o un desarrollo acotado; condiciona el sostenimiento | Previsto tras publicar | — | Aportes (S) |
 
-*Tabla 38. Interesados del producto: relación, vínculo, necesidad y evidencia de uso. Fuente: elaboración propia sobre II.6, VI.2, VI.5 y las actas y constancias (Anexo II, A.II.1 y A.II.2).*
+*Tabla 41. Interesados del producto: relación, vínculo, necesidad y evidencia de uso. Fuente: elaboración propia sobre II.6, VI.2, VI.5 y las actas y constancias (Anexo II, A.II.1 y A.II.2).*
 
 Se adoptan los cinco perfiles porque abarcan la decisión de uso, el consumo programático, la validación, la evolución del código y el financiamiento. Limitar el análisis al bloque de segmentos del lienzo queda descartado, porque ese bloque omite a quien valida y a quien financia (Anexo III, D-73).
 

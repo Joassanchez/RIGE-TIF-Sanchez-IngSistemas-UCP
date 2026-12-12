@@ -6,7 +6,7 @@ Corridas del ingeniero (Claude Code, Opus 5.5) por delegación del autor, al cie
 
 | Corrida | Condición | Resultado |
 |---|---|---|
-| `bun run verificar` | Ruta normal | Código 0 (UI compilada, tipos de los cuatro proyectos, bundle) |
+| `bun run verificar` | Ruta normal | Código 0 (UI compilada, cinco configuraciones de tipos: la raíz y sus cuatro referencias, bundle) |
 | `bun test` | Ruta normal, `RIGE_ALMACEN` temporal | 1607 aprobadas, 4 omitidas, 15 pendientes (`todo`), 0 fallidas; 1626 pruebas en 160 archivos |
 | `bun test` | Unidad `R:` (`subst`) y `TEMP`/`TMP` en nombre corto 8.3 (condiciones del runner de Windows) | 1607 aprobadas, 4 omitidas, 0 fallidas (tras corregir la prueba H-5, que comparaba rutas 8.3 con rutas largas) |
 | `bun run test:e2e` | Google Chrome local, sin cabeza | 8 flujos aprobados |
@@ -62,3 +62,7 @@ Con diez veces más archivos, todas las consultas quedan debajo de 2000 ms y el 
 ### Suite completa en Linux (`--network none`, `CI=true`, `.github` montado)
 
 1598 aprobadas, 3 omitidas, 23 pendientes, 3 fallidas. Las tres fallas son T0-04 (los `tsconfig` detectan errores): el `typescript` 7.0.2 copiado trae solo el binario nativo de Windows; en la CI, `bun install` instala el de Linux. El chequeo de tipos pasa en Windows (`verificar` en 0). Esta corrida detectó un defecto real que la CI de Ubuntu habría mostrado (T3-03 R-6: la prueba exigía que la API JSON no informara la ruta `<script>.md`, que Windows no puede crear); quedó corregido antes de esta corrida.
+
+## Cobertura del catálogo (Windows 11, 12/12/2026, sobre `fb25c4a`)
+
+`bun run cobertura`: 0 errores; 70 criterios de 24 requisitos (sin RF-13, RF-14 ni RF-15), 23 auxiliares, 93 ítems y 51 escenarios del manifiesto, sin retiros. Mismo resultado que en `v1.0.0` (13/11/2026).

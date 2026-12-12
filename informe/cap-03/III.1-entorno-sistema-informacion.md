@@ -14,7 +14,7 @@ El entorno reúne los elementos que quedan fuera del control de RIGE y condicion
 | Infraestructura | Archivos originales de configuración | Acta, L-01 | Se distingue el archivo externo de su representación por resolución (III.2.1). |
 | Infraestructura | Rutas dependientes del sistema operativo | Acta, L-11 | El descubrimiento resuelve rutas en Ubuntu 26.04 y Windows 11 (RNF-06). |
 | Infraestructura | Variables del proceso de RIGE | Acta, sección 2 | Las diferencias frente a otra sesión se declaran junto a la variable faltante (I.6.5). |
-| Infraestructura | Credenciales en variables y archivos sustituidos | Acta, L-03; Anexo III, D-76; correo de la referente del 17/11/2026 (Anexo II, A.II.1) | Se excluye el contenido sustituido; en `v1.0.0` los valores literales se informan sin ocultamiento y el pedido sobre posibles credenciales pasa a `v1.x` (XI.4). |
+| Infraestructura | Credenciales en variables y archivos sustituidos | Acta, L-03; Anexo III, D-76; correo de la referente del 17/11/2026 (Anexo II, A.II.1) | Se excluye el contenido sustituido; los valores literales se informan sin ocultamiento; `2.0.0` incorpora el aviso en la web ante los que parecen credenciales (XI.4). |
 | Infraestructura | Escritura concurrente de las entradas | Acta, E-02 | Cada resultado identifica el conjunto leído; la web guarda la resolución fechada y la línea de comandos resuelve en memoria (RF-17; V.5). |
 
 *Tabla 17. Elementos del entorno del sistema, con su fuente y su implicancia de diseño. Fuente: elaboración propia.*

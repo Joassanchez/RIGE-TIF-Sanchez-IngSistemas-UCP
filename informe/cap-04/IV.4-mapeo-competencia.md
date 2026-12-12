@@ -21,9 +21,9 @@ El relevamiento documental propio del 01/10/2026 clasifica 33 soluciones por con
 
 ![Mapa de posicionamiento de las soluciones relevadas](../figuras/cap-04/figura-mapeo-competencia-v2.png){width="5.625in" height="4.21875in"}
 
-*Figura 5. Mapa de posicionamiento según explicación y procedencia, con RIGE `v1.0.0` en (3, 2). El círculo identifica soluciones sobre OpenCode y el cuadrado, sobre otras herramientas; las posiciones compartidas se agrupan con su cantidad. Fuente: elaboración propia sobre el relevamiento del 01/10/2026 (Anexo I, A.I.4).*
+*Figura 5. Mapa de posicionamiento según explicación y procedencia, con RIGE en (3, 2). El círculo identifica soluciones sobre OpenCode y el cuadrado, sobre otras herramientas; las posiciones compartidas se agrupan con su cantidad. Fuente: elaboración propia sobre el relevamiento del 01/10/2026 (Anexo I, A.I.4).*
 
-RIGE `v1.0.0` ocupa (3, 2): decisión con procedencia por declaración. El contraste documental deja esa combinación sin alternativa acreditada en el universo relevado (Anexo I, A.I.4).
+RIGE (capacidades de `v1.0.0`; `2.0.0` no cambia su posición en los ejes) ocupa (3, 2): decisión con procedencia por declaración. El contraste documental deja esa combinación sin alternativa acreditada en el universo relevado (Anexo I, A.I.4).
 
 Sobre OpenCode, `debug config`, `debug agent`, OCCM, CC Switch y agnix ocupan posiciones parciales respecto de esa combinación. La vacancia corresponde a la celda (3, 2). La detección de declaraciones sin efecto, RF-07, queda fuera de los ejes. La ejecución de una herramienta mediante `opencode debug agent --tool` queda fuera del criterio de evaluación estática (Anexo I, A.I.3).
 

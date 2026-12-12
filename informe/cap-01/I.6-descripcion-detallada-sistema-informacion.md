@@ -26,7 +26,7 @@ La Tabla 6 delimita la información considerada para cada elemento. La resoluci�
 
 La Tabla 7 reúne seis funciones que descubren las entradas de configuración, resuelven sus valores y explican los resultados.
 
-Las funciones se exponen por dos interfaces sobre las mismas resoluciones. La interfaz de línea de comandos es la interfaz completa: ofrece las consultas comprometidas con salida estructurada para agentes, otras herramientas y desarrolladores que trabajan en la terminal. La interfaz web local se limita a formularios y vistas de consulta para la inspección humana.
+Las funciones se exponen por dos interfaces sobre las mismas resoluciones. La interfaz de línea de comandos es la interfaz completa: ofrece las consultas comprometidas con salida estructurada para agentes, otras herramientas y desarrolladores que trabajan en la terminal. La interfaz web local ofrece vistas de consulta, simulación de permisos e historial para la inspección humana, sin editar la configuración ni ejecutar acciones.
 
 Esta distribución responde a la práctica relevada: el equipo consultado ya interroga la configuración mediante un agente con permisos elevados (Anexo I, A.I.5). Se descarta conservar solo la interfaz gráfica porque deja sin atender a ese consumidor programático (Anexo III, D-17).
 
@@ -67,7 +67,7 @@ OpenCode tiene dos motores de permisos; RIGE modela mediante un análisis estát
 
 ### I.6.5 · Alcance y exclusiones declaradas
 
-En términos operativos, RIGE lee en forma local y sin red las entradas de configuración y el `PATH` para verificar la versión fija `OpenCode 1.18.25`. Cubre los elementos que condicionan el comportamiento de los agentes, ocho vías locales ejercitables, las reglas declaradas y nativas, comandos simples, habilitación de servidores MCP y habilidades, y guarda sus propias resoluciones en el almacén local (I.6.4).
+En términos operativos, RIGE lee en forma local y sin red las entradas de configuración y el `PATH` para verificar la versión fija `OpenCode 1.18.25`. Cubre los elementos que condicionan el comportamiento de los agentes, ocho vías locales ejercitables, las reglas declaradas y nativas, comandos simples, habilitación de servidores MCP y skills, y guarda sus propias resoluciones en el almacén local (I.6.4).
 
 Quedan excluidas la edición de las entradas, la ejecución de OpenCode o de acciones, otras herramientas o versiones y el contenido de credenciales sustituidas. También se excluyen las aprobaciones persistidas (autorizaciones `always` concedidas en sesión), los comandos compuestos, el efecto de plugins, los ajustes visuales y el uso en servidor compartido. Permanecen diferidas las relaciones (`RF-13`), la exportación del estado (`RF-14`), la matriz por acción y la consulta inversa (`RF-15`); la matriz completa de fronteras consta en la Tabla 20 (III.4).
 

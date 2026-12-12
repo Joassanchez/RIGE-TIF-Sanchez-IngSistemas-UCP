@@ -10,7 +10,7 @@ La versión conserva límites ante `external_directory`, agentes en Markdown, `t
 |---|---|---|---|
 | Edición de las entradas de configuración | Editar altera el estado auditado (I.6.5). | Referente | Validado · acta, L-01 |
 | Comandos compuestos: tuberías, encadenamientos, redirecciones, subshells y sustituciones de comandos | Exige reproducir el análisis sintáctico de la herramienta. | Referente | Validado · acta, L-02 |
-| Credenciales de autenticación | Se excluye el contenido sustituido; en `v1.0.0` los valores literales se informan y el pedido sobre posibles credenciales pasa a `v1.x` (XI.4). | Referente | Validado · acta, L-03; corregido por correo de la referente del 17/11/2026 (Anexo II, A.II.1) |
+| Credenciales de autenticación | Se excluye el contenido sustituido; los valores literales se informan; `2.0.0` incorpora el aviso en la web ante los que parecen credenciales (XI.4). | Referente | Validado · acta, L-03; corregido por correo de la referente del 17/11/2026 (Anexo II, A.II.1) |
 | Ejecución compartida, en servidor o por equipos | La frontera es individual y local. | Referente | Validado · acta, L-04 |
 | Otras herramientas y otras versiones | La versión fija sostiene la verificación. | Referente | Validado · acta, L-05 |
 | Listados de elementos distintos de los agentes y consulta inversa por esa vía | La consulta comprometida se organiza por agente. | Referente | Validado · acta, L-06, y segunda extensión del 15/10/2026 |

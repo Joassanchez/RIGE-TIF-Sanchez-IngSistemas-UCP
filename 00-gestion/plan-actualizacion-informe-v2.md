@@ -21,6 +21,12 @@
 
 - **Capítulo VII (`VII.1` a `VII.5`) cerrado el 11/12/2026** con el método de la sección 2. Quedan dos marcas que dependen de otras tareas: `[DATO PENDIENTE: valor visible en la web]` en VII.2 (S-06 de `src/`) y la paridad, que VII.2 remite a VI.5.
 - **Capítulo XI (`XI.1` a `XI.5`) cerrado el 12/12/2026** con el método de la sección 2 (modo autónomo). Decisiones D-79 y D-80. Queda `[DATO PENDIENTE: valor visible en la web]` en la Tabla XI-1, y las remisiones a VI.5 por la paridad, los seis flujos y el contraste esperan al Cap. VI.
+- **Resumen, Conclusiones y renumeración de tablas cerrados el 12/12/2026** (crítico y consistencia aplicados).
+- **Cap. XIII, anexos, bibliografía e Instrumentos 36 y 39 cerrados el 12/12/2026** (modo autónomo; crítico y consistencia aplicados).
+- **Cap. VI cerrado el 12/12/2026** (método completo, modo autónomo; crítico y consistencia aplicados; XI.1.2, E-01 y A.I.10 alineados).
+- **Cap. IX cerrado el 12/12/2026** (pendientes del cierre de `src/`, crítico y consistencia aplicados; D-82 y D-83).
+- **Capítulos X, IX (auditoría), IV, VIII, I, III, V, II y XII actualizados el 12/12/2026** con el método de la sección 2 (modo autónomo). Decisión D-81 (web con API y React; reemplaza a D-43 en «sin framework») y ADR-119 propuesto (recalibración de la matriz web, sin aplicar). Marcas: `[DATO PENDIENTE: horas y desembolso de la consolidación de 2.0.0]` (X.3 y V.4; el método de sesiones por commits no la mide), `[DATO PENDIENTE: plan y costo de Antigravity]` (X.4) y `[DATO PENDIENTE: valor visible en la web]` (IX.1).
+- **Paridad precisada en todo el informe:** el comparador iguala `versionRige` antes de comparar; IV.1, V.2, VII.2, XI.2, XI.4 y A.I.10 dicen «idéntica salvo el número de versión declarado».
 
 ---
 
@@ -112,57 +118,55 @@ Primero, los capítulos que no dependen de cerrar `src/`; después, los que llev
 
 Cada capítulo toma sus pendientes en el paso 1 del método. Al cerrarlo, se tachan aquí.
 
-### Cap. I y III
-- I.2, I.5 e I.6: menciones de la web sin JavaScript y de la versión. I.6 tiene que sostener lo que VII.2 remite: no edita, no ejecuta acciones y cubre solo OpenCode 1.18.25.
-- III.1 y III.3 a III.5: coherencia con RNF-09 y con la frontera de la interfaz. III.4 dice que en `v1.0.0` el pedido sobre credenciales queda diferido; agregar que `2.0.0` lo incorpora.
-- Desde XI: III.1 (l. 17), III.4 (l. 13) y III.5 (l. 5) dicen que el pedido de credenciales «pasa a `v1.x` (XI.4)»: pasa a «se incorpora en `2.0.0` (XI.4, Tabla XI-1)».
-- Desde XI: I.3 (l. 17) remite la prevalencia a «XI.2; XI.4»: queda solo XI.4 (D-80). Unificar «la caché» → «el caché» (I.3 y A.I).
+### Cap. I y III (cerrado el 12/12/2026)
+- ~~I.2, I.5 e I.6: menciones de la web sin JavaScript y de la versión. I.6 tiene que sostener lo que VII.2 remite: no edita, no ejecuta acciones y cubre solo OpenCode 1.18.25.~~
+- ~~III.1 y III.3 a III.5: coherencia con RNF-09 y con la frontera de la interfaz. III.4 dice que en `v1.0.0` el pedido sobre credenciales queda diferido; agregar que `2.0.0` lo incorpora.~~
+- ~~Desde XI: III.1 (l. 17), III.4 (l. 13) y III.5 (l. 5) dicen que el pedido de credenciales «pasa a `v1.x` (XI.4)»: pasa a «se incorpora en `2.0.0` (XI.4, Tabla XI-1)».~~
+- ~~Desde XI: I.3 (l. 17) remite la prevalencia a «XI.2; XI.4»: queda solo XI.4 (D-80). Unificar «la caché» → «el caché» (I.3 y A.I).~~
 
-### Cap. II
-- Sin pendientes del Cap. VII.
-- Desde XI: II.6 (l. 38) dice «el estudio de campo y el experimento propuestos en XI.2 y XI.4»: la prevalencia es medición descriptiva en XI.4 (D-80); E-06 sigue en XI.2.
+### Cap. II (cerrado el 12/12/2026)
+- ~~Sin pendientes del Cap. VII.~~
+- ~~Desde XI: II.6 (l. 38) dice «el estudio de campo y el experimento propuestos en XI.2 y XI.4»: la prevalencia es medición descriptiva en XI.4 (D-80); E-06 sigue en XI.2.~~
 
-### Cap. IV
-- IV.1: «RIGE `v1.0.0` entrega…» pasa a `2.0.0`, con el corte medido aparte.
-- IV.1, Tabla 22, socios clave: «comunidades de difusión» se contradice con D-73. Pasa a canal dirigido a las incidencias de OpenCode (A.I.6), como en VII.4.
+### Cap. IV (cerrado el 12/12/2026)
+- ~~IV.1: «RIGE `v1.0.0` entrega…» pasa a `2.0.0`, con el corte medido aparte.~~
+- ~~IV.1, Tabla 22, socios clave: «comunidades de difusión» se contradice con D-73. Pasa a canal dirigido a las incidencias de OpenCode (A.I.6), como en VII.4.~~
 
-### Cap. V
-- Registro de iteraciones o nota de la consolidación de `2.0.0`.
+### Cap. V (cerrado el 12/12/2026)
+- ~~Registro de iteraciones o nota de la consolidación de `2.0.0`.~~
+- ~~Desde X: V.4 (l. 84) remite las corridas desatendidas a «X.3»; constan en X.2 y A.III.3.~~
+- Desde X (abierto): las horas de `2.0.0` las aporta el autor, porque el método de sesiones por commits no las mide (dos commits de código); V.4 y X.3 reemplazan la marca (X.3 lleva `[DATO PENDIENTE: horas y desembolso de la consolidación de 2.0.0]`).
 
-### Cap. VI
-- VI.5 recibe la paridad que salió de VII.2:
-  - 716 de 716 en los escenarios;
-  - 1867 de 1867 en el banco de la medición;
-  - consultas de datos del agente en JSON;
-  - ayuda con la misma sintaxis (Anexo I, A.I.10).
+### Cap. VI (cerrado el 12/12/2026)
+- ~~Paridad «idéntica salvo el número de versión declarado», 716/716 y 1867/1867, ayuda, OE-4 extendido a la línea de comandos (acotado a lo que el agente lee en JSON).~~
+- ~~Pirámide de cinco niveles (Tabla VI-1), verificación de `2.0.0` (Tabla VI-2) y requisitos repetidos (Tabla VI-3: RNF-07, RNF-05, RNF-09, RNF-06 sin repetir, E-01, aviso, accesibilidad, inyección).~~
+- ~~VI.1 con la fila de la consolidación; VI.2, VI.3, VI.4 y VI.6 con el corte de `2.0.0`.~~
+- Marcas del autor: `[DATO PENDIENTE: fecha y commit de la etiqueta v2.0.0]` y `[DATO PENDIENTE: corrida de la CI sobre la etiqueta v2.0.0]` (VI.4); `[DATO PENDIENTE: entradas de la bitácora de la consolidación de 2.0.0]` (VI.2, se resuelve en `/cerrar`).
+- Desde VI (al autor): RNF-09 CA-2 cambió en `2.0.0` (R-24 del registro de cambios, Pendiente). Por la regla del registro, su estado pasa a «Pendiente» si el cambio modifica el compromiso; decidir si es así antes de tocar el conteo de validados.
+- ~~Desde VI: `bun run cobertura` sobre `2.0.0` (0 errores, 70 criterios), en VI.5 y en la evidencia.~~
+- Desde VI (a XIII.1): VI.4 y XI.4 remiten a XIII.1 la etiqueta `v2.0.0` y el criterio de numeración (ya listado en Cap. XIII).
 
-  Con eso, el resultado de OE-4 medido en `v1.0.0` se extiende a la línea de comandos de `2.0.0`. VII.2 remite aquí.
-- Pirámide de cinco niveles más `test:herramientas`. Las cifras de `v1.0.0` (13 a 17/11, prueba del tercero, CI `43955620014`) se separan de las de `2.0.0`.
-- RNF-06: no se repite la prueba del tercero, porque el procedimiento no cambia (VII.3).
-- Desde XI: VI.5 tiene que contener lo que XI remite: paridad (716/716, 1867/1867, ayuda con la misma sintaxis), seis flujos de `test:e2e`, contraste AA en dos temas, RNF-05 y RNF-09 sobre `2.0.0` y la prueba de los diez sobre `2.0.0` si se mide.
-- VI.1 (l. 25): el pedido de credenciales «pasa a la hoja de ruta (XI.4)» → incorporado en `2.0.0`.
-- Menciones de RNF-09 actualizado.
+### Cap. VIII (cerrado el 12/12/2026)
+- ~~VIII.1: menciones de `vendor/` y licencias MIT de `@rige/ui`.~~
+- ~~VIII.1 (l. 15): «los valores literales permanecen visibles en `v1.0.0` (XI.5.1)»: precisar los dos cortes (en `2.0.0` la web agrega el aviso).~~
 
-### Cap. VIII
-- VIII.1: menciones de `vendor/` y licencias MIT de `@rige/ui`.
-- VIII.1 (l. 15): «los valores literales permanecen visibles en `v1.0.0` (XI.5.1)»: precisar los dos cortes (en `2.0.0` la web agrega el aviso).
+### Cap. IX (cerrado el 12/12/2026; matriz web sujeta a ADR-119 propuesto)
+- ~~Figura 7 regenerada sin «enmascarado» (`figura-arquitectura-v5.png`).~~
+- ~~IX.1: W2 y Tabla 42 con valor visible y aviso (D-76, D-82); D-78 y D-81 citados; IX.1.3 describe la detección por patrones fijos y nombre de clave (XI.3 puede remitir).~~
+- ~~IX.4: avisos MIT de React, react-dom y scheduler dentro de la interfaz compilada.~~
+- ~~IX.3: compilación en la instalación e `interfaz-sin-compilar`; almacén 0700/0600; receta versionada del contenedor y su límite; e2e en la CI de Ubuntu; 64 KiB, método antes de `Origin`, `no-store`/`no-cache`/300 s, 8 conexiones SSE, API sin autenticación (D-83).~~
+- Desde IX (a Anexos): Tablas A.III.44 (web de `v1.0.0`; faltan filas de observación pasiva y detección de credenciales), A.III.45 (`playwright-core`, Chrome), A.III.46 (React) y A.III.3 (matriz W1 a W4) siguen desactualizadas.
 
-### Cap. IX
-- IX.1, criterio W2: «enmascarado reactivo» de credenciales se contradice con S-06, que deja el valor visible.
-- D-78: IX.1 tiene que decir que la API sirve solo a la web y que el contrato del agente es la línea de comandos en JSON.
-- Desde XI: IX.1 (l. 22 y 76) habla de «enmascarado» de credenciales; alinear con D-76 y la Tabla XI-1 (aviso con el valor visible). XI.3 afirma que el aviso usa patrones fijos sin modelo: IX.3 o IX.1 tiene que describirlo para poder remitir.
-- IX.4: avisos de licencia de React, react-dom y scheduler en la web compilada (XI.5.2 remite aquí; S-09).
-
-### Cap. X
-- X.3:
+### Cap. X (cerrado el 12/12/2026)
+- ~~X.3:~~
   - el punto de equilibrio cubre solo las 88 h anuales de readaptación;
   - declarar que quedan sin estimar la atención de incidencias, la revisión de contribuciones y el mantenimiento de la web y la API de `2.0.0`;
   - declarar que el patrocinio por hito carece de presupuesto propio.
-- X.4:
+- ~~X.4:~~
   - retirar «sin marco de trabajo»;
   - incorporar `react` y `react-dom` 19.3.1 y `playwright-core` 1.65.2;
   - actualizar las rutas.
-- Desde XI: X.3 y X.5 tienen que declarar que las 22 h y los USD 44,25 cubren núcleo, línea de comandos y adaptador, sin la web ni la API (XI.1, S-07; XI.2, E-04).
+- ~~Desde XI: X.3 y X.5 tienen que declarar que las 22 h y los USD 44,25 cubren núcleo, línea de comandos y adaptador, sin la web ni la API (XI.1, S-07; XI.2, E-04).~~
 
 ### Cap. XI (cerrado el 12/12/2026)
 - ~~XI.1 (S-09a): cita el uso propio del 11/11; revisar que no lo presente como uso de un interesado.~~
@@ -177,44 +181,60 @@ Cada capítulo toma sus pendientes en el paso 1 del método. Al cerrarlo, se tac
 - ~~XI.4: marcar como incorporados en `2.0.0` la interfaz React, el caché LRU de lecturas inmutables y las pruebas de extremo a extremo.~~
 - ~~XI.1.3, XI.5: diferidos (RF-13 a RF-15, macOS, H1 y H2, segundo adaptador con la clave de retención).~~
 
-### Cap. XIII
-- XIII.1: el criterio reserva MAYOR a roturas del esquema de salida o de datos. `2.0.0` se justifica por el retiro de las rutas de la web anterior (ADR-118): ampliar el criterio a la interfaz web o justificar el salto.
-- Tabla 56 con la estructura de `2.0.0`, la versión, la CI y la entrega.
-- Desde XI: XI.4 remite a XIII.1 la etiqueta de `2.0.0`, su fecha y el criterio; XIII.1 tiene que fijar qué número aumenta la readaptación a otra versión de OpenCode (la Tabla 55 la deja «según XIII.1»).
+### Cap. XIII (cerrado el 12/12/2026)
+- ~~XIII.1: MAYOR ampliado a «cambio incompatible en datos, interfaz o integración»; `2.0.0` por el retiro de `/resolver` y `/resoluciones/<id>` (documentadas en el manual de `v1.0.0`); `v1.1.0` y `1.0.0+…` descartadas; la readaptación a otra versión de OpenCode pasa a `3.0.0`.~~
+- ~~Tabla 56 con los tres paquetes; `activos-ui.ts` generado fuera de Git; OpenAPI en esquemas.~~
+- ~~Tablas 57 y 58: entrega sobre `v2.0.0`, acta de cierre sobre `v1.0.0+docs.1`, constancia sin repetir, v6 del informe.~~
+- Marcas del autor: `[DATO PENDIENTE: fecha y commit de la etiqueta v2.0.0]` y `[DATO PENDIENTE: corrida de la CI sobre la etiqueta v2.0.0]` (XIII.1); `[DATO PENDIENTE: instancia y fecha de la carga sobre v2.0.0]` (XIII.3).
 
-### Anexos y bibliografía
-- RNF-04: trazabilidad en el libro, en A.II.1 (párrafo de R-18) y en la ficha del Anexo III. El aviso de R-18 se incorpora en `2.0.0` (D-76) sin cambiar el compromiso del requisito.
-- A.III.3: matrices nuevas (C1 a C6, W1 a W4) con su sensibilidad.
-- A.III.44: retirar «HTML generado en el servidor, sin JS».
-- A.III.45: `playwright-core` 1.65.2, `@types/react` 19.3.3 y `@types/react-dom` 19.3.0.
-- A.III.9: corridas de CI sobre `2.0.0`.
-- A.I.10: rutas de evidencia del código; la paridad repetida sobre la etiqueta final.
-- Desde XI: Tabla A.III.47, agregar la API local como canal del agente (reapertura de D-78), o decir que la cubre «Integración con el agente»; ajustar el conteo de once en XI.4 si se agrega fila. A.I.10 (l. 562): rutas de pruebas de la web anteriores a ADR-118. Anexo II (l. 52) y Anexo III (l. 161 y 223): el pedido de credenciales queda incorporado en `2.0.0`.
-- Conclusiones (l. 53 y 59): credenciales incorporadas en `2.0.0`; prevalencia en XI.4 y E-06 en XI.2.
-- Instrumentos 36 y 39 (portafolio): alinear con XI de `2.0.0` (horizontes sin `v1.x`/`v2.0`, Tabla XI-1, E-02 con `POST /api/v1/resoluciones`, E-06 con la regla exacta, prevalencia fuera de experimentos, «Tabla 65» → Tabla 51).
-- Bibliografía: `meta-react`, `microsoft-playwright`, `openapi-31` y `w3c-wcag21`; sufijos de Microsoft (s. f.-a a -e) en orden alfabético.
+### Anexos y bibliografía (cerrado el 12/12/2026)
+- ~~A.I.10: 51 escenarios, paridad permanente, fila de la verificación de `2.0.0`, rutas de evidencia del código y del contenedor.~~
+- ~~RNF-04 (libro, A.II.1, ficha del Anexo III): aviso incorporado en `2.0.0` (D-76).~~
+- ~~A.III.3: matriz C1 a C6 con el paso de C6 de 3 a 4 justificado, sensibilidad (cede si C2 pierde 15 puntos), matriz web estable hasta ±25, retención ilimitada y por antigüedad.~~
+- ~~ADR-118 anota que las credenciales siguen a D-76 (ADR-117, parcialmente reemplazado, conserva su texto histórico).~~
+- ~~A.III.44 (aviso de cambios y posibles credenciales), A.III.45 (`playwright-core`, tipos de React, Chrome), A.III.46 (React con D-81; fila de Antigravity), A.III.47 (API local solo para la web, D-78; perfilado con la cota de 1000 reglas).~~
+- ~~Anexo II (l. 52) y Anexo III: credenciales incorporadas en `2.0.0`.~~
+- ~~Instrumentos 36 y 39 alineados con XI y XIII.1 (horizontes por plazo, tabla de incorporadas, versionado `v2.x → v3.0.0`, E-02 con `POST /api/v1/resoluciones`, E-06 con la regla de XI.2 y D-78, prevalencia fuera de experimentos, Tabla 51, E-01 sobre `2.0.0`, S-06 y S-07).~~
+- ~~Bibliografía: Meta Platforms (React), Microsoft (s. f.-c, `playwright-core`; TypeScript pasa a -d y WSL a -e), OpenAPI Initiative (2021) y W3C (2025).~~
+- A.III.9: corrida de la CI sobre `v2.0.0` (autor, tras la etiqueta).
+- Minutos de Actions por corrida: sin medir (repositorio privado, la API devuelve 404); X.4 declara costo cero sin estimación.
+- Marca del autor: `[DATO PENDIENTE: plan y costo de Antigravity]` (X.4 y A.III.46).
+- Conclusiones (l. 53 y 59): pasa al apartado «Resumen y Conclusiones».
+- Instrumento 36: las remisiones a «Conclusiones» por la medición final quedan; revisar al cerrar las Conclusiones.
 
-### Cap. XII
-- XII.6 y XII.8: menciones técnicas vigentes.
+### Cap. XII (cerrado el 12/12/2026)
+- ~~XII.6 y XII.8: menciones técnicas vigentes.~~
 
-### Resumen y Conclusiones
-- Reflejar `2.0.0` con el corte medido de `v1.0.0`.
+### Resumen y Conclusiones (cerrado el 12/12/2026)
+- ~~Reflejar `2.0.0` con el corte medido de `v1.0.0`: paridad acotada a la línea de comandos en JSON, verificación del 12/12, lo que queda sin medir sobre `2.0.0`, credenciales incorporadas, prevalencia en XI.4, E-06 en XI.2, maqueta reemplazada por W1 a W4, readaptación a `3.0.0`.~~
+- ~~Resumen dentro de las 600 palabras (596 según `armar.py`).~~
 
-### Documentación del repositorio (`src/` y `04-diseno/`)
-- `04-diseno/README.md`: tres paquetes, seis capas y figuras vigentes.
+### Documentación del repositorio (`src/`)
+- ~~`04-diseno/README.md`: retirado por el autor el 17/11/2026 (`0b7ea47`); el contenido consta en IX y el Anexo III. Menciones quitadas de `AGENTS.md`, `aceptar`, `decidir` y `estado.md` el 12/12/2026.~~
 - `src/README.md`, `src/MANUAL.md` y `src/pruebas/README.md`: versión `2.0.0`, API, SPA, caché y scripts. El manual hoy sigue en `1.0.0`. Sus secciones de instalación tienen que mantener los pasos de `v1.0.0`; si cambian, se revisa VII.3.
-- ADR-102 contra `src/MANUAL.md`: lanzadores de pnpm y bun. Verificar contra el código y corregir el que esté mal.
+- ~~ADR-102 contra `src/MANUAL.md`: el manual coincide con el código; ADR-102 lleva una nota del 12/12/2026 con el límite de Windows.~~
 
-### Cierre de `src/` (antes de VI)
-- Cambios S-01 a S-06 de `.trabajo/sugerencias-src.md`:
+### Cierre de `src/` (antes de VI) (hecho el 12/12/2026, salvo commit, etiqueta y CI del autor)
+- ~~Cambios S-01 a S-06 de `.trabajo/sugerencias-src.md`:~~
   - S-06 está aprobada y resuelve la marca de VII.2;
   - S-01 sostiene lo que afirman los Caps. VI y VII.
-- RNF-07, contenedor: elegir entre receta versionada y nueva medición, receta sin medir, o deuda documentada en IX.3. S-03 recomienda la receta.
-- Medir RNF-07 y RNF-05 sobre `2.0.0`. RNF-06 no se repite.
-- Repetir los dos comparadores de paridad sobre la etiqueta final y actualizar la evidencia y A.I.10.
-- Repetir la prueba de los diez (`medir:rnf07 --escala`) sobre `2.0.0` en el mismo contenedor; XI.1.2 la declara pendiente y E-01 tiene veredicto solo sobre `v1.0.0`.
-- Aplicar S-07 (alcance completo de S-06), S-08 (prueba de foco visible) y S-09 (avisos MIT de la web).
+- ~~RNF-07, contenedor: elegir entre receta versionada y nueva medición, receta sin medir, o deuda documentada en IX.3. S-03 recomienda la receta.~~
+- ~~Medir RNF-07 y RNF-05 sobre `2.0.0`. RNF-06 no se repite.~~
+- ~~Repetir los dos comparadores de paridad sobre la etiqueta final y actualizar la evidencia y A.I.10.~~
+- ~~Repetir la prueba de los diez (`medir:rnf07 --escala`) sobre `2.0.0` en el mismo contenedor; XI.1.2 la declara pendiente y E-01 tiene veredicto solo sobre `v1.0.0`.~~
+- ~~Aplicar S-07 (alcance completo de S-06), S-08 (prueba de foco visible) y S-09 (avisos MIT de la web).~~
+- Resultado: fichas C-01 a C-08 en `.trabajo/fichas/cierre-src/`; decisiones en `.trabajo/sugerencias-src.md`; evidencia `01-relevamiento/evidencia/verificacion-v200_20261212.md`. Queda del autor: commit de los cambios, etiqueta `v2.0.0`, corrida de CI (con la e2e nueva en Ubuntu) y las marcas de herramientas de los commits `637941e`, `c94cb84` y `143fad9` en README y MANUAL.
+- Para el informe (desde el cierre de `src/`):
+  - VI.5: verificación de `2.0.0` (Windows 1607/0 en ruta normal y en R: + 8.3; Linux en contenedor; e2e 8 flujos; paridad permanente 716/716 en 51 escenarios contra `cli-606fb04`); RNF-07 sobre `2.0.0` (peor caso 101,05 ms); RNF-05 sobre `2.0.0` (266 sin diferencias, 205 trazados en cero).
+  - XI.1.2 y E-01: la prueba de los diez sobre `2.0.0` ya está medida (cociente ≤ 1,95; 10 000 reglas en 23,2 s); reemplazar «pendiente».
+  - XI.5.2: el foco visible queda probado (flujo e2e 7) y la inyección de HTML (flujo 8).
+  - IX.3 y X.4: la e2e corre en la CI de Ubuntu (ya no «fuera de la CI»); receta versionada del contenedor (`src/herramientas/contenedor-medicion/`); límites nuevos de la web (8 conexiones SSE, `maxRequestBodySize`, `no-store` en respuestas con valores, `no-cache` en las demás, 405 antes que origen); almacén 0700/0600 fuera de Windows; instalación con `postinstall` y error `interfaz-sin-compilar`.
+  - VII.2, IX.1, XI.4 y la marca `[DATO PENDIENTE: valor visible en la web]`: resuelta. La web muestra el valor literal completo con aviso en Agentes, Historial y procedencia; Hallazgos lista con vista previa redactada y aviso. Detección ampliada (claves `AIza`, nombres de clave).
+  - IX.4 y VIII.1: avisos MIT de React, react-dom y scheduler incorporados al JS compilado.
+  - Frontera monousuario (I.6.4, IX.3): la API no autentica; cualquier usuario del equipo que llegue al puerto puede consultarla (declarado en MANUAL).
+
 
 ### Cierre del informe
-- Renumerar las tablas (las nuevas llevan leyenda provisoria, `Tabla VII-n.`) y actualizar las remisiones.
+- ~~Renumerar las tablas y actualizar las remisiones (12/12/2026: 1 a 67 en orden de lectura; VI-1→35, VI-2→38, VI-3→39, VII-2 a VII-5→42 a 45, XI-1→62; remisiones en `informe/`, `00-gestion/anexo-III.md`, Instrumentos 36 y 39 y glosario del libro).~~
+- Armado de prueba (`armar.py informe AE4 --prueba`) correcto el 12/12/2026. El armado definitivo queda bloqueado por diez marcas del autor (V.4, VI.2, VI.4, X.3, X.4, XIII.1, XIII.3, A.III.46).
 - `bun run verificar`, todas las suites y una CI limpia; exportar el libro y armar el informe con `tools/armar.py`.

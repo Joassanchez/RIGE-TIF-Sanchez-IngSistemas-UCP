@@ -49,7 +49,7 @@ La referente responde por correo del 17/11/2026 a las precisiones R-01 a R-23. L
 
 D3 ratifica la autorización presencial del 15/10/2026 para decidir los cambios e informarlos después, con alcance sobre todo el catálogo. R-11, R-14 y R-16 se aprueban por esa delegación. En C3, la referente expresa desconocimiento del contenido técnico y confianza en su verificación, de modo que esta aprobación se distingue de una validación técnica por la referente. RD-05, RD-08 y la clasificación de R-14 se verifican contra el binario de OpenCode 1.18.25; las demás precisiones de R-11 y R-16 son decisiones de modelado. La novena frontera, que excluye los permisos de sesión y `experimental.primary_tools`, y la décima, `core.worktree`, quedan confirmadas en C10 (III.4).
 
-R-18 queda corregido por C7: se solicita un aviso cuando un valor literal parece una credencial, con el valor visible. El pedido pasa a XI.4 y `v1.0.0` conserva su comportamiento. Las precisiones por requisito constan en el Anexo III, A.III.6.
+R-18 queda corregido por C7: se solicita un aviso cuando un valor literal parece una credencial, con el valor visible. `v1.0.0` conserva su comportamiento y `2.0.0` incorpora el aviso en la web (XI.4, Tabla 62). Las precisiones por requisito constan en el Anexo III, A.III.6.
 
 | **Cambio** | **Fecha** | **Elemento afectado** | **Estado** | **Punto de la respuesta** |
 |---|---|---|---|---|
@@ -173,7 +173,7 @@ El glosario fija el vocabulario normativo del informe (dominio, estados de RIGE 
 | Lectura principal | Criterio vigente aplicado desde el reanálisis del 22/10/2026, que separa el exceso de alcance inocuo del éxito declarado falso | Contrasta sensibilidad junto a la prerregistrada | Apartado I.3.2; Anexo III, D-41 |
 | No regresión | Condición que exige sostener el acierto en los 38 problemas sin falla previa, mantener la detección de defectos y registrar cero exposiciones nuevas | Requisito del veredicto en I.3.4 | Apartado I.3.4; VI.5; Anexo III, D-41 |
 | Oráculo | Referencia independiente que comprueba el resultado mediante ejecución real de OpenCode 1.18.25 | Se distingue del evaluador estático de RIGE | Anexo III, D-41 |
-| Oráculo derivado | Resultado esperado deducido de la evaluación verificada de OpenCode 1.18.25 cuando el comando directo carece de soporte para ese caso (como `task` en subagentes) | Se distingue de la ejecución directa del binario | VI.5, Tabla 36; RF-02, CA-3 |
+| Oráculo derivado | Resultado esperado deducido de la evaluación verificada de OpenCode 1.18.25 cuando el comando directo carece de soporte para ese caso (como `task` en subagentes) | Se distingue de la ejecución directa del binario | VI.5, Tabla 37; RF-02, CA-3 |
 | Permiso | Decisión resultante para un agente y una acción: permitida (`allow`), sujeta a confirmación (`ask`) o denegada (`deny`) | El uso corriente llama así también a la regla | A.I.3, resultado 5; acta del 26/09/2026 |
 | Procedencia | Cadena que conduce al valor efectivo: entrada, archivo y posición determinante y, si contiene sustitución, origen de su contenido | Rastro auditable de origen | A.I.3, resultado 6; acta del 26/09/2026 |
 | Proyecto analizado | Contexto de la configuración analizada, con el árbol de trabajo empleado para relativizar las acciones | — | III.2, Tabla 18; A.I.3, resultados 1 y 9 |

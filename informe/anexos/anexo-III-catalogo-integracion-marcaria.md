@@ -220,7 +220,7 @@ Las Tablas A.III.10 a A.III.36 reúnen los 27 requisitos validados del catálogo
 | Tipo                   | No funcional — seguridad                                                                                                                                                                   |
 | Prioridad y criterio   | Must. El compromiso cubre el contenido que una sustitución incorpora desde una variable de entorno o desde un archivo, que pueden contener credenciales. Un valor escrito en forma literal en una declaración, aunque sea una credencial, se informa y se conserva como cualquier otro valor declarado. El manual de despliegue advierte este alcance.                                                                                                                                |
 | Criterio de aceptación | CA-1: Definida una variable con un valor conocido y referenciada por una sustitución en una declaración, la búsqueda textual registra cero apariciones de ese valor en las salidas del sistema (interfaz, línea de comandos, diagnóstico y almacén propio). CA-2: La misma condición se cumple para el contenido de un archivo incorporado por sustitución y para una sustitución contenida en una variable de entorno que constituye una entrada de configuración. CA-3: Para el 100 % de las sustituciones, la representación pública del valor sustituido informa exclusivamente su origen y su condición de definido o no definido. La coincidencia con OpenCode se verifica por igualdad interna o por resumen, con el contenido excluido de las salidas de la verificación. |
-| Trazabilidad           | Estado de validación: Validado en su criterio de aceptación; el motivo de la prioridad queda corregido por la referente el 17/11/2026 (R-18), con su pedido de aviso para credenciales literales trasladado a XI.4. Acta del 26/09/2026, decisión L-03; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026). Redacción validada el 01/10/2026; precisión del 24/10/2026 confirmada por delegación el 17/11/2026 (R-11) |
+| Trazabilidad           | Estado de validación: Validado en su criterio de aceptación; el motivo de la prioridad queda corregido por la referente el 17/11/2026 (R-18), con su pedido de aviso para credenciales literales incorporado en `2.0.0` (D-76; XI.4). Acta del 26/09/2026, decisión L-03; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026). Redacción validada el 01/10/2026; precisión del 24/10/2026 confirmada por delegación el 17/11/2026 (R-11); `v1.0.0` no incorpora el aviso y `2.0.0` lo agrega en la web sin cambiar el compromiso |
 
 *Tabla A.III.30. Ficha de RNF-04. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -392,7 +392,7 @@ La Tabla A.III.39 registra las corridas del canal de construcción del repositor
 
 *Tabla A.III.39. Registro de las corridas del canal de construcción del repositorio (primeras 19 corridas agrupadas; detalle completo en el historial de GitHub Actions). Fuente: elaboración propia.*
 
-El estado de RNF-06 consta en VI.5. Tras cerrar `v1.0.0+docs.1`, la prueba diferencial viva (`bun run diferencial`) se incorpora al flujo del canal para su próxima corrida automática bajo `v1.0.0+ci.1` (VI.5; XIII.2).
+El estado de RNF-06 consta en VI.5. Tras cerrar `v1.0.0+docs.1`, el canal incorpora el 02/12/2026 la prueba diferencial viva y, en `2.0.0`, las pruebas de extremo a extremo en Ubuntu (VI.4). La corrida sobre la etiqueta `v2.0.0` consta en XIII.1.
 
 ## A.III.10 · Constancia de la búsqueda marcaria
 
@@ -521,7 +521,8 @@ Este apartado conserva el detalle operativo remitido desde los Capítulos II, V,
 | Contrato del adaptador | Secuencia de aplicaciones con estrategias que el núcleo ejecuta | Descriptor declarativo | Expresar condiciones, derivaciones y eliminaciones exige convertir el descriptor en un lenguaje propio limitado al adaptador. |
 | Manejo de errores | Por categorías | Manejador global de excepciones | Confunde hallazgos con fallas y arriesga convertir una excepción en un valor plausible. |
 | Configuración propia | `rige.env` leído en forma explícita | `.env` | Bun carga `.env` en el proceso, también en las pruebas, y RIGE lee las variables `OPENCODE_*` de su propio proceso como entradas. |
-| Interfaz web | HTML generado en el servidor, sin JavaScript en el cliente, con escape automático de los valores en las plantillas del servidor | Página que pide JSON a una ruta interna | Agrega superficie expuesta y código de cliente que probar. |
+| Aviso de cambios en disco | Canal pasivo de eventos enviados por el servidor (SSE), que avisa el cambio sin volver a analizar | Volver a analizar y guardar en forma automática ante cada cambio | Una Resolución guardada es inmutable y la escritura en el almacén queda en manos del desarrollador; el análisis automático agrega altas que nadie pide (IX.3.3) |
+| Posibles credenciales escritas en forma literal | Aviso por patrones fijos y nombre de clave, con el valor visible, solo en la web | Enmascarado automático | La heurística genera falsos positivos y la referente pide ver el valor (Anexo III, D-76) |
 
 *Tabla A.III.44. Decisiones de diseño sin matriz ponderada, con la alternativa descartada y su criterio (remitida desde IX.1.3). Fuente: elaboración propia sobre los registros de decisión.*
 
@@ -529,11 +530,14 @@ Este apartado conserva el detalle operativo remitido desde los Capítulos II, V,
 
 | **Componente** | **Versión** | **Licencia** | **Uso y motivo de la elección** |
 |---|---|---|---|
-| TypeScript | 7.0.2 | Apache-2.0 (Microsoft, s. f.-c) | Verificación de tipos y escáner de las guardas de arquitectura, sin herramientas externas |
+| TypeScript | 7.0.2 | Apache-2.0 (Microsoft, s. f.-d) | Verificación de tipos y escáner de las guardas de arquitectura, sin herramientas externas |
 | `@types/bun` y `bun-types` | 1.3.14 | MIT | Tipos del entorno fijado |
 | `@types/node` y `undici-types` | 26.6.3 y 8.9.0 | MIT | Tipos transitivos, sin elección propia |
 | checkout, setup-bun y setup-node | Mayores 5, 2 y 5 | MIT (GitHub, s. f.-b, s. f.-f; Oven, s. f.-b) | Acciones oficiales para instalar las versiones fijadas |
 | Node.js y OpenCode publicado | 22 y 1.18.25 | Node.js: código propio MIT y licencias de bibliotecas externas; OpenCode: MIT (Node.js, s. f.-a; OpenCode, 2026) | Instalación de la referencia nativa |
+| `@types/react` y `@types/react-dom` | 19.3.3 y 19.3.0 | MIT | Tipos de la interfaz web |
+| `playwright-core` | 1.65.2 | Apache-2.0 (Microsoft, s. f.-c) | Conduce las pruebas de extremo a extremo en el navegador, sin descargar navegadores propios |
+| Google Chrome | Versión instalada en el equipo o en la imagen de la CI | Licencia del producto | Prerrequisito de `test:e2e`; la CI de Ubuntu lo instala si falta |
 | Ubuntu y paquetes del contenedor | 26.04 fijada por resumen; ripgrep 15.1.0-1ubuntu1 | Licencias de la distribución | Entorno común del oráculo; ripgrep evita su descarga por OpenCode |
 
 *Tabla A.III.45. Componentes de terceros de desarrollo y verificación, no distribuidos con el producto (remitida desde IX.4). Fuente: elaboración propia sobre el archivo de bloqueo y el registro de fuentes.*
@@ -542,17 +546,18 @@ Este apartado conserva el detalle operativo remitido desde los Capítulos II, V,
 
 | **Componente** | **Elección y motivo** | **Licencia y versión** | **Alternativa evaluada** | **Criterio de descarte** |
 |---|---|---|---|---|
-| Lenguaje | TypeScript, incorpora el evaluador | Apache-2.0; 7.0.2 (Microsoft, s. f.-c) | Python, Go, Rust; TypeScript 5.8.2 | Otros lenguajes exigen portarlo; se prioriza la línea 7 estable con la que OpenCode verifica tipos |
+| Lenguaje | TypeScript, incorpora el evaluador | Apache-2.0; 7.0.2 (Microsoft, s. f.-d) | Python, Go, Rust; TypeScript 5.8.2 | Otros lenguajes exigen portarlo; se prioriza la línea 7 estable con la que OpenCode verifica tipos |
 | Ejecución | Bun, mismo motor que el oráculo | 1.3.14; código propio MIT, JavaScriptCore LGPL-2; prerrequisito separado (Oven, s. f.-a) | Node.js 24.21.0; Bun 1.4.2 | Cambian el motor respecto del oráculo |
 | Persistencia | SQLite embebido, esquema por guion | Dominio público; integrado en Bun 1.3.14 (Hipp, s. f.) | PostgreSQL; archivos | PostgreSQL agrega servicio y credenciales; los archivos incumplen la exigencia de motor con esquema por guion |
 | Permisos | Copia atribuida en `vendor/` (evaluador y reglas nativas); metadatos implícitos transcritos en `valores-implicitos.ts` | MIT, «Copyright (c) 2025 opencode»; 1.18.25 | Paquete publicado; binario | El paquete hace frágil el acceso al módulo interno; el binario confunde producto y oráculo |
-| Interfaz humana | Web local servida por el propio proceso en `127.0.0.1`, sin marco de trabajo | MIT de RIGE al publicar; 1.0.0 | Aplicación de escritorio; solo línea de comandos | El escritorio agrega empaquetado y prerrequisitos sin responder en una dirección; la línea de comandos sola carece del formulario y la vista exigidos (Anexo III, D-43) |
+| Interfaz humana | Web local servida por el propio proceso en `127.0.0.1`, con API JSON e interfaz React compilada sin conexión | React y react-dom 19.3.1, MIT (Meta Platforms, s. f.); RIGE 2.0.0, MIT al publicar | Aplicación de escritorio; solo línea de comandos; HTML en el servidor sin JavaScript; aplicación sobre el DOM sin biblioteca | El escritorio agrega empaquetado y la línea de comandos sola carece de la vista exigida (D-43); el HTML en el servidor y el DOM sin biblioteca pierden en la matriz W1 a W4 (IX.1.2; Anexo III, D-81) |
 | Oráculo y medición | OpenCode, referencia ejecutable y medición con agentes | MIT; versión fija de OpenCode 1.18.25 (OpenCode, 2026) | Referencias escritas desde la documentación | La documentación describe un mecanismo incompleto, sin ejecución (apartado I.1.1; Anexo I, A.I.3) |
-| Entorno Linux | Ubuntu 26.04 en contenedor, aislamiento reproducible | Ubuntu: licencias libres de la distribución (IX.4); Docker Desktop 4.90.0, gratuito personal y educativo; WSL 2.7.10, componente de Windows (Docker, Inc., s. f.; Microsoft, s. f.-d) | WSL dedicado; máquina virtual; arranque dual | Aislamiento por configuración; virtualización adicional; reparticionado del único equipo, respectivamente |
+| Entorno Linux | Ubuntu 26.04 en contenedor, aislamiento reproducible | Ubuntu: licencias libres de la distribución (IX.4); Docker Desktop 4.90.0, gratuito personal y educativo; WSL 2.7.10, componente de Windows (Docker, Inc., s. f.; Microsoft, s. f.-e) | WSL dedicado; máquina virtual; arranque dual | Aislamiento por configuración; virtualización adicional; reparticionado del único equipo, respectivamente |
 | Repositorio e integración continua | GitHub y Actions, servicio exigido por la consigna sobre el repositorio existente | GitHub Free; `ubuntu-26.04` y `windows-latest`, que sigue la imagen vigente de GitHub (s. f.-d) | GitLab CI | Exige replicar el repositorio sin aportar capacidad |
 | Gestión | Trello, tablero exigido por la consigna | Servicio web, plan gratuito (Atlassian, s. f.) | GitHub Projects | Se conserva el tablero creado el 30/09/2026 y poblado con las tareas de las iteraciones |
 | Revisión y contraste | Claude Code sobre Claude Pro, revisión cruzada | 2.1.286 (Anthropic, 2026); términos de uso no consignados en la bibliografía | Asistente único para escritura y revisión | Pierde el contraste con otro modelo |
 | Código y consultas | Codex, `gpt-6.1-sol`, sobre ChatGPT Plus, apoyo verificado | 0.159.3; Apache-2.0 (OpenAI, 2026) | Uso por API con tope de gasto | La API vuelve variable el costo y obliga a recortar la medición por presupuesto (Anexo III, D-48) |
+| Auditoría cruzada | Antigravity con Gemini, revisión con otro modelo sin consumir la cuota de los demás asistentes | [DATO PENDIENTE: plan y costo de Antigravity] | Revisión solo con los modelos de Claude y Codex | Pierde un tercer contraste cuando se agota la cuota de los otros |
 | Figuras | matplotlib, reproducción por guion | 3.11.2; licencia basada en PSF (Matplotlib Development Team, s. f.) | Planilla de cálculo; Mermaid | Se priorizan los guiones de armado en Python sin navegador |
 
 *Tabla A.III.46. Recursos tecnológicos del proyecto (remitida desde X.4). Fuente: elaboración propia sobre las decisiones del Anexo III y los componentes de IX.4.*
@@ -569,8 +574,8 @@ Este apartado conserva el detalle operativo remitido desde los Capítulos II, V,
 | H2, clasificación asistida | Costo adicional de suscripción (~USD 20/mes sobre la meta de E-05) y clasificación manual suficiente en el período (XI.3) | Lectura y clasificación de notas trimestrales superan la capacidad manual en E-04 y patrocinio cubre el umbral ampliado en E-05 (XI.2; XI.3) |
 | Caché por resumen de entradas | Margen suficiente en XI.1.2; E-01 persevera sin caché y la caché deja intacta la primera lectura | Proyectos reales de S-03 y S-04 acercan las consultas a 2000 ms y domina la lectura o la resolución |
 | Comandos compuestos | Reproducir el análisis sintáctico excede L-02; RF-08 advierte el límite | Medición que acredite que la advertencia impide resolver consultas frecuentes |
-| Perfilado y optimización de resolución y lectura | Margen holgado con 32 archivos (< 88 ms frente a 2000 ms), con degradación medida solo en `hallazgos` a 10 000 reglas (XI.1.2) | Proyectos reales de S-03 y S-04 acercan el peor caso observado a 2000 ms (XI.1.2) |
-| Integración con el agente | Postergada por la condición de XI.4 | E-03 desfavorable por falta de incorporación al procedimiento y veredicto «Criterio cumplido» con el protocolo de I.3.4 |
+| Perfilado y optimización de resolución y lectura | Margen holgado con 32 archivos (< 88 ms frente a 2000 ms), con degradación medida solo en `hallazgos` a 10 000 reglas (XI.1.2) | Proyectos reales de S-03 y S-04 superan 1000 reglas por agente o acercan el peor caso observado a 2000 ms (XI.1.2) |
+| Integración con el agente | Postergada por la condición de XI.4; la API local de `2.0.0` sirve solo a la web y el contrato del agente sigue siendo la línea de comandos en JSON (Anexo III, D-78) | E-03 desfavorable por falta de incorporación al procedimiento y veredicto «Criterio cumplido» con el protocolo de I.3.4 |
 | Consultas históricas por elemento | La comparación entre dos estados existe y queda confirmada por la referente el 17/11/2026 (III.5; Anexo II, A.II.1); recorrer la historia exige abrir cada documento | Demanda acreditada de consulta histórica por elemento; para acceso directo en SQL, tabla nueva y migración explícita del esquema |
 
 *Tabla A.III.47. Evoluciones postergadas y condiciones de reapertura (remitida desde XI.4). Fuente: elaboración propia sobre los Instrumentos 36 y 37 y los límites de arquitectura y datos de IX.1 y IX.2.*

@@ -97,7 +97,7 @@ Las secciones del AE1 afectadas por ADR-053, por los cambios aprobados sobre la 
 | Correcciones posteriores a la sesión | Segunda extensión del 15/10/2026: la referente confirmó los 11 cambios posteriores sin correcciones (constancia v2 firmada, sección 4). Entre ellos, RD-05 corregido (ADR-081) |
 | Datos que quedaron abiertos | Tamaño del proyecto real (la referente no dispone del dato; resuelto por ADR-055 con un proyecto público, PV-02); enlace de la maqueta; asistentes usados en la maqueta; archivo del agente del equipo (confirmado, no recibido) |
 
-## Diseño (`04-diseno/`, D-23 del diseño del sistema)
+## Diseño (historial; `04-diseno/README.md` retirado el 17/11/2026, decisiones en el Cap. IX y el Anexo III)
 
 | Sección de `04-diseno/README.md` | Estado |
 |---|---|

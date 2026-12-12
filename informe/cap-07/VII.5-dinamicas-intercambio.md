@@ -1,6 +1,6 @@
 ## VII.5 · Dinámicas de intercambio
 
-Cada perfil recibe la oferta de la Tabla VII-2 sin costo de uso. La Tabla VII-5 registra lo que da a cambio y la condición para sostener el intercambio; el modelo de sostenimiento consta en IV.1.
+Cada perfil recibe la oferta de la Tabla 42 sin costo de uso. La Tabla 45 registra lo que da a cambio y la condición para sostener el intercambio; el modelo de sostenimiento consta en IV.1.
 
 | **Perfil** | **Da** | **Condición para sostenerse** |
 |---|---|---|
@@ -10,7 +10,7 @@ Cada perfil recibe la oferta de la Tabla VII-2 sin costo de uso. La Tabla VII-5 
 | Comunidad | Incidencias o modificaciones voluntarias | Participación efectiva (S) |
 | Patrocinador | Donación recurrente o financiamiento de un desarrollo acordado | Ingresos que cubran la readaptación (X.5) (S) |
 
-*Tabla VII-5. Aporte por perfil y condición para sostenerlo; (S) indica supuesto. Fuente: elaboración propia.*
+*Tabla 45. Aporte por perfil y condición para sostenerlo; (S) indica supuesto. Fuente: elaboración propia.*
 
 El intercambio con el agente externo es indirecto y lo media el desarrollador.
 

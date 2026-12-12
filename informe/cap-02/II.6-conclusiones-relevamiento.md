@@ -35,7 +35,7 @@ La referente autoriza la publicación de su nombre y rol (constancia conjunta) y
 
 ### II.6.3 · Efecto de los límites sobre la confianza
 
-Las conclusiones rigen exclusivamente para el banco controlado y los reportes públicos relevados (II.2.4; Anexo I, A.I.6). La frecuencia real del problema en la práctica se desconoce y el mecanismo medido sigue sin observarse dentro del equipo de EMSA, por falta de acceso a configuraciones y trazas reales. El diseñador único y el modelo único restringen la generalización sectorial. Queda acreditado el mecanismo técnico; su prevalencia en proyectos reales y su impacto operativo requieren el estudio de campo y el experimento propuestos en XI.2 y XI.4.
+Las conclusiones rigen exclusivamente para el banco controlado y los reportes públicos relevados (II.2.4; Anexo I, A.I.6). La frecuencia real del problema en la práctica se desconoce y el mecanismo medido sigue sin observarse dentro del equipo de EMSA, por falta de acceso a configuraciones y trazas reales. El diseñador único y el modelo único restringen la generalización sectorial. Queda acreditado el mecanismo técnico. Su prevalencia en proyectos reales requiere la medición descriptiva propuesta en XI.4, y su impacto operativo, el experimento E-06 de XI.2.
 
 ### II.6.4 · Trazabilidad de las afirmaciones del Capítulo I
 

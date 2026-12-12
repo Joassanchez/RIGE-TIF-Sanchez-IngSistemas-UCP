@@ -2,7 +2,7 @@
 
 Se valora «RIGE» como registrable con riesgo medio en la clase 9 por RIGEL, cuya protección incluye «software» sin especificar y cuyo signo difiere en una letra. Atenúan el riesgo el elemento figurativo de su marca mixta, la terminación y pronunciación distintas y la orientación industrial declarada de los productos. RIGEL se publica el 13/03/2024; su detalle y la superposición de productos constan en el Anexo III, A.III.10.
 
-En la clase 42, el riesgo es bajo: los antecedentes protegen servicios de laboratorio o servicios en línea bajo otro signo. La valoración por antecedente consta en la Tabla 41.
+En la clase 42, el riesgo es bajo: los antecedentes protegen servicios de laboratorio o servicios en línea bajo otro signo. La valoración por antecedente consta en la Tabla 48.
 
 El signo cuenta con registros anteriores en las clases 9 y 42, ambos vencidos y sin incidencia sobre el riesgo, determinado por RIGEL en la clase 9.
 
@@ -12,4 +12,4 @@ La solicitud en la clase 9 limita la protección, bajo la modalidad «solamente�
 
 Los dominios `rige.com.ar` y `rige.ar` están disponibles el 16/11/2026 según la consulta pública RDAP de NIC Argentina (NIC Argentina, s. f.). La respuesta indica ausencia de registro a esa fecha; el método y los controles constan en el Anexo III, A.III.10. Se conserva la decisión de distribuir desde el repositorio, sin registrar dominios (VIII.1).
 
-Se decide solicitar la marca denominativa en las clases 9 y 42 al publicar el repositorio y la licencia propia, tras la aprobación del TIF, conforme a la Tabla 39. Se descarta iniciar el registro previo a la publicación para evitar gastos arancelarios mientras el repositorio permanece privado. La evidencia condiciona el riesgo por RIGEL; el momento del registro constituye una elección del proyecto.
+Se decide solicitar la marca denominativa en las clases 9 y 42 al publicar el repositorio y la licencia propia, tras la aprobación del TIF, conforme a la Tabla 46. Se descarta iniciar el registro previo a la publicación para evitar gastos arancelarios mientras el repositorio permanece privado. La evidencia condiciona el riesgo por RIGEL; el momento del registro constituye una elección del proyecto.

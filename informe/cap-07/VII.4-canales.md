@@ -14,7 +14,7 @@ El repositorio privado con el docente como colaborador corresponde al acceso aca
 | Comunidad | Repositorio publicado | Repositorio publicado | Incidencias y propuestas de código | Incidencias válidas (reproducibles y dentro del alcance), aparte de las contribuciones incorporadas o rechazadas por fidelidad o alcance |
 | Patrocinador | Sin canal propio; piezas públicas del repositorio | GitHub Sponsors para la donación recurrente; acuerdo por hito sin canal definido | Relación con el mantenedor | Ingreso recurrente neto recibido (E-05, XI.2) |
 
-*Tabla VII-4. Canales y métrica de lectura por perfil. Fuente: elaboración propia sobre el Anexo III, D-73.*
+*Tabla 44. Canales y métrica de lectura por perfil. Fuente: elaboración propia sobre el Anexo III, D-73.*
 
 La instalación, la primera consulta y el evento de valor se registran por separado para localizar la interrupción del recorrido. Cuenta como evento de valor una consulta ante un cambio de configuración o la corrección de una declaración en el proyecto propio, informada con la salida guardada y su fecha. En el experimento de adopción (XI.2), el cuestionario de E-03 registra, como protocolo propuesto, si consulta la persona o su agente. Un evento disparado por el agente cuenta solo si el desarrollador lo informa con esa evidencia.
 

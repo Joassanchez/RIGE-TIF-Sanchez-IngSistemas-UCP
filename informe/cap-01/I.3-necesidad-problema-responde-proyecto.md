@@ -14,7 +14,7 @@ La Tabla 2 delimita los cinco componentes del problema a partir de las entrevist
 
 *Tabla 2. Componentes del problema. Fuente: elaboración propia sobre la línea de base (Anexo I, A.I.8) y la entrevista (Anexo I, A.I.5).*
 
-La hipótesis es que el agente toma la regla listada como prueba de funcionamiento; la falta de aviso resulta insuficiente para explicarlo, porque resuelve 28 de los 29 problemas silenciosos ajenos a la familia de ruta absoluta (I.3.2). La relevancia actual del problema descansa en el banco controlado y en tres reportes públicos de agosto y septiembre de 2026 del repositorio de OpenCode (Anexo I, A.I.6). La frecuencia en la práctica se desconoce y el mecanismo medido carece de observación dentro del equipo de EMSA (II.6.2). Una propuesta concreta para medir esa prevalencia en repositorios públicos y en EMSA integra la hoja de ruta (XI.2; XI.4). El problema se acredita sobre OpenCode 1.18.25 (RF-05), con alternativas examinadas en IV.3.
+La hipótesis es que el agente toma la regla listada como prueba de funcionamiento; la falta de aviso resulta insuficiente para explicarlo, porque resuelve 28 de los 29 problemas silenciosos ajenos a la familia de ruta absoluta (I.3.2). La relevancia actual del problema descansa en el banco controlado y en tres reportes públicos de agosto y septiembre de 2026 del repositorio de OpenCode (Anexo I, A.I.6). La frecuencia en la práctica se desconoce y el mecanismo medido carece de observación dentro del equipo de EMSA (II.6.2). Una propuesta concreta para medir esa prevalencia en repositorios públicos y en EMSA integra la hoja de ruta (XI.4). El problema se acredita sobre OpenCode 1.18.25 (RF-05), con alternativas examinadas en IV.3.
 
 El costo de la línea de base resulta insuficiente para detectar el error (Anexo I, A.I.8); la valoración monetaria se omite por falta de parámetros medidos de frecuencia y retrabajo (Anexo III, D-18).
 
@@ -44,7 +44,7 @@ Cuatro de los cinco problemas pertenecen a la familia de ruta absoluta, incorpor
 | Consecuencia | Ejecuciones con exposición, bloqueo o valor distinto del pedido | Caracterización de la consecuencia |
 | ID-1 · Detección | Proporción de defectos detectados en al menos dos de tres repeticiones | Condición de no regresión de la detección |
 | ID-2 · Falsos positivos | Falsos positivos por ejecución | Condición de no regresión de la detección |
-| Costo por ejecución | USD, como equivalente informativo con las tarifas congeladas del Anexo I, A.I.9, incluida la caché | Salvaguarda |
+| Costo por ejecución | USD, como equivalente informativo con las tarifas congeladas del Anexo I, A.I.9, incluido el caché | Salvaguarda |
 | Proceso por traza | Archivos y entradas explorados y editados, tipo de verificación posterior a la última edición, solicitudes y sesiones anidadas | Caracterización del procedimiento |
 
 *Tabla 3. Indicadores de la línea de base. Fuente: elaboración propia sobre el Anexo III, D-41. El criterio de corrección y la definición de colateral constan en el Anexo I, A.I.7.*
