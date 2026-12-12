@@ -8,9 +8,9 @@ import { adaptadorOpenCode } from "./opencode/adaptador";
 import { advertidas, limitesGenerales } from "./opencode/reglas";
 import { versionSoportada } from "./opencode/descriptor";
 import type { MedicionAnalisis } from "./aplicacion/analisis";
+import type { ErrorUso } from "./aplicacion/errores";
 import { versionRige } from "./aplicacion/respuestas";
 import { ServicioRige } from "./aplicacion/servicio";
-import { iniciarServidor } from "./web/servidor";
 import { colorEnCanal, ejecutarCli, type CasosUsoCli } from "./cli/ejecutar";
 
 export function crearServicio(): ServicioRige {
@@ -37,7 +37,35 @@ export function crearServicio(): ServicioRige {
   });
 }
 
-export function ejecutarDesdeProceso(argumentos: readonly string[] = process.argv.slice(2)): number {
+type ModuloWeb = typeof import("./web/servidor");
+type CargaWeb = ModuloWeb | { readonly falla: ErrorUso } | Error;
+
+/** Error de uso (código 1) cuando falta la UI compilada; análogo a `almacen-sin-esquema`. */
+export const errorInterfazSinCompilar: ErrorUso = {
+  codigo: "interfaz-sin-compilar",
+  mensaje: "Falta la interfaz web compilada (paquetes/rige/web/activos-ui.ts). Ejecutá bun run build:ui y volvé a intentar.",
+};
+
+/**
+ * Carga la web solo cuando la invocación puede ser `servir`: ningún otro comando
+ * importa `web/servidor`, que depende de `activos-ui.ts` (generado por `bun run build:ui`).
+ * Un error de carga se conserva y se informa solo si el servidor llega a iniciarse.
+ */
+export async function cargarWeb(argumentos: readonly string[]): Promise<CargaWeb | undefined> {
+  if (!argumentos.includes("servir")) return undefined;
+  try {
+    return await import("./web/servidor");
+  } catch (error) {
+    const mensaje = error instanceof Error ? error.message : String(error);
+    if (/Cannot find module ['"]\.\/activos-ui['"]/.test(mensaje)) return { falla: errorInterfazSinCompilar };
+    return error instanceof Error ? error : new Error(mensaje);
+  }
+}
+
+export function ejecutarDesdeProceso(
+  argumentos: readonly string[] = process.argv.slice(2),
+  web?: CargaWeb,
+): number {
   const hogar = (process.platform === "win32" ? process.env.USERPROFILE || process.env.HOME : process.env.HOME) || undefined;
   const depurar = argumentos.includes("--depurar");
 
@@ -57,9 +85,12 @@ export function ejecutarDesdeProceso(argumentos: readonly string[] = process.arg
     return {
       ...base,
       iniciarServidor: () => {
-        const web = servicio.casosWeb();
-        if (!web.exito) return web;
-        const iniciado = iniciarServidor(web.valor.puerto, web.valor.casos, {
+        const casosWeb = servicio.casosWeb();
+        if (!casosWeb.exito) return casosWeb;
+        if (web === undefined) throw new Error("La interfaz web no se cargó antes de iniciar el servidor.");
+        if (web instanceof Error) throw web;
+        if ("falla" in web) return { exito: false, error: web.falla };
+        const iniciado = web.iniciarServidor(casosWeb.valor.puerto, casosWeb.valor.casos, {
           versionHerramienta: versionSoportada,
           registrarError: registrarErrorWeb,
         });
@@ -90,8 +121,11 @@ export function ejecutarDesdeProceso(argumentos: readonly string[] = process.arg
 }
 
 if (import.meta.main) {
+  // H-6: fuera de Windows, el almacén, la base y sus -wal/-shm nacen solo para el usuario (0700/0600).
+  if (process.platform !== "win32") process.umask(0o077);
   process.stdout.on("error", (error: NodeJS.ErrnoException) => {
     if (error.code !== "EPIPE") throw error;
   });
-  process.exitCode = ejecutarDesdeProceso();
+  const argumentos = process.argv.slice(2);
+  process.exitCode = ejecutarDesdeProceso(argumentos, await cargarWeb(argumentos));
 }

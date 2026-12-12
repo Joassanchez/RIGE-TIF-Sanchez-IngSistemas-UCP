@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { esquemasHttp } from "@rige/contratos/http";
+import { esquemasSalida } from "@rige/contratos/esquemas-salida";
 import { adaptadorOpenCode } from "../opencode/adaptador";
 import { versionSoportada } from "../opencode/descriptor";
 import { borrarTemporal } from "../../../pruebas/utilidades/borrar-temporal";
@@ -12,6 +13,7 @@ import { crearPersistenciaSqlite } from "../infraestructura/sqlite/resoluciones"
 import { EntornoLecturaSistema, existenciaSistema } from "../infraestructura/sistema/entorno-lectura";
 import { versionRige } from "../aplicacion/respuestas";
 import { ServicioRige } from "../aplicacion/servicio";
+import { crearGestorEventos } from "./eventos";
 import { crearManejador } from "./servidor";
 
 const temporales: string[] = [];
@@ -22,7 +24,7 @@ afterEach(() => {
 const esquemaJson = (nombre: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../../esquemas/salida/${nombre}.json`, import.meta.url), "utf8"));
 
-function prepararApi() {
+function prepararApi(versionPresentacion: string = versionSoportada) {
   const temporal = mkdtempSync(join(tmpdir(), "rige-api-v1-"));
   temporales.push(temporal);
   const almacenDir = join(temporal, "almacen");
@@ -66,7 +68,8 @@ function prepararApi() {
   if (!web.exito) throw new Error(web.error.mensaje);
   const puerto = web.valor.puerto;
   const manejar = crearManejador(puerto, web.valor.casos, {
-    versionHerramienta: versionSoportada,
+    versionHerramienta: versionPresentacion,
+    gestorEventos: crearGestorEventos(0),
   });
 
   const pedir = (ruta: string, init: RequestInit = {}) =>
@@ -123,8 +126,9 @@ describe("API REST /api/v1/* y activos SPA", () => {
       "EventoCambioDisco",
       "ResumenResolucion",
       "ValoresAgente",
-    ]);
-    expect(spec.components.schemas).toEqual(esquemasHttp);
+      ...Object.keys(esquemasSalida),
+    ].sort());
+    expect(spec.components.schemas).toEqual({ ...esquemasHttp, ...esquemasSalida });
     expect(Object.keys(spec.paths)).toContain("/api/v1/resoluciones");
     expect(Object.keys(spec.paths)).toContain("/api/v1/resoluciones/{id}/permiso");
 
@@ -190,7 +194,7 @@ describe("API REST /api/v1/* y activos SPA", () => {
     // Resumen + ETag -> 304.
     const resumen = await pedir("/api/v1/resoluciones/1");
     expect(resumen.status).toBe(200);
-    expect(resumen.headers.get("cache-control")).toBe("private, max-age=3600");
+    expect(resumen.headers.get("cache-control")).toBe("no-cache");
     const resumenJson = await resumen.json();
     expect(validarEsquema(esquemasHttp.ResumenResolucion, resumenJson)).toEqual([]);
     const etagResumen = resumen.headers.get("etag")!;
@@ -261,5 +265,76 @@ describe("API REST /api/v1/* y activos SPA", () => {
     expect(resumenActualizado.headers.get("etag")).not.toBe(etagResumen);
     const resumenActualizadoJson = (await resumenActualizado.json()) as { sobre: { anteriores: unknown[] } };
     expect(resumenActualizadoJson.sobre.anteriores).toHaveLength(3);
+  });
+});
+
+describe("H-1 (S-12, W-09, X-03) caché HTTP de las respuestas de Resoluciones", () => {
+  test("no-store en las que llevan valores declarados; no-cache con ETag y 304 en las demás; nunca max-age=3600", async () => {
+    const { pedir, proyecto } = prepararApi();
+    const post = () =>
+      pedir("/api/v1/resoluciones", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ proyecto }),
+      });
+    expect((await post()).status).toBe(201);
+    writeFileSync(join(proyecto, "opencode.jsonc"), JSON.stringify({ agent: { build: { temperature: 0.8 } } }));
+    expect((await post()).status).toBe(201);
+
+    const conValores = [
+      "/api/v1/resoluciones/1/agentes/build?clave=temperature",
+      "/api/v1/comparar?desde=1&hasta=2",
+      "/api/v1/resoluciones/1/permiso?agente=build&sujeto=read&objetivo=.env",
+      "/api/v1/resoluciones/1/reglas?agente=build",
+    ];
+    for (const ruta of conValores) {
+      const res = await pedir(ruta);
+      expect(res.status).toBe(200);
+      expect(res.headers.get("cache-control")).toBe("no-store");
+      const etag = res.headers.get("etag");
+      if (etag) {
+        const revalidada = await pedir(ruta, { headers: { "If-None-Match": etag } });
+        expect(revalidada.headers.get("cache-control")).toBe("no-store");
+      }
+    }
+
+    for (const ruta of ["/api/v1/resoluciones/1", "/api/v1/resoluciones/1/agentes"]) {
+      const res = await pedir(ruta);
+      expect(res.status).toBe(200);
+      expect(res.headers.get("cache-control")).toBe("no-cache");
+      const etag = res.headers.get("etag");
+      expect(etag).toBeTruthy();
+      const revalidada = await pedir(ruta, { headers: { "If-None-Match": etag! } });
+      expect(revalidada.status).toBe(304);
+      expect(revalidada.headers.get("cache-control")).toBe("no-cache");
+      expect(revalidada.headers.get("etag")).toBe(etag);
+    }
+
+    const todas = [
+      "/api/v1/estado", "/api/v1/esquemas", "/api/v1/openapi.json", "/api/v1/recientes",
+      `/api/v1/recientes?${new URLSearchParams({ proyecto })}`,
+      `/api/v1/entradas?${new URLSearchParams({ proyecto })}`,
+      `/api/v1/hallazgos?${new URLSearchParams({ proyecto })}`,
+      `/api/v1/credenciales?${new URLSearchParams({ proyecto })}`,
+      "/api/v1/resoluciones/1", "/api/v1/resoluciones/1/agentes", ...conValores,
+    ];
+    for (const ruta of todas) {
+      expect((await pedir(ruta)).headers.get("cache-control") ?? "").not.toContain("max-age=3600");
+    }
+  });
+});
+
+describe("H-9 (K-10) versión de la herramienta en el resumen de una Resolución", () => {
+  test("informa identidad.version de la foto guardada, no la versión de la presentación", async () => {
+    const { pedir, proyecto } = prepararApi("9.9.9");
+    const alta = await pedir("/api/v1/resoluciones", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ proyecto }),
+    });
+    expect(alta.status).toBe(201);
+    const resumen = (await (await pedir("/api/v1/resoluciones/1")).json()) as { versionHerramienta: string };
+    expect(resumen.versionHerramienta).toBe(versionSoportada);
+    expect((await (await pedir("/api/v1/estado")).json() as { versionHerramienta: string }).versionHerramienta).toBe("9.9.9");
   });
 });

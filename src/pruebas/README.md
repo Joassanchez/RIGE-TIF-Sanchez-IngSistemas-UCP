@@ -5,15 +5,15 @@
 | Nivel | Nombre | Script | Alcance incluido | Límites del nivel |
 |---|---|---|---|---|
 | 1 | Unidad | `bun run test:unidad` | `paquetes/contratos`, `paquetes/ui`, `paquetes/rige/dominio`, `paquetes/rige/opencode`, `paquetes/rige/aplicacion`, `paquetes/rige/infraestructura`, `paquetes/rige/cli` | Verifica contratos, reglas de dominio, adaptador OpenCode, casos de uso, infraestructura, presentación CLI y utilidades/hooks de UI en aislamiento; no levanta servidor HTTP ni navegador real. |
-| 2 | Contrato e Integración | `bun run test:integracion` | `pruebas/integracion` y `paquetes/rige/web` | Comprueba contratos JSON `/api/v1/*`, OpenAPI, enrutador HTTP, SSE, origen/cabeceras de seguridad y persistencia SQLite integrada; no renderiza la SPA en un motor de navegador. |
-| 3 | Oráculos y Requisitos | `bun run test:aceptacion` | `pruebas/aceptacion` y `pruebas/regresion` | Acredita los criterios del catálogo (`RF-*`, `RNF-*`), paridad CLI/Web y regresión contra referencias congeladas/nativas; las mediciones en vivo contra el binario oficial o contenedor sin red usan arneses dedicados. |
-| 4 | Arquitectura e Invariantes | `bun run test:arquitectura` | `pruebas/arquitectura` | Impone invariantes estáticas (dependencias entre paquetes y capas, cero clientes de red, sustituciones, licencia MIT, consistencia de `MANIFIESTO.json`, `README.md` y `MANUAL.md`); no sustituye pruebas funcionales en ejecución. |
-| 5 | E2E en Navegador | `bun run test:e2e` | `herramientas/prueba-e2e.ts` | Ejecuta Chrome real (`playwright-core`, `channel: "chrome", headless: true`) sobre un servidor local efímero (`iniciarServidor(0, ...)`) y SQLite temporal, recorriendo Inicio, Agentes (enmascarado, `/`, Drawer de procedencia), Permisos (`read .env` y anulación nativa), Reglas y Matriz, Hallazgos redactados + Historial, tema Claro/Oscuro y vista móvil `390×844` con 0 errores de consola y 0 HTTP `>= 400`. Requiere Chrome instalado en el equipo. |
+| 2 | Contrato e Integración | `bun run test:integracion` | `pruebas/integracion` y `paquetes/rige/web` | Comprueba contratos JSON `/api/v1/*`, OpenAPI contrastado con `rutasApi`, enrutador HTTP, SSE (tope de 8 conexiones), origen/cabeceras de seguridad, caché HTTP (`no-store` y `no-cache` con `ETag`) y persistencia SQLite integrada; no renderiza la SPA en un motor de navegador. |
+| 3 | Oráculos y Requisitos | `bun run test:aceptacion` | `pruebas/aceptacion` y `pruebas/regresion` | Acredita los criterios del catálogo (`RF-*`, `RNF-*`), paridad CLI/API, paridad permanente con `v1.0.0` (`regresion/paridad-v100.test.ts`), instalación sin UI compilada (`regresion/instalacion-sin-ui.test.ts`) y regresión contra referencias congeladas/nativas; las mediciones en vivo contra el binario oficial o el contenedor sin red usan arneses dedicados. |
+| 4 | Arquitectura e Invariantes | `bun run test:arquitectura` | `pruebas/arquitectura` | Impone invariantes estáticas (dependencias entre paquetes y capas, cero clientes de red, sustituciones, licencia MIT y avisos de terceros, contraste WCAG de los tokens, versión coherente en manifiestos y lock, guarda del repositorio y textos del README exigidos); no sustituye pruebas funcionales en ejecución. |
+| 5 | E2E en Navegador | `bun run test:e2e` | `herramientas/prueba-e2e.ts` | Ejecuta Chrome real (`playwright-core`, `channel: "chrome", headless: true`) sobre un servidor local efímero (`iniciarServidor(0, ...)`) y SQLite temporal, con 8 flujos: (1) Inicio, análisis y alerta de credenciales literales; (2) Agentes con el valor literal completo y el aviso «Posible credencial escrita en forma literal», ruta absoluta, búsqueda con `/` y panel de procedencia; (3) Permisos (`read .env` y anulación nativa); (4) Reglas y Matriz; (5) Hallazgos con posibles credenciales en vista previa redactada con aviso, aviso de lectura en vivo e Historial; (6) tema Claro/Oscuro y vista móvil `390×844`; (7) foco visible con `:focus-visible` en ambos temas; (8) un valor con HTML se muestra como texto. Exige 0 errores de consola y 0 respuestas HTTP `>= 400`. Requiere Google Chrome instalado y, en Windows, Node.js en el `PATH`: con Bun 1.3.14, los flujos se ejecutan en Node mediante la serialización de la función (`ejecutarConPuenteNode`). No corre en `bun test`; en la CI corre en Ubuntu, no en Windows. |
 
 ### Arneses dedicados
 
 - `bun run test:herramientas`: ejecuta las pruebas unitarias de los scripts en `herramientas/` y de las utilidades compartidas en `pruebas/utilidades/`.
-
+- `bun run paridad`: ejecuta la CLI congelada de `v1.0.0` (`datos/cli-606fb04.bun.txt`, con procedencia y SHA-256 en `datos/cli-606fb04.md` y `datos/cli-606fb04.json`) y la CLI actual sobre los 51 escenarios de `escenarios/MANIFIESTO.json`, en `--json`, con almacenes separados y entorno aislado. Exige igualdad de código, stdout y stderr; la única normalización es el literal `"versionRige"` (`utilidades/version-rige.ts`). Resultado registrado: 716 de 716 idénticos. `regresion/paridad-v100.test.ts` llama a la misma comparación dentro de `test:aceptacion`.
 - `bun run cobertura`: contrasta el catálogo externo (`03-requisitos/libro/catalogo`), `escenarios/COBERTURA.json` y `escenarios/MANIFIESTO.json` (integridad SHA-256 y vínculos `describe`), sin ejecutar `bun test`.
 - `bun run diferencial --raiz <dir-global-npm>`: contrasta en vivo casos límite `v6-*` y aleatorios con semilla fija contra el binario oficial de OpenCode 1.18.25.
 - `bun run medir:rnf07` (y `--estricto`): mide latencia por etapa (`arranqueMs`, `lecturaMs`, `resolucionMs`, `salidaMs`, `totalMs` e `invocacionMs`) en 10 corridas de `valores` y 10 de `permiso` sobre `openchamber-doble`.
@@ -25,9 +25,9 @@
 T2-14 agrega `escenarios/MANIFIESTO.json` y `COBERTURA.json` (ADR-080).
 Cada directorio figura con SHA-256 de todos sus archivos y de la referencia,
 agentes, claves, consultas y comprobaciones con archivo/`describe`/fuente.
-`arquitectura/manifiesto.test.ts` cubre M-1/M-2 y T3-08 R-3/R-4: mutación
-de un byte, inventario agregado, referencia alterada, eliminación de una
-comprobación exigida, cita inexistente y forma del inventario de defectos.
+La prueba `arquitectura/manifiesto.test.ts` (M-1/M-2 y T3-08 R-3/R-4) se
+retiró en `c94cb84`; la integridad SHA-256 del manifiesto y los vínculos con
+`describe` los comprueba `bun run cobertura` (`../herramientas/cobertura.ts`).
 El manifiesto está en la iteración 3: todo ítem de esa iteración o anterior
 exige una comprobación, salvo `aplazados` explícitos. RNF-05 CA-1/CA-2
 se vinculan a T3-09 R-3/R-1 en los tres escenarios representativos; R-3 requiere
@@ -85,7 +85,9 @@ El validador de `utilidades/validar-esquema.ts` admite solo las keywords de
 los esquemas publicados y lanza ante otras, incluso en ramas no recorridas.
 Su unitaria cubre referencias locales, arrays, tipos, enum y uniones.
 `../herramientas/tipos-salida.test.ts` impide divergencias entre JSON Schema y
-los tipos generados. Los comandos específicos y de regeneración están en
+los tipos generados. `bun herramientas/tipos-salida.ts` genera los tipos y
+también `../paquetes/contratos/esquemas-salida.ts`, con los esquemas de salida
+y su `$id` para el documento OpenAPI. Los comandos específicos y de regeneración están en
 `../README.md`.
 
 T2-09 agrega `aceptacion/RF-08.test.ts`, con una prueba por CA-1 a CA-3.
@@ -94,7 +96,7 @@ por sujeto `bash`, sobre la copia temporal de `escenarios/v2-bash/`.
 Comprueba ausencia de decision y rastro determinante, motivos ordenados
 sin repeticion, plantillas de advertencia y decisiones normales sobre comandos
 simples recortados. CA-3 cubre el caso de uso y, desde T2-11, la CLI.
-`../paquetes/opencode/comando.test.ts` cubre L-1, L-2 y L-3 con 46 casos:
+`../paquetes/rige/opencode/comando.test.ts` cubre L-1, L-2 y L-3 con 46 casos:
 comillas, escapes, operadores, sustituciones anidadas y entradas no analizables.
 El comando especifico figura en `../README.md`.
 
@@ -123,10 +125,10 @@ Las capturas excluyen skills externos para evitar que la subida sin VCS
 alcance el hogar real; se declara en `procedencia.skillsExternosExcluidos`.
 Ese eje sigue parcialmente observado en RIGE.
 
-Las unitarias `../paquetes/opencode/worktree.test.ts` cubren el criterio
+Las unitarias `../paquetes/rige/opencode/worktree.test.ts` cubren el criterio
 autorizado (ADR-101 propuesto): HEAD, objects/refs, gitdir, commondir,
 presencia de git en PATH, variables rechazadas y variantes declaradas.
-`objetivo.test.ts` comprueba recursos Linux/Windows y proyectos anidados
+`../paquetes/rige/opencode/objetivo.test.ts` comprueba recursos Linux/Windows y proyectos anidados
 con entorno por puerto, sin modificar `process.env`.
 `utilidades/escenario.test.ts` verifica la sustitucion nativa completa y la
 inmutabilidad de la fuente. El arnes de referencias respeta `procedencia.git`:
@@ -138,7 +140,7 @@ relativa a `/` sin guardar rutas reales del temporal.
 |---|---|
 | RF-02 CA-2 (cadena) y CA-8 | `aceptacion/RF-02.test.ts` (cuatro referencias del binario, cadenas completas por subproceso, sensibilidad y ubicacion original) |
 | RF-06 CA-2 | `aceptacion/RF-06.test.ts` (bloques nativos y declarados de v2-cadena, contrastados con la captura) |
-| T2-05 K-1 RD-07, K-2, K-3 RNF-03 | `../paquetes/opencode/cadena.test.ts` (orden, excepcion deny exacto, expansion, temporales, errores y otro vocabulario) |
+| T2-05 K-1 RD-07, K-2, K-3 RNF-03 | `../paquetes/rige/opencode/cadena.test.ts` (orden, excepcion deny exacto, expansion, temporales, errores y otro vocabulario) |
 | T2-05 K-4 | `aceptacion/RF-02.test.ts` (intercambia declaraciones de la cadena de RIGE); `../herramientas/referencias-nativas/comparar.test.ts` (comparacion profunda y marcadores) |
 | T2-05 oraculo | `arquitectura/referencias-nativas.test.ts` (aislamiento declarativo, escenario desconocido, comparar sin escribir y regeneracion con doble del binario) |
 | T2-05 aislamiento (reanudacion) | `arquitectura/referencias-nativas.test.ts` (git init, worktree, hogar aislado sin flags y rechazo antes de guardar); `../herramientas/referencias-nativas/aislamiento.test.ts` (fuga del HOME real, separadores y limites de ruta) |
@@ -148,9 +150,9 @@ relativa a `/` sin guardar rutas reales del temporal.
 | RF-03 CA-3 (valores) | `aceptacion/RF-03.test.ts` — `RF-03 CA-3 (valores)` (ruta absoluta y posición comprobada sobre el texto original) |
 | RF-03 CA-5 | `aceptacion/RF-03.test.ts` — `RF-03 CA-5` (clave ausente exitosa, agente/proyecto inexistentes y argumentos inválidos) |
 | T2-02 S-1 | `aceptacion/RF-03.test.ts` — `S-1` (servidor por subproceso, respuesta del caso de uso web igual en profundidad a la CLI en ambos escenarios) |
-| T2-02 S-2 ADR-061 | `aceptacion/RF-03.test.ts` — `S-2 ADR-061`; `../paquetes/rige/adaptadores/almacen-sqlite/resoluciones.test.ts` — `S-2 ADR-061` (versión 1 rechazada al servir y consultar, sin modificar bytes) |
-| T2-02 S-3 ADR-061 | `../paquetes/rige/adaptadores/almacen-sqlite/resoluciones.test.ts` — `R-4` (formato SQL y formato del documento incompatibles como error de uso) |
-| T2-02 S-4 ADR-058 | `../paquetes/rige/aplicacion/errores.test.ts` — `S-4 ADR-058` (código desconocido con categoría uso: 1; categoría ausente/inválida: 70); `../paquetes/rige/interfaces/web/intermedios/errores.test.ts` — `W-9` (código nuevo como HTTP 422) |
+| T2-02 S-2 ADR-061 | `aceptacion/RF-03.test.ts` — `S-2 ADR-061`; `../paquetes/rige/infraestructura/sqlite/resoluciones.test.ts` — `S-2 ADR-061` (versión 1 rechazada al servir y consultar, sin modificar bytes) |
+| T2-02 S-3 ADR-061 | `../paquetes/rige/infraestructura/sqlite/resoluciones.test.ts` — `R-4` (formato SQL y formato del documento incompatibles como error de uso) |
+| T2-02 S-4 ADR-058 | `../paquetes/rige/aplicacion/errores.test.ts` — `S-4 ADR-058` (código desconocido con categoría uso: 1; categoría ausente/inválida: 70); `../paquetes/rige/web/intermedios/errores.test.ts` — `W-9` (código nuevo como HTTP 422) |
 | T2-02 S-5 | `aceptacion/RF-03.test.ts` — `S-5` (valores sin crear el almacén ni modificar uno existente) |
 | RF-17 CA-1 | `aceptacion/RF-17.test.ts` — `RF-17 CA-1` (recuperación tras reiniciar) |
 | RF-17 CA-2 | `aceptacion/RF-17.test.ts` — `RF-17 CA-2` (resumen distinto y resolución anterior intacta) |
@@ -160,21 +162,23 @@ relativa a `/` sin guardar rutas reales del temporal.
 | RNF-03 CA-1 | `aceptacion/RNF-03.test.ts` — `RNF-03 CA-1` (único recorrido de toda la matriz de dependencias) |
 | RNF-03 CA-2 | `aceptacion/RNF-03.test.ts` — `RNF-03 CA-2` (único recorrido de identificaciones) |
 | RNF-03 CA-3 | `aceptacion/RNF-03.test.ts` — `RNF-03 CA-3` (adaptador ficticio) |
-| RNF-09 CA-1, CA-2 y CA-3 | `aceptacion/RNF-09.test.ts` — `RNF-09 CA-1`, `RNF-09 CA-2`, `RNF-09 CA-3`; `aceptacion/recorrido-v1.test.ts` — `V-7 RNF-09 ADR-062 C7` (defensas en resolver/recuperar, sin guardar ante rechazo) |
+| RNF-09 CA-1, CA-2 y CA-3 | `aceptacion/RNF-09.test.ts` — `RNF-09 CA-1`, `RNF-09 CA-2`, `RNF-09 CA-2 (H-4, W-19) método antes que origen`, `RNF-09 CA-3`; `aceptacion/recorrido-v1.test.ts` — `V-7 RNF-09 ADR-062 C7` (defensas en resolver/recuperar, sin guardar ante rechazo) |
 | RNF-10 CA-1, CA-2 y CA-3 | `aceptacion/RNF-10.test.ts` — `RNF-10 CA-1`, `RNF-10 CA-2`, `RNF-10 CA-3` (cabeceras, licencia exacta, avisos y SHA-256) |
-| T2-03 V-1 a V-5 | `../paquetes/opencode/vendor/permiso.test.ts` — `V-1 evaluate`, `V-2 match`, `V-3 fromConfig`, `V-4 Object.entries`, `V-5 disabled` |
+| Paridad de la CLI con `v1.0.0` (S-01) | `regresion/paridad-v100.test.ts` — `S-01 paridad --json de la CLI actual con la CLI congelada de v1.0.0 en todos los escenarios` |
+| Instalación sin UI compilada (S-10) | `regresion/instalacion-sin-ui.test.ts` — `S-10 sin activos-ui.ts: --version y esquema terminan con 0; servir pide bun run build:ui` |
+| T2-03 V-1 a V-5 | `../paquetes/rige/opencode/vendor/permiso.test.ts` — `V-1 evaluate`, `V-2 match`, `V-3 fromConfig`, `V-4 Object.entries`, `V-5 disabled` |
 | T2-03 G-1 | `arquitectura/vendor.test.ts` — `G-1 no circularidad del oraculo` (recorrido transitivo y regresion sintetica) |
-| RD-01 | `../paquetes/nucleo/resolucion/resolver.test.ts` — `N-1 RD-01` (reemplazo y procedencia); `../paquetes/opencode/ubicador.test.ts` — `U-5` (orden de archivos declarado por el adaptador) |
-| T2-04 F-1 y F-2 RD-02 | `../paquetes/nucleo/resolucion/fusion.test.ts` — `T2-04 F-1 RD-02`, `T2-04 F-2`; `../paquetes/opencode/fusion.test.ts` — `T2-04 F-1 F-2`; `../paquetes/opencode/secuenciador.test.ts` — `T2-04 F-1 F-2 secuencia` (ambos sentidos, objetos vacios e historia de subarbol) |
-| T2-04 F-3 y F-5 | `../paquetes/opencode/fusion.test.ts` — `T2-04 F-3`, `T2-04 F-5` (consulta de permiso del agente con procedencia y segmento con punto) |
-| T2-04 F-4 | `../paquetes/nucleo/resolucion/fusion.test.ts` — `T2-04 F-4` (preorden, indices enteros, limite y claves similares) |
-| T2-04 F-6 | `../paquetes/opencode/fusion.test.ts` — `T2-04 F-6` (tools bloquea su ambito completo, sin afectar otros agentes ni claves) |
-| T2-04 F-7 | `../paquetes/nucleo/resolucion/fusion.test.ts` — `T2-04 F-7` (retirada del ficticio, rastro eliminado, causa y recreacion al final) |
+| RD-01 | `../paquetes/rige/dominio/resolucion/resolver.test.ts` — `N-1 RD-01` (reemplazo y procedencia); `../paquetes/rige/opencode/ubicador.test.ts` — `U-5` (orden de archivos declarado por el adaptador) |
+| T2-04 F-1 y F-2 RD-02 | `../paquetes/rige/dominio/resolucion/fusion.test.ts` — `T2-04 F-1 RD-02`, `T2-04 F-2`; `../paquetes/rige/opencode/fusion.test.ts` — `T2-04 F-1 F-2`; `../paquetes/rige/opencode/secuenciador.test.ts` — `T2-04 F-1 F-2 secuencia` (ambos sentidos, objetos vacios e historia de subarbol) |
+| T2-04 F-3 y F-5 | `../paquetes/rige/opencode/fusion.test.ts` — `T2-04 F-3`, `T2-04 F-5` (consulta de permiso del agente con procedencia y segmento con punto) |
+| T2-04 F-4 | `../paquetes/rige/dominio/resolucion/fusion.test.ts` — `T2-04 F-4` (preorden, indices enteros, limite y claves similares) |
+| T2-04 F-6 | `../paquetes/rige/opencode/fusion.test.ts` — `T2-04 F-6` (tools bloquea su ambito completo, sin afectar otros agentes ni claves) |
+| T2-04 F-7 | `../paquetes/rige/dominio/resolucion/fusion.test.ts` — `T2-04 F-7` (retirada del ficticio, rastro eliminado, causa y recreacion al final) |
 | T2-04 F-8 | `aceptacion/RF-01.test.ts` — `RF-01 CA-1 v1-vias` (options.a resuelta contra la referencia, mismas entradas y procedencia) |
 | T2-04 aceptacion RF-01 CA-1 CA-2 | `aceptacion/fusion-permisos.test.ts` — `T2-04 F-1 F-3 F-4 F-5 RF-01 CA-1 CA-2` (escenario v2-fusion-permisos en memoria, posiciones, puntero JSON, orden, determinismo y SHA-256) |
-| T2-04 menores 1 a 5 | `../paquetes/nucleo/resolucion/fusion.test.ts` — `A4-6`; `../paquetes/nucleo/resolucion/contrato.test.ts` — `C1-2 RD-02`; `../paquetes/opencode/fusion.test.ts` — `T2-04 menor 4` (indices solo en el resolver, origen copiado, z antes de b/a; web ya delega el analisis de ruta al caso de uso desde T2-02) |
-| ADR-061: preparación explícita y esquema incompatible | `../paquetes/rige/adaptadores/almacen-sqlite/esquema.test.ts` — `T0-09 preparacion explicita SQLite`, `AL-1`; `aceptacion/arranque.test.ts` — `A-6` (rechazo sin crear ni migrar) |
-| ADR-061: documento, retención e inmutabilidad | `../paquetes/rige/adaptadores/almacen-sqlite/resoluciones.test.ts` — `R-1 RF-17 CA-1`, `R-2 RF-17 CA-3`, `R-3`, `R-4` (persistencia, transacción, retención por proyecto, UPDATE prohibido y esquema exigido) |
+| T2-04 menores 1 a 5 | `../paquetes/rige/dominio/resolucion/fusion.test.ts` — `A4-6`; `../paquetes/rige/dominio/resolucion/contrato.test.ts` — `C1-2 RD-02`; `../paquetes/rige/opencode/fusion.test.ts` — `T2-04 menor 4` (indices solo en el resolver, origen copiado, z antes de b/a; web ya delega el analisis de ruta al caso de uso desde T2-02) |
+| ADR-061: preparación explícita y esquema incompatible | `../paquetes/rige/infraestructura/sqlite/esquema.test.ts` — `T0-09 preparacion explicita SQLite`, `AL-1`; `aceptacion/arranque.test.ts` — `A-6` (rechazo sin crear ni migrar) |
+| ADR-061: documento, retención e inmutabilidad | `../paquetes/rige/infraestructura/sqlite/resoluciones.test.ts` — `R-1 RF-17 CA-1`, `R-2 RF-17 CA-3`, `R-3`, `R-4` (persistencia, transacción, retención por proyecto, UPDATE prohibido y esquema exigido) |
 
 Las rutas son relativas a esta carpeta. Los casos del analizador se conservan en tablas: una prueba compara todos los resultados e identifica cada entrada en el diff.
 
@@ -213,11 +217,11 @@ regeneran con el binario; la regeneracion no recalcula las decisiones.
 |---|---|
 | RF-02 CA-1, CA-2 (decision), CA-5, CA-8 (decision) | `aceptacion/RF-02.test.ts` (decision, cadena, origen, declaraciones y referencia independiente) |
 | RF-09 CA-1, CA-2 | `aceptacion/RF-09.test.ts` (anulacion nativa de plan, build sin edit declarado y bash deny) |
-| D-1 | `../paquetes/rige/aplicacion/casos-uso/consultar-permiso.test.ts` (ficticio sin reglas: ask); `../paquetes/nucleo/permisos/decidir.test.ts` (defecto opaco) |
-| D-2 | `aceptacion/RF-02.test.ts` CA-5; `../paquetes/nucleo/permisos/decidir.test.ts` (eje parcial) |
+| D-1 | `../paquetes/rige/aplicacion/consultar-permiso.test.ts` (ficticio sin reglas: ask); `../paquetes/rige/dominio/permisos/decidir.test.ts` (defecto opaco) |
+| D-2 | `aceptacion/RF-02.test.ts` CA-5; `../paquetes/rige/dominio/permisos/decidir.test.ts` (eje parcial) |
 | D-3 | `aceptacion/RF-02.test.ts`, `aceptacion/RF-09.test.ts` (las mismas aserciones rechazan primera coincidencia) |
-| D-4 RNF-03 | `../paquetes/nucleo/permisos/decidir.test.ts`, `../paquetes/rige/aplicacion/casos-uso/consultar-permiso.test.ts` (otro vocabulario y orden de efectos) |
-| D-5 | `../paquetes/opencode/permisos.test.ts` (win32 y linux, sin cambiar process.env) |
+| D-4 RNF-03 | `../paquetes/rige/dominio/permisos/decidir.test.ts`, `../paquetes/rige/aplicacion/consultar-permiso.test.ts` (otro vocabulario y orden de efectos) |
+| D-5 | `../paquetes/rige/opencode/permisos.test.ts` (win32 y linux, sin cambiar process.env) |
 
 - `aceptacion/`: criterios del catálogo y recorridos de las interfaces; `RF-01.test.ts` conserva además las comparaciones estructuradas con las referencias nativas.
 - `arquitectura/`: recorridos únicos del repositorio, regresiones sintéticas de las guardas y estructura del README.
@@ -225,7 +229,7 @@ regeneran con el binario; la regeneracion no recalcula las decisiones.
 - `utilidades/`: aislamiento, dobles, copia de escenarios, subprocesos y cliente HTTP local del arnés.
 - `../paquetes/`: unitarias junto al código; cada regla se verifica en su capa y los casos de uso comprueban su integración con los puertos.
 
-Para el ciclo rápido de trabajo durante el desarrollo, `bun run prueba:rapida` (`bun test paquetes`) ejecuta las pruebas unitarias de los paquetes (`nucleo`, `opencode` y `rige`). No sustituye la corrida de integración/aceptación: la suite completa (`bun test`) y `bun run verificar` siguen siendo obligatorias al final.
+Para el ciclo rápido de trabajo durante el desarrollo, `bun run prueba:rapida` (`bun test paquetes`) ejecuta las pruebas junto al código de los tres paquetes (`contratos`, `rige`, incluida su capa `web`, y `ui`). No sustituye la corrida de integración/aceptación: la suite completa (`bun test`) y `bun run verificar` siguen siendo obligatorias al final.
 
 M-3 corre fuera de bun test con `bun run prueba:lenta`, sobre una copia del
 proyecto. Comprueba el hash del fuente real durante el rojo y el verde.

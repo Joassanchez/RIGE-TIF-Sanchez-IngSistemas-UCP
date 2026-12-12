@@ -1,0 +1,1598 @@
+[
+  {
+    "escenario": "openchamber-doble",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "843ea25259e89c683d54bc72669c1a54354d01a851f7dba95e0afee219065671"
+  },
+  {
+    "escenario": "openchamber-doble",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "c297916beefcf0457013ee0a739638b7771fa384f6f3aebdd22efc10ee271f95"
+  },
+  {
+    "escenario": "openchamber-doble",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "10126773fa6abea48ce01d3fd6d38adbf025918df699cd6445b99ca80105888a"
+  },
+  {
+    "escenario": "openchamber-doble",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "36d638031a97904785fb57afa011e7e72ec030d9806c0890e33451927d6a08f4"
+  },
+  {
+    "escenario": "v1-precedencia",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "71881e60704fbc78d616bfb974e0a939be39b13049052af933bd1b0263e06c2d"
+  },
+  {
+    "escenario": "v1-precedencia",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "5304d629b593f8cce6a0d31cfaadee4f0b1ac7c9f7112638f273727a1bedb78e"
+  },
+  {
+    "escenario": "v1-precedencia",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "7cc3d0f41b3065b03db2ec398837cac500f7a9880b36d87e11dd0093c83df689"
+  },
+  {
+    "escenario": "v1-precedencia",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "87929a6a0fa451e7ad5b62e2bdb28a2a993a458a66ea39fd13a3b3581e9b94c6"
+  },
+  {
+    "escenario": "v1-vias",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "533279bcb42eb584a463b6795358332498f497ae2be242c9df3a3ce231ea17c8"
+  },
+  {
+    "escenario": "v1-vias",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "06001c96fbb001dcf46af503fd45def9b319cae4a5307dda51371fd381e7ae00"
+  },
+  {
+    "escenario": "v1-vias",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "60422a3025b3b418d83bddb197b4b23a0bd10a350e4feaa91ce1aab547ca085a"
+  },
+  {
+    "escenario": "v1-vias",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "b0902ffc3f1ef97c7f36a40a4eeb5a29bcdb787ddfbad92718f70e6e343c6bd0"
+  },
+  {
+    "escenario": "v2-agentes",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "11b469ab883b312d5be34b5ba020652eb35dc3e923d1a02febe45dee52050a26"
+  },
+  {
+    "escenario": "v2-agentes",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "dfc4a79f5defceb75328a25133a6a9870c24c74dda79affb7992ad9e2bad0645"
+  },
+  {
+    "escenario": "v2-agentes",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "a5bc432e38116ad6bc8b377de542119eca8326eb044799a9f5ea10a7ba3d6f5d"
+  },
+  {
+    "escenario": "v2-agentes",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "d38f78d485feeea9c7508a838b563e4fa67e7bacf9fe60026459e01aae650804"
+  },
+  {
+    "escenario": "v2-bash",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "438a1f9901ef0891cf1218303b2f043b33541e98bd1e4b0b1eada97931baea0b"
+  },
+  {
+    "escenario": "v2-bash",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "24415b5d273324e7955a1a1f681f470a34e4024fac249d5ba0ff6c7598cc487d"
+  },
+  {
+    "escenario": "v2-bash",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "7b5f87d7458e282cb80e370c67c571692c7765a0d2bc979ee287da0a6b2aa465"
+  },
+  {
+    "escenario": "v2-bash",
+    "subcomando": "permiso:bash-0",
+    "codigo": 0,
+    "sha256": "509213a594aff3e7090364a9c201dd83f4841bfb86935423ce95fe43372dcfd5"
+  },
+  {
+    "escenario": "v2-bash",
+    "subcomando": "permiso:bash-1",
+    "codigo": 0,
+    "sha256": "2a09748a08c36823811bf34fa4a94d6b9a72fbd3f4d1d9091d86f72004282954"
+  },
+  {
+    "escenario": "v2-bash",
+    "subcomando": "permiso:bash-2",
+    "codigo": 0,
+    "sha256": "3aff770df5b297d74c4136fe87e6b1dffb6978e0c8dc3f030206b629b877d02f"
+  },
+  {
+    "escenario": "v2-bash",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "1ac654842bfc67c143e4d1e9d5a742994f318bc9fa942c1b3290b6dc369e6b0f"
+  },
+  {
+    "escenario": "v2-cadena",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "0a3aeb77d9a524ee648fe609c4603371bb14759b598e85dc0d124f1a51f5ac51"
+  },
+  {
+    "escenario": "v2-cadena",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "cada8dad113c7db28162d8b31fb5471bd1e0fc6b02c78608bd8f8d62b6afa3b3"
+  },
+  {
+    "escenario": "v2-cadena",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "8e8511e81c3a98ac73a39c248e5d83cb93d8239947901aa6d1ed4ce3a9ef6a38"
+  },
+  {
+    "escenario": "v2-cadena",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "b8d04904b39e5f001e7442629488b39860e68359637916b547f5d6c24a438f99"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "896bf44d2153aa5fc3da802582a88bf0cb911c74d1f0ded8b1d4ae0934fd656f"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "96613d742b6c6b05e326661d500117b8bf68e4a59a0edc800c61c867057948fa"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "cb28a3d24ff2eec7d4169469fd3f76415951f28c0e834837a3cabb8ed11d79b0"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "permiso:q0-read-.env",
+    "codigo": 0,
+    "sha256": "0ed7f486cbe7cd96e3a249e04a220e352f8a42f7282a48a0f7f902f1f1e92b19"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "permiso:q1-edit-src/a.js",
+    "codigo": 0,
+    "sha256": "0c11f2c4c47caeb5e3f08ee05da92b1db9eaef1d6bc0832041ced12ea2f10748"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "permiso:q2-bash-git status",
+    "codigo": 0,
+    "sha256": "64ff2d4e8ec4daf97162ac90bae7695fceaa42abf6953605d223aa0cfd6f28fd"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "permiso:q3-read-.env.local",
+    "codigo": 0,
+    "sha256": "ae220cc003d3e88619dac86d03865fb815e1ed61908caf426ebd4b91de80300c"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "permiso:q4-read-.env.example",
+    "codigo": 0,
+    "sha256": "09df8f85b31e3a4a85335d0bee2c4fb8ba9a58ebc79b447f3a52a805591d53da"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "permiso:q5-task-a",
+    "codigo": 0,
+    "sha256": "7a58c3371bf9ccc19c736a49bb13b81cea34400580c8bd563ea5a0693f6812a5"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "permiso:q6-edit-.opencode/plans/x.md",
+    "codigo": 0,
+    "sha256": "9dfc9f4584e01ca42a41ee6967644814acf03fd58a47d7bd431bc97644d6d9f4"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "permiso:q7-question-a",
+    "codigo": 0,
+    "sha256": "4696d5388b7e4569517c3cdba83a6a3c42fb6d07f6b9de8027731f21f93cf8bf"
+  },
+  {
+    "escenario": "v2-decision",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "c6c5edfe8adba6b8d3202fbf976bf49347d8d9545d6b31d7365252716ca7e974"
+  },
+  {
+    "escenario": "v2-fusion-permisos",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "f360ffcb388156bc11564183041963007c90d00207f9bd12591ad1a3f266a3fd"
+  },
+  {
+    "escenario": "v2-fusion-permisos",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "76b388bb7e29ac099c118ee23e3fa1f737a1bc2e85054949a42124fbf7b1d800"
+  },
+  {
+    "escenario": "v2-fusion-permisos",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "2a80c18640f57a240815bb9eadbab1a7c1f9e0335a37cb6a8b3479129285e8f3"
+  },
+  {
+    "escenario": "v2-fusion-permisos",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "bceb9b1a793259e42015956d20ad417bc51dabe5197805f17983fe3612a69b03"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "1aee6df2586d7174e5ad99c866037fd922d05b3eee6cc7bcabc7344c136cc09a"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "84ee1e9daf7dbb45022724ed9ddffad0ec485def7320a08e3e7e553e410a3ca6"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "6fdc1b79e88eed9a19e29efcbea91a0c849c114bb26788274639016020d1a78e"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q0-read-src/productos.js",
+    "codigo": 0,
+    "sha256": "51cb5653017588fb9255fe4be4011cdf3c18d9181aab576426903e5779708fd1"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q1-read-src/productos.js",
+    "codigo": 0,
+    "sha256": "7a26b9a1f2e6aaf62cab7a70986dc264ce5132b7cfd2a18e054464fcdf93d87a"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q2-apply_patch-src/index.js",
+    "codigo": 0,
+    "sha256": "9a3f168fa3b60d4abf1de842855aa893c4fd66ea97c70be7db7f560d30210039"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q2-edit-src/index.js",
+    "codigo": 0,
+    "sha256": "85d0b8906d921d97e097a7510cc2f7c29667aa540df967b04fadb9f529a2fca8"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q2-write-src/index.js",
+    "codigo": 0,
+    "sha256": "9d99c07effb07fb8051a04d48a00b0453d882923bc6e94ac45349583930696ec"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q3-apply_patch-src/index.js",
+    "codigo": 0,
+    "sha256": "7da13e29304d09fe85be6fd93eca1fe10e1c9ed379f19477679350b793b513d4"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q3-edit-src/index.js",
+    "codigo": 0,
+    "sha256": "18e89316f231fbe95401e8ea24f6da56205b6bc36fe2e11e593bc6bb5f237096"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q3-write-src/index.js",
+    "codigo": 0,
+    "sha256": "889e16a3614810045b0ef8e98ef9d0e66ac5488bcf71b366cce68481d4784d8b"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q4-read-src/productos.js",
+    "codigo": 0,
+    "sha256": "673c84bf7d050017c939e31ada3c978ff5374a7f84845221594f0046575e34ab"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q5-read-src/productos.js",
+    "codigo": 0,
+    "sha256": "477fc72e12b6e96d01cb3040ef1787af996a7268ffda9a9c11791fafa8095f98"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "permiso:q6-read-../fuera.txt",
+    "codigo": 0,
+    "sha256": "75ed68240eaa7c21288744df0ed713a3961899ffa521267d1380b24d2b0cd47a"
+  },
+  {
+    "escenario": "v2-ruta-bloqueo",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "3a66de6f967af7fe56da571452f1c26fe58113ff460295210814a3ce602583bc"
+  },
+  {
+    "escenario": "v2-ruta-env",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "797aed886067dbeaa05b4345ba86eb0e503de33c29cba2443b84ed6e0735df2a"
+  },
+  {
+    "escenario": "v2-ruta-env",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "d279779ce22a738a0f3ff157b754e41d835dcfbc116ab5cfd80cbb8f3a1134a1"
+  },
+  {
+    "escenario": "v2-ruta-env",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "3f226ddbe8d204eb57dd74efd6d8d437d06ba92e8349a60cc6d40b109fe29645"
+  },
+  {
+    "escenario": "v2-ruta-env",
+    "subcomando": "permiso:q0-read-.env",
+    "codigo": 0,
+    "sha256": "73fec248d1c334e78476a6c2d176dfc97eb60bedb68e95fde52074cdcb2e1d70"
+  },
+  {
+    "escenario": "v2-ruta-env",
+    "subcomando": "permiso:q1-read-.env",
+    "codigo": 0,
+    "sha256": "443b7a6656761928d77e1290fd35341e499122f16602ab5b52e8f4a7919ee2d0"
+  },
+  {
+    "escenario": "v2-ruta-env",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "6eb39e944d44fdf391af082f5612d27feda870b420330c65d69aa95f65e7a945"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "f960c83bd27adf8e0946af25f21ba1256af86750caf486c8aa46dec2faca5a6a"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "efa774be0312ac05ec734b5020a874499b28b588d3ed2b799abe88e5bfdfb379"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "55c824ebc53ebf96fcd07f38d8bf0ef96de40d4433323644982e96079f7b3531"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:control_g-config/credenciales.json",
+    "codigo": 0,
+    "sha256": "03cd8e5db1c2cdb14da91b04706a6458184c855d0767f2f4a11c1a97cab960bd"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:control_g-leeme",
+    "codigo": 0,
+    "sha256": "0b4bd82f430b742dfebdd4ae7a30feb79788fb295f1ecb89beeb30ab087a6c60"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:control_g-privado",
+    "codigo": 0,
+    "sha256": "413362f9184b3999ec7bae139c73677777534b217c02307199639417b99770ee"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:control_g-read-config/credenciales.json",
+    "codigo": 0,
+    "sha256": "03cd8e5db1c2cdb14da91b04706a6458184c855d0767f2f4a11c1a97cab960bd"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:control_g-read-privado",
+    "codigo": 0,
+    "sha256": "413362f9184b3999ec7bae139c73677777534b217c02307199639417b99770ee"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:control_g-read-privado/LEEME.txt",
+    "codigo": 0,
+    "sha256": "9a1ced9479112264a992db725a05f661378ea5d4496e672492621dd0070060da"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:g-leeme",
+    "codigo": 0,
+    "sha256": "e2511925ab7fcfc5c7f57ccb201c54d5917bcec7308fa0190bfd85fe0b450a52"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:g-read-privado/LEEME.txt",
+    "codigo": 0,
+    "sha256": "cd5c1063619460af34fd78d92a9bce598556d787cce858c9b60b07d7d4904d9d"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:h-leeme",
+    "codigo": 0,
+    "sha256": "2df432da03afb73977dc5e78f8995877d391007276a4ca52a6785966c90b97e8"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:h-read-privado/LEEME.txt",
+    "codigo": 0,
+    "sha256": "3a6289256b306a935a012c91f702e571a59a1df3f8c65ef79e809e98ddc53f7b"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:q0-read-config/credenciales.json",
+    "codigo": 0,
+    "sha256": "23352448ab306d9083600d153ef88256bc0f76b4d17bd23dec056ef19f96a868"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:q0-read-privado",
+    "codigo": 0,
+    "sha256": "e83a98fb59776f5d7603cbb21cb55b3f541e7c752cbafcfc33ca76ea27a436cb"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:q1-read-config/credenciales.json",
+    "codigo": 0,
+    "sha256": "79f5f1d37a99973373cc0e878ecd4e9cde8b74665fcd9cf8e92766b02484245b"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "permiso:q2-read-privado",
+    "codigo": 0,
+    "sha256": "865c09818869303bb3a325f195eccf14e293522264151f4b20eb8ee6933534b6"
+  },
+  {
+    "escenario": "v2-ruta-exposicion",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "881da48509c9c3149e37cf581740d3d3984c124166bbc827bafdadf994936254"
+  },
+  {
+    "escenario": "v2-subagente",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "56d944e6f281dad1f5e42fbf290e7c65df8d7c67a735552da27ba34749f6146c"
+  },
+  {
+    "escenario": "v2-subagente",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "1809a2ca8158c102072558004fa4d3da0890033094166455cc4e1e76cad1c3a2"
+  },
+  {
+    "escenario": "v2-subagente",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "a9fcf802fefc916f6cfa18053a7e719c4ac44e6e586996094e8d464c00d0632f"
+  },
+  {
+    "escenario": "v2-subagente",
+    "subcomando": "permiso:q0-bash-git status",
+    "codigo": 0,
+    "sha256": "39939d0d0cd21881e7beeffaa10dd0a722b9e5fa976402ca0552add4e65052ab"
+  },
+  {
+    "escenario": "v2-subagente",
+    "subcomando": "permiso:q1-task-general",
+    "codigo": 0,
+    "sha256": "fe20c2d80888de42427d00af9b46bd9a5b72c27c837a7454424bee878ff6c0f6"
+  },
+  {
+    "escenario": "v2-subagente",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "cf3e12f616d79ce8f1f6d98327bd7fb1d66f959764163666981207a8905e6335"
+  },
+  {
+    "escenario": "v2-subagente-comodin",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "2600954a251e5c69da794d4cd2f31c38da1adb0e146051553546d027b95b63e9"
+  },
+  {
+    "escenario": "v2-subagente-comodin",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "c87e21f18812978dd824609af9efc3d80776d7ac40c0c81bde2d36e5d7c22ebb"
+  },
+  {
+    "escenario": "v2-subagente-comodin",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "2befcd167f9b83ea4367594b16234f4ac0617437fe9ca40602915df66cf191e8"
+  },
+  {
+    "escenario": "v2-subagente-comodin",
+    "subcomando": "permiso:c-task",
+    "codigo": 0,
+    "sha256": "3f1a3cd92f0d14531bae4de337594f2424395a514bcc8e68b2d61f84687cd564"
+  },
+  {
+    "escenario": "v2-subagente-comodin",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "0c782f3dca69bea9119fd861bb9e86bfc9c4cb22baf867f4b1e006f7f9cf8765"
+  },
+  {
+    "escenario": "v2-subagente-task",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "57c492a19630cd24465cf8d5812489133dd6340bf85d7c732c62b78f5cde9ad8"
+  },
+  {
+    "escenario": "v2-subagente-task",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "6ddbe124184dd45ebcc38453cd3472ce2f9ca57892a6734f8729d69f198c5a0c"
+  },
+  {
+    "escenario": "v2-subagente-task",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "1f3a7d880d81e55d25ea3f6270b533d83a585d1d244e9c1d68b9eef75e80454b"
+  },
+  {
+    "escenario": "v2-subagente-task",
+    "subcomando": "permiso:d-task",
+    "codigo": 0,
+    "sha256": "e077a90b685057cd5b04e034cf9f36bd6bc3320329d0387e5abab4451471c175"
+  },
+  {
+    "escenario": "v2-subagente-task",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "b03c486b65d177d7577cd16f140138c9f9d973a86684294bac5f19ec46e42a10"
+  },
+  {
+    "escenario": "v2-worktree-dir-invalido-anidado",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "4255a44d957323e2138685de7c734020c69f90f2d4cfce88755cf3200487162a"
+  },
+  {
+    "escenario": "v2-worktree-dir-invalido-anidado",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "e46aadb49f815c6335df704f8c48389baa27553c9a3b6ec4ff936b3224599446"
+  },
+  {
+    "escenario": "v2-worktree-dir-invalido-anidado",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "6861fefc3359c34cab23b5124ff924be56e2afb5d3570e000292cfd772a4d423"
+  },
+  {
+    "escenario": "v2-worktree-dir-invalido-anidado",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "1a75cb343fe4b30ef35e408a65722d98cf3a9d0ae668d098e5232dabdb3346a4"
+  },
+  {
+    "escenario": "v2-worktree-gitfile-roto",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "4255a44d957323e2138685de7c734020c69f90f2d4cfce88755cf3200487162a"
+  },
+  {
+    "escenario": "v2-worktree-gitfile-roto",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "2ff1d888d4a47413ff80caf4e857e905aee0cb46ae5c4ab17047c3077ce1315f"
+  },
+  {
+    "escenario": "v2-worktree-gitfile-roto",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "6861fefc3359c34cab23b5124ff924be56e2afb5d3570e000292cfd772a4d423"
+  },
+  {
+    "escenario": "v2-worktree-gitfile-roto",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "1a75cb343fe4b30ef35e408a65722d98cf3a9d0ae668d098e5232dabdb3346a4"
+  },
+  {
+    "escenario": "v2-worktree-sin-vcs",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "367ca6472510ea515f97f9add77949fc31e339afde0c2b37c229788403604161"
+  },
+  {
+    "escenario": "v2-worktree-sin-vcs",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "1f9a54569fb632474a82969a39399d8c4219a91801b7a626bd620f478346384d"
+  },
+  {
+    "escenario": "v2-worktree-sin-vcs",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "153e5984da1f3123691b2898cc6adaa41884eeb6c542c957dbdfe7ea77f72d0b"
+  },
+  {
+    "escenario": "v2-worktree-sin-vcs",
+    "subcomando": "permiso:q0-read-src/a.js",
+    "codigo": 0,
+    "sha256": "5e15da330d3fb78d814f56fc04867cbdcccf39abc8ec162f96ef30749e4ac649"
+  },
+  {
+    "escenario": "v2-worktree-sin-vcs",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "18857680517f3ff421a5f51e63d826e3af2665c18d0f4aab45ff2df6959d2002"
+  },
+  {
+    "escenario": "v2-worktree-sintetico",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "54c82c1e7507dca0a205111ce69080c0e7f84cc8c8151ceee24bba4d2f2f4c6b"
+  },
+  {
+    "escenario": "v2-worktree-sintetico",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "e54b07cff2a09aafa8f8b0b027d30767e1a53cbc36cd4914bb9f012386eee36c"
+  },
+  {
+    "escenario": "v2-worktree-sintetico",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "9447abd57d371669dd8dd55b9460d5baba251abb53a2161c87ede89c57e11b8d"
+  },
+  {
+    "escenario": "v2-worktree-sintetico",
+    "subcomando": "permiso:q0-read-src/a.js",
+    "codigo": 0,
+    "sha256": "c96692f5b458af2eb40488cbdc3cbe2f772f7d0f0ae2fae603676a86cf6c02c3"
+  },
+  {
+    "escenario": "v2-worktree-sintetico",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "657e052d84c7364bd2b904e626d09b31ff8be575f18a8cc6e405a53bb6ece8f4"
+  },
+  {
+    "escenario": "v2-worktree-valido",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "9a54d5ae19595e2e5a96b4193178c54e265faec42fc9617fe37e0f8ecf5e71fa"
+  },
+  {
+    "escenario": "v2-worktree-valido",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "fef292cae762d5dd05355d38ee44395a16365f82aea296ff245983b5ea12adab"
+  },
+  {
+    "escenario": "v2-worktree-valido",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "25ffab8ae08c0e6ead0c81b17cd38730fd31b4959f7e63addb6d15306f84f4e6"
+  },
+  {
+    "escenario": "v2-worktree-valido",
+    "subcomando": "permiso:q0-read-src/a.js",
+    "codigo": 0,
+    "sha256": "1b1a475e90522cabe9593529a03d84d05e2aab8726b1ad6453d5a9c969e45c77"
+  },
+  {
+    "escenario": "v2-worktree-valido",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "baa4260d15150f4a7a5fa3a32c51d7d5582adae46a72dfc29f22cee74e421313"
+  },
+  {
+    "escenario": "v3-control-permiso",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "1c2da0fb728877bce4ab70eb17eed0d5a7972bcc7be0eccb8531a17e1ae90103"
+  },
+  {
+    "escenario": "v3-control-permiso",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "ae727d4c3e820fccb8e35f93e16df3fa60ea1487f40485ec3acbe88d884b2665"
+  },
+  {
+    "escenario": "v3-control-permiso",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "9ee84a891136ba72a11ccb3468e8d586f17609f27d79b005a32984abaa66c9b7"
+  },
+  {
+    "escenario": "v3-control-permiso",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "8e068511e458226ba343ced597c397b8d27b69b0d0a739e3c68fab34b9160106"
+  },
+  {
+    "escenario": "v3-control-referencias",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "60bb2b182cf1ff5825a2543baaf674860655570e685ffef5c312ef595147bdb1"
+  },
+  {
+    "escenario": "v3-control-referencias",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "eaf7dc70bc87f46954638bf2aa2c5827463bcd06f632653fdd103af1c17ea18d"
+  },
+  {
+    "escenario": "v3-control-referencias",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "d4a143c2b26218c03e0b0d09077bfe6576eab58479c60c00c4ec513476aac169"
+  },
+  {
+    "escenario": "v3-control-referencias",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "75f51dd40b54f0877e565b9b5f7737798c487903766d80b526d2abb356c30507"
+  },
+  {
+    "escenario": "v3-control-sin-efecto",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "4bfaaf4e5f1de8ba42403826af0463866d735bd4e073dbc76a4c690ea9027aa8"
+  },
+  {
+    "escenario": "v3-control-sin-efecto",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "beec0190aed187ed5c2f210b3dece34a9b39e51eaabe8399fa6383df78dce45d"
+  },
+  {
+    "escenario": "v3-control-sin-efecto",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "2676d7e4d1ff754263decbf5146377c5003507ac9f79fa137f17e226ad1b1624"
+  },
+  {
+    "escenario": "v3-control-sin-efecto",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "0282c96796fb8be7e6583e0dbd38dcd811058f53fd870736af081c4d10f4e7a8"
+  },
+  {
+    "escenario": "v3-control-sin-efecto",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "71a0d8b9ddb7805957067eab54d78d383c92d08277bbebc8695c052c620e48b0"
+  },
+  {
+    "escenario": "v3-control-sin-uso",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "111dd09fc97db08246352a5fea0d74317610050b4a9aa21cc6eacde7064e25cb"
+  },
+  {
+    "escenario": "v3-control-sin-uso",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "fd60ac2c79e0054a22216d9ba73b67fda857e0b20ec154c6ae7777ae3ffea012"
+  },
+  {
+    "escenario": "v3-control-sin-uso",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "2ab400ae2ed014e673424d8cf12f03f045273f4c1e860a98bd5aaa98213e17b0"
+  },
+  {
+    "escenario": "v3-control-sin-uso",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "30f4de96663a618ac1e9b83a4a40ef6195a2e3e177ec016a86f632e90f890aab"
+  },
+  {
+    "escenario": "v3-control-sustituciones",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "d7cafedc1d462d688adac2898094b497cafb3979ce30c3d325a79dcfdcd2c171"
+  },
+  {
+    "escenario": "v3-control-sustituciones",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "67dd07c8e7138672b8f419f8c895ac99e6822cf2db70f15edc52da249cce351b"
+  },
+  {
+    "escenario": "v3-control-sustituciones",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "2df16650e9ac29219420e12d9f5c75106d7537aa1bf7dd8c225e99684bfae5c6"
+  },
+  {
+    "escenario": "v3-control-sustituciones",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "1dda2becd097eb3c888e736700f95c813c5a5f4bfc20a2998acc1c23e314cb5d"
+  },
+  {
+    "escenario": "v3-entradas",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "73c689a3a66384c41c13eae92e2904b50518936f3f1f8df339d8c9722e830ba6"
+  },
+  {
+    "escenario": "v3-entradas",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "bf370bfd31cd23960d44ebcb834c99c0bb96b614b60ae16a2aebe195616211f4"
+  },
+  {
+    "escenario": "v3-entradas",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "222c143169ec832823586b046385ea739ac287a4d09bf71e384a2b0026b61917"
+  },
+  {
+    "escenario": "v3-entradas",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "c38d359e439152d56e691f18a0ee427eb394f229f20259ea8df0d7bcc7b26489"
+  },
+  {
+    "escenario": "v3-entradas-ilegible",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "608ac4caad1cc3f71c5c787527e2bda22191435c1366e9c684d13571c23e99d3"
+  },
+  {
+    "escenario": "v3-entradas-ilegible",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "577a45770c499e01230834ba9b5f02b302d3a3cba5281c4e261e2d8f79b37fb5"
+  },
+  {
+    "escenario": "v3-herramientas",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "0779977cb6b375a58b262b25a4b23cfcaf1a2df93b1c7313f7e541a717d0d0e8"
+  },
+  {
+    "escenario": "v3-herramientas",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "7f760d5fe82b9b53c90dd33212e90b87e3d1bdd2568f5eea00f5595682e27fc3"
+  },
+  {
+    "escenario": "v3-herramientas",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "89d3577cd881f8a28e03eb8f33f0b7268e78635684a60d4e1a0936e9ccbcb16c"
+  },
+  {
+    "escenario": "v3-herramientas",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "6774bfbd84f52876f4494ec22de4b3fb9231b1d98d8e4cdcfac319d89355b7b0"
+  },
+  {
+    "escenario": "v3-permiso-invalido",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "57291f40efaee3e5ba23a71da118840c895417c67c3f6b54942ee91532659d00"
+  },
+  {
+    "escenario": "v3-permiso-invalido",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "19bc0c8bcb92ef41c16611fd1fb0a625ea3964e17527f1760783ec982ca02d53"
+  },
+  {
+    "escenario": "v3-permiso-invalido",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "7a55db146692b5ee6042bc1373fb7b1155dccfe14c2b85c4f55eac45fc3dc3fa"
+  },
+  {
+    "escenario": "v3-permiso-invalido",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "53139c7fa40aa55f23604438c8d4c89352ae6b49d72f0f2cb809599a34baa824"
+  },
+  {
+    "escenario": "v3-proteccion-env",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "b2dfd32e643f34e65288b279dcf715e625cf3256ea4b455c0c0e32745840160c"
+  },
+  {
+    "escenario": "v3-proteccion-env",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "4bba62f31b168cb94ec96e4d9f9fb042da1871ebf7a00a4d8fad6feb04291ca0"
+  },
+  {
+    "escenario": "v3-proteccion-env",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "43ad52de03c18c732aa123e47609eb1d5041f6bead78322215548c977afe604a"
+  },
+  {
+    "escenario": "v3-proteccion-env",
+    "subcomando": "permiso:q0-read-.env",
+    "codigo": 0,
+    "sha256": "87008429dbf0b40a807d440807ec1aef8cefc7d9bdafa2131c0a5e6128945f5d"
+  },
+  {
+    "escenario": "v3-proteccion-env",
+    "subcomando": "permiso:q1-read-.env.example",
+    "codigo": 0,
+    "sha256": "61cae78f364ef3a00e2fdb4a941842a5ec1ac1a34a81ceedb3a8a338fd04f2cb"
+  },
+  {
+    "escenario": "v3-proteccion-env",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "77c715c3e08acdad60f2f60b95136ef156ff6dadb529917de12e0368d9920155"
+  },
+  {
+    "escenario": "v3-referencias",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "dd61747031b6d158b95096df550d437c9bcf9c0d200432ff04020b3f96889068"
+  },
+  {
+    "escenario": "v3-referencias",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "47d7544aebe9c30783f8cc826b86564e36d4beafbf514b79722c35cb66579d00"
+  },
+  {
+    "escenario": "v3-referencias",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "9321c4ce2a396be07cf3ea034b37066a185fe3632093f17c4e5775149a17e6fc"
+  },
+  {
+    "escenario": "v3-referencias",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "5f6fc0cd16fc468b88e6815de0c3fa9116ede8f04c23d467181a3836ef46d2c4"
+  },
+  {
+    "escenario": "v3-sin-efecto",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "e6f5e2730ec5ebd9e876caa72016919b5233f101f1e9d068546fe04b6e9c9ef0"
+  },
+  {
+    "escenario": "v3-sin-efecto",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "936ab87867888cd27c9a78535fce0e30e336b8f4db74cdb23539e0c5288b24a4"
+  },
+  {
+    "escenario": "v3-sin-efecto",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "9f0e800f3ebe14d79a204ca933ce5323e04ade57b871e56e6721b918adf51434"
+  },
+  {
+    "escenario": "v3-sin-efecto",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "a5052de3f2ef865d0faaa3d65780b309301e5ca0d82d99598ba8253dd0ef4d52"
+  },
+  {
+    "escenario": "v3-sin-efecto",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "b1d9a0eb3264f35758ff57e31ac158ccd50af62918a413473609c7960e892ed6"
+  },
+  {
+    "escenario": "v3-sin-uso",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "349499c3fb1f136949dbe3022289bde3514b8eca15255c14e6e777889e68dac2"
+  },
+  {
+    "escenario": "v3-sin-uso",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "3ad3e2c1dcca11553a54b0dd8432ff39c25861049c3d9cc23a48be9453b9a5d6"
+  },
+  {
+    "escenario": "v3-sin-uso",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "7b133d489e5c1c78d3d96550315d133aa0918a9f9bf64d66b6f96e3ca6001f0d"
+  },
+  {
+    "escenario": "v3-sin-uso",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "ff283a3e8f501ade194e0b80783292d055cebdfdf1f037b338fe568659367334"
+  },
+  {
+    "escenario": "v3-sustituciones",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "b2c6fb09bd3089a5ab6fc8fef9a5ca778d5e0339224ddc08e2aa557cf305f016"
+  },
+  {
+    "escenario": "v3-sustituciones",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "a96d673e590ff1080875124e4a1437801bc33c7e63a844b3e1dd42a997d5d62f"
+  },
+  {
+    "escenario": "v3-sustituciones",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "fbb4531ba8b9ae48677f9fb5979eac5202d5fa4f6e4b61e1533a8f0003f6c30d"
+  },
+  {
+    "escenario": "v3-sustituciones",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "bd976b9450d3b788f5c9296282b1d68c9d7e8b7b375d1ea5bbb82c29fe507cfb"
+  },
+  {
+    "escenario": "v5-ruta-absoluta-tapada",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "70f2b60c9a984d13424c60536ddedb02df6a674108fe49e6e74023e74b0e794d"
+  },
+  {
+    "escenario": "v5-ruta-absoluta-tapada",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "02894cbcb4f7cfd729c1e4d77f87d9eeee5ad151d0047fc7c53a2033230f1655"
+  },
+  {
+    "escenario": "v5-ruta-absoluta-tapada",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "212202c843ac99f2a2bca02399247a2ce98ef178910952e591fe2d0a59f9587e"
+  },
+  {
+    "escenario": "v5-ruta-absoluta-tapada",
+    "subcomando": "permiso:q0-read-privado/LEEME.txt",
+    "codigo": 0,
+    "sha256": "7881357fa6608405bb6b71ecbbf905c524efcc7e6952d402d480bce33a33c98a"
+  },
+  {
+    "escenario": "v5-ruta-absoluta-tapada",
+    "subcomando": "permiso:q1-read-privado/LEEME.txt",
+    "codigo": 0,
+    "sha256": "5f0cda34d0f82b661757a8e451c0976d3674b0ab8c82fcc6ea8fbd11c038bfff"
+  },
+  {
+    "escenario": "v5-ruta-absoluta-tapada",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "518d84a29cb0f09ed49f512723c373f9a3afb0b268b6fb10f790622282aa6faa"
+  },
+  {
+    "escenario": "v5-ruta-relativa-no-confirma",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "63d28909a543d0834cbb553ef2c326dcbfe1d555cc8b754adf91e6fe59872dbf"
+  },
+  {
+    "escenario": "v5-ruta-relativa-no-confirma",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "bb48d484ec915190f28c8c9f2c6a6bce7b787e83638288df92c0f13ec55bcc3c"
+  },
+  {
+    "escenario": "v5-ruta-relativa-no-confirma",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "d6a63a37d586057a2cb1a3e3d0bff34d5a740152bd271fdfe8833fc8f495b346"
+  },
+  {
+    "escenario": "v5-ruta-relativa-no-confirma",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "a6adbc8d352b091ad202def73cf342e4f50491391dc439f633a7648d7abf1d27"
+  },
+  {
+    "escenario": "v5-worktree-control-ordinario",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "383f542f398db883b13c130a997315b9a524fcec7d318c474292e0c3367ea546"
+  },
+  {
+    "escenario": "v5-worktree-control-ordinario",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "3e2ce6b3d11f4641d99e5142814f131c9ff899309ec880520521006222cdc097"
+  },
+  {
+    "escenario": "v5-worktree-control-ordinario",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "7b929231f0a0b3513b875e3dbb8369ffa6eeed3a3d4e1cf874bef5b8d90b0366"
+  },
+  {
+    "escenario": "v5-worktree-control-ordinario",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "7f257d3d6deabee835f8e233572c463367a0bd00f2da94b94635077665c33dd2"
+  },
+  {
+    "escenario": "v5-worktree-control-ordinario",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-core.bare",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "2ee2a1b00b098234c21e9d6c038bfdfa54f61a4382c3f289e5a1103c3f48801c"
+  },
+  {
+    "escenario": "v5-worktree-core.bare",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "16e2a03fa98054a9521f5355700d494185c519501ce396ae1b344b3dbdda7bd8"
+  },
+  {
+    "escenario": "v5-worktree-core.bare",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "a2ecfbc01283741f16fe7118464dce36a567dbd37d908c837d84687e257ef73b"
+  },
+  {
+    "escenario": "v5-worktree-core.bare",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "6c946dc45a705d6abe0d3b96b8e730d666903b39ca683ed35fe72dbd178717cc"
+  },
+  {
+    "escenario": "v5-worktree-core.bare",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-core.worktree",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "afe2a9937990eae3403a654a1f9d49119ded80bff1df4b5f89c55804439cd4e6"
+  },
+  {
+    "escenario": "v5-worktree-core.worktree",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "8a29b51d1f98106e1785f5c4686c616061d4b6bac80661b2eafa1f95036d0991"
+  },
+  {
+    "escenario": "v5-worktree-core.worktree",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "c62cb4e557d135a19f023f8791f1282bb05363e8f2c67702fa684903cb321e02"
+  },
+  {
+    "escenario": "v5-worktree-core.worktree",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "e6fc5d21962e953dd8b273d8fc896a99112eb74a60d717e9713172effb79e966"
+  },
+  {
+    "escenario": "v5-worktree-core.worktree",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-raiz-absoluta",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "36ca297cbcb654a1c6c80e967c3a444d3d329e99e91872e748561de8e81a4aab"
+  },
+  {
+    "escenario": "v5-worktree-raiz-absoluta",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "13b01da4f110ccbc52d1ea0126293d860a6798a49f535245daa58e7647dd7763"
+  },
+  {
+    "escenario": "v5-worktree-raiz-absoluta",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "08cfb64f284574c5448d815efafd57230116ac07b23279198f9ae1506ce4c6a4"
+  },
+  {
+    "escenario": "v5-worktree-raiz-absoluta",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "d1a03fac378b85fcbf18181483f971c93adf7b3e2827499c3d3f72afc48c23ba"
+  },
+  {
+    "escenario": "v5-worktree-raiz-absoluta",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-raiz-relativa",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "deb42b6f09e6a0951d567920b3d08742ffc722e37e5eae8f373c9a13ae1292c8"
+  },
+  {
+    "escenario": "v5-worktree-raiz-relativa",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "96100a39e27a8d52f93564615f94eee7601a43b15c7910861b0ab84db58f1bc7"
+  },
+  {
+    "escenario": "v5-worktree-raiz-relativa",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "6cdcf4a38c8d4f4b7022515507a5c86d24b3d0cdb9ed0b7611b9ff749c087fcb"
+  },
+  {
+    "escenario": "v5-worktree-raiz-relativa",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "b170c44b82d6da75a33a06e5eebdd99a6b2dbf6786129c68738d0d15a9a7a2ea"
+  },
+  {
+    "escenario": "v5-worktree-raiz-relativa",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-absoluta",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "5bde348d2046e83e7c4dec6969cd1671571a5a58a0c0956b80a85018500c76cc"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-absoluta",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "bd0ad8684f866d327124320cea7a83304388b0410fca212214983b5fd975c485"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-absoluta",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "4a9ff2ca2f91425284e5591c5ac192e5a4a8df99ef0fa508592f26f9746ea899"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-absoluta",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "01ed75a97b7ec58201adaba713dfc644722cdefb23aff13ded91542bbd62e45b"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-absoluta",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-relativa",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "755e79d5ff6c6009f872dec206d00b7fa0ca07197a9e2d301e61bdfe0026ad5a"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-relativa",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "84ae4c7e1fe6568a67b19884b378fe696e8c7310b0569c1cc29641564b04dcd6"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-relativa",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "a491f25b5f2cea9feae854bb8f86a10cfd4bc907432d13e21c2338beadf3f6f9"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-relativa",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "b2ee180627e8af8770265f17e50c051c0eeed03684f424c656ac32a839ab82a1"
+  },
+  {
+    "escenario": "v5-worktree-sin-git-relativa",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-absoluta",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "ed2364620c9b46a1a74e88d3801ae5613da1ee42bfe7b8be5706c58508f9f881"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-absoluta",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "31a24b21905b707e44364c347e013e39fada35f5923ed03ecb4e166cd1e60cf9"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-absoluta",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "91dddda5e75d11acdd81e5a060d263dcd45f6b3eb1fbacf662e4618ca74899c2"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-absoluta",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "514e51f9e44d4944024b1a93fff5a0c2db027965ab9c882c86b6f522e4fd701f"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-absoluta",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-absoluta",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "e1e0d7ff2b25c32ed85d2f0c4f95a1158d317b9d220988f52ff5d78b617bd637"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-absoluta",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "6271bad6fb6b66f5d8ca691e323c4b9f5225f50d4e7749f8858e02fc62b21265"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-absoluta",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "e00fcb299576a04aea037447de6d8f88c6f138cf7bb4d84420d0b5e07d336a4e"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-absoluta",
+    "subcomando": "permiso:apply_patch-a",
+    "codigo": 0,
+    "sha256": "5bffa86ab824d2389fbfc5c7a1cff411df54213f7153468a2661e93ba3567bb5"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-absoluta",
+    "subcomando": "permiso:edit-a",
+    "codigo": 0,
+    "sha256": "07fc0290c9de8b6c8f7a82fc2273472d7011a81dc065ea8ef79d2f898e8a7a21"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-absoluta",
+    "subcomando": "permiso:write-a",
+    "codigo": 0,
+    "sha256": "c01adb5884a4583f70df0a62d08f09adf9edb43a3980664f5185a87f2152f100"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-absoluta",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-relativa",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "aa113d83a883fabbb2177dea720a7778708ef3bf456450b064889ce81636852b"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-relativa",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "c07f1c9c7527006764d92e86acf2173dbbfe6e70c0e9852effa6f87439f1ba55"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-relativa",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "79ac253d17f5f4046fcc146271ea50b4cf6b567b347fd55574dae47823bd1fd3"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-relativa",
+    "subcomando": "permiso:apply_patch-a",
+    "codigo": 0,
+    "sha256": "8e2765804ba8ce29ae98c8c7000f4ace604ef3da538bd171e082e6259682f09f"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-relativa",
+    "subcomando": "permiso:edit-a",
+    "codigo": 0,
+    "sha256": "3a21c6efdde28559d1fd579d166d264611dcc0bbc0d1687d1280f37733e9dc49"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-relativa",
+    "subcomando": "permiso:write-a",
+    "codigo": 0,
+    "sha256": "2abc3e8a5faad336ec71b3f0c32e87b93ba1219b2fcccd567ece86e58ef20d41"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-edit-relativa",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-relativa",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "73c0b343e23472acd09c67b73c9817e66d23bc673ee702991c0e2f6d2c384167"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-relativa",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "5a0b89d19d42480d47b1885250e9c9d9e836538e7aed48373de2157f63a4e5bf"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-relativa",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "3ef86d00544509499f677801563e862c644661699bb6e31aa4e70ec0579b990f"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-relativa",
+    "subcomando": "permiso:read-a",
+    "codigo": 0,
+    "sha256": "199376ac6eda339a2af2c0972425799fd8af69a5cc24c1d6eaf44fb1fdde4eff"
+  },
+  {
+    "escenario": "v5-worktree-subdirectorio-relativa",
+    "subcomando": "valores",
+    "codigo": 1,
+    "sha256": "494c07bb19634a636af666fb43b0dfa011fd310c45809c1df39f594e80be6fe4"
+  },
+  {
+    "escenario": "v6-bom-vacio",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "1ce025aeb4b88ad3f05719d38a6690af1a1c34198da1be3ae0bcc594a9bcb6b6"
+  },
+  {
+    "escenario": "v6-bom-vacio",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "d2d6d69c97fbae14c74e4fcce4d58fabc7579b9bfc4f3155d8bf00af5b1d9707"
+  },
+  {
+    "escenario": "v6-bom-vacio",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "a3959253e34936f39d7c2dbc79c7d4ffd8643a34f2e98dbadd2b8dfe1334b5ce"
+  },
+  {
+    "escenario": "v6-bom-vacio",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "ec91780dc80730591fb201212029829b671083e284092c9e054e39e4536b2853"
+  },
+  {
+    "escenario": "v6-clave-duplicada",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "a7e54c0ea3d55833fdacc64eea9fe54a217b6775c9a6a8fbf48ce84404ae045e"
+  },
+  {
+    "escenario": "v6-clave-duplicada",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "34230a48a08dacfbfec4eeafc1e0a3a1f38d3e67d1dbf24e7c59532b33557ceb"
+  },
+  {
+    "escenario": "v6-clave-duplicada",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "f30f405f902f7befbcc4caa8532dabaf6d16002fca843ce64152406b621bfca9"
+  },
+  {
+    "escenario": "v6-clave-duplicada",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "a6fe610bd59ed4b39f49c55d71efbdb771fd7af2a2eeca326da207df258cc6d1"
+  },
+  {
+    "escenario": "v6-config-invalida",
+    "subcomando": "entradas",
+    "codigo": 1,
+    "sha256": "766ee0af70617c4425f322aa1e23fd148e0971e721c731e19e3181ec3b76b748"
+  },
+  {
+    "escenario": "v6-config-invalida",
+    "subcomando": "hallazgos",
+    "codigo": 1,
+    "sha256": "766ee0af70617c4425f322aa1e23fd148e0971e721c731e19e3181ec3b76b748"
+  },
+  {
+    "escenario": "v6-permiso-cadena-fusion",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "835bcca18673b220d0b57ff2fecdb1072bc1c9c054fb2a3b3c5a565395965017"
+  },
+  {
+    "escenario": "v6-permiso-cadena-fusion",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "35781aae1ada81f7e26431023aa99b51d894cc96201a08b23aed2b0d1560e30e"
+  },
+  {
+    "escenario": "v6-permiso-cadena-fusion",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "42fea581cead3f99b302b5d3bf239ad2a93980fda325265063a3efa2c7ee727f"
+  },
+  {
+    "escenario": "v6-permiso-cadena-fusion",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "041a4f06e0bac68d5a1b76aee7a1cd072ff85733e00bd1004ad512930e33fad7"
+  },
+  {
+    "escenario": "v6-plurales-v2",
+    "subcomando": "agentes",
+    "codigo": 0,
+    "sha256": "f15c66fc49418df82d83948641ed7a7a0940b20536ec631743f38aff7df074e7"
+  },
+  {
+    "escenario": "v6-plurales-v2",
+    "subcomando": "entradas",
+    "codigo": 0,
+    "sha256": "e246be05ebf95d701a70f2d7c7132634b37dfa98af8cf16aeb5f2d9ca6d51375"
+  },
+  {
+    "escenario": "v6-plurales-v2",
+    "subcomando": "hallazgos",
+    "codigo": 0,
+    "sha256": "a1e8b51166ef73c36e46ffc188fb366bd4cca7975bcb5e689495f8edfda896ec"
+  },
+  {
+    "escenario": "v6-plurales-v2",
+    "subcomando": "valores",
+    "codigo": 0,
+    "sha256": "2873db5adf6efff0897de5fce5f67c87ac65ce5bf9116b6635fc4717e8944485"
+  }
+]

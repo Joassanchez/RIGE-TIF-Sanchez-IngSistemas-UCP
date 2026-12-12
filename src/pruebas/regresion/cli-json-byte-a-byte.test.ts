@@ -13,16 +13,9 @@ import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/siste
 import { resolverProyecto } from "../../paquetes/rige/aplicacion/historial";
 import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
 import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
-
 // En la evolución posterior solo cambia el literal de versión respecto de f085d3d (1.0.0);
 // el resto de los bytes y el contrato esquema: 2 se verifican byte a byte.
-const normalizarVersionRige = (salida: Buffer): Buffer => {
-  const texto = salida.toString("utf8");
-  const marcaActual = `"versionRige":"${versionRige}"`;
-  return texto.includes(marcaActual)
-    ? Buffer.from(texto.replaceAll(marcaActual, '"versionRige":"1.0.0"'), "utf8")
-    : salida;
-};
+import { normalizarVersionRige } from "../utilidades/version-rige";
 
 function compararCasos(
   casos: { args: string[]; codigo?: number; extra?: Record<string, string>; precarga?: boolean }[],

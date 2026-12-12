@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { errorAlmacenSinEsquema } from "../aplicacion/errores";
 import type { ConsultarEstado } from "../aplicacion/historial";
-import { versionRige, type RespuestaEstado } from "../aplicacion/respuestas";
+import { versionRige, type RespuestaEstadoEsquema } from "../aplicacion/respuestas";
 import { responderHtmlSpa, responderJson, responderRecurso, responderSinContenido } from "./respuesta";
+import { crearGestorEventos } from "./eventos";
 import { crearManejador, type CasosWeb } from "./servidor";
 
 const cspEsperada =
@@ -25,6 +26,7 @@ const casosMinimos = (consultarEstado: ConsultarEstado): CasosWeb => ({
 const manejarEstado = (puerto: number, consultarEstado: ConsultarEstado) =>
   crearManejador(puerto, casosMinimos(consultarEstado), {
     versionHerramienta: "1.18.25",
+    gestorEventos: crearGestorEventos(0),
   });
 
 describe("W-7", () => {
@@ -65,7 +67,7 @@ describe("W-7", () => {
     expect(rRecurso.headers.get("cache-control")).toBe("public, max-age=300");
     expect(rRecurso.headers.get("x-content-type-options")).toBe("nosniff");
 
-    const r304 = responderSinContenido(304, { ETag: '"abc"' });
+    const r304 = responderSinContenido(304, { ETag: '"abc"' }, "no-cache");
     expect(r304.status).toBe(304);
     expect(r304.headers.get("etag")).toBe('"abc"');
   });
@@ -74,7 +76,7 @@ describe("W-7", () => {
 describe("W-8", () => {
   test("protege todas las respuestas del manejador con CSP y nosniff", async () => {
     const puerto = 12345;
-    const estado: RespuestaEstado = {
+    const estado: RespuestaEstadoEsquema = {
       esquema: 2,
       versionRige,
       almacen: { ruta: "/temporal/rige.db", versionEsquema: 1 },

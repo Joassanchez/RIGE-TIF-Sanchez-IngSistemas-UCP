@@ -72,17 +72,27 @@ export function analizarUrl(loc: Pick<Location, "pathname" | "search">): RutaApp
   };
 }
 
+/**
+ * `.` y `..` (también `%2E` y `%2E%2E`) son segmentos de punto: el analizador de URL
+ * del navegador los elimina antes de pedir la ruta. Un agente con ese nombre viaja
+ * en `?agente=`, que `analizarUrl` decodifica igual que el segmento.
+ */
+function esSegmentoPunto(agente: string): boolean {
+  return agente === "." || agente === "..";
+}
+
 export function construirUrl(ruta: RutaApp): string {
   if (ruta.modo === "inicio") return "/";
+  const agenteEnRuta = ruta.vista === "agentes" && ruta.agente !== undefined && ruta.agente !== "" && !esSegmentoPunto(ruta.agente);
   const base =
     ruta.vista === "resumen"
       ? `/analisis/${ruta.analisisId}`
-      : ruta.vista === "agentes" && ruta.agente
-        ? `/analisis/${ruta.analisisId}/agentes/${encodeURIComponent(ruta.agente)}`
+      : agenteEnRuta
+        ? `/analisis/${ruta.analisisId}/agentes/${encodeURIComponent(ruta.agente!)}`
         : `/analisis/${ruta.analisisId}/${ruta.vista}`;
 
   const params = new URLSearchParams();
-  if (ruta.agente && !(ruta.vista === "agentes")) params.set("agente", ruta.agente);
+  if (ruta.agente && !agenteEnRuta) params.set("agente", ruta.agente);
   if (ruta.q && ruta.vista === "agentes") params.set("q", ruta.q);
   if (ruta.vista === "permisos") {
     params.set(ruta.forma, ruta.sujeto);

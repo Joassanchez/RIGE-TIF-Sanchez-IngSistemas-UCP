@@ -12,25 +12,38 @@ export type ObservarProyecto = (
   alCambiar: (cambio: CambioObservado) => void,
 ) => Resultado<SuscripcionProyecto, ErrorUso>;
 
+export const codigoObservacionNoDisponible = "servicio-no-disponible";
+
+/** El servicio no tiene observador: la interfaz lo informa en lugar de simular una suscripción. */
+export const errorObservacionNoDisponible: ErrorUso = {
+  codigo: codigoObservacionNoDisponible,
+  mensaje: "La observación de cambios en disco no está habilitada.",
+};
+
+/** Un revisado es una ruta de archivo o directorio; los nombres de variables de entorno no se vigilan. */
+function esRutaRevisada(revisado: string): boolean {
+  return revisado.includes("/") || revisado.includes("\\");
+}
+
 export function observarProyecto(
   dependencias: Omit<DependenciasAnalisis, "resolucion">,
   observador: PuertoObservador | undefined,
   proyecto: string,
   alCambiar: (cambio: CambioObservado) => void,
 ): Resultado<SuscripcionProyecto, ErrorUso> {
+  if (!observador) return { exito: false, error: errorObservacionNoDisponible };
   const entradas = consultarEntradas(dependencias, proyecto);
   if (!entradas.exito) return entradas;
-  if (!observador) {
-    return { exito: true, valor: { cerrar: () => {} } };
-  }
   const rutasVigilar = new Set<string>();
   for (const entrada of entradas.valor.entradas) {
     if (entrada.condicion === "observada") rutasVigilar.add(entrada.referencia);
   }
+  // Todas las vías de archivo observables (global, proyecto, .opencode, variable de configuración,
+  // Markdown, administrada): crear un archivo ausente en cualquiera de ellas también produce el aviso.
   for (const via of entradas.valor.vias ?? []) {
-    if (via.via !== "proyecto") continue;
+    if (via.estado === "no_observada") continue;
     for (const revisado of via.revisados) {
-      rutasVigilar.add(revisado);
+      if (esRutaRevisada(revisado)) rutasVigilar.add(revisado);
     }
   }
   return { exito: true, valor: observador.observar([...rutasVigilar], alCambiar) };

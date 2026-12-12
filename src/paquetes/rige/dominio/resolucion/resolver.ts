@@ -9,8 +9,27 @@ import { resumirEntradas } from "./resumen-entradas";
 import { leerVia } from "./leer-via";
 
 const normalizar = (ruta: string) => ruta.replaceAll("\\", "/");
-// Primitiva de copia pura del runtime, sin E/S.
-declare function structuredClone<T>(valor: T): T;
+
+/** Copia profunda de valores JSON (objetos simples, arreglos y primitivos); otro tipo es un defecto interno. */
+export function copiarJson<T>(valor: T): T {
+  if (valor === null || typeof valor !== "object") {
+    if (typeof valor === "function" || typeof valor === "symbol" || typeof valor === "bigint") {
+      throw new Error(`Valor no JSON en la resolución: ${typeof valor}`);
+    }
+    return valor;
+  }
+  if (Array.isArray(valor)) return valor.map((elemento) => copiarJson(elemento)) as T;
+  const prototipo = Object.getPrototypeOf(valor);
+  if (prototipo !== Object.prototype && prototipo !== null) throw new Error("Valor no JSON en la resolución: objeto no simple");
+  const copia: Record<string, unknown> = {};
+  for (const clave of Object.keys(valor)) {
+    // defineProperty conserva una clave propia "__proto__" sin alterar el prototipo de la copia.
+    Object.defineProperty(copia, clave, {
+      value: copiarJson((valor as Record<string, unknown>)[clave]), enumerable: true, writable: true, configurable: true,
+    });
+  }
+  return copia as T;
+}
 
 export function resolver<C extends ContextoConsulta = ContextoConsulta>(adaptador: Adaptador<C>, proyecto: string, entorno: EntornoLectura, contexto: C,
   alFinalizarLectura?: () => void): Resultado<Resolucion, ErrorAnalisis> {
@@ -60,8 +79,8 @@ export function resolverDesdeLecturas<C extends ContextoConsulta = ContextoConsu
     const nueva: DeclaracionUbicada = {
       origen: origen.tipo === "declarado" ? { ...origen, posicion: { ...origen.posicion } } : { ...origen },
       via: entrada?.via ?? null, referencia: entrada?.referencia ?? null,
-      valor: structuredClone(aplicacion.valor), regla: aplicacion.regla,
-      ...(aplicacion.sustituciones?.length ? { sustituciones: structuredClone(aplicacion.sustituciones) } : {}),
+      valor: copiarJson(aplicacion.valor), regla: aplicacion.regla,
+      ...(aplicacion.sustituciones?.length ? { sustituciones: copiarJson(aplicacion.sustituciones) } : {}),
     };
     estrategia(estado, nueva, ruta);
   }
@@ -70,11 +89,11 @@ export function resolverDesdeLecturas<C extends ContextoConsulta = ContextoConsu
     const identificador = JSON.stringify(pendiente.ruta);
     if (!pendientes.has(identificador)) {
       usarRegla(pendiente.regla);
-      pendientes.set(identificador, structuredClone(pendiente));
+      pendientes.set(identificador, copiarJson(pendiente));
     } else if (pendiente.sustituciones?.length) {
       usarRegla(pendiente.regla);
       const anterior = pendientes.get(identificador)!;
-      pendientes.set(identificador, { ...anterior, sustituciones: acumularSustituciones(anterior.sustituciones, structuredClone(pendiente.sustituciones)) });
+      pendientes.set(identificador, { ...anterior, sustituciones: acumularSustituciones(anterior.sustituciones, copiarJson(pendiente.sustituciones)) });
     }
   }
   const declaraciones = [...contexto.declaraciones];

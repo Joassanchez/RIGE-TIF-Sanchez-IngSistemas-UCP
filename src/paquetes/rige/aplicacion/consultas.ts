@@ -42,6 +42,8 @@ export interface SolicitudReglas {
 
 export interface ResumenResolucionDetalle {
   readonly id: number;
+  /** Versión de la herramienta registrada en la identidad de la foto guardada. */
+  readonly versionHerramienta: string;
   readonly agentes: RespuestaAgentes;
   readonly sobre: SobreAlmacen | null;
 }
@@ -331,6 +333,7 @@ export function consultarResumenResolucion(
     exito: true,
     valor: {
       id: guardada.valor.id,
+      versionHerramienta: resolucion.identidad.version,
       agentes: agentes.valor,
       sobre: { id: guardada.valor.id, instante: guardada.valor.instante, anteriores: anteriores.valor },
     },

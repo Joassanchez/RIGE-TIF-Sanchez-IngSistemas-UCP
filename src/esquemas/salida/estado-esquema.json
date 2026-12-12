@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Respuesta de rige esquema v2",
+  "type": "object",
+  "properties": {
+    "esquema": { "const": 2 },
+    "versionRige": { "type": "string" },
+    "almacen": {
+      "type": "object",
+      "properties": {
+        "ruta": { "type": "string" },
+        "versionEsquema": { "type": "integer" }
+      },
+      "required": ["ruta", "versionEsquema"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["esquema", "versionRige", "almacen"],
+  "additionalProperties": false
+}

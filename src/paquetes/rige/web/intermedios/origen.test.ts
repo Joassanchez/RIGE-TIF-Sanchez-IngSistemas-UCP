@@ -154,3 +154,26 @@ describe("O-3", () => {
     expect(interno.llamadas()).toBe(2);
   });
 });
+
+describe("H-4 (W-19, RNF-09 CA-2)", () => {
+  test("evalúa el método antes que Origin: 405 con Allow aunque el Origin sea ajeno", async () => {
+    const interno = doble();
+    for (const [ruta, method, permitido] of [
+      ["/", "POST", "GET"],
+      ["/api/v1/estado", "POST", "GET"],
+      ["/api/v1/estado", "DELETE", "GET"],
+      ["/api/v1/resoluciones", "PUT", "POST"],
+    ] as const) {
+      const respuesta = await interno.manejar(
+        new Request(`http://127.0.0.1${ruta}`, {
+          method,
+          headers: { Host: host, Origin: "http://evil.example", "Content-Type": "application/json" },
+          body: "{}",
+        }),
+      );
+      await rechazo(respuesta, 405, ruta.startsWith("/api/"));
+      expect(respuesta.headers.get("Allow")).toBe(permitido);
+    }
+    expect(interno.llamadas()).toBe(0);
+  });
+});

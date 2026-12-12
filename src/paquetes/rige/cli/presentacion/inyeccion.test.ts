@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { ejecutarCli } from "../ejecutar";
 import { versionRige } from "../../aplicacion/respuestas";
 import { crearManejador, type CasosWeb } from "../../web/servidor";
+import { crearGestorEventos } from "../../web/eventos";
 
 const casosMinimos: CasosWeb = {
   compararResoluciones: () => { throw new Error("No comparar"); },
@@ -32,6 +33,7 @@ const casosMinimos: CasosWeb = {
     exito: true,
     valor: {
       id: 1,
+      versionHerramienta: "doble-1.2.3",
       sobre: null,
       agentes: {
         esquema: 2,
@@ -66,12 +68,13 @@ test("T5-26 U-4 version inyectada en CLI y API web, detectada si viene en la res
 
   const manejar = crearManejador(12345, casosMinimos, {
     versionHerramienta: "9.8.7",
+    gestorEventos: crearGestorEventos(0),
   });
   const resEstado = await manejar(new Request("http://127.0.0.1/api/v1/estado", { headers: { Host: "127.0.0.1:12345" } }));
   expect((await resEstado.json() as { versionHerramienta: string }).versionHerramienta).toBe("9.8.7");
 
   const resResumen = await manejar(new Request("http://127.0.0.1/api/v1/resoluciones/1", { headers: { Host: "127.0.0.1:12345" } }));
-  expect((await resResumen.json() as { versionHerramienta: string }).versionHerramienta).toBe("9.8.7");
+  expect((await resResumen.json() as { versionHerramienta: string }).versionHerramienta).toBe("doble-1.2.3");
 
   const manejarDetectada = crearManejador(12345, {
     ...casosMinimos,
@@ -79,6 +82,7 @@ test("T5-26 U-4 version inyectada en CLI y API web, detectada si viene en la res
       exito: true,
       valor: {
         id: 1,
+        versionHerramienta: "detectada",
         sobre: null,
         agentes: {
           esquema: 2,
@@ -95,7 +99,7 @@ test("T5-26 U-4 version inyectada en CLI y API web, detectada si viene en la res
         } as ReturnType<CasosWeb["consultarAgentes"]> extends { exito: true; valor: infer V } ? V : never,
       },
     }),
-  }, { versionHerramienta: "9.8.7" });
+  }, { versionHerramienta: "9.8.7", gestorEventos: crearGestorEventos(0) });
   const resDetectada = await manejarDetectada(new Request("http://127.0.0.1/api/v1/resoluciones/1", { headers: { Host: "127.0.0.1:12345" } }));
   expect((await resDetectada.json() as { versionHerramienta: string }).versionHerramienta).toBe("detectada");
 

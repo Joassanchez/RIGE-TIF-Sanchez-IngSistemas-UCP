@@ -10,6 +10,7 @@ import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
 import { consultarAgentes } from "../../paquetes/rige/aplicacion/consultas";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { capturarRegresionT512 } from "../utilidades/regresion-t5-12";
+import { normalizarVersionRige } from "../utilidades/version-rige";
 
 const raizEscenarios = join(import.meta.dir, "../escenarios");
 const dirEsquemasV2 = join(import.meta.dir, "../esquemas-v2");
@@ -157,7 +158,8 @@ describe("T5-12 M-2 RNF-08 PC-04 PC-05", () => {
     }
   });
   test("CLI conserva valores, permiso, errores y campos anteriores de entradas byte a byte", () => {
-    const { casos } = capturarRegresionT512();
+    // Única normalización respecto de 4118a09 (1.0.0): el literal "versionRige".
+    const casos = capturarRegresionT512().casos.map(c => ({ ...c, salida: normalizarVersionRige(c.salida), error: normalizarVersionRige(c.error) }));
     expect(casos).toHaveLength(congeladas.casos.length);
     for (const [i, caso] of casos.entries()) {
       if (i === 0) {

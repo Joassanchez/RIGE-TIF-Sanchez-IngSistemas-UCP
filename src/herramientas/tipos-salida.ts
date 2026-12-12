@@ -162,7 +162,7 @@ export async function generarTiposSalida(): Promise<string> {
   const defsVistos = new Map<string, { readonly origen: string; readonly serializado: string }>();
 
   for (const nombre of nombresSalida) {
-    const prefijo = nombre.split("-").map(parte => parte[0]!.toUpperCase() + parte.slice(1)).join("");
+    const prefijo = prefijoSalida(nombre);
     const leido = await validarVersion(resolve(import.meta.dir, `../esquemas/salida/${nombre}.json`), version);
     if (version === undefined) {
       version = leido.version;
@@ -184,6 +184,26 @@ export async function generarTiposSalida(): Promise<string> {
     salida += `export type Respuesta${prefijo} = ${convertirTipo(leido.esquema, resolverRef)};\n\n`;
   }
   return salida.trimEnd() + "\n";
+}
+
+const prefijoSalida = (nombre: string): string =>
+  nombre.split("-").map(parte => parte[0]!.toUpperCase() + parte.slice(1)).join("");
+
+/**
+ * Esquemas de salida como objetos importables (OpenAPI los publica en `components`).
+ * Cada uno lleva `$id` propio para que sus `#/$defs/...` se resuelvan dentro del esquema
+ * y no contra la raíz del documento que lo incluye.
+ */
+export async function generarEsquemasSalida(): Promise<string> {
+  let salida = "// Generado desde esquemas/salida/*.json; no editar.\n// Comando: bun herramientas/tipos-salida.ts\n\n";
+  const objetos: Record<string, Esquema> = {};
+  for (const nombre of nombresSalida) {
+    const esquema = await leerEsquema(resolve(import.meta.dir, `../esquemas/salida/${nombre}.json`));
+    const { $schema, ...resto } = esquema;
+    objetos[`Respuesta${prefijoSalida(nombre)}`] = { $schema, $id: `urn:rige:esquema-salida:${nombre}`, ...resto };
+  }
+  salida += `export const esquemasSalida = ${JSON.stringify(objetos, null, 2)} as const;\n`;
+  return salida;
 }
 
 export async function generarContratosHttp(): Promise<string> {
@@ -219,4 +239,5 @@ export async function generarContratosHttp(): Promise<string> {
 if (import.meta.main) {
   await Bun.write(resolve(import.meta.dir, "../paquetes/contratos/salidas.ts"), await generarTiposSalida());
   await Bun.write(resolve(import.meta.dir, "../paquetes/contratos/http.ts"), await generarContratosHttp());
+  await Bun.write(resolve(import.meta.dir, "../paquetes/contratos/esquemas-salida.ts"), await generarEsquemasSalida());
 }

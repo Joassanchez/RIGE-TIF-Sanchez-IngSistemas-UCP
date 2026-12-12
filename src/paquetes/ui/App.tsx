@@ -363,6 +363,7 @@ export function App({
 
                 {ruta.vista === "hallazgos" ? (
                   <VistaHallazgos
+                    analisisId={resumen.id}
                     proyecto={resumen.agentes.proyecto}
                     hallazgos={hallazgos}
                     credenciales={credenciales}
@@ -375,6 +376,7 @@ export function App({
 
                 {ruta.vista === "entradas" ? (
                   <VistaEntradas
+                    analisisId={resumen.id}
                     proyecto={resumen.agentes.proyecto}
                     entradas={entradas}
                     error={errorEntradas}

@@ -1,23 +1,26 @@
-# RIGE · 1.0.0
+# RIGE · 2.0.0
 
 > Archivo de lectura exigido por la Guía de comprobación del prototipo v1 (`catedra/AE2-guia-comprobacion-v1.md`). La cátedra lo sigue al pie de la letra, sin suplir pasos.
 
 ## 1. Identificación
 
-El despliegue de RIGE **1.0.0** (etiqueta de entrega `v1.0.0+docs.1`) se sigue en [MANUAL.md](MANUAL.md), con preparación aislada de datos y matriz de los 18 Must. Este README conserva sus ocho secciones y el antecedente del prototipo v1.
+Este README describe RIGE **2.0.0** (ADR-117 y ADR-118), con etiqueta de entrega `v2.0.0` [DATO PENDIENTE: commit y fecha de la etiqueta v2.0.0]. El despliegue se sigue en [MANUAL.md](MANUAL.md), con preparación aislada de datos y matriz de los 18 Must. Este README conserva sus ocho secciones y el antecedente del prototipo v1.
 
-La etiqueta de entrega `v1.0.0+docs.1` corrige la documentación y una referencia de prueba de `v1.0.0`, con el mismo código y la misma versión de producto, RIGE **1.0.0**. La medición final se realizó sobre `v1.0.0`.
+RIGE 2.0.0 reemplaza la interfaz web de `1.0.0` (HTML generado en el servidor) por una API JSON local `/api/v1/*` y una aplicación de página única (SPA) en React, compilada y servida sin conexión, y reorganiza `src/` en tres paquetes con seis capas. La salida JSON de la CLI es idéntica a la de `v1.0.0` salvo el número de versión declarado (`versionRige`): 716 de 716 casos en los 51 escenarios del manifiesto (prueba permanente `pruebas/regresion/paridad-v100.test.ts` contra la CLI congelada `pruebas/datos/cli-606fb04.bun.txt`) y 1867 de 1867 en el banco de problemas (`01-relevamiento/evidencia/paridad-cli-v100-v200_20261211.md`).
+
+**Datos históricos de `v1.0.0`.** La medición final, la prueba del manual por un tercero y la corrida de CI `43955620014` (13 a 17/11/2026) se realizaron sobre `v1.0.0` y su etiqueta de entrega `v1.0.0+docs.1` (mismo código, documentación corregida). Se conservan rotuladas como de `v1.0.0`; no se atribuyen a `2.0.0`.
 
 - **Proyecto:** RIGE — Proyecto Integrador Final 2026
 - **Equipo:** Joaquín Sebastián Sánchez (autoría individual)
 - **Comisión:** A · Sede Posadas
-- **Actividad:** AE4 · etiqueta de entrega `v1.0.0+docs.1`; antecedente AE2 en `v1` (esqueleto arquitectónico ejecutable)
+- **Actividad:** AE4 · versión `2.0.0` (etiqueta `v2.0.0`); antecedentes: `v1.0.0+docs.1` (entrega AE4 de `v1.0.0`) y `v1` en la AE2 (esqueleto arquitectónico ejecutable)
+
 
 ## 2. Qué hace este prototipo
 
 Este prototipo implementa el caso de uso vertical de consulta del valor efectivo de una clave de configuración de un agente de OpenCode 1.18.25 y su procedencia detallada, atravesando desde la interfaz web hasta la persistencia y recuperación en base de datos local SQLite. Este recorrido prueba la decisión de arquitectura hexagonal (ADR-058, ADR-060, RNF-03) que desacopla estrictamente el núcleo genérico de resolución respecto del adaptador de la herramienta.
 
-RIGE (Resolución e Inspección de Gobernanza Efectiva) es una plataforma local de solo lectura que analiza, resuelve y explica la configuración efectiva y la procedencia de políticas en herramientas de desarrollo basadas en agentes, circunscrita en RIGE 1.0.0 a **OpenCode 1.18.25** (ADR-054, ADR-102).
+RIGE (Resolución e Inspección de Gobernanza Efectiva) es una plataforma local de solo lectura que analiza, resuelve y explica la configuración efectiva y la procedencia de políticas en herramientas de desarrollo basadas en agentes, circunscrita en RIGE 2.0.0 a **OpenCode 1.18.25** (ADR-054, ADR-102).
 
 El prototipo implementa de manera completa los 14 requisitos funcionales comprometidos (11 Must y 3 Should) y los 10 requisitos no funcionales arquitectónicos (7 Must y 3 Should), satisfaciendo el 100 % de los 18 requisitos Must del producto mínimo viable (V.5):
 
@@ -28,10 +31,12 @@ El prototipo implementa de manera completa los 14 requisitos funcionales comprom
 5. **Modelado y listado de agentes (RF-06, RF-16, ADR-105):** cataloga todos los agentes del ecosistema (nativos y declarados en JSON), modelando sus modos de operación (`all`, `primary`, `subagent`), condiciones de visibilidad (`hidden`, `disable`) y valores implícitos de configuración. Conforme a ADR-105, los agentes definidos en Markdown se identifican con la limitación de contenido no observado (`cadena-incompleta`), evitando suposiciones sobre declaraciones inexistentes.
 6. **Detección de 6 causas de hallazgos en vivo sin falsos positivos (RF-07, RE-01 a RE-04):** analiza en memoria configuraciones vigentes para identificar entradas ilegibles, entradas descartadas sin error visible, variables no definidas o vacías, referencias a agentes inexistentes o deshabilitados, reglas de permiso tapadas o sin efecto práctico (mediante inclusión formal con el algoritmo `abarca`), y subagentes sin uso.
 7. **Diagnóstico de latencia por etapa (RNF-07, RF-12):** provee la opción `--tiempos` en la interfaz CLI estructurada v2, desglosando la latencia en milisegundos de reloj monotónico (`arranqueMs`, `lecturaMs`, `resolucionMs`, `salidaMs` y `totalMs`) conforme al contrato `esquemas/salida/tiempos.json`, verificado bajo arnés de latencia estricta (< 2000 ms en máquina de referencia).
-8. **Aislamiento, portabilidad y persistencia local (RNF-01, RNF-04, RNF-05, RNF-06, RNF-09):** opera íntegramente fuera de línea, sin telemetría ni consumo de red. Sustituye variables y secretos de forma simbólica sin persistir ni exponer credenciales. Persiste las consultas en una base de datos SQLite propia con esquema v2 auditable, En Ubuntu 26.04, la instalación y la ejecución se comprobaron con una cuenta sin privilegios administrativos (ensayo del 16/11/2026); en Windows 11 esa comprobación está pendiente (RNF-06).
-9. **Arquitectura hexagonal desacoplada (RNF-03, ADR-058, ADR-060):** desacopla estrictamente el núcleo genérico de resolución respecto de los adaptadores de herramientas específicas, permitiendo resolver adaptadores sintéticos sin alterar el motor de combinación.
+8. **Aislamiento, portabilidad y persistencia local (RNF-01, RNF-04, RNF-05, RNF-06, RNF-09):** opera íntegramente fuera de línea, sin telemetría ni consumo de red. El contenido incorporado por sustituciones `{env:…}` o `{file:…}` se informa solo por origen y condición, sin persistirlo ni exponerlo; un valor escrito en forma literal, aunque sea una credencial, se informa como cualquier valor declarado (D-76; véase §6, «Credenciales literales»). Persiste las consultas en una base de datos SQLite propia con esquema v2 auditable. En Ubuntu 26.04, la instalación y la ejecución de `v1.0.0` se comprobaron con una cuenta sin privilegios administrativos (ensayo del 16/11/2026); en Windows 11 esa comprobación está pendiente (RNF-06).
+9. **Monolito modular con dominio puro (RNF-03, ADR-058, ADR-060, ADR-118):** el dominio genérico de resolución (`paquetes/rige/dominio`) no depende del adaptador de OpenCode (`paquetes/rige/opencode`) ni contiene identificaciones de la herramienta, lo que permite resolver adaptadores sintéticos sin alterar el motor de combinación.
 
 La oferta de herramientas según la decisión (RF-10), el resumen del ecosistema (RF-11), la localización `ruta:línea:columna` (RF-12) y la conservación de las últimas 20 resoluciones inmutables por proyecto (RF-17) completan las consultas. La fidelidad se contrasta con referencias nativas (RNF-02); los contratos publicados en `esquemas/salida/` conservan `esquema: 2` (RNF-08).
+
+**Interfaz web de 2.0.0 (ADR-117, ADR-118, D-81).** `rige servir` publica en `127.0.0.1` una API JSON `/api/v1/*` descrita en OpenAPI 3.1 y una SPA en React 19.3.1, compilada en activos embebidos y servida sin recursos externos. La única escritura es `POST /api/v1/resoluciones`, que guarda la foto del proyecto en el almacén propio. La SPA avisa en vivo, por SSE, cuando cambian los archivos observados y muestra con un aviso los valores literales que parecen credenciales (D-76). El detalle está en §6, «Servidor web, API y recorrido del Instrumento 35».
 
 **Alcance y límites:** se observa el directorio administrado (`ProgramData/opencode` en Windows, `/etc/opencode` en Linux y `/Library/Application Support/opencode` en macOS). Las vías `remota-wellknown`, `remota-organizacion` y `preferencias-macos` se declaran no observadas. RIGE no ejecuta OpenCode ni Git: descubre el worktree leyendo `.git`; sin repositorio válido usa `/`. `GIT_DIR`, `GIT_WORK_TREE`, `GIT_CEILING_DIRECTORIES` y `GIT_COMMON_DIR` definidas producen `via-no-soportada`. En Windows, las instalaciones por pnpm o bun pueden dar `version-no-determinada` con motivo `paquete-no-encontrado`; los directorios inaccesibles del `PATH` se omiten con advertencia `path-inaccesible` (ADR-106).
 
@@ -90,6 +95,24 @@ bun -e "import { Database } from 'bun:sqlite'; console.log(new Database(':memory
 
 La salida esperada es `3.53.0`.
 
+Dependencias, instaladas desde `bun.lock` en el paso siguiente (versiones exactas de los `package.json`):
+
+| Uso | Paquete | Versión | Licencia | Dónde |
+|---|---|---|---|---|
+| Ejecución | `jsonc-parser` | 3.3.1 | MIT | `paquetes/rige` (solo la capa `opencode`) |
+| Ejecución (compilada en la SPA) | `react` | 19.3.1 | MIT | `paquetes/ui` |
+| Ejecución (compilada en la SPA) | `react-dom` | 19.3.1 | MIT | `paquetes/ui` |
+| Ejecución (compilada en la SPA) | `scheduler` | 0.28.0 | MIT | dependencia transitiva de `react-dom` |
+| Desarrollo | `typescript` | 7.0.2 | Apache-2.0 | raíz de `src/` |
+| Desarrollo | `@types/bun` | 1.3.14 | MIT | raíz de `src/` |
+| Desarrollo | `playwright-core` | 1.65.2 | Apache-2.0 | raíz de `src/`; solo `test:e2e` |
+| Desarrollo | `@types/react` | 19.3.3 | MIT | `paquetes/ui` |
+| Desarrollo | `@types/react-dom` | 19.3.0 | MIT | `paquetes/ui` |
+
+React, react-dom y scheduler viajan dentro de `paquetes/rige/web/activos-ui.ts` con sus avisos de licencia MIT. El resto de las dependencias transitivas figura en `bun.lock`.
+
+**Solo para `bun run test:e2e`:** Google Chrome instalado (la prueba usa `playwright-core` con el canal `chrome`) y, en Windows, Node.js en el `PATH`. La e2e no corre en `bun test`; en la CI corre en Ubuntu, no en Windows. No hace falta para instalar, ejecutar ni comprobar RIGE.
+
 ## 4. Instalación
 
 Con una cuenta sin privilegios administrativos, se clona el repositorio en una
@@ -101,12 +124,18 @@ Mientras el repositorio sea privado, el clonado requiere una cuenta con acceso. 
 ```bash
 git clone https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP.git
 cd RIGE-TIF-Sanchez-IngSistemas-UCP
-git checkout v1.0.0+docs.1
+git checkout v2.0.0
 cd src
 bun install --frozen-lockfile
 ```
 
-La instalación termina con código 0. Todos los comandos siguientes se ejecutan desde `src/`.
+La instalación termina con código 0. `bun install` ejecuta el `postinstall`, que compila la interfaz web (`paquetes/ui`) en `paquetes/rige/web/activos-ui.ts`; ese archivo se genera y no se versiona. Si se instaló con `--ignore-scripts`, o tras modificar `paquetes/ui`, se compila a mano:
+
+```bash
+bun run build:ui
+```
+
+La CLI no depende de la interfaz compilada. `rige servir` sin ella termina con código 1 y el error `interfaz-sin-compilar`, cuyo mensaje indica ejecutar `bun run build:ui`. Todos los comandos siguientes se ejecutan desde `src/`.
 
 Para disponer además del comando `rige` desde cualquier carpeta, registrar esta instalación y agregar el directorio de binarios de Bun al `PATH` (`~/.bun/bin` o `%USERPROFILE%\.bun\bin`):
 
@@ -198,12 +227,15 @@ bun run rige -- estado --texto
 Pruebas de esta interfaz (incluyen enlace aislado en Windows desde PowerShell y cmd):
 
 ```bash
-bun test paquetes/rige/interfaces/cli/ejecutar.test.ts paquetes/rige/interfaces/cli/presentacion.test.ts paquetes/rige/interfaces/cli/texto/texto.test.ts pruebas/regresion/cli-json-byte-a-byte.test.ts pruebas/regresion/cli-uso-instalacion.test.ts
-bun test paquetes/rige/interfaces/cli/texto/presentacion-tablas.test.ts paquetes/rige/interfaces/cli/texto/estado-entradas-texto.test.ts
+bun test paquetes/rige/cli/ejecutar.test.ts paquetes/rige/cli/presentacion.test.ts paquetes/rige/cli/texto/texto.test.ts pruebas/regresion/cli-json-byte-a-byte.test.ts pruebas/regresion/cli-uso-instalacion.test.ts
+bun test paquetes/rige/cli/texto/presentacion-tablas.test.ts paquetes/rige/cli/texto/estado-entradas-texto.test.ts
 bun test pruebas/arquitectura/dependencias.test.ts pruebas/arquitectura/red.test.ts pruebas/arquitectura/sustituciones.test.ts pruebas/aceptacion/RNF-03.test.ts
+bun run paridad
 ```
 
-La regresión conserva un bundle de referencia y su procedencia/SHA-256 en `pruebas/datos/cli-f085d3d.*`, para funcionar también con el checkout sin historial de CI. Si el commit está disponible, extrae además su árbol completo mediante `git archive --format=tar f085d3d` y `tar -xf <archivo> -C <temporal>`, copia la dependencia local exacta `jsonc-parser` 3.3.1 y enlaza exclusivamente los workspaces extraídos, sin red. Comprueba los bytes del bundle contra esa extracción y los del candidato contra la referencia. Las mismas rutas, entradas y semillas restauradas (ids/fechas fijos) se usan por par; no se normaliza nada. Incluye errores 1/2/70, advertencia, `servir` en puerto libre y contratos de tiempos/stack. Detalle, reproducción del bundle y tabla de precedencia: [pruebas/datos/T5-23.md](pruebas/datos/T5-23.md).
+La regresión T5-23 conserva un bundle de referencia y su procedencia/SHA-256 en `pruebas/datos/cli-f085d3d.*`, para funcionar también con el checkout sin historial de CI. Si el commit está disponible, extrae además su árbol completo mediante `git archive --format=tar f085d3d` y `tar -xf <archivo> -C <temporal>`, copia la dependencia local exacta `jsonc-parser` 3.3.1 y enlaza exclusivamente los workspaces extraídos, sin red. Comprueba los bytes del bundle contra esa extracción y los del candidato contra la referencia. Las mismas rutas, entradas y semillas restauradas (ids/fechas fijos) se usan por par; la única normalización es el literal `"versionRige"` (ADR-118). Incluye errores 1/2/70, advertencia, `servir` en puerto libre y contratos de tiempos/stack. Detalle, reproducción del bundle y tabla de precedencia: [pruebas/datos/T5-23.md](pruebas/datos/T5-23.md).
+
+La paridad con la versión medida `v1.0.0` (`606fb04`) la sostiene `pruebas/regresion/paridad-v100.test.ts`, también disponible como `bun run paridad`: ejecuta la CLI congelada `pruebas/datos/cli-606fb04.bun.txt` (procedencia y SHA-256 en `pruebas/datos/cli-606fb04.md`) y la CLI actual sobre los 51 escenarios del manifiesto, en `--json`, con almacenes separados, y exige igual código, stdout y stderr salvo `"versionRige"`: 716 de 716.
 
 Para repetir la condición Windows de unidad alternativa (PowerShell; elegir una letra libre y un temporal 8.3 existente, nunca el almacén real):
 
@@ -218,27 +250,6 @@ try {
   bun run verificar
 } finally { Set-Location <raíz-del-repositorio>\src; subst R: /d }
 ```
-
-Recorrido final: **Inicio → resumen → agente → permiso / hallazgos**. En Inicio, los recientes son filas planas y compactas con nombre, fecha y cantidad a la derecha, ruta con elipsis (completa en la ayuda) y **Analizar de nuevo**; en móvil se apilan. El campo muestra el ejemplo `C:\proyectos\mi-app` como marcador atenuado.
-
-En **Permiso**, elegí agente, herramienta y **Acción u objetivo**, y pulsá **Consultar**. Las sugerencias de herramienta no son exhaustivas. **Opciones avanzadas** reúne los formularios independientes **Como subagente de…** y **Por sujeto**; cada envío usa solo herramienta o sujeto y solo el de subagente envía lanzador. Debajo quedan las consultas rápidas; cuando el agente llega en la ruta (`/resoluciones/<id>/permisos`), no se duplica el selector de agente en la cabecera. El resultado destaca **Permitido**, **Pregunta antes** o **Denegado** y **Regla que decide**, con patrón, carácter y procedencia enlazada a VS Code. **Explicación completa** conserva todas las oraciones; **Ver reglas coincidentes (n)** pliega la cadena de esa consulta, con índices desde 1. La cadena completa está en **Todas las reglas**, después de la matriz, con límites comunes una sola vez y filtro `?solo=declaradas` para ver solo reglas del proyecto. Un comando compuesto muestra Sin decisión y su motivo; una cadena incompleta conserva el error 422.
-
-**Hallazgos** (sin agente en las migas de pan) muestra **Estado actual de los archivos**, parcialidad y motivos, y filas agrupadas por tipo con borde lateral de severidad, causa, ubicación enlazada y acción solo cuando se desprende del tipo. Las anclas del resumen corresponden al orden original del diagnóstico, no identifican un hallazgo entre análisis. **Comparar** titula con ambas fechas locales y muestra **Clave / Antes / Después**, con procedencias enlazadas y agentes sin cambios en una línea. **Entradas** (también sin agente en las migas de pan) ordena por precedencia (**la de abajo prevalece**) y agrupa el mapa en **Presentes**, **Ausentes** y **No observadas**, con lugares revisados plegados e insignias diferenciadas (`observada`, `definida`, `no observada`, `legible`, `ilegible`).
-
-En **Entradas**, el mapa agrupa **Presentes**, **Ausentes** y **No observadas**, conservando el orden de revisión dentro de cada grupo. Los límites de la matriz completa se consultan en **Reglas**.
-
-El encabezado del resumen reúne ruta, fecha y versión en una línea, seguido por la banda de métricas en línea y la cascada visual de capas. Las cifras distinguen la foto guardada del **Estado actual**; **Foto guardada** y **Estado actual de los archivos** rotulan sus bloques. En el agente y en hallazgos, reglas y entradas, el selector compacto queda junto al título. En el agente, **Buscar clave** forma una barra con **Filtrar**. Primero aparecen las claves declaradas agrupadas entre **Configuración general** y **Permisos**, en orden de clave; **Valores de fábrica (n)** agrupa al final los valores implícitos y nativos, cerrado. **¿Qué significa?** reúne las explicaciones de precedencia e implícitos. Las **Desplazadas** muestran valor desplazado y ubicación en una línea, sin numeración. Los **Sujetos de permiso** forman una tabla plana ordenada (`deny`, `ask` y `parcial` primero) con efecto, índice de regla en la ayuda y una leyenda común para **parcial**. **Límites del análisis** reúne las restricciones. **Ver todas las reglas de <agente>**, **Consultar permiso** y **Ver hallazgos** son botones secundarios de tamaño menor que **Analizar** o **Consultar**. **Ver entradas actuales** queda en el resumen del proyecto, accesible por la miga. En el agente, el detalle de **Entradas leídas** de la foto se conserva dentro de **Ver en la consola**.
-
-El aviso de agentes dice «Este proyecto no define agentes nuevos: usa los de OpenCode» solo con una lista completa, no vacía y sin agentes declarados. Hallazgos muestra cifras solo para tipos presentes; los demás van en una línea «Sin hallazgos de: …». Agentes, comandos y entradas se cuentan en una línea; un conteo desconocido dice «sin dato». En permiso, la frase de decisión enlaza al editor con el nombre corto del archivo y la ruta completa en la ayuda. La advertencia de protección nativa aparece destacada una vez; su texto equivalente se conserva en **Notas del análisis**, y las demás advertencias siguen visibles. **Ver la cadena completa en Todas las reglas** es un botón secundario junto a **Ver reglas coincidentes**.
-
-**Lo determina** muestra vía y ubicación; los archivos locales con posición enlazan a **VS Code**, con la ruta completa en la ayuda. Variables, referencias remotas y rutas relativas quedan como texto.
-
-El resumen usa el nombre del proyecto y fecha local absoluta. Si no se puede obtener el sobre porque no hay agentes o sus valores no son consultables, abre los demás bloques con «Fecha no disponible» y «Historial no disponible para este análisis» atenuados; la cifra de análisis dice «sin dato» y se omiten enlaces de historial y comparación. Una lista vacía dice «Sin agentes activos» y conserva los eliminados. El aviso sobre agentes de fábrica solo aparece con lista completa, no vacía y sin declarados. «Sin hallazgos» verde requiere análisis completo; en caso parcial se muestran los motivos.
-
-La web adopta un diseño plano tipo inspector con superficies blancas sobre fondo neutro claro, tema oscuro carbón automático y un acento índigo. La tipografía del sistema parte de 16 px; las tablas pasan a bloques apilados en móvil. El encabezado muestra **RIGE** y migas de proyecto, agente y vista. El pie dice «Local · solo lectura · sin red · RIGE 1.0.0» e incluye la huella del análisis cuando existe.
-
-Inicio pregunta «¿Qué configuración rige en tu proyecto?», pide **Carpeta del proyecto** y ofrece **Analizar**. Toda la fila de **Proyectos recientes** abre la última foto; **Analizar de nuevo** relee las entradas. Las fotos se nombran «proyecto · fecha», con fecha local absoluta `dd/mm/aaaa hh:mm` en las vistas guardadas para que el HTML siga estable al reiniciar. Si una consulta de Agentes, Permisos o Reglas no puede obtener el sobre por valores pendientes o sin declaraciones, conserva su respuesta y avisa **Fecha no disponible** sin inventar metadatos; en Permisos y Reglas se conserva también el código técnico. Solo Inicio usa «hoy hh:mm» o «ayer hh:mm»; para otras fechas usa la absoluta. Los identificadores quedan en las direcciones y en el JSON. La ayuda larga está en **¿Qué significa?**, cerrado. Un proyecto inexistente sugiere revisar que la ruta corresponda a esta máquina. Los rechazos de origen o método no muestran migas, ruta ni versión; los errores internos mantienen un mensaje fijo.
-
 
 Todos los comandos se ejecutan desde `src/`. Para las verificaciones se aísla el almacén en un directorio temporal nuevo y se conserva esa variable en la misma terminal durante el recorrido y el reinicio del servidor.
 
@@ -260,7 +271,7 @@ export RIGE_ALMACEN="$(mktemp -d)/almacen"
 bun run esquema
 ```
 
-Termina con código 0 y JSON con `esquema: 2`, `versionRige: "1.0.0"`, `almacen.ruta` y `almacen.versionEsquema: 2`. Aplica `001_inicial.sql` y `002_formato2.sql` sobre una base vacía; repetirlo no cambia los datos. Otro esquema se rechaza con `almacen-sin-esquema`: no hay migración silenciosa. Las resoluciones nuevas usan `formato: 2`.
+Termina con código 0 y JSON con `esquema: 2`, `versionRige: "2.0.0"`, `almacen.ruta` y `almacen.versionEsquema: 2`. Aplica `paquetes/rige/infraestructura/sqlite/001_inicial.sql` y `002_formato2.sql` sobre una base vacía; repetirlo no cambia los datos. Otro esquema se rechaza con `almacen-sin-esquema`: no hay migración silenciosa. Las resoluciones nuevas usan `formato: 2`. Fuera de Windows, `arranque.ts` fija `umask 0o077`: el directorio del almacén queda con permisos 0700 y `rige.db` y sus archivos `-wal` y `-shm`, con 0600.
 
 **CLI v2:**
 
@@ -277,31 +288,26 @@ Los marcadores entre `<…>` se reemplazan por valores propios; los corchetes in
 
 `agentes` incluye los ocultos, ordena nativos primero y luego por nombre; informa los eliminados por `disable` y la condición de listado incompleto por Markdown. `entradas` identifica vías, orden, legibilidad y consecuencias de errores, aun cuando una entrada impida resolver. `hallazgos` incluye resumen del ecosistema y seis tipos de hallazgo, con localización sobre el texto original (línea y columna desde 1, columna UTF-16).
 
-`reglas` es una **capacidad adicional (ADR-111, T5-13)**, fuera de los 18 Must: publica la cadena completa y la matriz de agentes activos en `esquemas/salida/reglas.json`. Considera solo patrones literales `*` para el efecto general por sujeto y conserva los comodines de sujeto del evaluador. Las reglas por patrón pueden cambiar ese efecto para una acción concreta: usar `permiso`. `external_directory` es parcial, sin decisión general: muestra **parcial** con su leyenda debajo de la matriz; una cadena incompleta conserva su error. `--explicar` amplía el texto y se ignora en JSON. La web ofrece `/reglas?id=<id>&agente=<nombre>[&lanzadoPor=<agente>]` desde **Permisos**, sobre la foto guardada; la CLI consulta las entradas actuales sin abrir el almacén.
+`reglas` es una **capacidad adicional (ADR-111, T5-13)**, fuera de los 18 Must: publica la cadena completa y la matriz de agentes activos en `esquemas/salida/reglas.json`. Considera solo patrones literales `*` para el efecto general por sujeto y conserva los comodines de sujeto del evaluador. Las reglas por patrón pueden cambiar ese efecto para una acción concreta: usar `permiso`. `external_directory` es parcial, sin decisión general: muestra **parcial** con su leyenda debajo de la matriz; una cadena incompleta conserva su error. `--explicar` amplía el texto y se ignora en JSON. La SPA ofrece la cadena y la matriz en **Reglas y Matriz** (`/analisis/<id>/reglas?agente=<nombre>`, API `GET /api/v1/resoluciones/<id>/reglas?agente=<nombre>[&lanzadoPor=<agente>]`), sobre la foto guardada; la CLI consulta las entradas actuales sin abrir el almacén.
 
 | Verificación | Ejecución | Resultado |
 |---|---|---|
 | Capacidad adicional · cadena y matriz | `bun herramientas/demostracion.ts v2-decision -- reglas --agente build` | Cadena en orden, índices desde 1 y matriz con prevalencia por sujeto; no agrega un Must |
 | Capacidad adicional · comparación y recientes | `bun run rige -- comparar --desde <id1> --hasta <id2>`; `bun run rige -- recientes` | Fotos del mismo proyecto, cambios y procedencias; Proyectos recientes en Inicio; fuera de los Must y de la medición ADR-098 |
 
-`comparar` y `recientes` leen solo el almacén indicado por `RIGE_ALMACEN`; no lo crean ni releen las entradas. Requieren `bun run esquema`. `rige comparar` admite `--proyecto <carpeta>` (excluyente con `--desde`/`--hasta`) para comparar los dos últimos análisis de otra carpeta. `/comparar?desde=<id1>&hasta=<id2>[&agente=<nombre>]` comparte el JSON íntegro con la CLI (`esquema: 2`). `--agente <nombre>` conserva ese objeto en CLI; en web filtra la presentación y sus conteos. Desde Valores, **Comparar con la anterior** y **comparar con esta** fijan la dirección temporal. Inicio lista hasta diez proyectos con su última foto, cantidad retenida y **Analizar de nuevo**, que usa el recorrido existente de resolver y guardar. Las rutas no resueltas producen comparación parcial; sustituciones solo por representación protegida, sin afirmar igualdad de contenido. Cadenas de permisos fuera de alcance. Detalles y errores en MANUAL §6 y §8.
+`comparar` y `recientes` leen solo el almacén indicado por `RIGE_ALMACEN`; no lo crean ni releen las entradas. Requieren `bun run esquema`. `rige comparar` admite `--proyecto <carpeta>` (excluyente con `--desde`/`--hasta`) para comparar los dos últimos análisis de otra carpeta. `GET /api/v1/comparar?desde=<id1>&hasta=<id2>` devuelve el mismo JSON íntegro que la CLI (`esquema: 2`). `--agente <nombre>` conserva ese objeto en CLI; en la SPA, **Historial y Comparar** filtra la presentación por agente. Inicio lista los **Proyectos recientes** con su última foto, cantidad retenida, **Analizar de nuevo** (que guarda otra foto por `POST /api/v1/resoluciones`) y **Abrir**. Las rutas no resueltas producen comparación parcial; sustituciones solo por representación protegida, sin afirmar igualdad de contenido. Cadenas de permisos fuera de alcance. Detalles y errores en MANUAL §6 y §8.
 
-En **Comparar**, el resumen destaca las cantidades con insignias y las fotos **Antes** y **Después** muestran fecha local absoluta. Los agentes sin diferencias se reúnen en **Sin cambios:**; los demás mantienen su sección. El filtro de agente usa pestañas con desplazamiento propio. Las columnas **Antes → Después** se apilan en móvil. La clave se lee como `a › b`; el arreglo literal queda en su `title`.
-
-En **Proyectos recientes**, toda la fila abre la última foto; **Analizar de nuevo** es el enlace secundario. El nombre destacado es el último segmento de la ruta, que aparece debajo. «Último análisis: hoy 10:42 · 3 análisis guardados» resume la actividad. Sin proyectos, una línea invita a ingresar la carpeta y pulsar Analizar. La ayuda está en el plegable cerrado **¿Qué significa?**.
+En **Historial y Comparar**, la tabla **Análisis guardados** marca el más reciente y el que está en vista; **Comparar dos análisis** elige **Desde (antes)** y **Hasta (después)** y muestra, por agente y clave, ambos valores y procedencias. La comparación se puede descargar como JSON.
 
 ```bash
-bun test pruebas/regresion/comparacion-historial.test.ts paquetes/rige/aplicacion/casos-uso/comparar-resoluciones.test.ts paquetes/rige/adaptadores/almacen-sqlite/resoluciones.test.ts
-bun test ./paquetes/rige/interfaces/web/api.test.ts
-bun test ./paquetes/rige/interfaces/web/servidor.test.ts
+bun test pruebas/regresion/comparacion-historial.test.ts paquetes/rige/aplicacion/comparar-resoluciones.test.ts paquetes/rige/infraestructura/sqlite/resoluciones.test.ts
+bun test paquetes/rige/web/api.test.ts paquetes/rige/web/servidor.test.ts paquetes/rige/web/spa.test.ts paquetes/rige/web/eventos.test.ts
 bun test pruebas/aceptacion/recorrido-v1.test.ts pruebas/regresion/reglas-web.test.ts
 bun test
 bun run verificar
 ```
 
-Para la revisión visual de la SPA en navegador, recorrer Inicio, resumen, agente, formulario y resultado de permiso, hallazgos, reglas, comparar, entradas y errores: alternar los temas claro y oscuro, a 1440 y 360 px, con paneles y cajones cerrados y abiertos. Comprobar contraste AA, foco y ausencia de desbordamiento.
-
-Durante TDD, `bun test ./paquetes/rige/interfaces/web/` corre solo las pruebas web; `bun test ./paquetes/rige/interfaces/web/api.test.ts` verifica los contratos JSON `/api/v1/*` y OpenAPI 3.1. Las pruebas de aceptación comprueban la paridad directa con la CLI y la seguridad HTTP.
+Durante TDD, `bun test paquetes/rige/web` corre solo las pruebas de la API y el servidor; `paquetes/rige/web/api.test.ts` verifica los contratos JSON `/api/v1/*`, OpenAPI 3.1 contrastado con `rutasApi` y las cabeceras de seguridad. Las pruebas de aceptación comprueban la paridad directa de la API con la CLI y la seguridad HTTP. La revisión visual de la SPA en navegador queda a cargo del ingeniero: Inicio, Resumen, Agentes, Permisos, Reglas y Matriz, Historial y Comparar, Hallazgos, Entradas y errores, en temas claro y oscuro, a 1440 y 360 px; contraste AA, foco y ausencia de desbordamiento. `bun run test:e2e` automatiza parte de ese recorrido en Chrome.
 
 Comprobación de Windows con unidad alternativa y TEMP/TMP en nombre corto 8.3 (PowerShell, desde `src/`; `R:` debe estar libre):
 
@@ -334,22 +340,7 @@ try {
 
 Para reproducir un temporal 8.3 concreto, asignar a `$rigeCorto` la ruta corta del temporal que se quiera reproducir antes de `subst`. Las rutas esperadas de pruebas se construyen con `realpathSync.native`, porque la ruta recibida puede usar nombres cortos.
 
-Regresión de textos y maquetación (T5-22, B-1 a B-6 y M-1 a M-6), con `RIGE_ALMACEN` temporal:
-
-```bash
-bun test paquetes/rige/interfaces/web/api.test.ts
-```
-
-La prueba comprueba la API JSON v1, OpenAPI 3.1 y las cabeceras de seguridad; la medición geométrica a 360–1920 px en tema claro y oscuro queda a cargo del ingeniero con navegador.
-
-Pruebas del pulido de presentación (Z-1 a Z-11), con `RIGE_ALMACEN` temporal:
-
-```bash
-bun test paquetes/rige/interfaces/web/servidor.test.ts
-bun test pruebas/regresion/reglas-web.test.ts pruebas/regresion/reglas-cli.test.ts pruebas/regresion/comparacion-historial.test.ts
-```
-
-Compilación de la SPA (`src/paquetes/ui/`) y servidor web de demostración:
+Compilación de la SPA (`paquetes/ui/`) en `paquetes/rige/web/activos-ui.ts`; `dev:web` la recompila cada vez que cambia un archivo de `paquetes/ui/` (no inicia un servidor: se usa junto a `bun run servir` en otra terminal):
 
 ```bash
 bun run build:ui
@@ -372,33 +363,73 @@ bun --silent run rige -- valores --proyecto pruebas/escenarios/v1-precedencia/pr
 
 Con `--tiempos`, stdout conserva sus bytes y stderr agrega como última línea el JSON de `esquemas/salida/tiempos.json`: `arranqueMs` (ensamblado), `lecturaMs` (contexto, descubrimiento y lectura), `resolucionMs` (combinación y consulta), `salidaMs` (serialización y escritura) y `totalMs` (desde `ejecutarCli` hasta antes de emitir tiempos, incluidas advertencias). No incluye cargar Bun ni módulos. `esquema` y `servir` rechazan esa opción con código 2.
 
-**Servidor web y recorrido del Instrumento 35:**
-
-En **Todas las reglas**, por debajo de 700 px la matriz muestra una tarjeta por agente con sus sujetos e insignias sin partir; en escritorio mantiene columnas con ancho mínimo y desplazamiento dentro del contenedor. **Regla N** queda en la ayuda de la insignia. La cadena reserva espacio para el sujeto y corta patrones de ruta largos. Las procedencias nativas se abrevian **OpenCode · general**, **OpenCode · agente** y **OpenCode · final**; su explicación completa queda en la ayuda. Los ejes parciales comunes se indican una vez como **Todos los agentes:** y cada agente conserva sus diferencias y errores.
-
-El resumen ofrece **Analizar de nuevo** junto a los metadatos: un enlace GET a `/resolver?proyecto=…`. En recientes, la ruta con elipsis ocupa el espacio libre y la acción tiene su lugar. Los valores de texto largo se cortan dentro de su celda; el mapa de vías separa los encabezados de grupo en móvil y **Herramienta** queda encima del campo.
+**Servidor web, API y recorrido del Instrumento 35:**
 
 ```bash
 bun run servir
 ```
 
-El proceso informa `{"esquema":2,"direccion":"http://127.0.0.1:4747"}` y queda escuchando. Se usa el puerto de `RIGE_PUERTO` si está configurado. La interfaz solo acepta GET local, verifica Host y rechaza `Sec-Fetch-Site: cross-site` y `same-site`, sin CORS ni JavaScript ejecutable en el cliente.
+El proceso informa `{"esquema":2,"direccion":"http://127.0.0.1:4747"}` y queda escuchando. Se usa el puerto de `RIGE_PUERTO` si está configurado. Sin la interfaz compilada, termina con `interfaz-sin-compilar` (código 1) y pide `bun run build:ui`.
 
-1. Abrir `http://127.0.0.1:4747/`. Se muestra «RIGE» y «¿Qué configuración rige en tu proyecto?». El inicio pide solo **Carpeta del proyecto** y ofrece **Analizar**; el pie dice «Local · solo lectura · sin red» y muestra la versión.
-2. Completar **Carpeta del proyecto** con `pruebas/escenarios/v1-precedencia/proyecto` y pulsar **Analizar**. Se guarda el proyecto entero y se abre `/resoluciones/<id>`. Se abre el **Resumen del proyecto**, incluso sin agentes activos; elegir un nombre abre su página.
-3. En el **Resumen del proyecto**, abrir **build**, escribir `temperature` en **Buscar clave** y pulsar **Filtrar**. En un almacén nuevo, la URL es `/resoluciones/1/agentes/build?q=temperature`. Se ve `0.3`, declarado en `…/v1-precedencia/proyecto/opencode.jsonc:6:7 (proyecto)`. Las desplazadas son `0.1` en `…/v1-precedencia/opencode.json:5:7` y `0.2` en `…/v1-precedencia/proyecto/opencode.json:5:7`, en ese orden. **¿Qué significa?** presenta RD-01 sobre la tabla; los implícitos explican RD-04. Las entradas leídas mantienen su SHA-256 y las vías remotas figuran no observadas.
-4. Guardar la URL, detener con Ctrl+C, ejecutar otra vez `bun run servir` y abrirla: recupera la foto del almacén. En el resumen, **Historial** marca la foto consultada y conserva las veinte últimas.
-5. **Quitar filtro** muestra todas las claves. El selector permite cambiar de agente conservando el contexto. La consulta exacta sigue en CLI, mediante `--clave`; las URL anteriores redirigen a la vista equivalente.
+Rutas de la API (tabla única `rutasApi` en `paquetes/rige/web/api.ts`, publicada en OpenAPI 3.1 por `paquetes/rige/web/openapi.ts`):
 
-La página del agente conserva selector y contexto de búsqueda. Debajo de sus valores muestra la fila de **Sujetos de permiso**, su efecto general, parcialidad y límites. Cada celda abre el formulario con ese sujeto precargado y objetivo vacío; hay que completar la acción para consultar. **Ver todas las reglas de <agente>** abre la cadena y la matriz completas en `/reglas`.
+| Método y ruta | Qué devuelve |
+|---|---|
+| `GET /api/v1/estado` | Versiones y estado del almacén |
+| `GET /api/v1/esquemas` | Nombres de los esquemas de salida |
+| `GET /api/v1/openapi.json` | Documento OpenAPI 3.1 |
+| `GET /api/v1/recientes[?proyecto=<carpeta>]` | Proyectos recientes, o historial del proyecto indicado |
+| `POST /api/v1/resoluciones` | Analiza el proyecto (`{"proyecto": "<carpeta>", "agente"?: "<nombre>"}`) y guarda la foto; 201 con `Location: /api/v1/resoluciones/<id>` |
+| `GET /api/v1/resoluciones/{id}` | Resumen de la foto: agentes y sobre (fecha, historial) |
+| `GET /api/v1/resoluciones/{id}/agentes` | Agentes de la foto |
+| `GET /api/v1/resoluciones/{id}/agentes/{nombre}[?clave=<ruta>]` | Valores efectivos del agente, como `rige valores` |
+| `GET /api/v1/resoluciones/{id}/permiso?agente=…&(herramienta\|sujeto)=…&objetivo=…[&lanzadoPor=…]` | Decisión de permiso, como `rige permiso --explicar` |
+| `GET /api/v1/resoluciones/{id}/reglas?agente=…[&lanzadoPor=…]` | Cadena y matriz, como `rige reglas` |
+| `GET /api/v1/entradas?proyecto=<carpeta>` | Entradas y mapa de vías actuales en disco |
+| `GET /api/v1/hallazgos?proyecto=<carpeta>` | Hallazgos actuales en disco, con explicación |
+| `GET /api/v1/credenciales?proyecto=<carpeta>` | Posibles credenciales literales actuales en disco, con vista previa redactada |
+| `GET /api/v1/eventos?proyecto=<carpeta>` | Flujo SSE (`text/event-stream`) que avisa cuando cambian los archivos observados; máximo 8 conexiones simultáneas |
+| `GET /api/v1/comparar?desde=<id1>&hasta=<id2>` | Comparación entre dos análisis guardados, como `rige comparar` |
 
-El **Resumen del proyecto** (`/resoluciones/<id>`) presenta cifras, agentes de la foto, hallazgos actuales y **Archivos y cambios**. **Archivos leídos** y **Historial** son plegables cerrados. Los archivos se ordenan por precedencia: la de abajo prevalece. El mapa permanece dentro del plegable. Archivos y hallazgos indican «Estado actual de los archivos»: pueden cambiar aunque la foto sea la misma. Las variables y las vías no observadas quedan fuera del conteo de archivos; una legibilidad desconocida dice «sin dato».
+La SPA responde en `/` (Inicio) y en `/analisis/<id>`, `/analisis/<id>/agentes/<nombre>`, `/analisis/<id>/permisos`, `/analisis/<id>/reglas`, `/analisis/<id>/historial`, `/analisis/<id>/hallazgos` y `/analisis/<id>/entradas`; sus activos están en `/activos/`. Las rutas de `1.0.0` (`/resolver`, `/resoluciones/...`, `/estilos.css`) ya no existen.
 
-**Permisos** abre `/resoluciones/<id>/permisos?agente=…`, reúne formularios y consultas rápidas, y no inventa JSON de una consulta. El selector cambia de agente dentro del formulario; en un resultado de permiso vuelve al formulario sin repetir herramienta, objetivo o lanzador. Los resultados siguen en `/permiso` con sus migas de pan y decisión destacada y toda la **Cadena efectiva**. **Claves no incorporadas por RIGE** sigue plegable en Valores; **Entradas leídas** queda dentro de **Ver en la consola**.
+**Política HTTP (RNF-09).** Solo escucha en `127.0.0.1`. Toda solicitud exige `Host` igual a `127.0.0.1:<puerto>` o `localhost:<puerto>` y, si trae `Sec-Fetch-Site`, que valga `same-origin` o `none`; si no, responde 403. `POST /api/v1/resoluciones` es la única escritura y solo escribe en el almacén propio: exige `Origin` local si está presente, `Content-Type: application/json` y un cuerpo de hasta 64 KiB (también con `Transfer-Encoding: chunked`). Cualquier otro método responde 405 con la cabecera `Allow`. No hay CORS. Todas las respuestas llevan CSP `default-src 'self'` con `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cross-Origin-Resource-Policy: same-origin` y `Cross-Origin-Opener-Policy: same-origin`. Caché HTTP: `no-store` en las respuestas que llevan valores declarados (valores de un agente, permiso, reglas y comparar, con `ETag`) y, por defecto, en el resto de la API y en SSE; `no-cache` con `ETag` (revalidación, 304) en el resumen y los agentes de una foto; `public, max-age=300` solo en `esquemas`, `openapi.json` y los activos de la SPA.
 
-Cada resultado ofrece **Ver en la consola**, plegable, con comandos citados para Bash y PowerShell 7.3+ y esta aclaración: «No recupera esta foto; coincide si las entradas y el contexto no cambiaron». Permiso siempre incluye `--explicar`; `q` solo afecta la presentación web. Los comandos largos desplazan dentro de sus contenedores. Hasta 640 px, las tablas de valores, detalle de hallazgos, cadena de permiso y entradas pasan a tarjetas con etiquetas, conservando contenido y orden. El tema sigue al sistema, sin JavaScript ni recursos externos.
+**Estados y códigos de error de la API.** Todo error es JSON `{"esquema":2,"error":{"codigo","mensaje",…}}` (esquema `esquemas/http/error-http.json`), con `pista` cuando el catálogo la define:
 
-Cada página de resultado incluye exactamente el objeto del caso de uso como JSON no ejecutable, con `<` escapado. Las rutas destacan archivo y posición y conservan la ruta completa en `title`; la determinante no repite el valor y las desplazadas conservan su orden. Las reglas adicionales tienen su código y plantilla en la procedencia de la fila. Para la revisión en navegador, comprobar temas, contraste, foco y ancho de 360 px, y conservar capturas.
+| HTTP | Códigos |
+|---|---|
+| 400 | `solicitud-invalida` (parámetros, JSON o `Content-Type`) |
+| 403 | `origen-rechazado` (`Host`, `Sec-Fetch-Site` u `Origin` ajenos) |
+| 404 | `proyecto-inexistente`, `resolucion-inexistente`, `agente-inexistente`, `agente-sin-declaraciones`, `ruta-inexistente` |
+| 405 | `metodo-no-permitido`, con `Allow` |
+| 422 | `configuracion-invalida`, `via-no-soportada`, `version-no-soportada`, `contenido-no-soportado`, `entrada-ilegible`, `cadena-incompleta`, `clave-no-resuelta`, `analisis-insuficientes`, `resoluciones-de-otro-proyecto`; también todo código de uso fuera del catálogo |
+| 500 | `interno` (incluye `puerto-ocupado` y `entorno-incompleto`, que la API no expone) |
+| 503 | `almacen-sin-esquema` (pista «Probá: rige esquema»), `servicio-no-disponible` (observación o credenciales no habilitadas, o más de 8 conexiones SSE), `interfaz-sin-compilar` (lo emite solo la CLI, antes de servir) |
+
+La fuente es `CATALOGO_ERRORES` (`paquetes/rige/aplicacion/errores.ts`) y las respuestas declaradas en OpenAPI.
+
+**Credenciales literales (D-76).** La SPA muestra el valor literal completo con el aviso «Posible credencial escrita en forma literal» en Agentes, en Historial y Comparar y en el panel de procedencia. Hallazgos lista las posibles credenciales con una vista previa redactada y el mismo aviso. La detección es heurística (`paquetes/contratos/credenciales.ts`): patrones fijos (claves de API de Anthropic, OpenAI y Google, tokens de GitHub, Slack, JWT y Bearer, claves de acceso AWS y claves privadas PEM) y nombres de clave como `apiKey`, `token`, `secret`, `password` o `authorization` con un valor literal no vacío. Un literal no reconocido sigue visible, sin aviso. Lo sustituido (`{env:}`, `{file:}`) nunca se muestra (RNF-04). El valor completo también sale por la API, por **Descargar JSON** y en el almacén; RIGE no reemplaza a un gestor de secretos.
+
+**Límites declarados de la web y la API.**
+
+- La API no autentica: cualquier usuario del mismo equipo que llegue al puerto local puede consultarla. RIGE supone un equipo de un solo usuario.
+- Un servidor por almacén: la caché de cinco Resoluciones (`paquetes/rige/aplicacion/cache-resoluciones.ts`) se invalida solo en el propio proceso.
+- `POST /api/v1/resoluciones` responde 201 con `Location` aun cuando reutiliza la foto vigente porque las entradas no cambiaron (ADR-115); la SPA lo informa como «Sin cambios en disco (foto vigente reutilizada)».
+- Hallazgos, Entradas y las credenciales dentro de un análisis muestran el estado actual del disco, no la foto guardada, con el aviso «Lectura en vivo».
+- En Windows, `bun run test:e2e` ejecuta los flujos de navegador con Node.js mediante la serialización de la función, porque `playwright-core` no lanza Chrome bajo Bun 1.3.14.
+
+Recorrido del Instrumento 35 sobre una copia aislada de `v1-precedencia` (§6, «Demostración aislada»):
+
+1. Ejecutar `bun herramientas/demostracion.ts v1-precedencia --preparar` y conservar `raiz` y `proyecto` del JSON impreso; luego `bun herramientas/demostracion.ts --desde "<RAIZ>" -- servir`.
+2. Abrir `http://127.0.0.1:4747/`. Inicio muestra «Inspeccioná qué configuración rige en tu proyecto», el campo **Carpeta del proyecto**, el botón **Analizar proyecto** y **Proyectos recientes**. La barra lateral dice «Local · solo lectura · sin red».
+3. Completar **Carpeta del proyecto** con el valor de `proyecto` y pulsar **Analizar proyecto**. La SPA envía `POST /api/v1/resoluciones`, guarda el proyecto entero y abre el **Resumen** en `/analisis/<id>` (en un almacén nuevo, `/analisis/1`), incluso sin agentes activos.
+4. En **Agentes**, elegir **build** y escribir `temperature` en el filtro de claves. Se ve `0.3`, determinado en `proyecto/opencode.jsonc:6:7` (vía proyecto); las **Desplazadas** son `0.1` (`opencode.json:5:7`) y `0.2` (`proyecto/opencode.json:5:7`), en ese orden. Pulsar la fila abre el panel de procedencia con la cadena de base a determinante; **Esc** lo cierra.
+5. Guardar la URL (`/analisis/1/agentes/build?q=temperature`), detener con Ctrl+C, ejecutar otra vez el mismo `servir` y abrirla: recupera la foto del almacén (RF-17). **Historial y Comparar** conserva los veinte últimos análisis del proyecto.
+6. En **Permisos**, el simulador con agente `build`, sujeto `read` y objetivo `.env` muestra la decisión, la regla determinante y la protección nativa cuando corresponde. **Reglas y Matriz** muestra la matriz por sujeto y la cadena completa.
+7. **Hallazgos** y **Entradas** leen el disco en vivo, con el aviso de lectura en vivo; cada vista ofrece **Descargar JSON** con la respuesta de la API.
+
+Para contrastar la paridad, la respuesta de `GET /api/v1/resoluciones/<id>/agentes/build` (por ejemplo, la descargada con **Descargar JSON** en Agentes) es el mismo objeto que `rige valores --agente build --json` sobre la misma copia.
 
 ### Demostración aislada
 
@@ -419,7 +450,7 @@ bun run medir:rnf07 --estricto
 bun run cobertura
 ```
 
-Todos deben terminar con código 0. La prueba unitaria optimizada de combinatoria `abarca`, ejecutada con `bun test paquetes/opencode/hallazgos.test.ts`, corre en menos de 500 ms; la suite completa no requiere prórrogas de timeout. Durante el desarrollo se usa `bun test <archivo>` para las pruebas afectadas o el ciclo rápido por paquetes (la suite completa `bun test` y `bun run verificar` siguen siendo obligatorios al final):
+Todos deben terminar con código 0. La prueba unitaria optimizada de combinatoria `abarca`, ejecutada con `bun test paquetes/rige/opencode/hallazgos.test.ts`, corre en menos de 500 ms; la suite completa no requiere prórrogas de timeout. Durante el desarrollo se usa `bun test <archivo>` para las pruebas afectadas o el ciclo rápido por paquetes (la suite completa `bun test` y `bun run verificar` siguen siendo obligatorios al final):
 
 ```bash
 bun run prueba:rapida
@@ -432,12 +463,16 @@ bun run test:unidad
 bun run test:integracion
 bun run test:aceptacion
 bun run test:arquitectura
+bun run test:herramientas
 bun run test:e2e
+bun run paridad
 ```
 
-El grupo de web y aceptación se ejecuta con `bun test paquetes/rige/interfaces/web pruebas/aceptacion`.
+`test:e2e` requiere Google Chrome y, en Windows, Node.js en el `PATH` (§3); no forma parte de `bun test`.
 
-El arnés RNF-07 copia `openchamber-doble` a un temporal (32 archivos, 12 agentes, 14 LSP y 20 comandos), aísla el entorno y ejecuta diez consultas de valores y diez de permiso en procesos nuevos. Informa mínimo, mediana y peor caso por etapa. `invocacionMs` mide el subproceso completo, incluido Bun; `--estricto` o `RNF07_ESTRICTO=1` exige un peor caso menor que 2000 ms. Sin la opción, `bun run medir:rnf07` es diagnóstico. La acreditación corresponde al contenedor Ubuntu 26.04 de referencia (ADR-054/055), con el escenario dentro de su sistema de archivos; Windows aporta diagnóstico.
+El grupo de la API y aceptación se ejecuta con `bun test paquetes/rige/web pruebas/aceptacion`.
+
+El arnés RNF-07 copia `openchamber-doble` a un temporal (32 archivos, 12 agentes, 14 LSP y 20 comandos), aísla el entorno y ejecuta diez consultas de valores y diez de permiso en procesos nuevos. Informa mínimo, mediana y peor caso por etapa. `invocacionMs` mide el subproceso completo, incluido Bun; `--estricto` o `RNF07_ESTRICTO=1` exige un peor caso menor que 2000 ms. Sin la opción, `bun run medir:rnf07` es diagnóstico. La acreditación corresponde al contenedor Ubuntu 26.04 de referencia (ADR-054/055), con el escenario dentro de su sistema de archivos; Windows aporta diagnóstico. La medición acreditada de RNF-07 sobre `2.0.0` es la del 12/12/2026 en el contenedor de referencia sin red: peor caso de la invocación completa 101,05 ms en `valores` y 65,96 ms en `permiso`, frente a 2000 ms (`01-relevamiento/evidencia/verificacion-v200_20261212.md`). La histórica de `v1.0.0` (15/11/2026) registró 87,41 ms y 79,24 ms. La receta versionada del contenedor de medición está en [herramientas/contenedor-medicion/LEEME.md](herramientas/contenedor-medicion/LEEME.md).
 
 ### Verificación de RNF-06 (T4-02)
 
@@ -478,7 +513,7 @@ bun run sin-red --salida <archivo-temporal>
 bun run sin-red --comparar <archivo-temporal>
 ```
 
-`diferencial` contrasta en vivo los cinco casos límite hallados el 13/11/2026 (`v6-*`) y veinte casos límite generados con semilla fija (`20261202`) contra el binario oficial 1.18.25 (en Ubuntu y Windows, sin mutar `src/paquetes/`). Los esquemas publicados generan los tipos de respuesta con `bun herramientas/tipos-salida.ts`. `decisiones` compara contra el binario oficial y puede instalar el proveedor auxiliar; es una herramienta de desarrollo. La comprobación Linux sin red y `--strace` se documentan en [herramientas/sin-red.md](herramientas/sin-red.md). Las pruebas automatizadas construyen su entorno desde cero, heredan solo PATH y SystemRoot y no leen la configuración real del usuario.
+`diferencial` contrasta en vivo los cinco casos límite hallados el 13/11/2026 (`v6-*`) y veinte casos límite generados con semilla fija (`20261202`) contra el binario oficial 1.18.25 (en Ubuntu y Windows, sin mutar `src/paquetes/`). Los esquemas publicados generan los tipos de respuesta con `bun herramientas/tipos-salida.ts`, que escribe también `paquetes/contratos/esquemas-salida.ts` (los esquemas de salida, con su `$id`, que usa el documento OpenAPI). `decisiones` compara contra el binario oficial y puede instalar el proveedor auxiliar; es una herramienta de desarrollo. La comprobación Linux sin red y `--strace` se documentan en [herramientas/sin-red.md](herramientas/sin-red.md). Las pruebas automatizadas construyen su entorno desde cero, heredan solo PATH y SystemRoot y no leen la configuración real del usuario.
 
 `decisiones` admite `--escenario <id>` repetible. Sin `--regenerar` compara; con esa opción reemplaza solo las capturas de la plataforma actual y conserva las demás. Para capturar T5-06c en PowerShell, con el paquete oficial ya instalado y su SDK integrado:
 
@@ -500,18 +535,28 @@ Tras regenerar, se actualizan los SHA-256 de `REFERENCIA.json` en `pruebas/escen
 | 3 | Hallazgos detectados con `--estricto` | JSON | Advertencias si corresponden; tiempos si se solicitan |
 | 70 | Falla interna | Vacío | JSON `interno`; stack solo con `--depurar` |
 
-Todos los errores declaran `esquema: 2`. Sin esquema, el servidor informa `almacen-sin-esquema` y pide `bun run esquema`; si el puerto está ocupado informa `puerto-ocupado`. La web usa HTTP 400 para solicitudes inválidas, 404 para proyecto, resolución o agente inexistente y 422 para configuración no soportada o ilegible. La versión de RIGE es `1.0.0`.
+Todos los errores declaran `esquema: 2`. Sin esquema, el servidor informa `almacen-sin-esquema` y pide `bun run esquema`; si el puerto está ocupado informa `puerto-ocupado`; sin la interfaz compilada informa `interfaz-sin-compilar` y pide `bun run build:ui` (los tres con código 1). Los estados HTTP de la API están en la tabla «Estados y códigos de error de la API» de esta sección. La versión de RIGE es `2.0.0`.
 
 ## 7. Estado del canal de construcción
 
-El archivo `.github/workflows/ci.yml` ejecuta en cada push, sobre entornos limpios `ubuntu-26.04` y `windows-latest` con Bun 1.3.14, los pasos `bun install --frozen-lockfile`, `bun run verificar` y `bun test`.
+El archivo `.github/workflows/ci.yml` ejecuta en cada push, sobre entornos limpios `ubuntu-26.04` y `windows-latest` con Bun 1.3.14, los pasos `bun install --frozen-lockfile`, `bun run verificar`, `bun test` y `bun run prueba:lenta`. Solo en Ubuntu instala Google Chrome si falta y ejecuta `bun run test:e2e`. El trabajo `referencia-nativa` compara las capturas con OpenCode 1.18.25 real y ejecuta `bun run diferencial` en ambas plataformas.
 
-Verificación del **16/11/2026**, RIGE **1.0.0**, revisión de entrega `v1.0.0+docs.1`: Claude Code ejecutó `bun test` en Windows 11 sobre estos cambios y registró **1665 aprobadas, 2 omitidas, 15 pendientes y 0 fallidas** (1682 pruebas, 160 archivos). Las dos pruebas adicionales comparan las consultas de `apply_patch` con el binario. `bun run verificar` terminó con código 0, `bun run cobertura` informó `errores: []` y `bun run decisiones` no encontró diferencias. El ensayo en Ubuntu 26.04 del 16/11/2026 sobre `v1.0.0` registró **1656 aprobadas, 2 omitidas, 23 pendientes y 0 fallidas**. Las omitidas y pendientes varían con la plataforma y con la presencia de `.git`. La medición final se realizó sobre `v1.0.0`. La corrida de CI se consulta sobre la etiqueta publicada `v1.0.0+docs.1` en el enlace del canal.
+**Verificación de `2.0.0` (12/12/2026, cierre de `src/`; `01-relevamiento/evidencia/verificacion-v200_20261212.md`):**
+
+- Windows 11, ruta normal: `bun run verificar` con código 0; `bun test` con **1607 aprobadas, 4 omitidas, 15 pendientes y 0 fallidas** (1626 pruebas, 160 archivos).
+- Windows 11 en las condiciones del runner (unidad `R:` con `subst` y `TEMP`/`TMP` en nombre corto 8.3): `bun test` con **1607 aprobadas, 4 omitidas y 0 fallidas**.
+- `bun run test:e2e`: 8 flujos aprobados en Google Chrome sin cabeza.
+- Paridad con la CLI congelada de `606fb04`: **716 de 716** consultas JSON idénticas en 51 escenarios, normalizando solo `versionRige`.
+- Linux, contenedor de referencia `rige-medicion:congelada` (Ubuntu 26.04.1, Bun 1.3.14), sin red: **RNF-07** CA-1 con peor caso 101,05 ms en `valores` y 65,96 ms en `permiso`; **E-01** con diez veces más archivos, todas las consultas debajo de 2000 ms y cociente ≤ 1,95 frente al umbral de 10; **RNF-05** sin diferencias en los 266 subcomandos de 51 escenarios y, con `strace`, cero `connect`, `sendto` y `sendmsg` en los 205 subcomandos trazados (39 escenarios); `RNF-05.test.ts` con 8 aprobadas. La suite completa en el contenedor registró 1598 aprobadas, 3 omitidas, 23 pendientes y 3 fallidas, las tres de T0-04 por el `typescript` copiado desde Windows con solo su binario nativo de Windows; en la CI, `bun install` instala el de Linux.
+
+Corrida de CI sobre la etiqueta `v2.0.0`: [DATO PENDIENTE: número y fecha de la corrida de CI de v2.0.0].
+
+**Histórico de `v1.0.0`.** Verificación del **16/11/2026**, RIGE **1.0.0**, revisión de entrega `v1.0.0+docs.1`: Claude Code ejecutó `bun test` en Windows 11 y registró **1665 aprobadas, 2 omitidas, 15 pendientes y 0 fallidas** (1682 pruebas, 160 archivos). `bun run verificar` terminó con código 0, `bun run cobertura` informó `errores: []` y `bun run decisiones` no encontró diferencias. El ensayo en Ubuntu 26.04 del 16/11/2026 sobre `v1.0.0` registró **1656 aprobadas, 2 omitidas, 23 pendientes y 0 fallidas**. La corrida de CI de `v1.0.0+docs.1` es la n.º `43955620014`. Las omitidas y pendientes varían con la plataforma y con la presencia de `.git`.
 
 La batería de aceptación verifica el cumplimiento estricto de los criterios del catálogo:
 
 - `pruebas/aceptacion/RF-01.test.ts`: Precedencia y resolución de entradas (CA-1, CA-2).
-- `pruebas/aceptacion/recorrido-v1.test.ts`: Recorrido vertical completo de punta a punta (RF-01, RF-17, RNF-01 y RNF-09).
+- `pruebas/aceptacion/recorrido-v1.test.ts`: Recorrido vertical completo de punta a punta por la API (RF-01, RF-17, RNF-01 y RNF-09).
 - `pruebas/aceptacion/RF-02.test.ts`, `RF-02-explicacion.test.ts`, `RF-02-CA-9.test.ts`: Evaluación determinista de permisos, explicaciones y resolución contextual de worktrees.
 - `pruebas/aceptacion/RF-03.test.ts`: Consulta de valores efectivos y contratos JSON.
 - `pruebas/aceptacion/RF-04.test.ts`: Mapa de las ocho vías soportadas, precedencia de los siete tipos sembrados en `v3-entradas` y diagnóstico de legibilidad.
@@ -525,17 +570,18 @@ La batería de aceptación verifica el cumplimiento estricto de los criterios de
 - `pruebas/aceptacion/RF-12.test.ts`: Localización precisa (archivo, línea, columna) de declaraciones y hallazgos.
 - `pruebas/aceptacion/RF-16.test.ts`: Listado de agentes del proyecto.
 - `pruebas/aceptacion/RF-17.test.ts`: Persistencia inmutable de resoluciones y retención de las últimas 20 (CA-1 a CA-3).
+- `pruebas/aceptacion/RNF-01.test.ts`: Entradas sin modificar tras el análisis.
 - `pruebas/aceptacion/RNF-02.test.ts`: Paridad con resultados oficiales de referencia.
-- `pruebas/aceptacion/RNF-03.test.ts`: Independencia arquitectónica del núcleo respecto a adaptadores.
+- `pruebas/aceptacion/RNF-03.test.ts`: Independencia arquitectónica del dominio respecto del adaptador.
 - `pruebas/aceptacion/RNF-04.test.ts`: Protección de secretos en sustituciones.
 - `pruebas/aceptacion/RNF-05.test.ts`: Aislamiento sin red ni conexiones externas.
 - `pruebas/aceptacion/RNF-06.test.ts`: Portabilidad Linux/Windows y ejecución sin privilegios de administración.
 - `pruebas/aceptacion/RNF-07.test.ts`: Latencia y tiempos de respuesta por etapa.
 - `pruebas/aceptacion/RNF-08.test.ts`: Compatibilidad y versionado de los esquemas de salida.
-- `pruebas/aceptacion/RNF-09.test.ts`: Aislamiento de interfaz web local.
+- `pruebas/aceptacion/RNF-09.test.ts`: Aislamiento de la interfaz web local: `Host`, `Sec-Fetch-Site`, `Origin`, método (405 con `Allow`) y ausencia de CORS.
 - `pruebas/aceptacion/RNF-10.test.ts`: Licencia MIT y atribución de evaluador incorporado.
 
-También existen `arranque.test.ts`, `fusion-permisos.test.ts`, `T2-11b.test.ts` y `T2-12.test.ts` en `pruebas/aceptacion/`, que verifican arranque, composición de permisos y consultas guardadas con paridad CLI/web. El canal ejecuta además `bun run prueba:lenta`; su trabajo `referencia-nativa` compara las capturas con OpenCode 1.18.25 real y ejecuta `bun run diferencial` en ambas plataformas.
+También existen `arranque.test.ts`, `fusion-permisos.test.ts`, `T2-11b.test.ts`, `T2-12.test.ts`, `T5-06b.test.ts`, `T5-06c.test.ts` y `T6-04.test.ts` en `pruebas/aceptacion/`, que verifican arranque, composición de permisos, consultas guardadas con paridad CLI/API y worktrees. En `pruebas/regresion/`, `paridad-v100.test.ts` sostiene la paridad con `v1.0.0` e `instalacion-sin-ui.test.ts` comprueba la instalación sin interfaz compilada.
 
 El [registro de corridas](https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP/actions/workflows/ci.yml) permite consultar la ejecución en ambas plataformas. La primera corrida exitosa documentada es del **30/09/2026, 22:26 (UTC−3)**, commit `11c852e`: [corrida 36801042650](https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP/actions/runs/36801042650).
 
@@ -553,6 +599,10 @@ La tabla resume el uso de herramientas sobre el código de `src/`.
 | Revisión de entrega · T7-01 y T7-02 | Codex (`gpt-6.1-sol`) | Corrección de README y MANUAL y regeneración de la referencia de `apply_patch` | rama `v1.0.0-docs` (T7-01 y T7-02) | Suite en Windows 11: 1665 aprobadas y 0 fallidas, `verificar`, `cobertura` y `decisiones` sin diferencias, ejecutados por Claude Code porque el sandbox del escritor no resolvía las dependencias del workspace; revisión del diff por Claude Code |
 | Cierre AE4 · `diferencial-nativo` | Antigravity (Gemini) | Prueba diferencial permanente en CI (`herramientas/diferencial-nativo.ts`), ajuste de `package.json`, `.github/workflows/ci.yml`, `pruebas/arquitectura/entorno.test.ts` y `README.md` | cierre AE4 (`v1.0.0+ci.1`, sin cambios en `paquetes/`) | `bun run verificar`, `bun run diferencial` (25/25 aprobados) y `bun test` en Windows 11 |
 | Evolución post-entrega · `feat/cambios-src` | Antigravity (Gemini) | Optimización y limpieza del núcleo/adaptadores (`CORE-1..5`), mejoras de ergonomía y ayuda en CLI (`CLI-1..5`), rediseño plano tipo inspector de la interfaz web (`UI-1..5`) con verificación visual en navegador y sincronización documental | rama `feat/cambios-src` (propuesta `v1.1.0`; `v1.0.0+ci.1` congelada para la defensa) | `bun run verificar`, `bun test` (0 fallas), `bun run cobertura`, paridad JSON `T5-23` e inspección visual en navegador (Claro, Oscuro y 390 px) |
+| Versión 2.0.0 · API y SPA (ADR-117) | [DATO PENDIENTE: herramienta y modelo de los commits 637941e y c94cb84] | API JSON `/api/v1/*`, OpenAPI 3.1, SPA React sin conexión, SSE y detección de credenciales | `637941e` (10/12/2026) | [DATO PENDIENTE: herramienta y modelo de los commits 637941e y c94cb84] |
+| Versión 2.0.0 · arquitectura en capas | [DATO PENDIENTE: herramienta y modelo de los commits 637941e y c94cb84] | Tres paquetes y seis capas, endurecimiento de CLI, web, UI y herramientas | `c94cb84` (11/12/2026) | [DATO PENDIENTE: herramienta y modelo de los commits 637941e y c94cb84] |
+| Versión 2.0.0 · unificación de versión (ADR-118) | [DATO PENDIENTE: herramienta y modelo del commit 143fad9] | Manifiestos, lock y pruebas de versión en `2.0.0` | `143fad9` (12/12/2026) | [DATO PENDIENTE: verificación del commit 143fad9] |
+| Cierre de `src/` · 2.0.0 (12/12/2026) | Claude Code (Opus 5.5) como ingeniero; subagentes de Claude como revisores y escritores | Revisión de seguridad, conformidad y crítica; correcciones de instalación, API, UI, CLI, paridad permanente y documentación de `src/` | [DATO PENDIENTE: commits del cierre de src/] | `bun test`, `bun run verificar`, `bun run test:e2e` y paridad 716/716 |
 
 El detalle por sesión, la revisión de cada diff y el uso de herramientas en documentación y gestión constan en la bitácora individual.
 

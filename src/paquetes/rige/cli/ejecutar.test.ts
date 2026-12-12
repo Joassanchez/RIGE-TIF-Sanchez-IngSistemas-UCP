@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import type { RespuestaHallazgos, RespuestaValores } from "../aplicacion/respuestas";
-import { versionRige, type RespuestaEstado } from "../aplicacion/respuestas";
-import { errorAlmacenSinEsquema, errorConfiguracionInvalida, errorPuertoOcupado } from "../aplicacion/errores";
-import { colorEnCanal, ejecutarCli, type CasosUsoCli } from "./ejecutar";
+import { versionRige, type RespuestaEstadoEsquema } from "../aplicacion/respuestas";
+import { errorAlmacenIncompatible, errorAlmacenSinEsquema, errorConfiguracionInvalida, errorPuertoOcupado, errorResolucionInexistente, errorResolucionesDeOtroProyecto } from "../aplicacion/errores";
+import { colorEnCanal, ejecutarCli, reescriturasTexto, type CasosUsoCli } from "./ejecutar";
+import { consultarAgente } from "../dominio/resolucion/proyectar";
 import { analizarFuente, tokenizar } from "../../../pruebas/utilidades/analisis-arquitectura";
 import { resolve } from "node:path";
 import { consultarValores } from "../aplicacion/consultas";
@@ -139,7 +140,7 @@ describe("CLI-7", () => {
   });
 });
 
-const respuesta: RespuestaEstado = {
+const respuesta: RespuestaEstadoEsquema = {
   esquema: 2, versionRige, almacen: { ruta: "/temporal/rige.db", versionEsquema: 1 },
 };
 const noWeb = {
@@ -748,5 +749,53 @@ describe("T6-19 hallazgos --estricto y CLI-08", () => {
     );
     expect(codigoObjetivoHelp).toBe(1);
     expect(recibidoObjetivo).toBe("--help");
+  });
+});
+
+describe("K-4 opcion con valor seguida de una bandera", () => {
+  const dobles = () => ({ ...noWeb, prepararAlmacen: noWeb.consultarEstado });
+  test.each([
+    [["valores", "--agente", "-h", "--json"]],
+    [["valores", "--agente", "--help", "--json"]],
+    [["valores", "--agente", "-v", "--json"]],
+    [["valores", "--agente", "--version"]],
+    [["permiso", "--agente", "build", "--sujeto", "-h", "--objetivo", "a", "--json"]],
+  ])("%j sale con 2 sin imprimir ayuda ni version", (argumentos) => {
+    const resultado = ejecutar(argumentos, dobles);
+    expect(resultado.codigo).toBe(2);
+    expect(resultado.salida).toBe("");
+    expect(JSON.parse(resultado.error).error.codigo).toBe("argumentos-invalidos");
+  });
+  test("--json y --texto despues de una opcion con valor siguen fijando el formato", () => {
+    const texto = ejecutar(["valores", "--agente", "--texto"], dobles);
+    expect(texto.codigo).toBe(2);
+    expect(texto.error).toContain("Falta el valor de --agente.");
+    const json = ejecutar(["valores", "--agente", "--json"], dobles);
+    expect(json.codigo).toBe(2);
+    expect(JSON.parse(json.error).error.codigo).toBe("argumentos-invalidos");
+  });
+});
+
+describe("K-10 reescrituras de mensajes al modo texto", () => {
+  const resolucionSinAgente = { prefijoAgente: ["agent"], noResueltas: [], valores: [], reglas: {} } as unknown as Parameters<typeof consultarAgente>[0];
+  const sinDeclaraciones = consultarAgente(resolucionSinAgente, "nadie", undefined);
+  if (sinDeclaraciones.exito) throw new Error("Se esperaba agente-sin-declaraciones");
+  const origen: Readonly<Record<string, readonly string[]>> = {
+    "resolucion-inexistente": [errorResolucionInexistente(7).mensaje],
+    "resoluciones-de-otro-proyecto": [errorResolucionesDeOtroProyecto.mensaje],
+    "agente-sin-declaraciones": [sinDeclaraciones.error.mensaje],
+    "almacen-sin-esquema": [errorAlmacenSinEsquema.mensaje, errorAlmacenIncompatible.mensaje],
+  };
+  test.each(reescriturasTexto.map(r => [r.codigo, String(r.patron), r] as const))("%s: %s encuentra su patron en el mensaje de origen", (codigo, _patron, reescritura) => {
+    const mensajes = origen[codigo];
+    expect(mensajes).toBeDefined();
+    const encontrados = mensajes!.filter(m => typeof reescritura.patron === "string" ? m.includes(reescritura.patron) : reescritura.patron.test(m));
+    expect(encontrados.length).toBeGreaterThan(0);
+    for (const m of encontrados) expect(m.replace(reescritura.patron, reescritura.reemplazo)).not.toBe(m);
+  });
+  test("el JSON conserva el mensaje de origen y el texto lo reescribe", () => {
+    const fallo = () => ({ ...noWeb, prepararAlmacen: () => ({ exito: false as const, error: errorAlmacenSinEsquema }) });
+    expect(JSON.parse(ejecutar(["esquema", "--json"], fallo).error).error.mensaje).toBe(errorAlmacenSinEsquema.mensaje);
+    expect(ejecutar(["esquema", "--texto"], fallo).error).toContain("Error: El almacén no tiene el esquema esperado.\n");
   });
 });

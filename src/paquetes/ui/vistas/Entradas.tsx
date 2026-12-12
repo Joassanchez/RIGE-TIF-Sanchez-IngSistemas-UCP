@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ErrorApi } from "../api/cliente";
+import { AvisoLecturaEnVivo } from "../componentes/AvisoLecturaEnVivo";
 import { Badge } from "../componentes/Badge";
 import { ErrorBanner } from "../componentes/ErrorBanner";
 import type { RespuestaEntradas } from "@rige/contratos/salidas";
@@ -27,12 +28,14 @@ function motivoNoObservada(via: string): string {
 }
 
 export function VistaEntradas({
+  analisisId,
   proyecto,
   entradas,
   error,
   cargando,
   alNotificar,
 }: {
+  readonly analisisId: number;
   readonly proyecto: string;
   readonly entradas: RespuestaEntradas | null;
   readonly error: ErrorApi | null;
@@ -83,6 +86,8 @@ export function VistaEntradas({
           </div>
         ) : null}
       </header>
+
+      <AvisoLecturaEnVivo analisisId={analisisId} />
 
       {cargando ? (
         <div className="loading-box">Inspeccionando archivos y vías del proyecto...</div>

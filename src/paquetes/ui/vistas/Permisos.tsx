@@ -47,6 +47,59 @@ const presets: readonly { readonly etiqueta: string; readonly datos: Omit<Consul
   { etiqueta: "bash ls | cat", datos: { agente: "build", forma: "herramienta", nombre: "bash", objetivo: "ls | cat" } },
 ];
 
+/**
+ * Contenido del veredicto que la CLI también entrega (RF-02 CA-3, CA-5, CA-7; RF-07; RF-10):
+ * explicación completa, herramienta ofrecida, declaraciones y advertencias.
+ */
+export function DetalleVeredicto({ resultado }: { readonly resultado: RespuestaPermiso }) {
+  const texto = (codigo: string) => resultado.reglas[codigo] ?? codigo;
+  return (
+    <>
+      {resultado.explicacion?.length ? (
+        <div className="verdict-motivo">
+          {resultado.explicacion.map((linea, idx) => (
+            <p key={idx}>{linea}</p>
+          ))}
+        </div>
+      ) : (
+        <p className="verdict-motivo">
+          {resultado.motivoSinDecision ? texto(resultado.motivoSinDecision) : "Consulta evaluada."}
+        </p>
+      )}
+      {resultado.herramienta ? (
+        <p className="cell-muted">
+          Herramienta <code className="mono">{resultado.herramienta.nombre}</code>:{" "}
+          {resultado.herramienta.ofrecida ? "se ofrece al agente." : "no se ofrece al agente."}
+        </p>
+      ) : null}
+      {resultado.declaraciones.length > 0 ? (
+        <div className="alert" role="note">
+          <div>
+            <strong>Declaraciones:</strong>
+            <ul className="lista-avisos">
+              {resultado.declaraciones.map((codigo) => (
+                <li key={codigo}>{texto(codigo)}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : null}
+      {resultado.advertencias.length > 0 ? (
+        <div className="alert alert--warn" role="note">
+          <div>
+            <strong>Advertencias:</strong>
+            <ul className="lista-avisos">
+              {resultado.advertencias.map((codigo) => (
+                <li key={codigo}>{texto(codigo)}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 export function VistaPermisos({
   analisisId,
   agentes,
@@ -297,12 +350,7 @@ export function VistaPermisos({
                 </span>
               </div>
 
-              <p className="verdict-motivo">
-                {resultado.explicacion?.[0] ??
-                  (resultado.motivoSinDecision
-                    ? resultado.reglas[resultado.motivoSinDecision] ?? resultado.motivoSinDecision
-                    : "Consulta evaluada.")}
-              </p>
+              <DetalleVeredicto resultado={resultado} />
 
               {nativaAnulada?.nativa && nativaAnulada.declarada ? (
                 <div className="override-compare">

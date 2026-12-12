@@ -3,19 +3,113 @@ import { obtenerValoresAgente, type ErrorApi, type ValoresAgenteApi } from "../a
 import { Badge } from "../componentes/Badge";
 import { DrawerProcedencia } from "../componentes/DrawerProcedencia";
 import { ErrorBanner } from "../componentes/ErrorBanner";
-import type { RespuestaAgentes } from "@rige/contratos/salidas";
+import { ValorConAviso } from "../componentes/AvisoCredencial";
+import type { RespuestaAgentes, RespuestaValores } from "@rige/contratos/salidas";
 import { usarFocoSlash } from "../utilidades/atajoBusqueda";
-import { contieneCredencialValor, enmascararValorCredencial } from "../utilidades/credenciales";
 import {
   descargarJson,
   etiquetaModo,
   etiquetaVia,
   formatearValor,
-  textoCortoUbicacion,
+  textoUbicacion,
   vscodeHref,
 } from "../utilidades/formato";
 
 type FiltroGrupo = "declaradas" | "todas" | "fabrica";
+type ItemValor = RespuestaValores["valores"][number];
+
+/** Advertencias declaradas por la respuesta de valores (paridad con la CLI, RF-10). */
+export function AvisosValores({ respuesta }: { readonly respuesta: RespuestaValores }) {
+  if (respuesta.declaraciones.length === 0) return null;
+  return (
+    <div className="alert alert--warn" role="note">
+      <div>
+        <strong>Advertencias del análisis:</strong>
+        <ul className="lista-avisos">
+          {respuesta.declaraciones.map((codigo) => (
+            <li key={codigo}>{respuesta.reglas[codigo] ?? codigo}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Fila de la tabla de valores efectivos: valor completo con aviso (U-1) y ubicaciones (U-4). */
+export function FilaValor({
+  item,
+  proyecto,
+  rutaCompleta,
+  alAbrir,
+}: {
+  readonly item: ItemValor;
+  readonly proyecto: string;
+  readonly rutaCompleta: boolean;
+  readonly alAbrir: (clave: string) => void;
+}) {
+  const det = item.rastro.determinante;
+  const esDeclarado = det.origen.tipo === "declarado";
+  const viaEtiqueta = etiquetaVia(det.via, det.origen.tipo);
+  const href = vscodeHref(det.referencia, det.localizacion);
+  const ubiTexto = textoUbicacion(det.referencia, proyecto, det.localizacion, rutaCompleta);
+  const claveFinal = item.rastro.ruta.at(-1);
+  return (
+    <tr
+      className="row-clickable"
+      tabIndex={0}
+      onClick={() => alAbrir(item.clave)}
+      onKeyDown={(ev) => {
+        if (ev.target === ev.currentTarget && (ev.key === "Enter" || ev.key === " ")) {
+          ev.preventDefault();
+          alAbrir(item.clave);
+        }
+      }}
+    >
+      <td className="cell-key">{item.clave}</td>
+      <td className="cell-mono">
+        <ValorConAviso valor={item.rastro.valor} clave={claveFinal} />
+      </td>
+      <td>
+        <div className="cell-badges">
+          <Badge variante={esDeclarado ? "accent" : "neutral"}>{viaEtiqueta}</Badge>
+          {href ? (
+            <a
+              href={href}
+              className="cell-mono"
+              onClick={(ev) => ev.stopPropagation()}
+              title={det.localizacion ?? det.referencia ?? undefined}
+            >
+              {ubiTexto}
+            </a>
+          ) : (
+            <span className="cell-muted cell-mono">
+              {det.origen.tipo === "implicito" ? "Valor de fábrica" : ubiTexto}
+            </span>
+          )}
+        </div>
+      </td>
+      <td className="cell-mono">
+        {item.rastro.desplazadas.length > 0 ? (
+          <ul className="lista-desplazadas">
+            {item.rastro.desplazadas.map((d, idx) => (
+              <li key={`${idx}-${d.localizacion ?? d.regla}`}>
+                <ValorConAviso valor={d.valor} clave={claveFinal} />
+                <span className="cell-muted">
+                  {" · "}
+                  {d.origen.tipo === "declarado"
+                    ? textoUbicacion(d.referencia, proyecto, d.localizacion, rutaCompleta)
+                    : etiquetaVia(d.via, d.origen.tipo)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <span className="cell-muted">—</span>
+        )}
+      </td>
+    </tr>
+  );
+}
 
 export function VistaAgentes({
   analisisId,
@@ -42,7 +136,7 @@ export function VistaAgentes({
   const [filtroGrupo, setFiltroGrupo] = useState<FiltroGrupo>("todas");
   const [busqueda, setBusqueda] = useState(busquedaInicial);
   const [claveDrawer, setClaveDrawer] = useState<string | null>(null);
-  const [reveladas, setReveladas] = useState<ReadonlySet<string>>(() => new Set());
+  const [rutaCompleta, setRutaCompleta] = useState(false);
   const busquedaRef = useRef(busqueda);
   const { inputRef, manejarCambio } = usarFocoSlash((valor) => {
     setBusqueda(valor);
@@ -60,17 +154,7 @@ export function VistaAgentes({
 
   useEffect(() => {
     setClaveDrawer(null);
-    setReveladas(new Set());
   }, [agenteSeleccionado, analisisId]);
-
-  const alternarRevelado = (clave: string) => {
-    setReveladas((prev) => {
-      const next = new Set(prev);
-      if (next.has(clave)) next.delete(clave);
-      else next.add(clave);
-      return next;
-    });
-  };
 
   useEffect(() => {
     if (!agenteSeleccionado) return undefined;
@@ -127,10 +211,7 @@ export function VistaAgentes({
     if (filtroGrupo === "declaradas" && item.rastro.determinante.origen.tipo !== "declarado") return false;
     if (filtroGrupo === "fabrica" && item.rastro.determinante.origen.tipo === "declarado") return false;
     if (q) {
-      const estaRevelada = reveladas.has(item.clave);
-      const textoVisible = !estaRevelada && contieneCredencialValor(item.rastro.valor)
-        ? enmascararValorCredencial(item.rastro.valor)
-        : formatearValor(item.rastro.valor);
+      const textoVisible = formatearValor(item.rastro.valor);
       if (!item.clave.toLowerCase().includes(q) && !textoVisible.toLowerCase().includes(q)) return false;
     }
     return true;
@@ -202,6 +283,14 @@ export function VistaAgentes({
           />
           <span className="kbd">/</span>
         </div>
+        <button
+          type="button"
+          className="btn btn--secondary"
+          aria-pressed={rutaCompleta}
+          onClick={() => setRutaCompleta((prev) => !prev)}
+        >
+          Ruta completa
+        </button>
         <div className="segmented" role="group" aria-label="Filtrar grupo de claves">
           {(
             [
@@ -228,6 +317,7 @@ export function VistaAgentes({
         <ErrorBanner error={error} />
       ) : respuesta ? (
         <>
+          <AvisosValores respuesta={respuesta} />
           <section className="section">
             <div className="section__head">
               <h2 className="section__title">Valores efectivos ({filtrados.length})</h2>
@@ -251,92 +341,15 @@ export function VistaAgentes({
                       </td>
                     </tr>
                   ) : (
-                    filtrados.map((item) => {
-                      const det = item.rastro.determinante;
-                      const esDeclarado = det.origen.tipo === "declarado";
-                      const viaEtiqueta = etiquetaVia(det.via, det.origen.tipo);
-                      const href = vscodeHref(det.referencia, det.localizacion);
-                      const ubiTexto = textoCortoUbicacion(det.referencia, respuesta.proyecto, det.localizacion);
-                      const esCredencial = contieneCredencialValor(item.rastro.valor);
-                      const estaRevelada = reveladas.has(item.clave);
-                      const anterior = item.rastro.desplazadas.at(-1);
-                      const anteriorTexto = anterior
-                        ? !estaRevelada && contieneCredencialValor(anterior.valor)
-                          ? enmascararValorCredencial(anterior.valor)
-                          : formatearValor(anterior.valor)
-                        : null;
-                      return (
-                        <tr
-                          key={item.clave}
-                          className="row-clickable"
-                          tabIndex={0}
-                          onClick={() => setClaveDrawer(item.clave)}
-                          onKeyDown={(ev) => {
-                            if (ev.target === ev.currentTarget && (ev.key === "Enter" || ev.key === " ")) {
-                              ev.preventDefault();
-                              setClaveDrawer(item.clave);
-                            }
-                          }}
-                        >
-                          <td className="cell-key">{item.clave}</td>
-                          <td className="cell-mono">
-                            {esCredencial ? (
-                              <div className="secret-value">
-                                <span>
-                                  {estaRevelada
-                                    ? formatearValor(item.rastro.valor)
-                                    : enmascararValorCredencial(item.rastro.valor)}
-                                </span>
-                                <Badge variante="warn">Posible credencial</Badge>
-                                <button
-                                  type="button"
-                                  className="btn btn--secondary btn--xs"
-                                  onClick={(ev) => {
-                                    ev.stopPropagation();
-                                    alternarRevelado(item.clave);
-                                  }}
-                                >
-                                  {estaRevelada ? "Ocultar" : "Revelar"}
-                                </button>
-                              </div>
-                            ) : (
-                              formatearValor(item.rastro.valor)
-                            )}
-                          </td>
-                          <td>
-                            <div className="cell-badges">
-                              <Badge variante={esDeclarado ? "accent" : "neutral"}>{viaEtiqueta}</Badge>
-                              {href ? (
-                                <a
-                                  href={href}
-                                  className="cell-mono"
-                                  onClick={(ev) => ev.stopPropagation()}
-                                  title={det.referencia ?? undefined}
-                                >
-                                  {ubiTexto}
-                                </a>
-                              ) : (
-                                <span className="cell-muted cell-mono">
-                                  {det.origen.tipo === "implicito" ? "Valor de fábrica" : ubiTexto}
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className="cell-mono">
-                            {anteriorTexto !== null ? (
-                              <>
-                                <span>{anteriorTexto}</span>
-                                {item.rastro.desplazadas.length > 1 ? (
-                                  <span className="cell-muted"> (+{item.rastro.desplazadas.length - 1})</span>
-                                ) : null}
-                              </>
-                            ) : (
-                              <span className="cell-muted">—</span>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })
+                    filtrados.map((item) => (
+                      <FilaValor
+                        key={item.clave}
+                        item={item}
+                        proyecto={respuesta.proyecto}
+                        rutaCompleta={rutaCompleta}
+                        alAbrir={setClaveDrawer}
+                      />
+                    ))
                   )}
                 </tbody>
               </table>

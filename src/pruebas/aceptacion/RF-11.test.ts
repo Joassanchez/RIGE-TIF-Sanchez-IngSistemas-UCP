@@ -9,7 +9,7 @@ import { consultarHallazgos } from "../../paquetes/rige/aplicacion/diagnostico";
 import type { Manifiesto } from "../../herramientas/cobertura";
 import type { TipoHallazgo } from "../../paquetes/rige/dominio/hallazgos/tipos";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { solicitarJsonLocal } from "./seguir-redireccion";
+import { solicitarJsonLocal } from "../utilidades/api-local";
 
 const raizEscenarios = join(import.meta.dir, "../escenarios");
 const temporales: ReturnType<typeof copiarEscenario>[] = [];

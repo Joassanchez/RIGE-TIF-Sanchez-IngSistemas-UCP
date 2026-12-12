@@ -1,7 +1,7 @@
 import { borrarTemporal } from "../../../../pruebas/utilidades/borrar-temporal";
 import { afterEach, describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { ConfiguracionSistema } from "./configuracion";
@@ -47,7 +47,8 @@ describe("C4-2", () => {
     writeFileSync(rutaArchivo, `RIGE_PUERTO=5200\nRIGE_ALMACEN=${temporal}`);
     expect(new ConfiguracionSistema({ rutaArchivo, plataforma: "linux", entorno: {} }).leer())
       .toEqual({ exito: true, valor: { puerto: 5200, directorioAlmacen: resolve(temporal) } });
-    expect(() => new ConfiguracionSistema({ rutaArchivo: temporal, plataforma: "linux", entorno: {} }).leer()).toThrow();
+    // K-2: un directorio existente en la ruta es configuracion-invalida (ADR-069); el resto de E/S sigue fallando (K-2, EIO).
+    comprobarError(new ConfiguracionSistema({ rutaArchivo: temporal, plataforma: "linux", entorno: {} }).leer(), "rige.env");
   });
 });
 
@@ -206,5 +207,23 @@ describe("C4-10", () => {
       }).leer();
       comprobarError(ausente, "RIGE_ALMACEN");
     }
+  });
+});
+
+describe("K-2 rige.env existente pero ilegible", () => {
+  test("un directorio en lugar del archivo es configuracion-invalida, no una falla interna", () => {
+    const { temporal, rutaArchivo } = escenario();
+    mkdirSync(rutaArchivo);
+    comprobarError(new ConfiguracionSistema({ rutaArchivo, plataforma: "linux", entorno: { HOME: temporal } }).leer(), "rige.env");
+  });
+  test.each(["EACCES", "EPERM", "EISDIR"])("%s al leer es configuracion-invalida", (code) => {
+    const { temporal, rutaArchivo } = escenario("RIGE_PUERTO=5000");
+    const leerArchivo = () => { throw Object.assign(new Error(`${code}: simulado`), { code }); };
+    comprobarError(new ConfiguracionSistema({ rutaArchivo, plataforma: "linux", entorno: { HOME: temporal }, leerArchivo }).leer(), "rige.env");
+  });
+  test("otra falla de lectura sigue siendo una falla interna visible", () => {
+    const { temporal, rutaArchivo } = escenario("RIGE_PUERTO=5000");
+    const leerArchivo = () => { throw Object.assign(new Error("EIO: simulado"), { code: "EIO" }); };
+    expect(() => new ConfiguracionSistema({ rutaArchivo, plataforma: "linux", entorno: { HOME: temporal }, leerArchivo }).leer()).toThrow("EIO");
   });
 });

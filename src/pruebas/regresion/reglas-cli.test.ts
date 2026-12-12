@@ -7,6 +7,7 @@ import { crearInstalacionOpenCode } from "../utilidades/instalacion-opencode";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { crearEntornoAislado } from "../utilidades/entorno-aislado";
 import { entornoDeReferencia, type ReferenciaEntorno } from "../utilidades/entorno-referencia";
+import { normalizarVersionRige } from "../utilidades/version-rige";
 
 const limpiezas: (() => void)[] = [];
 afterEach(() => { for (const limpiar of limpiezas.splice(0).reverse()) limpiar(); });
@@ -98,12 +99,12 @@ describe("T5-13 R-5 regresion CLI", () => {
     for (const c of congeladas.casos) {
       const actual = e.consultar(c.comando, c.argumentos);
       expect(actual.codigo).toBe(c.codigo);
-      expect(actual.error).toBe(c.error);
+      expect(normalizarVersionRige(actual.error)).toBe(c.error);
       const valor = JSON.parse(actual.salida);
       const resumen = createHash("sha256").update(JSON.stringify(valor.entradas.map((e: { via: string; referencia: string; condicion: string; resumen: string | null }) =>
         [e.via, e.referencia, e.condicion, e.resumen]))).digest("hex");
       expect(valor.resumenEntradas).toBe(resumen);
-      expect(actual.salida.replaceAll(valor.resumenEntradas, "<RESUMEN>").replaceAll(raiz, "<RAIZ>")).toBe(c.salida);
+      expect(normalizarVersionRige(actual.salida).replaceAll(valor.resumenEntradas, "<RESUMEN>").replaceAll(raiz, "<RAIZ>")).toBe(c.salida);
       const medido = e.consultar(c.comando, [...c.argumentos, "--tiempos"]);
       expect(medido.codigo).toBe(c.codigo);
       expect(medido.salida).toBe(actual.salida);

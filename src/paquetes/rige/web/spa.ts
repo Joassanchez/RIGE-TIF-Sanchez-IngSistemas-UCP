@@ -1,14 +1,5 @@
 import { versionRige } from "../aplicacion/respuestas";
-import { responderHtmlSpa } from "./respuesta";
-
-function escaparAtributo(valor: string): string {
-  return valor
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
+import { escaparHtml, paginaError } from "./respuesta";
 
 const rutasSpa = [
   /^\/$/,
@@ -20,8 +11,8 @@ export function esRutaSpa(pathname: string): boolean {
 }
 
 export function documentoSpa(versionHerramienta: string): string {
-  const vRige = escaparAtributo(versionRige);
-  const vHerramienta = escaparAtributo(versionHerramienta);
+  const vRige = escaparHtml(versionRige);
+  const vHerramienta = escaparHtml(versionHerramienta);
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -38,7 +29,7 @@ export function documentoSpa(versionHerramienta: string): string {
     <main class="entry-main">
       <section class="analyze-box">
         <h1>RIGE ${vRige}</h1>
-        <p>Local · solo lectura · sin red · RIGE ${vRige}</p>
+        <p>Local · solo lectura sobre la configuración · sin red · RIGE ${vRige}</p>
         <p>Activá JavaScript para usar la interfaz interactiva en el navegador.</p>
       </section>
     </main>
@@ -49,25 +40,5 @@ export function documentoSpa(versionHerramienta: string): string {
 }
 
 export function responderPaginaNoEncontrada(ruta: string): Response {
-  const limpia = escaparAtributo(ruta);
-  const html = `<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Error 404 · RIGE</title>
-  <link rel="stylesheet" href="/activos/tokens.css">
-  <link rel="stylesheet" href="/activos/estilos.css">
-</head>
-<body>
-  <main class="entry-main">
-    <section class="analyze-box">
-      <h1>Página no encontrada</h1>
-      <p>Ruta consultada: <code>${limpia}</code></p>
-      <a class="btn btn--secondary" href="/">Volver a Inicio</a>
-    </section>
-  </main>
-</body>
-</html>`;
-  return responderHtmlSpa(404, html);
+  return paginaError(404, "Página no encontrada", "La ruta no corresponde a ninguna vista de RIGE.", ruta);
 }

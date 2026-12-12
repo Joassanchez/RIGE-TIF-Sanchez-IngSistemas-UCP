@@ -4,8 +4,8 @@ import { join } from "node:path";
 import type { RespuestaPermiso } from "../../paquetes/rige/aplicacion/respuestas";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal, type RespuestaJsonLocal } from "./seguir-redireccion";
-import { type SolicitudLocal } from "../utilidades/cliente-http-local";
+import { analizarPorApi, solicitarJsonLocal, type RespuestaJsonLocal } from "../utilidades/api-local";
+import { solicitarLocal, type SolicitudLocal } from "../utilidades/cliente-http-local";
 
 async function conWeb(nombre: string, probar: (datos: {
   escenario: ReturnType<typeof prepararConsultas>;

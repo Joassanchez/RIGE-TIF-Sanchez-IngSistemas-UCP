@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
-import { type SolicitudLocal } from "../utilidades/cliente-http-local";
+import { analizarPorApi, solicitarJsonLocal } from "../utilidades/api-local";
+import { solicitarLocal, type SolicitudLocal } from "../utilidades/cliente-http-local";
 
 const regla = "OpenCode 1.18.25 aplica las entradas en orden de precedencia; prevalece la declaración de la última entrada que declara la clave (RD-01).";
 
@@ -76,6 +76,27 @@ describe("RF-17", () => {
       expect(despues.estado).toBe(200);
       expect(despues.cuerpo).toBe(antes.cuerpo);
     });
+    test("K-6 sobre.instante y recientes.analisis[0].instante son ISO 8601 y coinciden; la respuesta guardada es la salida de rige valores", async () => {
+      const recorrido = preparar();
+      const guardada = await recorrido.resolver();
+      expect(guardada.estado).toBe(201);
+      const id = guardada.datos.id!;
+      const consulta = await recorrido.solicitarJson<any>(`/api/v1/resoluciones/${id}/agentes/build`);
+      expect(consulta.estado).toBe(200);
+      const recientes = await recorrido.solicitarJson<any>(`/api/v1/recientes?proyecto=${encodeURIComponent(recorrido.proyecto)}`);
+      expect(recientes.estado).toBe(200);
+      const iso8601 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
+      const instante = consulta.datos.sobre.instante;
+      expect(instante).toMatch(iso8601);
+      expect(Number.isNaN(Date.parse(instante))).toBe(false);
+      expect(recientes.datos.analisis[0].id).toBe(id);
+      expect(recientes.datos.analisis[0].instante).toMatch(iso8601);
+      expect(recientes.datos.analisis[0].instante).toBe(instante);
+      const cli = recorrido.consultar("valores", "--proyecto", recorrido.proyecto, "--agente", "build", "--json");
+      expect(cli.codigo).toBe(0);
+      expect(cli.error).toBe("");
+      expect(consulta.datos.respuesta).toEqual(JSON.parse(cli.salida));
+    });
   });
 
   describe("RF-17 CA-2", () => {
@@ -140,7 +161,7 @@ describe("RF-17", () => {
   });
 
   describe("T6-16 Y-1 y Y-2", () => {
-    test("dos GET /resolver seguidos sin cambios redirigen al mismo analisis y las paginas exponen Ver JSON", async () => {
+    test("dos POST /api/v1/resoluciones seguidos sin cambios devuelven el mismo id, un cambio produce otro y la API y la pagina /analisis responden", async () => {
       const recorrido = preparar();
       const primera = await recorrido.resolver();
       const segunda = await recorrido.resolver();
@@ -163,7 +184,7 @@ describe("RF-17", () => {
   });
 
   describe("T6-14 N-2 error 422 con salida", () => {
-    test("resolver v3-entradas-ilegible devuelve 422 con enlaces funcionales a /hallazgos y /entradas", async () => {
+    test("POST /api/v1/resoluciones de v3-entradas-ilegible devuelve 422 entrada-ilegible y /api/v1/hallazgos y /api/v1/entradas responden 200", async () => {
       const recorrido = preparar();
       const ilegible = copiarEscenario("v3-entradas-ilegible");
       try {

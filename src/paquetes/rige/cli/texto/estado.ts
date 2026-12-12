@@ -1,4 +1,4 @@
-import type { RespuestaEstado, RespuestaEstadoCli } from "../../aplicacion/respuestas";
+import type { RespuestaEstadoEsquema, RespuestaEstadoCli } from "../../aplicacion/respuestas";
 import {
   type ContextoPresentacion,
   pintar,
@@ -8,7 +8,7 @@ import {
 } from "./formato";
 
 export function renderizarEstado(
-  r: RespuestaEstadoCli | RespuestaEstado,
+  r: RespuestaEstadoCli | RespuestaEstadoEsquema,
   c: ContextoPresentacion,
   conPie = true
 ): string {

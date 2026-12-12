@@ -13,15 +13,15 @@ export const versionRige = "2.0.0" as const;
 
 export type { RespuestaEstadoCli };
 
-export interface RespuestaEstado {
+export interface RespuestaEstadoEsquema {
   readonly esquema: typeof versionEsquemaSalida;
   readonly versionRige: typeof versionRige;
   readonly almacen: EstadoAlmacen;
 }
 
-export type RespuestaPreparacion = RespuestaEstado;
+export type RespuestaPreparacion = RespuestaEstadoEsquema;
 
-export function respuestaEstado(almacen: EstadoAlmacen): RespuestaEstado {
+export function respuestaEstado(almacen: EstadoAlmacen): RespuestaEstadoEsquema {
   return { esquema: versionEsquemaSalida, versionRige, almacen };
 }
 
