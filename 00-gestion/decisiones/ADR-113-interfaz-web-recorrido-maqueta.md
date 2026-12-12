@@ -1,6 +1,6 @@
 # ADR-113 — Interfaz web: recorrido por proyecto y sistema visual sobrio
 
-- Estado: aceptado (13/11/2026), con las modificaciones del 13/11
+- Estado: reemplazado por ADR-117 / ADR-118 (11/12/2026)
 - Fecha: 11/11/2026
 - Reemplaza: la parte de diseño visual y de navegación de ADR-110 (se conserva E-A: estilos locales en `/estilos.css` y CSP `style-src 'self'`)
 - Capítulos afectados: IX (interfaz), XIII (inventario), manual §6 y §8

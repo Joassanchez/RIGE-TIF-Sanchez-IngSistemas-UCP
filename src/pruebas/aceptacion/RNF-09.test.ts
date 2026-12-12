@@ -56,7 +56,7 @@ describe("RNF-09 CA-1", () => {
 
 describe("RNF-09 CA-2", () => {
   const estado = prepararServidor();
-  test("solo GET se atiende, incluidos HEAD y OPTIONS reales", async () => {
+  test("rechaza con 405 los métodos distintos de GET y acota POST a /api/v1/resoluciones", async () => {
     const { puerto } = estado();
     for (const metodo of ["POST", "PUT", "DELETE", "HEAD", "OPTIONS"]) {
       const respuesta = await solicitar(puerto, { ruta: "/", metodo });

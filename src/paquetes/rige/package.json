@@ -1,6 +1,6 @@
 {
   "name": "@rige/rige",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "dependencies": { "@rige/contratos": "workspace:*", "jsonc-parser": "3.3.1" }

@@ -9,7 +9,7 @@ export type { CredencialDetectada, RespuestaCredenciales, SobreAlmacen } from "@
 export type { Resultado } from "../dominio/resultado";
 export { localizacion };
 
-export const versionRige = "1.0.0" as const;
+export const versionRige = "2.0.0" as const;
 
 export type { RespuestaEstadoCli };
 

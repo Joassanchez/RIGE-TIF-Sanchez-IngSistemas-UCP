@@ -2,46 +2,34 @@
 
 ### IX.2.1 · Del modelo del dominio al almacén
 
-RF-17 exige recuperar una Resolución fechada con los mismos valores, procedencias y Declaraciones desplazadas. Se aplican contenidos de bases de datos en el modelo híbrido, la transacción de guardado y la retención. Se adopta un modelo híbrido: Proyecto, Resolución y Entrada de configuración leída ocupan tablas; el resto se representa en el documento JSON. La especialización de Agente corresponde al modelo del dominio (III.2).
+RF-17 exige recuperar una Resolución fechada con los mismos valores, procedencias y Declaraciones desplazadas. Se adopta un modelo híbrido que reparte los conceptos del dominio (III.2) según su soporte:
 
-- Proyecto → `proyecto`; Resolución → `resolucion` y su documento.
+- Tablas relacionales en SQLite: `proyecto` (Proyecto, identificado por ruta canónica), `resolucion` (Resolución con instante, herramienta, versiones y huella SHA-256 conjunta de Entradas) y `entrada_leida` (Entrada de configuración leída).
 
-- Entrada de configuración leída → `entrada_leida` y `entradas`.
+- Documento JSON versionado dentro de `resolucion`: agrupa `entradas` (detalle de Entradas), `valores` y `eliminadas` (Elementos, Declaraciones y procedencias) y `noResueltas` (Referencias no resueltas). Incluye `sustituciones` (tipo, origen y condición, sin contenido literal), `contexto` (con `worktree` para reconstruir consultas sin releer el disco) y `reglas` (plantillas de explicación de precedencia). Agente y Regla de permiso se derivan al leer el documento.
 
-- Elemento → `valores`; Agente se deriva al leer.
+- Cálculo en vivo sin persistir en SQLite: Hallazgos y posibles credenciales literales sobre el Proyecto actual.
 
-- Declaración y procedencia → rastros de `valores` y `eliminadas`; referencias pendientes → `noResueltas`.
-
-- Sustitución → `sustituciones` de las declaraciones.
-
-- Contexto → `contexto`; plantillas explicativas → `reglas`. Regla de permiso se deriva al leer.
-
-- Hallazgo → cálculo en vivo sobre el proyecto actual.
-
-La ruta canónica identifica al Proyecto, cada Resolución registra instante, herramienta, versiones y resumen de Entradas, y el árbol de trabajo se guarda en `contexto.parametros.worktree` para reconstruir consultas guardadas sin releer archivos. La Figura 8 muestra tablas, claves, restricciones SQL e índices del esquema (guiones en el Anexo I, A.I.10).
+La Figura 8 muestra tablas, claves, restricciones SQL e índices del esquema (guiones en el Anexo I, A.I.10). Los disparadores bloquean actualizaciones sobre `resolucion` y `entrada_leida` para preservar la inmutabilidad histórica de cada instantánea guardada.
 
 ![](../figuras/cap-09/figura-modelo-datos-v2.png)
 
 *Figura 8. Modelo de datos del almacén: tablas, claves y multiplicidades. Fuente: elaboración propia sobre los guiones de esquema del almacén.*
 
-Los disparadores rechazan actualizaciones de Resoluciones y Entradas leídas; cada entrada admite las condiciones `observada`, `no_observada`, `definida` o `no_definida` (restringida en ejecución a las tres primeras).
-
 ### IX.2.2 · Ciclo de vida y versionado
 
-Solo la web guarda Resoluciones al analizar; `comparar` y `recientes` leen las guardadas. La web analiza las Entradas actuales y reutiliza la última Resolución del Proyecto si coinciden el resumen y la serialización canónica del documento completo. En otro caso guarda una nueva. Comparar el documento completo contempla cambios en la instalación de OpenCode detectada con las mismas entradas. Por ejemplo, si OpenCode deja de estar en el `PATH`, la versión pasa a no determinada. La comparación canónica conserva el orden de arreglos y prescinde del orden de propiedades de objetos.
+El acceso al almacén queda acotado por operación. Solo la ruta `POST` de la API web escribe Resoluciones al analizar; `servir`, `comparar`, `recientes` y `estado` consultan el almacén, mientras las seis consultas de Proyecto por CLI resuelven en memoria sin abrir SQLite. El caso de uso de análisis lee las Entradas actuales y reutiliza la última Resolución del Proyecto si coinciden la huella SHA-256 conjunta y la serialización canónica del documento completo. En otro caso inserta una nueva Resolución. Comparar el documento completo detecta cambios en la instalación de OpenCode con las mismas Entradas, como una versión que pasa a no determinada al salir del `PATH`. La comparación canónica conserva el orden de los arreglos y prescinde del orden de propiedades en los objetos.
 
-La retención conserva las últimas 20 Resoluciones por Proyecto. En la transacción de guardado se eliminan las restantes, ordenadas por instante y, ante empate, por identificador, de mayor a menor. La comparación entre dos Resoluciones guardadas del mismo Proyecto informa cambios de valor y procedencia por Agente y clave.
+Para calcular la huella SHA-256 conjunta sin persistir contenido sensible, las variables de entorno que ubican un Archivo de configuración inciden mediante las Entradas halladas. `OPENCODE_CONFIG_CONTENT` y `OPENCODE_PERMISSION` constituyen Entradas de configuración que aportan la huella de su contenido al conjunto sin guardar su texto. Las Sustituciones aportan únicamente tipo, origen y condición al documento y a la huella conjunta.
 
-Las variables que ubican una vía inciden a través de las Entradas de archivo halladas. `OPENCODE_CONFIG_CONTENT` y `OPENCODE_PERMISSION` constituyen Entradas: aportan la huella de su contenido al resumen conjunto, con resumen individual nulo. Las sustituciones aportan tipo, origen y condición, sin contenido, al documento y al resumen conjunto.
+La retención conserva las últimas 20 Resoluciones por Proyecto. En la transacción de guardado se eliminan las restantes, ordenadas por instante y ante empate por identificador, de mayor a menor. La comparación entre dos Resoluciones guardadas del mismo Proyecto informa cambios de valor y procedencia por Agente y clave.
 
-El esquema del almacén y el formato del documento tienen versión 2, con numeraciones independientes de RIGE y del esquema de salida. Se descarta un número de versión único para aislar el contrato de salida que consumen los agentes frente a cambios internos del almacén (Anexo III, A.III.3). `bun run esquema` aplica los guiones explícitamente y es idempotente. Los documentos anteriores requieren repetir el análisis.
+El esquema del almacén y el formato del documento llevan versión 2, con numeraciones independientes de RIGE y del esquema de salida (Anexo III, A.III.3). El comando `esquema` aplica los guiones en forma explícita e idempotente. Las operaciones de almacén rechazan esquemas o documentos incompatibles sin migración automática; `estado` por CLI informa esa situación sin crear la base.
 
-Además de `esquema`, las operaciones que usan el almacén son `servir`, `comparar`, `recientes` y `estado`. Las tres primeras abren y verifican el almacén; ante un esquema ausente o incompatible devuelven `almacen-sin-esquema`. La lectura también rechaza documentos de formato incompatible. `estado` por CLI consulta existencia y esquema sin crear la base; si falta el esquema informa `versionEsquema: null` y termina con código 0.
-
-Las seis consultas de proyecto por CLI resuelven en memoria y prescinden del almacén; se descarta persistirlas en SQLite para evitar bloqueos y latencia ante invocaciones paralelas de agentes. En las operaciones de almacén, SQLite activa claves foráneas y concurrencia en modo WAL, que admite lectores simultáneos con la escritura web. Además, `secure_delete = ON` sobrescribe con ceros los documentos JSON eliminados al rotar la retención, como resguardo adicional ante eventuales valores literales declarados (III.4; XI.5.1).
+Para acelerar consultas reiteradas sobre Resoluciones guardadas en la sesión web, la capa `aplicacion` mantiene un caché LRU en memoria con tope de cinco lecturas por identificador. Cada operación de guardado invalida las lecturas en caché de ese Proyecto después de confirmar la escritura y la rotación en SQLite, para evitar servir Resoluciones recién eliminadas por la retención. En las operaciones de disco, SQLite activa claves foráneas, espera hasta 5000 ms ante contención y opera en modo WAL con lectores simultáneos a la escritura web. Por seguridad adicional, `secure_delete = ON` sobrescribe con ceros los documentos JSON eliminados al rotar la retención frente a eventuales valores literales declarados (III.4; XI.5.1).
 
 ### IX.2.3 · Alternativas descartadas
 
-Se descarta persistir respuestas particulares porque pierden la Resolución recuperable del dominio. El modelo relacional completo duplica la estructura del núcleo y exige migraciones ante cambios del rastro; el híbrido cede consultas de Elementos en SQL y exige versionar el documento (Anexo III, A.III.3). Este diseño responde al aislamiento de `nucleo` (IX.1.1): como el núcleo ignora la persistencia, `rige` serializa el documento JSON versionado sin acoplar tablas relacionales a OpenCode ni condicionar un segundo adaptador. A su vez, la clave por ruta canónica y la retención acotan el historial a resoluciones por proyecto y mantienen fuera las relaciones entre elementos diferidas en `RF-13` (III.4; XI.4).
+Se descarta persistir respuestas particulares porque pierden la Resolución recuperable del dominio. El modelo relacional completo duplica la estructura del dominio y exige migraciones ante cambios del rastro; el híbrido cede consultas de Elementos en SQL y exige versionar el documento (Anexo III, A.III.3). Como `dominio` ignora la persistencia (IX.1.1), el documento JSON versionado evita acoplar tablas relacionales a OpenCode; incorporar un segundo adaptador sobre el mismo Proyecto exige diferenciar la herramienta en la clave de retención y deduplicación (XI.1.3).
 
-El límite de retención procede de RF-17 CA-3, validado con la referente. Se descartan la retención ilimitada por su crecimiento y la retención por antigüedad porque deja sin acotar el volumen por Proyecto (Anexo III, A.III.3).
+Se descartan un número de versión único, que acoplaría el contrato de salida CLI a cambios del almacén, y persistir las consultas de Proyecto por CLI, que introduciría bloqueos ante invocaciones paralelas de agentes. Queda descartado igual el caché por huella de Entradas en reemplazo del análisis directo en disco. El límite de 20 Resoluciones procede de RF-17 CA-3, validado con la referente; se descartan la retención ilimitada por su crecimiento y la retención por antigüedad porque deja sin acotar el volumen por Proyecto (Anexo III, A.III.3).

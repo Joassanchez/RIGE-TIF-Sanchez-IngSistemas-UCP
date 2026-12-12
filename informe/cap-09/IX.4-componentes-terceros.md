@@ -1,16 +1,18 @@
 ## IX.4 · Componentes de terceros
 
-Las dependencias fijan versiones exactas y se instalan con el archivo de bloqueo. Se admiten dependencias de ejecución usadas por OpenCode en igual versión. La Tabla 46 recoge el inventario de componentes incorporados al producto en `v1.0.0` (revisión `606fb04`, Anexo I, A.I.10), mientras el Anexo III (A.III.11, Tabla A.III.45) lista los componentes de desarrollo y verificación no distribuidos.
+Las dependencias fijan versiones exactas mediante archivo de bloqueo. La política de incorporación admite en el paquete principal (`@rige/rige`) las dependencias de ejecución usadas por OpenCode en igual versión y acota las dependencias de interfaz al paquete `@rige/ui`, cuya compilación genera activos embebidos sin conexión. La Tabla 46 reúne el código atribuido, las dependencias de ejecución incorporadas al producto en la versión 2.0.0 y el entorno prerrequisito necesario para ejecutarlo (Anexo I, A.I.10). En contraste, las herramientas de compilación, tipado y verificación que quedan fuera del artefacto ejecutado (entre ellas TypeScript 7.0.2, las definiciones de tipos y `playwright-core` 1.65.2) constan en el Anexo III (A.III.11, Tabla A.III.45).
 
 | **Componente** | **Versión** | **Licencia** | **Forma de incorporación** | **Motivo de la elección** |
 |---|---|---|---|---|
-| Evaluador de permisos de OpenCode, seis funciones | 1.18.25 | MIT (OpenCode, 2026) | Extracción en `vendor/`, aviso MIT, firmas adaptadas, cambios y SHA-256 | Coincidencia del evaluador con OpenCode sin ejecutar el binario (Anexo III, Tabla A.III.44) |
-| Objetos y descripciones de agentes nativos | 1.18.25 | MIT (OpenCode, 2026) | Extracciones `agentes-nativos.ts` y `textos-agentes.ts` en `vendor/`, con cabecera de aviso MIT y SHA-256 en `PROCEDENCIA.md` | Las reglas nativas de cada agente forman parte de la cadena que decide un permiso; transcribirlas a mano abre divergencias con OpenCode |
-| Metadatos de agentes nativos | 1.18.25 | MIT (OpenCode, 2026) | Transcripción en `valores-implicitos.ts` | Valores implícitos ausentes de los archivos de OpenCode que RF-06 debe mostrar |
-| `jsonc-parser` | 3.3.1 | MIT (Microsoft, s. f.-b) | Dependencia del adaptador | Analizador que determina las posiciones y los errores de análisis de OpenCode |
-| Bun | 1.3.14 | Código propio MIT; JavaScriptCore LGPL-2 (Oven, s. f.-a) | Prerrequisito separado | Mismo motor con el que se compila OpenCode (IX.1.2) |
-| SQLite integrado en Bun | 3.53.0, Ubuntu y Windows según README y manual | Dominio público (Hipp, s. f.) | Módulo de Bun | Integrado en Bun, sin prerrequisito adicional, con esquema creado por guion, frente a archivos sin esquema o a un motor cliente-servidor |
+| Evaluador de permisos y agentes nativos de OpenCode | 1.18.25 | MIT (OpenCode, 2026) | Copia atribuida en carpeta de terceros, con aviso MIT y verificación de integridad por SHA-256 | Coincidencia exacta del evaluador y de las reglas nativas con OpenCode sin ejecutar el binario (Anexo III, Tabla A.III.44) |
+| Metadatos de agentes nativos | 1.18.25 | MIT (OpenCode, 2026) | Transcripción tipada dentro del adaptador | Valores implícitos definidos en el código fuente de OpenCode (ausentes de los archivos de configuración del usuario) que RF-06 debe mostrar |
+| `jsonc-parser` | 3.3.1 | MIT (Microsoft, s. f.-b) | Dependencia del adaptador de OpenCode en `@rige/rige` | Analizador que determina las posiciones y los errores de análisis de OpenCode |
+| `react` y `react-dom`[^1] | 19.3.1 | MIT (Meta Platforms, s. f.) | Dependencia de `@rige/ui`, compilada en activos embebidos sin conexión | Interfaz local reactiva y mantenible frente a DOM manual y HTML sin JavaScript (IX.1.2) |
+| Bun | 1.3.14 | Código propio MIT; JavaScriptCore LGPL-2 (Oven, s. f.-a) | Prerrequisito separado (instalado por el usuario) | Mismo motor con el que se compila OpenCode (IX.1.2) |
+| SQLite integrado en Bun | 3.53.0 | Dominio público (Hipp, s. f.) | Módulo integrado en el entorno de ejecución | Motor embebido sin prerrequisito adicional (IX.1.3) |
 
-*Tabla 46. Componentes de terceros incorporados al producto, con versión, licencia, forma de incorporación y motivo. Fuente: elaboración propia sobre los archivos de licencia y el registro de fuentes.*
+*Tabla 46. Componentes de terceros de ejecución y entorno prerrequisito de RIGE, con versión, licencia, forma de incorporación y motivo. Fuente: elaboración propia sobre los archivos de licencia y el registro de fuentes.*
 
-`v1.0.0` excluye los archivos generales `LICENSE` y `NOTICE`; la copia de OpenCode conserva su licencia y avisos en `vendor/` (RNF-10). La licencia propia se agrega al publicar (VIII.1). La licencia MIT exige conservar el aviso de autoría y el texto de la licencia en las copias, como hace `vendor/` (VIII.1).
+Bun se instala por separado como prerrequisito y queda fuera de la distribución de RIGE. Por ese motivo, la licencia LGPL-2 de JavaScriptCore evita imponer obligaciones de distribución al producto. Los archivos generales de licencia y avisos en la raíz del proyecto corresponden a la publicación pública (VIII.1). En la entrega técnica actual, la atribución exigida por RNF-10 se cumple conservando el aviso de autoría y el texto MIT de OpenCode en su carpeta atribuida de terceros. Las dependencias MIT de `jsonc-parser` y `@rige/ui` conservan sus manifiestos de licencia en el árbol de instalación y se consolidan en el archivo de avisos al publicar.
+
+[^1]: `react-dom` 19.3.1 incorpora como dependencia transitiva interna `scheduler` 0.28.0, también bajo licencia MIT.

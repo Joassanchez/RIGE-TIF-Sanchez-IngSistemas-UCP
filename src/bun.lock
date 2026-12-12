@@ -12,11 +12,11 @@
     },
     "paquetes/contratos": {
       "name": "@rige/contratos",
-      "version": "1.0.0",
+      "version": "2.0.0",
     },
     "paquetes/rige": {
       "name": "@rige/rige",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "dependencies": {
         "@rige/contratos": "workspace:*",
         "jsonc-parser": "3.3.1",

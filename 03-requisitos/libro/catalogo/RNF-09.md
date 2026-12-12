@@ -8,7 +8,7 @@
 | Categoría (si es no funcional) | Seguridad |
 | Prioridad | Must |
 | Motivo de la prioridad | La escucha en la dirección local no impide que una página abierta en el navegador dirija solicitudes al puerto y lea sus respuestas, que contienen rutas, permisos y nombres de variables. Sin este control se burla la frontera declarada en el apartado I.6.4 |
-| Criterio de aceptación | CA-1: Una solicitud con cabecera Host distinta de 127.0.0.1:<puerto> o localhost:<puerto> se rechaza con cero datos devueltos. CA-2: Una solicitud con método distinto de GET se rechaza, con cero solicitudes aceptadas bajo esa condición. CA-3: El conteo de cabeceras que habilitan el acceso desde otro origen es cero en todas las respuestas |
+| Criterio de aceptación | CA-1: Una solicitud con cabecera Host distinta de 127.0.0.1:<puerto> o localhost:<puerto> se rechaza con cero datos devueltos. CA-2: Una solicitud con método distinto de GET se rechaza con estado 405, salvo POST /api/v1/resoluciones sujeto a validación de Origin (si está presente) y Content-Type: application/json. CA-3: El conteo de cabeceras que habilitan el acceso desde otro origen es cero en todas las respuestas |
 | Trazabilidad | apartado I.6.4; acta del 26/09/2026, decisión L-04; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026) |
 | Estado de validación | Validado |
 | Iteración prevista | 1 |
