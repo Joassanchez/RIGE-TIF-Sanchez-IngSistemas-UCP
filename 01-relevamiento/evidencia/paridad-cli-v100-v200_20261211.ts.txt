@@ -1,0 +1,66 @@
+// Compara la CLI medida el 14/11/2026 (606fb04, v1.0.0) con la CLI actual (2.0.0)
+// sobre todos los escenarios de MANIFIESTO.json, en --json y --texto.
+// Uso: bun comparar-cli.ts <src-actual> <src-v100> <salida.json>
+import { mkdirSync, readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { delimiter, join } from "node:path";
+
+const [actualSrc, v100Src, salidaRuta] = process.argv.slice(2) as [string, string, string];
+const { copiarEscenario } = await import(join(actualSrc, "pruebas/utilidades/escenario.ts"));
+const { crearEntornoAislado } = await import(join(actualSrc, "pruebas/utilidades/entorno-aislado.ts"));
+const { crearInstalacionOpenCode } = await import(join(actualSrc, "pruebas/utilidades/instalacion-opencode.ts"));
+
+const programas = {
+  v100: join(v100Src, "paquetes/rige/arranque/rige.ts"),
+  v200: join(actualSrc, "paquetes/rige/arranque.ts"),
+};
+const base = mkdtempSync(join(tmpdir(), "rige-paridad-"));
+const instalacion = join(base, "instalacion-falsa");
+crearInstalacionOpenCode(instalacion, "1.18.25");
+
+const manifiesto = JSON.parse(readFileSync(join(actualSrc, "pruebas/escenarios/MANIFIESTO.json"), "utf8"));
+const normalizar = (s: string) => s.replaceAll('"versionRige":"2.0.0"', '"versionRige":"1.0.0"');
+
+async function correr(programa: string, args: string[], cwd: string, env: Record<string, string>) {
+  const p = Bun.spawn([process.execPath, programa, ...args], { cwd, env, stdout: "pipe", stderr: "pipe" });
+  const [salida, error] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
+  return { codigo: await p.exited, salida, error };
+}
+
+const resultados: any[] = [];
+let total = 0, iguales = 0;
+for (const esc of manifiesto.escenarios) {
+  const e = copiarEscenario(esc.id);
+  const variables = { ...crearEntornoAislado(join(e.raiz, "hogar"), {}), ProgramData: join(e.raiz, "administrada") };
+  const comandos: string[][] = [["agentes"], ["entradas"], ["hallazgos"], ["hallazgos", "--explicar"]];
+  for (const a of esc.agentes ?? []) {
+    comandos.push(["valores", "--agente", a], ["reglas", "--agente", a]);
+    for (const k of esc.claves ?? []) comandos.push(["valores", "--agente", a, "--clave", k]);
+  }
+  for (const q of esc.consultas ?? []) {
+    const base = ["permiso", "--agente", q.agente, "--herramienta", q.herramienta, "--objetivo", q.objetivo];
+    comandos.push(base, [...base, "--explicar"]);
+    if (q.sujeto) comandos.push(["permiso", "--agente", q.agente, "--sujeto", q.sujeto, "--objetivo", q.objetivo]);
+  }
+  const envs: Record<string, Record<string, string>> = {};
+  for (const [nombre, programa] of Object.entries(programas)) {
+    const almacen = join(e.raiz, `almacen-${nombre}`);
+    mkdirSync(almacen);
+    const pathActual = process.env.PATH ?? process.env.Path ?? "";
+    envs[nombre] = { ...crearEntornoAislado(join(e.raiz, "hogar"), { ...process.env, PATH: instalacion + delimiter + pathActual }),
+      ...variables, RIGE_ALMACEN: almacen, BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0", RIGE_PUERTO: "1" };
+    const r = await correr(programa, ["esquema"], e.proyecto, envs[nombre]!);
+    if (r.codigo !== 0) throw new Error(`esquema ${nombre} ${esc.id}: ${r.error}`);
+  }
+  for (const cmd of comandos) for (const formato of ["--json", "--texto"]) {
+    const args = [...cmd.slice(0, 1), "--proyecto", e.proyecto, ...cmd.slice(1), formato];
+    const [a, b] = await Promise.all([correr(programas.v100, args, e.proyecto, envs.v100!), correr(programas.v200, args, e.proyecto, envs.v200!)]);
+    const igual = a.codigo === b.codigo && a.salida === normalizar(b.salida) && a.error === normalizar(b.error);
+    total++; if (igual) iguales++;
+    if (!igual) resultados.push({ escenario: esc.id, args: [...cmd, formato], v100: a, v200: b });
+  }
+  process.stderr.write(`${esc.id}: ${comandos.length * 2} casos\n`);
+  e.borrar();
+}
+writeFileSync(salidaRuta, JSON.stringify({ total, iguales, diferencias: resultados }, null, 2));
+console.log(`total ${total} · iguales ${iguales} · distintos ${total - iguales}`);
