@@ -11,7 +11,7 @@ Cada entrada conserva la deliberación completa que el Artículo 21.º excluye d
 | D-03, D-05, D-10, D-11, D-12, D-14, D-16 | I.3, II.2–II.3 | Históricas, reemplazadas por D-41 (parámetros del diseño manual previo con personas: piloto, intervalo, muestra, dos formas, comandos nativos, agrupación C-2–C-4 y referente) | Opciones manuales previas de ese diseño | Reemplazadas al pasar de medición manual con personas a procedimiento delegado con agentes (D-41) |
 | D-04 | I.3.3 | Aplicar Kendall y Kendall a tipos de decisión sobre configuración | Estructura jerárquica de EMSA | La organización queda fuera de implantación; la frontera es el entorno individual |
 | D-06 | I.3.5 | Incorporar el evaluador de permisos bajo licencia MIT | Reimplementar desde la documentación | La documentación describe un modelo incompleto del mecanismo (A.I.3) |
-| D-07 | I.4.1 | Asociar solo al ODS 8, meta 8.2 | Sumar ODS 9, meta 9.5 | Meta genérica de cualquier software, sin diferencialidad |
+| D-07 | I.4.1 | Asociar solo al ODS 8, meta 8.2, con indicador propio de productividad del procedimiento delegado | Sumar ODS 9, meta 9.5 | La meta 9.5 carece de un indicador cuya variación pueda atribuirse al proyecto (motivo precisado el 12/12/2026) |
 | D-08 | I.6.1 | Adoptar al agente como eje de representación | Organizar por archivo | El efecto se manifiesta por agente; quien ingresa al proyecto desconoce los archivos |
 | D-09 | I.6.6 | Maqueta v0 de baja fidelidad | Maqueta de alta fidelidad | Una maqueta cerrada modera la crítica temprana del flujo |
 | D-13 | II.2.2 | Relevar incidencias con filtro por título | Cuerpo completo por API | Volumen inabordable a mano; se declara la subcobertura |
@@ -68,7 +68,7 @@ Cada entrada conserva la deliberación completa que el Artículo 21.º excluye d
 | D-66 | I.3, IV.3 | Reorientar problema hacia verificabilidad de permisos sin efecto (post-atribución) | Insistir en atribución o en costo de tokens | Atribución dio 0/54 con `build`; fallo real está en declaraciones inertes |
 | D-67 | III.5, I.6 | Detectar versión de OpenCode leyendo manifiesto en `PATH` sin ejecutarlo; indeterminable advierte | Ejecutar `opencode --version` o bloquear sin manifiesto | Ejecutar escribe config global (contra I.6.5/III.4); bloquear impide usos válidos |
 | D-68 | III.5 | RF-09 advierte sobre cualquier regla nativa (denegación o confirmación) debilitada | Solo denegaciones o hallazgo separado | Una confirmación (`.env`) anulada sufre idéntico mecanismo silencioso |
-| D-69 | I.1 | Tratar adopción de agentes y volumen como antecedente; presión competitiva sin verificar | Presión como desencadenante subordinado | Presión es anterior e independiente de la disfunción y carece de dato (04/11) |
+| D-69 | I.1 | Tratar adopción de agentes y volumen como antecedente; presión competitiva y exigencia normativa sin verificar; obsolescencia tecnológica (cadencia de OpenCode) como riesgo de mantenimiento | Presión como desencadenante subordinado | Presión es anterior e independiente de la disfunción y carece de dato (04/11); sin norma aplicable; la cadencia no origina el proyecto (12/12/2026) |
 | D-70 | I.2, I.3 | Tabla cerrada resultado→veredicto previa; OE-4 exige «Criterio cumplido» y conformidad | Prosa libre o medir solo ejecución | Evita ajustar lectura tras observar los datos (04/11) |
 | D-71 | I.3.3 | Organizar diagnóstico por decisión, actor, información y consecuencia | Tabla por niveles | Niveles priorizaban consulta resuelta sin error (`0/54`) e ignoraban verificación (04/11) |
 | D-72 | Anexos | Consolidar anexos en tres (I relevamiento, II dominio, III otros; catálogo en III) | Mantener siete anexos | Cumple estructura única exigida por lista formal de la cátedra |
@@ -107,7 +107,7 @@ Esta sección reúne el detalle que los Capítulos III, IV, V y X consignan en u
 
 ### Fronteras de ingeniería del apartado III.4
 
-Las exclusiones de la Tabla A.III.3 responden a una imposibilidad técnica o a la frontera individual del sistema declarada en el apartado I.6.4, antes que a una expectativa de la organización. Las adopta el autor como decisiones de ingeniería y constan en el acta del 26/09/2026 y en el correo de la referente del 17/11/2026 (Anexo II, A.II.1).
+Las exclusiones de la Tabla A.III.3 responden a una imposibilidad técnica o a la frontera individual del sistema declarada en el apartado I.6.4, antes que a una expectativa de la organización. Las adopta el autor como decisiones de ingeniería. En el correo del 17/11/2026, la referente confirma la configuración administrada (C8) y recibe por primera vez, en C10, los permisos de sesión con `experimental.primary_tools` y las topologías con `core.worktree` (Anexo II, A.II.1).
 
 | **Qué se incluye** | **Qué queda fuera** | **Fundamento** |
 |---|---|---|

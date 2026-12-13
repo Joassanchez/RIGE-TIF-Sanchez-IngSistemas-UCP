@@ -15,12 +15,24 @@ Tres cosas, en este orden:
 
 ## 2. Criterios de esta pasada
 
-**Extensión: menos es mejor.** La meta es bajar palabras en todos los apartados. Ningún apartado crece salvo que cubra un hueco que pide la consigna.
+**Extensión: consecuencia, no meta.** Corregido el 12/12/2026, después del Cap. I. Recortar por cumplir una meta de palabras borró contenido que estaba bien: la configuración implícita y nativa de I.1.1, el dato 130 de 138 y la cláusula de las reglas nativas. Las palabras se informan, pero **ninguna decisión se toma para llegar a un número**. Se prefiere **reescribir mejor** antes que eliminar. Se elimina solo lo que está **repetido** o es **historia del proceso**.
 
-**Prueba del aporte (por párrafo).** Cada párrafo se somete a una pregunta: *si se quita, ¿el capítulo deja de responder algo que pide la consigna, o el tribunal pierde un fundamento que necesita?*
-- **Sí** → queda, en la forma más corta posible.
-- **No, pero es evidencia o detalle que respalda** → pasa a un anexo y el cuerpo remite en una línea.
-- **No** → sale. Ejemplo marcado por el autor: «Antecedente de la delegación» en I.1.3.
+**Control de lo que se elimina.** Toda eliminación propuesta pasa cuatro preguntas, y el resultado figura en la propuesta, en la columna «Qué se pierde»:
+1. **¿Es el único lugar del informe que lo dice?** Se busca con `grep` en `informe/` y en los anexos. Si es el único, **no sale**: se reescribe o se mueve con su remisión.
+2. **¿Lo cita otro lugar?** Se buscan las remisiones entrantes, por ejemplo «(I.1.1)» o «(I.3.2)». Si alguien lo cita, sale solo si se reapunta la remisión en el mismo cambio.
+3. **¿Responde la pregunta de la consigna o una pregunta probable del tribunal?** Si responde, queda.
+4. **¿Es un concepto básico que el lector necesita para entender lo que sigue?** Si lo es, queda, aunque parezca obvio. Ejemplos: que OpenCode agrega configuración propia, que rige la última regla, que el agente comprueba leyendo.
+
+Solo sale lo que responde «no» a las cuatro. Lo dudoso **queda** y se marca para que decida el autor.
+
+**Prueba del aporte (por párrafo).** Se aplica después del control anterior:
+- **Aporta y está bien escrito** → queda tal cual. No se reescribe lo que funciona.
+- **Aporta pero se entiende mal o sobreexplica** → se reescribe, conservando cada dato y cada idea.
+- **Repite algo que se desarrolla en otro lugar** → queda una línea con la remisión a ese lugar.
+- **Es evidencia o detalle de método** → pasa a un anexo con su remisión. Se verifica que el anexo lo contenga.
+- **No aporta** (historia del proceso, antecedente sin función) → sale. Ejemplo marcado por el autor: «Antecedente de la delegación» en I.1.3.
+
+**Auditoría de lo eliminado** (después de redactar, antes de dar el capítulo por cerrado). Un subagente compara el texto anterior con el nuevo (`git diff`). Por cada oración que desapareció dice dónde está ahora: en otro apartado del capítulo, en otro capítulo o anexo (con su ubicación), o en ningún lado. Todo lo que quedó «en ningún lado» va al autor con la recomendación de restituirlo o no.
 
 **Qué va en el cuerpo:** lo que responde la pregunta de la consigna para ese apartado. Contexto, historia del proceso, salvedades repetidas, cifras secundarias y detalles de método van al anexo o salen.
 
@@ -40,7 +52,7 @@ Lo que no se sostiene se corrige o sale.
 
 **Enfoque:** si un apartado responde mal a la consigna, o se defiende mejor con otro eje, se propone el cambio de enfoque con su alternativa.
 
-**Mostrar lo que mejora:** la propuesta trae, por párrafo, una de cuatro acciones (*queda*, *se acorta*, *pasa a anexo*, *sale*), con las palabras antes y la meta después.
+**Mostrar lo que mejora:** la propuesta trae, por párrafo, la acción (*queda*, *se reescribe*, *remite*, *pasa a anexo*, *sale*), el motivo y, en *sale* y *remite*, qué se pierde y dónde sigue estando.
 
 ## 3. Mapa global de responsabilidades
 
@@ -55,20 +67,22 @@ Archivo: [plan-segunda-pasada-mapa.md](plan-segunda-pasada-mapa.md).
 
 | Fase | Quién | Resultado |
 |---|---|---|
-| 1. Diagnóstico | Cuatro subagentes en paralelo, solo lectura | Hallazgos crudos |
-| 2. Propuesta | Ingeniero | Tabla por párrafo (queda, se acorta, pasa a anexo, sale) con palabras antes y meta; qué responde cada apartado y qué no incluye; cambios de enfoque; decisiones con alternativa y recomendación |
+| 1. Diagnóstico | Dos subagentes en paralelo (`critico` y `verificador-consistencia`), solo lectura; `estilo.py` lo corre el ingeniero | Hallazgos crudos |
+| 2. Propuesta | Ingeniero | Tabla por párrafo (queda, se reescribe, remite, pasa a anexo, sale), con «qué se pierde» y el control de las cuatro preguntas para cada eliminación; qué responde cada apartado y qué no incluye; cambios de enfoque; decisiones con alternativa y recomendación |
 | 3. Decisión | Autor | Qué se aplica |
-| 4. Redacción y control | `redactor` con ficha en `.trabajo/fichas-redaccion/`; `wc -w`, `python tools/estilo.py --detalle`; `critico` sobre el texto nuevo | Texto mejorado |
+| 4. Redacción y control | `redactor` con ficha en `.trabajo/fichas-redaccion/`; `wc -w`, `python tools/estilo.py --detalle`; **auditoría de lo eliminado** (§2) hecha por el ingeniero con `git diff`; `critico` sobre el texto nuevo solo si hubo cambios de enfoque | Texto mejorado y lista de lo perdido para el autor |
 | 5. Explicación | Ingeniero, en el chat | Capítulo explicado desde cero; preguntas del tribunal en `.trabajo/estudio/estudio-informe.md` |
 | 6. Cierre | Ingeniero | Menciones de otros capítulos al §6 de este plan; D-nn a A.III.1; palabras antes y después; borrador de bitácora con declaración de IA; consumo |
 
-Los cuatro subagentes del diagnóstico:
-- **`critico`:** argumentos débiles, enfoques que conviene cambiar, preguntas probables del tribunal.
-- **`estilo`:** sobreexplicación, frases largas, jerga, párrafos que no pasan la prueba del aporte y meta de palabras.
+Esquema reducido desde el Cap. III (fijado el 12/12/2026 por el autor, tras el Cap. II, que consumió cerca de la mitad de una cuota con resultados redundantes):
+- **`critico`:** argumentos débiles, enfoques que conviene cambiar, preguntas probables del tribunal y afirmaciones técnicas dudosas.
 - **`verificador-consistencia`:** contraste con el mapa global (§3); repeticiones, contradicciones y remisiones rotas.
-- **`verificador-fuentes`:** cifras contra la evidencia, más el contraste técnico contra `src/` y el tag de OpenCode.
+- **Estilo:** `python tools/estilo.py --detalle` y `wc -w`, corridos por el ingeniero; sin subagente `estilo`.
+- **`verificador-fuentes`:** solo para cifras nuevas o cambiadas en la redacción, con una misión acotada a esas cifras.
+- **Anexos:** solo las partes que el capítulo cita, por verdad y remisiones; sin pasada de estilo.
+- **Consumo:** el ingeniero estima el costo antes de lanzar y lo informa al cierre.
 
-Gemini (agy) se usa solo para verificar hechos en los Caps. II y VI.
+Gemini (agy) en modo sin pantalla no lee el repositorio (le falta permiso de terminal); no se usa salvo que el autor autorice otra configuración.
 
 ## 5. Orden y tablero
 
@@ -76,10 +90,10 @@ Los anexos se revisan junto con el capítulo que más los usa.
 
 | # | Capítulo | Anexos que lo acompañan | Palabras antes (cuerpo) | Diagnóstico | Propuesta | Redacción | Explicación | Cerrado |
 |---|---|---|---|---|---|---|---|---|
-| 0 | Mapa global | — | — | | | | | |
-| 1 | I | — | 5626 | | | | | |
-| 2 | II | Anexo I | 4265 | | | | | |
-| 3 | III | Anexo II; A.III.6 a A.III.8 | 3533 | | | | | |
+| 0 | Mapa global | — | — | Hecho 12/12 (ahorro estimado ≈7400, 16 %; 17 contradicciones en §D) | — | — | — | Sí |
+| 1 | I | — | 5626 | Hecho 12/12 | Aprobada «todo lo recomendado» (12/12) | Hecha 12/12: 5626 → 4608 (−18 %); crítico aplicado | No (decisión del autor) | Sí, 12/12, sin auditoría de lo eliminado ni explicación (decisión del autor) |
+| 2 | II | Anexo I | 4272 | Hecho 12/12 (sin Gemini: agy headless sin permisos de lectura) | Aprobada «todo lo recomendado» (12/12); D1, constancia conjunta, queda como está (confirmación de la referente) | Hecha 12/12: 4272 → 4908 (+15 %, por agregados aprobados); Anexo I 13 544 → 13 758; auditoría de lo eliminado hecha | No (decisión del autor) | Sí, 13/12: sin crítico final; n.º 38351 queda sin número (decisión del autor) |
+| 3 | III | Anexo II; A.III.6 a A.III.8 | 3533 | Hecho 12/12 (esquema reducido: crítico + consistencia, ≈275 000 tokens) | Aprobada «todo lo recomendado» (12/12); T3 opción (c): texto ya, `src/` con `.trabajo/fichas/2.0.1-sin-uso/F-01` | Hecha 12/12: 3533 → 3393 (−4 %); auditoría de lo eliminado hecha (nada único perdido) | No (decisión del autor) | Sí, 13/12: matriz por sujeto declarada como cobertura del CA-2 de RF-15, que sigue Won't; F-01 no se publica |
 | 4 | IV | — | 2384 | | | | | |
 | 5 | V | — | 3818 | | | | | |
 | 6 | VI | A.III.9 | 5362 | | | | | |
@@ -98,4 +112,84 @@ Anexos al inicio: I 13 544; II 5852; III 13 563 + 6521 (`00-gestion/anexo-III.md
 
 Menciones que hay que ajustar en otro capítulo. Se anotan con su capítulo de destino y no se arreglan fuera de turno.
 
-- (vacío)
+**Desde el Cap. I (12/12/2026):**
+
+**Cap. II** (aplicados el 12/12/2026; en II.2.4 se quitó la remisión en lugar de autorremitir)
+- II.3.3: atribuir cada episodio a su entrevista (1.4 al 29/08; 2.5 y 2.6 al 24/09).
+- II.6 (l. 27): «(I.1.5)», por el mecanismo sin observar en EMSA, pasa a remitir a II.6.3.
+- II.2.4 (l. 53): «(I.3.2)», por la familia incluida conociendo la falla, pasa a remitir a II.2.4. I.3.2 ya no lo dice.
+- II.2.1: deja de remitir a «I.3.2, Tabla 4» por la composición del banco y remite a A.I.1.
+
+**Caps. III, IV y XI**
+- III.4: la Tabla 20 deja de citar «(I.6.5)» como motivo (l. 11, 17 y 18).
+- III.1 (l. 13): las exclusiones remotas y gestionadas ya figuran en I.6.5; verificarlo.
+- IV.3 (l. 21): «(I.3.2)» por la familia conocida pasa a remitir a II.2.4.
+- XI.4 (l. 18): «(I.3.1; II.6.3)» pasa a «(II.6.3)».
+
+**Anexos**
+- A.II.6: la columna «Fuente» de banco, brazo base, éxito declarado falso, guarda, lecturas y no regresión pasa de I.3.2 a A.I.8 o D-41.
+- A.II.6, «Lectura prerregistrada»: «24/10 y 05/11» frente a «regla previa al 22/10»; verificarlo con A.I.8.
+- A.III.11, trazabilidad del Cap. I (l. 460-479): revisar las 16 filas contra el Cap. I nuevo. La l. 469 («adopción… (I.1.3)») pasa a II.3.3; la l. 468, por la respuesta 1.4, ya queda cubierta en I.1.3 a).
+- RF-09 (fichas A.III.6, l. 101 y 103, y `03-requisitos/libro/catalogo/RF-09.md`): el motivo de la prioridad cita «el efecto de seguridad más grave acreditado en el apartado I.1.3» (una línea de permiso amplio que anula la restricción), y el Cap. I ya no lo contiene. Hay que remitir a A.I.3 o a II.6.1.
+- A.III.11 (l. 466): resuelta el 12/12, porque I.1.1 vuelve a nombrar los valores implícitos y las reglas nativas. Antes: ya no nombra los «valores implícitos y reglas nativas» de I.1.1; pasa a remitir a A.I.3. La l. 477 («el error queda oculto en el costo», I.3.1) se queda sin destino.
+- A.I.5 (l. 254): remite a I.3.1 por las cinco consultas semanales, que salieron; pasa a II.3.3.
+- A.I.4, n.º 1: «cuatro de las cuales no son archivos» no tiene respaldo en `config.ts`; según el criterio son cinco o seis.
+- A.I.3, resultado 9, y A.I.10: sin cambios.
+
+**Fuera del informe**
+- `01-relevamiento/opencode/como-funciona.md` (l. 28) dice «en la 1.18.25 decide v2», y es incorrecto: v1 sigue vivo.
+
+**Desde el Cap. II (12/12/2026):**
+
+**Caps. VI, VIII, X, XI y Conclusiones**
+- X.3 (l. 38): «43 versiones con cambios declarados» pasa a «43 cambios confirmados en las notas» (II.3.4; D.6 del mapa).
+- `00-gestion/anexo-III.md` (l. 187), XI.3 (l. 8) y XI.4 (l. 20): «declarados» pasa a «confirmados», como en la fuente (`fuentes.md`, l. 94).
+- VI.1 (l. 26): «La constancia firmada correspondiente queda posterior a la entrega (apartado II.6.2)»; II.6.2 no lo dice. Reapuntar o quitar.
+- VIII.1 (l. 22) y XI.5 (l. 7): citan II.6.2 por la Ley N.º 25.326; pasa a II.5.2 (Tabla 11) y Anexo II, A.II.4.
+- Conclusiones (l. 5): «(II.6.2)» por el mecanismo sin observar en el equipo pasa a «(II.6.3)».
+
+**Anexos**
+- A.III.42 (l. 475): «(I.3.1)» por la introspección que lista reglas pasa a «(I.1.3 a)».
+- A.I.8 desde «Informe de la medición final» y A.I.9 (tarifas): se revisan con el Cap. VI. La Tabla A.I.7 (preguntas → funciones de `v1.0.0`) se revisa con el Cap. III; evaluar si es dato relevado o producto.
+
+**Fuera del informe**
+- `01-relevamiento/opencode/incidencias.md` (l. 33 y 72): «Anexo VI, A.VI.6» pasa a «Anexo I, A.I.6».
+
+**Desde el Cap. III (12/12/2026):**
+
+- VI.2 (l. 9): «Las cinco ampliaciones» pasa a «las seis» con remisión a III.3; «Los siete Must antes provisionales quedan validados el 17/11/2026» contradice III.5 (27 validados el 26/09 y el 01/10): reescribir (D.13 del mapa).
+- Conclusiones (l. 5): enumerar las seis ampliaciones (falta `reglas`) o decir «seis» (D.2).
+- `03-requisitos/libro/catalogo/RF-17.md` (CA-1) y `RNF-07.md` (CA-1): precisar que guarda la web; la línea de comandos resuelve en memoria.
+- Anexo I (l. 137 aprox.): «(I.6.5; III.4)» por las exclusiones de privilegios elevados pasa a «(III.4)».
+- A.III.7, H-01 (l. 297): «cuatro de las cuales no son archivos», igual que A.I.4 n.º 1.
+- `src/`: F-01 (hallazgo «sin uso», opción A) implementada y verificada el 12/12/2026 (1612 pass, 0 fail; decisiones de `task` confirmadas con el binario 1.18.25). **Decisión del autor (13/12/2026): no se publica.** El autor la guarda en la rama `feat/f01-sin-uso` y `src/` vuelve a `2.0.0` en esta rama. El informe describe `2.0.0`: RE-03, III.2.4 y III.4 quedan con «sin referencia declarada» y el límite de `task`. **XI.4:** registrar F-01 como próxima evolución (criterio, verificación hecha y efecto sobre la paridad: 6 de 740 casos).
+- III.5: resuelto el 13/12/2026 (la matriz por sujeto cubre la presentación del CA-2 de RF-15, sin prueba propia; RF-15 sigue Won't por el CA-1).
+
+**Decisiones modificadas el 12/12/2026 (A.III.1)**
+- D-07: nuevo motivo del descarte de la meta 9.5.
+- D-69: suma la exigencia normativa y la obsolescencia tecnológica.
+
+## 7. Cierre de los Caps. IV a XIII, Resumen y Conclusiones (fijado el 13/12/2026)
+
+Decisión del autor: cerrar todo lo que falta en **dos cuotas de 5 horas**, en conversaciones nuevas, en forma **autónoma** (sin preguntar; ante cada elección se aplica lo que recomienda el mapa; lo que exige al autor de verdad se marca `[DECISIÓN PENDIENTE]` o `[DATO PENDIENTE]` y se lista al final). Sin diagnóstico nuevo por capítulo: el mapa global (§3) ya lo tiene. No se toca `src/`, `catedra/` ni `05-entregas/`; ningún git que modifique. Sin fase de explicación.
+
+### Cuota 1 · Redacción (≈650 000 tokens)
+
+1. **Ficha única** (ingeniero, sin subagentes), en `.trabajo/fichas-redaccion/cierre-IV-XIII.md`, que reúne:
+   - los recortes del mapa (`plan-segunda-pasada-mapa.md`, §C) de los Caps. IV a XIII, Resumen y Conclusiones, con el control de las cuatro preguntas (§2);
+   - las contradicciones abiertas de la §D del mapa (D.1 entrega, D.2 ampliaciones, D.4 instalación, D.5 versión del tercero, D.6 cadencia, D.9 versión final, D.12 ajuste del criterio, D.13 Must, y las demás que sigan abiertas);
+   - todos los pendientes del §6 de este plan que no son de los Caps. I a III, incluido F-01 en XI.4 como próxima evolución.
+2. **Tres redactores en paralelo**, cada uno con archivos disjuntos:
+   - A: IV, V y VI;
+   - B: VII, VIII, IX y X;
+   - C: XI, XII (solo correcciones de dato; primera persona, sin reescritura), XIII, Resumen, Conclusiones y pendientes de anexos.
+3. **Control del ingeniero:** `wc -w` antes y después, `python tools/estilo.py`, búsqueda de marcas pendientes y auditoría de lo eliminado con `git diff`.
+4. Tablero (§5): Redacción «Hecha» en cada fila. El autor commitea al terminar.
+
+### Cuota 2 · Verificación y cierre (≈550 000 tokens)
+
+1. **`critico` por grupo**, en paralelo: IV-V-VI; VII-VIII-IX-X; XI-XII-XIII-Resumen-Conclusiones.
+2. **`verificador-consistencia` sobre el informe completo**, una vez: remisiones, cifras, versión entregada y coherencia con los Caps. I a III ya cerrados.
+3. **Ronda de corrección** con un redactor por grupo, solo con lo que surja de 1 y 2.
+4. **Armado de prueba** con `tools/armar.py` en una carpeta temporal (no en `05-entregas/`), para confirmar que compila.
+5. **Cierre:** tablero completo, `00-gestion/estado.md` y `pendientes.md`, borrador de bitácora con declaración de IA y consumo, mensaje de commit propuesto (sin `Co-Authored-By`).

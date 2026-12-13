@@ -2,15 +2,15 @@
 
 ### I.6.1 · Elementos del ecosistema y criterio de inclusión
 
-RIGE abarca los elementos de configuración que determinan el comportamiento de los agentes o su capacidad de acción en un proyecto de OpenCode 1.18.25, con las exclusiones del apartado I.6.5. El criterio comprende los elementos declarados por el usuario y los nativos documentados, como los agentes `build` y `plan`.
+RIGE abarca los elementos de configuración que determinan el comportamiento de los agentes o su capacidad de acción en OpenCode 1.18.25, con las exclusiones de I.6.5. El criterio comprende los elementos declarados por el usuario y los nativos, documentados o verificados en el código, como los agentes `build` y `plan`.
 
 El agente es el eje de la representación porque sobre él se manifiesta el efecto de la configuración. Se descarta organizarla por archivo porque este representa una entrada y presupone que quien se incorpora a un proyecto ajeno conoce qué archivos existen (Anexo III, D-08).
 
-La Tabla 6 delimita la información considerada para cada elemento. La resolución comprometida informa valores por agente y clave; la consulta del estado completo de los demás elementos queda diferida (RF-14; apartado III.4). La representación de las relaciones entre elementos queda diferida (RF-13; apartado III.4).
+La Tabla 6 delimita la información considerada para cada elemento. La resolución informa valores por agente y clave; el estado completo de los demás elementos (RF-14) y las relaciones entre elementos (RF-13) quedan diferidos (III.4).
 
 | **Elemento** | **Información considerada en la resolución** |
 |--------------|----------------------------------------------|
-| Agentes y subagentes | Valores efectivos, procedencia, declaraciones desplazadas y permisos de los declarados por el usuario y los nativos, incluidos los internos verificados (Anexo I, A.I.3, resultado 18); los agentes en archivos Markdown se listan con sus permisos sin resolver (`RF-16`) |
+| Agentes y subagentes | Valores efectivos, procedencia, declaraciones desplazadas y permisos de los declarados por el usuario y los nativos, incluidos los internos verificados; los agentes en archivos Markdown se listan con sus permisos sin resolver (`RF-16`) |
 | Proveedores y modelos | Modelo efectivo por agente y proveedor declarado |
 | Permisos | Decisión por acción, cadena de reglas y regla determinante |
 | Instrucciones | Archivos de alcance global y de proyecto como entradas |
@@ -24,53 +24,47 @@ La Tabla 6 delimita la información considerada para cada elemento. La resoluci�
 
 ### I.6.2 · Componentes funcionales
 
-La Tabla 7 reúne seis funciones que descubren las entradas de configuración, resuelven sus valores y explican los resultados.
-
-Las funciones se exponen por dos interfaces sobre las mismas resoluciones. La interfaz de línea de comandos es la interfaz completa: ofrece las consultas comprometidas con salida estructurada para agentes, otras herramientas y desarrolladores que trabajan en la terminal. La interfaz web local ofrece vistas de consulta, simulación de permisos e historial para la inspección humana, sin editar la configuración ni ejecutar acciones.
+Las seis funciones de la Tabla 7 se exponen por dos interfaces sobre las mismas resoluciones. La línea de comandos es la interfaz completa, con salida estructurada para agentes, otras herramientas y desarrolladores en la terminal. La interfaz web local ofrece consulta, simulación de permisos e historial para la inspección humana, sin editar la configuración ni ejecutar acciones.
 
 Esta distribución responde a la práctica relevada: el equipo consultado ya interroga la configuración mediante un agente con permisos elevados (Anexo I, A.I.5). Se descarta conservar solo la interfaz gráfica porque deja sin atender a ese consumidor programático (Anexo III, D-17).
 
 | **Cód.** | **Función** | **Descripción** | **Objetivo** |
 |----------|-------------|-----------------|--------------|
 | F1 | Descubrimiento del ecosistema | Localiza las entradas aplicables y los elementos declarados, con archivo y posición cuando corresponde. Registra las sustituciones de variables de entorno y de archivos. Advierte y rechaza los resultados cuando la versión instalada de OpenCode difiere de la 1.18.25. | OE-1 |
-| F2 | Resolución con procedencia | Determina el valor efectivo de cada clave de un agente, con la declaración determinante, las declaraciones desplazadas o la indicación de valor implícito. Presenta el resultado en forma tabular. Conserva, recupera y compara resoluciones fechadas y lista proyectos recientes (RF-17; III.4). | OE-1 |
-| F3 | Relaciones del ecosistema | Representa los vínculos entre modelos, agentes, comandos, herramientas de servidores MCP y skills. Diferida fuera del período (RF-13, Could; apartado III.4). | — |
-| F4 | Explicación de permisos | Evalúa la decisión para un agente y una acción, con la cadena de reglas, la regla determinante, su disponibilidad para el modelo (RF-10) y su explicación. Distingue reglas nativas y declaradas, y ofrece la matriz general por sujeto y la cadena completa (`reglas`; III.4). | OE-2 |
-| F5 | Verificación y resumen | Detecta referencias no resueltas, reglas de permiso sin efecto, elementos sin uso, sustituciones sin valor, entradas ilegibles y entradas descartadas sin error visible (RF-07). Advierte cuando una declaración desactiva o debilita una protección nativa (RF-09). Presenta el resumen del ecosistema (RF-11). | OE-3 (seis tipos de hallazgo); OE-2 (aviso de protección nativa) |
-| F6 | Exploración y exportación | Informa la localización de las declaraciones para su apertura desde el editor o la terminal. La consulta del estado completo y su exportación quedan diferidas (RF-14; apartado III.4). | OE-1 y OE-2 (localización); sin indicador (exportación diferida, RF-14) |
+| F2 | Resolución con procedencia | Determina el valor efectivo de cada clave de un agente, con la declaración determinante, las declaraciones desplazadas o la indicación de valor implícito. Conserva, recupera y compara resoluciones fechadas y lista proyectos recientes (RF-17; III.4). | OE-1 |
+| F3 | Relaciones del ecosistema | Vínculos entre modelos, agentes, comandos, herramientas MCP y skills; diferida (RF-13, Could; III.4). | — |
+| F4 | Explicación de permisos | Evalúa la decisión para un agente y una acción, con la cadena de reglas, la regla determinante, su disponibilidad para el modelo (RF-10) y su explicación. Distingue reglas nativas y declaradas, y ofrece la matriz general por sujeto y la cadena completa (`reglas`; III.3). | OE-2 |
+| F5 | Verificación y resumen | Detecta los seis tipos de hallazgo de RF-07 (I.6.3). Advierte cuando una declaración desactiva o debilita una protección nativa (RF-09). Presenta el resumen del ecosistema (RF-11). | OE-3; OE-2 (protección nativa) |
+| F6 | Exploración y exportación | Informa la localización de las declaraciones para abrirlas desde el editor o la terminal. Exportación del estado completo diferida (RF-14; III.4). | OE-1 y OE-2; exportación sin indicador |
 
-*Tabla 7. Componentes funcionales de RIGE y objetivo que verifica cada uno. Fuente: elaboración propia.*
-
-La explicación es determinista, idéntica ante entradas idénticas y sin conexión saliente; se descarta un modelo de lenguaje por exigir esa conexión y agregar variabilidad (Anexo III, D-21).
-
-La explicación se presenta junto a cada decisión y hallazgo en la interfaz web local. Por línea de comandos se solicita con `--explicar`, tanto en la salida textual por defecto de la terminal como en la salida estructurada JSON activada con `--json` o por tubería (Anexo III, D-75).
+*Tabla 7. Componentes funcionales de RIGE y objetivo que verifica cada uno. Fuente: elaboración propia.
 
 ### I.6.3 · Estados y definiciones
 
-Los estados que informa RIGE (declaración sin efecto, declaración desplazada, regla sin efecto, referencia no resuelta, elemento sin uso, sustitución sin valor, entrada ilegible y entrada descartada sin error visible) se definen en el glosario del Anexo II, A.II.6.
+Los estados que informa RIGE (declaración sin efecto, declaración desplazada, regla sin efecto, referencia no resuelta, elemento sin uso, sustitución sin valor, entrada ilegible y entrada descartada sin error visible) se definen en el glosario del Anexo II, A.II.6. Seis de esos estados son los tipos de hallazgo de RF-07 que mide el OE-3; la declaración sin efecto y la declaración desplazada describen la resolución.
 
 El contenido incorporado por sustitución de variables o archivos se excluye de todas las salidas y del almacén propio; RIGE informa solo su origen y si está definido (RNF-04).
 
 ### I.6.4 · Frontera, actores, entradas y salidas
 
-RIGE opera en el equipo del desarrollador sin conexión con servicios externos y tiene dos actores. El desarrollador, único actor humano, consulta por la interfaz web local o por la línea de comandos. El segundo actor es un sistema externo: el agente de programación u otra herramienta que invoca la línea de comandos. Consulta el estado efectivo antes de operar y, después de modificar la configuración, verifica mediante RIGE la decisión o el valor resultante.
+RIGE opera en el equipo del desarrollador, sin conexión con servicios externos, y tiene dos actores. El desarrollador, único actor humano, consulta por la interfaz web local o por la línea de comandos. El agente externo (el agente de programación u otra herramienta) invoca la línea de comandos: consulta el estado efectivo antes de operar y, después de modificar la configuración, verifica con RIGE el resultado.
 
 La interfaz web la sirve el propio proceso de RIGE en la dirección local del equipo, sin aceptar conexiones de otros equipos.
 
-La frontera delimita dos actores que envían consultas (proyecto, agente, clave o acción) y reciben valores efectivos con procedencia, decisiones explicadas y hallazgos: el desarrollador y el agente de programación externo (sobre esquema JSON versionado y explicación opcional con `--explicar`). Como entradas externas de solo lectura ingresan los archivos de configuración, los directorios de agentes, comandos y skills, y las variables de entorno empleadas por OpenCode; las localizaciones salen en formato `ruta:línea:columna` (RF-12 en `v1.0.0`, con ruta absoluta en JSON y enlaces `vscode://file/...`, y ruta abreviada en texto visible) para que el editor o la terminal abran el archivo correspondiente. Dentro de la frontera vive únicamente el almacén propio de RIGE para conservar y recuperar resoluciones fechadas (RF-17), mientras OpenCode 1.18.25 queda fuera porque RIGE prescinde de ejecutarlo o modificarlo al operar y lo usa solo como referencia de verificación (OE-1 y OE-2). La Figura 1 representa el contexto del sistema.
+Los actores envían consultas (proyecto, agente, clave o acción) y reciben valores con procedencia, decisiones explicadas y hallazgos. El agente externo los recibe en un esquema JSON versionado. Ingresan, solo para lectura, las entradas de configuración, los directorios de agentes, comandos y skills, y las variables de entorno. Las localizaciones salen como `ruta:línea:columna`, para abrirlas desde el editor o la terminal (RF-12). Llevan ruta absoluta en JSON, enlace `vscode://file/...` y ruta abreviada en el texto visible. Dentro de la frontera queda solo el almacén de resoluciones fechadas (RF-17). OpenCode 1.18.25 queda fuera: RIGE no lo ejecuta ni lo modifica y lo usa como referencia de verificación (OE-1 y OE-2). La Figura 1 representa el contexto del sistema.
 
 ![Diagrama de contexto de RIGE](../figuras/cap-01/figura-contexto.png)
 
 *Figura 1. Diagrama de contexto de RIGE. Elementos externos, entradas y salidas que atraviesan la frontera del sistema. Fuente: elaboración propia.*
 
-OpenCode tiene dos motores de permisos; RIGE modela mediante un análisis estático el que usan la terminal y la interfaz propias de OpenCode. Se excluye el motor de su API, v2 (Anexo I, A.I.3, resultados 10 y 11).
+OpenCode tiene dos motores de permisos. RIGE modela, por análisis estático, el que usan su interfaz de terminal, su aplicación y `opencode run`; se excluye el de su API HTTP, que esos clientes no usan (Anexo I, A.I.3, resultados 10 y 11).
 
 ### I.6.5 · Alcance y exclusiones declaradas
 
-En términos operativos, RIGE lee en forma local y sin red las entradas de configuración y el `PATH` para verificar la versión fija `OpenCode 1.18.25`. Cubre los elementos que condicionan el comportamiento de los agentes, ocho vías locales ejercitables, las reglas declaradas y nativas, comandos simples, habilitación de servidores MCP y skills, y guarda sus propias resoluciones en el almacén local (I.6.4).
+RIGE lee en forma local y sin red las entradas de configuración y el `PATH`, para verificar la versión fija OpenCode 1.18.25. Cubre ocho entradas locales que se pueden probar, que no son las ocho que describe la documentación (I.1.1). Incluye además las reglas declaradas y nativas, los comandos simples y la habilitación de servidores MCP y skills, y guarda sus resoluciones en el almacén local (I.6.4).
 
-Quedan excluidas la edición de las entradas, la ejecución de OpenCode o de acciones, otras herramientas o versiones y el contenido de credenciales sustituidas. También se excluyen las aprobaciones persistidas (autorizaciones `always` concedidas en sesión), los comandos compuestos, el efecto de plugins, los ajustes visuales y el uso en servidor compartido. Permanecen diferidas las relaciones (`RF-13`), la exportación del estado (`RF-14`), la matriz por acción y la consulta inversa (`RF-15`); la matriz completa de fronteras consta en la Tabla 20 (III.4).
+Las exclusiones se agrupan por motivo. Por la solo lectura, quedan fuera la edición de las entradas, la aplicación de cambios y la ejecución de OpenCode o de acciones. Otras herramientas y versiones quedan fuera porque la verificación contra OpenCode exige una versión fija. Por el análisis estático, los comandos compuestos, las aprobaciones de sesión (`always`), el efecto de plugins, el estado de sesión y la certificación del resultado del cambio: RIGE predice sobre lo escrito, sin conocer su intención. Por la lectura local e individual, las vías remotas, las preferencias gestionadas de macOS y el uso en servidor compartido. De las credenciales se excluye el contenido sustituido (RNF-04); los valores literales se informan, con aviso en la web de `2.0.0` (XI.4). Siguen diferidos RF-13, RF-14 y RF-15. La matriz completa, con su validación, consta en la Tabla 20 (III.4).
 
 ### I.6.6 · Prototipo v0
 
-El prototipo v0 es una maqueta navegable de baja fidelidad (Anexo III, D-09), reformulada a pedido de la referente y validada el 26/09/2026 (Anexo II, A.II.1 y A.II.2). Se construye en HTML con Claude Design (Anthropic) en <https://drive.google.com/file/d/1kz3OvG5lBim2Yb0Wyem856Li3syry-Px/view?usp=sharing> e incluye capacidades luego diferidas cuyo compromiso vigente fijan I.6.5 y III.4.
+El prototipo v0 es una maqueta navegable de baja fidelidad (Anexo III, D-09). Se reformula a pedido de la referente y se valida el 26/09/2026 (Anexo II, A.II.1 y A.II.2). Se construye en HTML con Claude Design (Anthropic) en <https://drive.google.com/file/d/1kz3OvG5lBim2Yb0Wyem856Li3syry-Px/view?usp=sharing> e incluye capacidades luego diferidas.

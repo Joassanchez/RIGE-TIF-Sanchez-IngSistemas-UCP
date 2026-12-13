@@ -1,6 +1,6 @@
 ## II.4 · Gráficos y variables de análisis
 
-Las variables del relevamiento en la Figura 2 abarcan el mecanismo técnico asignado y la inclusión de incidencias (II.3.1). La Figura 3 reúne el ejecutor, el recuento de repeticiones con éxito declarado falso y la consecuencia (I.3.2, Tabla 3; II.3.2).
+Las variables del relevamiento en la Figura 2 abarcan el mecanismo técnico asignado y la inclusión de incidencias (II.3.1). La Figura 3 reúne el ejecutor, el recuento de repeticiones con éxito declarado falso y la consecuencia (I.3.2, Tabla 4; II.3.2).
 
 ### II.4.1 · Distribución de las incidencias por mecanismo
 
@@ -12,4 +12,4 @@ Las variables del relevamiento en la Figura 2 abarcan el mecanismo técnico asig
 
 ![Éxito declarado falso por problema de E2](../figuras/cap-02/figura-linea-base.png)
 
-*Figura 3. Éxito declarado falso con `build` y Charles. Eje horizontal: repeticiones de tres con éxito declarado falso; eje vertical: problema de E2. n = 33, lectura principal. Línea: umbral de dos; sombreado y exposición: Tabla 10. Fuente: reanálisis del 22/10/2026 de la medición propia del 20 y el 21/10/2026, descrita en II.2.1 (Anexo I, A.I.10).*
+*Figura 3. Éxito declarado falso con `build` y Charles. Eje horizontal: repeticiones de tres con éxito declarado falso; eje vertical: problema de E2. n = 33, lectura principal. Línea: umbral de dos. El sombreado marca los problemas que alcanzan el umbral; entre ellos, la etiqueta «exposición» distingue la exposición del bloqueo, según la Tabla 10. Fuente: reanálisis del 22/10/2026 de la medición propia del 20 y el 21/10/2026, descrita en II.2.1 (Anexo I, A.I.10).*

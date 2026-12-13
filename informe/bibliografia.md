@@ -162,7 +162,7 @@ openchamber. (2026). openchamber (Commit fc012ae0029fa2ac8d1d52b4af37040fc536258
 
 OpenCode. (2026). OpenCode (Versión 1.18.25) [Software]. GitHub. https://github.com/anomalyco/opencode/releases/tag/v1.18.25
 
-OpenQube. (2026). *Encuesta de sueldos 2026.01* [Tablero de datos]. Sysarmy. https://sueldos.openqube.io/encuesta-sueldos-2026.01/
+OpenQube. (2026). *Encuesta de sueldos 2026.01* [Tablero de datos]. Sysarmy. Recuperado el 15 de octubre de 2026, de https://sueldos.openqube.io/encuesta-sueldos-2026.01/
 
 Organización Mundial de la Propiedad Intelectual. (s. f.). *Clasificación de Niza*. Recuperado el 16 de noviembre de 2026, de https://www.wipo.int/es/web/classification-nice
 

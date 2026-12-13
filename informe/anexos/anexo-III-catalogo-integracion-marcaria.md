@@ -98,9 +98,9 @@ Las Tablas A.III.10 a A.III.36 reúnen los 27 requisitos validados del catálogo
 |------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Enunciado              | RIGE advierte cuando una declaración del usuario desactiva o debilita una regla nativa de protección, de denegación o de confirmación |
 | Tipo                   | Funcional                                                                                                                                                                                                                                                                                                                                                                         |
-| Prioridad y criterio   | Must. Corresponde al efecto de seguridad más grave acreditado en el apartado I.1.3: una sola línea de permiso amplio anula, sin advertencia alguna de la herramienta, la restricción que define el comportamiento de un agente |
+| Prioridad y criterio   | Must. Corresponde al efecto de seguridad acreditado en el Anexo I, A.I.3, resultado 7: una declaración amplia anula una protección nativa; la misma clase consta en I.1.3 a) |
 | Criterio de aceptación | CA-1: Dado un agente cuyas reglas nativas deniegan la edición y una declaración global del usuario que la permite, el sistema informa la decisión resultante y, además, advierte que esa declaración desactiva una protección nativa, identificando la regla anulada y la declaración que la anula con su archivo y su línea. CA-2: Sobre un agente sin esa situación la salida queda libre de advertencia. CA-3: Dado el agente `build` con la regla nativa de lectura `*.env` → `ask` y una declaración global del usuario `read` → `allow`, se consulta la lectura de `.env`. La consulta informa la decisión «permitida» y advierte que la declaración debilita la protección nativa. Identifica la regla nativa y la declaración que la anula, con su archivo y su línea |
-| Trazabilidad           | Estado de validación: Validado. H-07; I.1.3. Redacción validada el 26/09/2026. Precisión del 30/10/2026 (enunciado y CA-3, D-68) confirmada el 17/11/2026 (R-12) |
+| Trazabilidad           | Estado de validación: Validado. H-07; I.1.3 a). Redacción validada el 26/09/2026. Precisión del 30/10/2026 (enunciado y CA-3, D-68) confirmada el 17/11/2026 (R-12) |
 
 *Tabla A.III.18. Ficha de RF-09. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -170,7 +170,7 @@ Las Tablas A.III.10 a A.III.36 reúnen los 27 requisitos validados del catálogo
 | Tipo                   | Funcional |
 | Prioridad y criterio   | Must. Toda consulta parte de un agente determinado, y los agentes que la herramienta incorpora sin declaración son los que el usuario puede desconocer, conforme al apartado I.6.1. Sin listado, el agente externo debe conocer de antemano el nombre que consulta |
 | Criterio de aceptación | CA-1: Dado un escenario con agentes declarados y agentes que la herramienta incorpora sin declaración, el sistema lista todos e identifica cada uno como declarado o nativo. CA-2: El conjunto coincide con los agentes que reconoce OpenCode 1.18.25 según el comando nativo `opencode agent list` de la versión 1.18.25. CA-3: La línea de comandos y la interfaz web local informan el mismo conjunto |
-| Trazabilidad           | Estado de validación: Validado. H-18; I.6.1 e I.1.3; acta del 26/09/2026, decisión L-06; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026); segunda extensión del acta del 15/10/2026 |
+| Trazabilidad           | Estado de validación: Validado. H-18; I.6.1; Anexo I, A.I.3, resultado 18; acta del 26/09/2026, decisión L-06; extensión del acta del 01/10/2026 (constancia firmada el 15/10/2026); segunda extensión del acta del 15/10/2026 |
 
 *Tabla A.III.25. Ficha de RF-16. Fuente: elaboración propia sobre el Libro de trabajo y el registro de validación.*
 
@@ -290,7 +290,7 @@ Nota de RNF-08: El requisito se clasifica en mantenibilidad porque expresa una p
 
 ## A.III.7 · Matriz de trazabilidad
 
-La verificación se practica en doble vía. Hacia atrás, cada requisito remite a un resultado del relevamiento, a un resultado del análisis o a un acuerdo del acta. Hacia adelante, cada resultado remite a un requisito o a la justificación expresa de su falta de derivación. La matriz incorpora las funciones declaradas en I.6.1 y los acuerdos del acta de validación del 26/09/2026 y sus extensiones. Los resultados del análisis remiten a los datos de II.3 y a las conclusiones de II.6.1; H-24 incorpora la verificación de rutas. Doce requisitos se trazan a resultados del relevamiento técnico y nueve a resultados del análisis. Dieciocho remiten a acuerdos del acta de validación y sus extensiones, y nueve a funciones o apartados de I.1 e I.6. Varios concurren a más de un origen. Las decisiones del Anexo III documentan el método y el diseño, con cero trazas de origen a ellas. La Tabla A.III.37 presenta la matriz completa.
+La verificación se practica en doble vía. Hacia atrás, cada requisito remite a un resultado del relevamiento, a un resultado del análisis o a un acuerdo del acta. Hacia adelante, cada resultado remite a un requisito o a la justificación expresa de su falta de derivación. La matriz incorpora las funciones declaradas en I.6.2 (Tabla 7) y los acuerdos del acta de validación del 26/09/2026 y sus extensiones. Los resultados del análisis remiten a los datos de II.3 y a las conclusiones de II.6.1; H-24 incorpora la verificación de rutas. Doce requisitos se trazan a resultados del relevamiento técnico y nueve a resultados del análisis. Dieciocho remiten a acuerdos del acta de validación y sus extensiones, y nueve a funciones o apartados de I.1 e I.6. Varios concurren a más de un origen. Las decisiones del Anexo III documentan el método y el diseño, con cero trazas de origen a ellas. La Tabla A.III.37 presenta la matriz completa.
 
 | **Cód.** | **Resultado, hallazgo o acuerdo** | **Fuente** | **Requisitos derivados** | **Si no deriva: justificación** |
 |---|---|---|---|---|
@@ -325,7 +325,7 @@ La verificación se practica en doble vía. Hacia atrás, cada requisito remite 
 | HA-5 | El equipo declara la necesidad y aporta un artefacto de configuración | II.6.1, resultado 5 | RF-01, RF-03, RNF-07, RNF-08 | — |
 | HA-6 | La demanda de procedencia también aparece en otra herramienta | II.6.1, resultado 6 | RNF-03 | — |
 | HA-7 | El diferencial combina decisión y procedencia por declaración | II.6.1, resultado 7 | RF-02, RF-06 | — |
-| F3 | Relaciones del ecosistema: capacidad de la función F3 declarada en el apartado I.6.1 que ninguna consulta relevada exige de manera directa | Apartado I.6.1 | RF-13 | — |
+| F3 | Relaciones del ecosistema: capacidad de la función F3 declarada en el apartado I.6.2 (Tabla 7) que ninguna consulta relevada exige de manera directa | Apartado I.6.2 (Tabla 7) | RF-13 | — |
 | F4 | Explicación de permisos, matriz y consulta inversa: capacidad diferida en el apartado I.6.5 que ninguna consulta relevada exige de manera directa | Apartado I.6.5 | RF-15 | — |
 | F5 | Resumen del ecosistema: capacidad condicionada en el apartado I.6.5 que ninguna consulta relevada exige de manera directa | Apartado I.6.5 | RF-11 | — |
 | F6 | Localización y estado completo: capacidad delimitada en los apartados I.6.4 e I.6.5 que ninguna consulta relevada exige de manera directa | Apartados I.6.4 e I.6.5 | RF-12, RF-14 | — |

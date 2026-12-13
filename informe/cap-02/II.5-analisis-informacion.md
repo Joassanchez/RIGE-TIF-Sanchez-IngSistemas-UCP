@@ -2,7 +2,7 @@
 
 ### II.5.1 · Encuadre del sector donde vive el problema
 
-El sector pertenece a desarrolladores y equipos que delegan cambios de configuración en herramientas agénticas, mientras los recursos provienen de Software y Servicios Informáticos de Argentina y del Nordeste (II.5.5). El crecimiento agéntico documentado y la heterogeneidad entre herramientas justifican el núcleo con adaptadores de RNF-03 (Galster, Mohsenimofidi, Böhme, et al., 2026; Galster, Mohsenimofidi, Lulla, et al., 2026); el caso contextual consta en II.3.3 y su alcance, en II.2.4.
+El sector pertenece a desarrolladores y equipos que delegan cambios de configuración en herramientas agénticas, mientras los recursos provienen de Software y Servicios Informáticos de Argentina y del Nordeste (II.5.5). El crecimiento agéntico documentado y la heterogeneidad entre herramientas justifican el núcleo con adaptadores de RNF-03 (Galster, Mohsenimofidi, Böhme, et al., 2026; Galster, Mohsenimofidi, Lulla, et al., 2026). El caso contextual consta en II.3.3, y su alcance, en II.2.4.
 
 ### II.5.2 · Análisis del entorno (PESTEL)
 
@@ -11,7 +11,7 @@ La Tabla 11 resume los factores PESTEL con impacto decisorio; política y ambien
 | **Dimensión** | **Factor y evidencia** | **Implicancia decisoria** |
 |---|---|---|
 | Tecnológica | Mecanismos heterogéneos (Galster, Mohsenimofidi, Lulla, et al., 2026) | Limitar el alcance inicial a OpenCode y diferir otros adaptadores (I.6.5) |
-| Tecnológica | Cadencia de versiones y cambios de configuración, permisos o agentes (II.3.4) | Fijar 1.18.25, rechazar otra versión (RF-05) y agrupar la readaptación en cortes trimestrales presupuestados en X.3 (verificación en E-04) |
+| Tecnológica | Cadencia de versiones y cambios de configuración, permisos o agentes (II.3.4). En OpenCode 1.18.25 coexisten dos pilas de permisos activas: v1, que usan `opencode run`, la TUI y la app, y v2, solo por `/api` (Anexo I, A.I.3, resultados 10 y 11) | Ante el riesgo de obsolescencia, fijar 1.18.25, modelar la pila v1, rechazar otra versión (RF-05) y agrupar la readaptación en cortes trimestrales presupuestados en X.3 (verificación en E-04) |
 | Social | Delegación y consulta programática declaradas (II.3.3) | Ofrecer línea de comandos con salida estructurada para agentes (I.6.2) |
 | Económica | Consumo de tokens declarado, sin cuantificar (II.3.3) | Controlar el costo con la salvaguarda de I.3.4 |
 | Legal | Datos personales del relevamiento (Ley N.º 25.326, 2000; Anexo II, A.II.4) y licencia MIT de OpenCode (Anexo II, A.II.5) | Exigir consentimiento documentado para identificar informantes (constancia conjunta; II.6.2), excluir recolección de datos personales en el producto y conservar el aviso y la licencia MIT del código incorporado (RNF-10) |
@@ -20,7 +20,7 @@ La Tabla 11 resume los factores PESTEL con impacto decisorio; política y ambien
 
 ### II.5.3 · Cadena de valor
 
-La Tabla 12 sitúa la pérdida en la revisión del resultado del desarrollo asistido por agentes, dentro del entorno individual (I.3.3; I.6.5). Se descarta analizar la cadena de EMSA porque queda fuera del ámbito de implantación y su proceso es ajeno al problema (Anexo III, D-15).
+La Tabla 12 sitúa la pérdida en la revisión del resultado del desarrollo asistido por agentes, dentro del entorno individual (I.3.3; I.6.5). Se analiza la cadena genérica del desarrollo asistido por agentes, de la que el equipo de EMSA es una instancia. EMSA queda fuera del ámbito de implantación (I.1.2). Por eso se descarta analizar su cadena organizacional (Anexo III, D-15).
 
 | **Tipo** | **Actividad** | **Relación con el problema** | **Implicancia decisoria** |
 |---|---|---|---|
@@ -35,9 +35,11 @@ La Tabla 12 sitúa la pérdida en la revisión del resultado del desarrollo asis
 
 *Tabla 12. Cadena de valor del desarrollo asistido por agentes. Pérdidas en ejecución supervisada, revisión y configuración. Fuente: elaboración propia.*
 
-RIGE interviene principalmente en la revisión, con la configuración como actividad de apoyo y el costo humano delimitado en II.2.4.
+RIGE interviene principalmente en la revisión del resultado.
 
 ### II.5.4 · Matriz FODA
+
+La Tabla 13 reúne las fortalezas, debilidades, oportunidades y amenazas del proyecto con su implicancia decisoria.
 
 | **Elemento** | **Implicancia decisoria** |
 |---|---|
@@ -51,7 +53,7 @@ RIGE interviene principalmente en la revisión, con la configuración como activ
 | O2. Solicitud pública en otra herramienta (Winning, 2026) | Conservar núcleo independiente, RNF-03, y único adaptador inicial |
 | O3. Consulta programática y delegación declaradas (II.3.3) | Mantener salida estructurada para agentes (I.6.2) |
 | A1. Riesgo de obsolescencia por cambios de versión (Tabla 11) | Fijar OpenCode 1.18.25, rechazar otra versión (RF-05) y planificar la readaptación en cortes trimestrales (X.3; XI.4) |
-| A2. Corrección nativa, regla léxica o instrucción al agente (I.1.5) | Incorporar el brazo comparativo de instrucción de probar en la medición final (I.3.4) y acotar el diferencial en ruta absoluta |
+| A2. Corrección nativa, regla léxica o instrucción al agente (I.1.5). La regla léxica es una comprobación sintáctica que señala las reglas con ruta absoluta sin evaluar el permiso | Incorporar el brazo comparativo de instrucción de probar en la medición final (I.3.4). Frente a la regla léxica, el diferencial de RIGE es la evaluación del permiso con procedencia en todos los mecanismos, más allá de la ruta absoluta |
 
 *Tabla 13. FODA e implicancias. Fuente: elaboración propia.*
 

@@ -4,7 +4,7 @@
 
 La sesión de validación se realiza el 26/09/2026, en modalidad presencial y con una duración de 35 minutos, conforme al apartado II.2.3. Participan Valeria Areco, referente técnica de Electricidad de Misiones S. A. (EMSA), identificada en el apartado V.3, y Joaquín Sebastián Sánchez, autor del proyecto. Se aplica la «Guía y acta de la sesión de validación con la referente, RIGE», versión 2 del 25/09/2026 (Instrumento 31). El apartado resume el acta de la sesión y sus extensiones; la guía completa consta en el repositorio.
 
-La Tabla A.II.1 reúne las decisiones registradas en el acta, sintetizadas a partir del apartado III.4 y de la matriz de trazabilidad del Anexo III, A.III.7. Las precisiones posteriores de L-06 constan en esa matriz y se validan en la segunda extensión del acta, del 15/10/2026.
+La Tabla A.II.1 reúne las decisiones registradas en el acta; el apartado III.4 y la matriz de trazabilidad del Anexo III, A.III.7, remiten a ella. Las precisiones posteriores de L-06 constan en esa matriz y se validan en la segunda extensión del acta, del 15/10/2026.
 
 | **Decisión** | **Enunciado breve** |
 |---|---|
@@ -14,7 +14,7 @@ La Tabla A.II.1 reúne las decisiones registradas en el acta, sintetizadas a par
 | L-04 | El uso es individual y local |
 | L-05 | El alcance se circunscribe a OpenCode 1.18.25 |
 | L-06 | La línea de comandos expone valores efectivos, decisiones de permiso y hallazgos, con salida conforme a un esquema versionado y explicación a pedido |
-| L-07 | RIGE informa el estado efectivo; la aplicación y validación de los cambios del agente quedan fuera del alcance |
+| L-07 | RIGE informa el efecto de la configuración escrita; quedan fuera conocer la intención del cambio, editarlo, aplicarlo o certificarlo |
 | L-08 | Se adopta el vocabulario del proyecto para el informe y la interfaz |
 | L-09 | La comparación entre estados resueltos y la validación completa contra el esquema de configuración quedan fuera del alcance |
 | L-10 | Dos interfaces sobre el mismo núcleo; la línea de comandos es completa y la interfaz web local se limita a formularios y vistas de consulta |
@@ -24,7 +24,7 @@ La Tabla A.II.1 reúne las decisiones registradas en el acta, sintetizadas a par
 | E-01 | El agente de programación es un sistema vecino que consume una salida estructurada, determinista y legible por máquina, con ruta y posición exactas, esquema versionado y códigos de salida que distinguen el error de la ausencia de resultado |
 | E-02 | Cada resultado declara sobre qué estado de las entradas se obtiene, identificado por un resumen del conjunto leído |
 
-*Tabla A.II.1. Decisiones registradas en el acta de la sesión de validación del 26/09/2026. Fuente: elaboración propia sobre el apartado III.4 y la matriz del Anexo III, A.III.7.*
+*Tabla A.II.1. Decisiones registradas en el acta de la sesión de validación del 26/09/2026. Fuente: elaboración propia sobre el acta de la sesión de validación y sus extensiones.*
 
 El acta y sus extensiones registran tres hitos:
 
@@ -102,7 +102,7 @@ El material de la organización se limita al que aporta la referente, dado que E
 
 ## A.II.4 · Normativa pertinente
 
-La Ley N.º 25.326 de Protección de los Datos Personales (Ley N.º 25.326, 2000) alcanza a los datos identificatorios de la referente, su nombre, su rol y su organización, que constan en la entrevista del apartado II.2.3 y en el informe. La referente presta su consentimiento y autoriza la publicación de su nombre y rol (constancia conjunta). La ley determina la separación de esos datos respecto de los de análisis. Queda fuera del objeto técnico que analiza RIGE y de la medición vigente, que ejecuta agentes sin registrar datos personales. Refuerza, además, la exclusión de las credenciales de autenticación del alcance de RIGE, declarada en el apartado I.6.5 y en III.4.
+La Ley N.º 25.326 de Protección de los Datos Personales (Ley N.º 25.326, 2000) alcanza a los datos identificatorios de la referente, su nombre, su rol y su organización, que constan en la entrevista del apartado II.2.3 y en el informe. La referente presta su consentimiento y autoriza la publicación de su nombre y rol (constancia conjunta). La ley determina la separación de esos datos respecto de los de análisis. Queda fuera del objeto técnico que analiza RIGE y de la medición vigente, que ejecuta agentes sin registrar datos personales. La ley refuerza la exclusión del contenido sustituido y la decisión de no recolectar datos personales; los valores escritos en forma literal se informan con aviso (Anexo III, D-76).
 
 ## A.II.5 · Licencia de la herramienta base
 
@@ -157,7 +157,7 @@ El glosario fija el vocabulario normativo del informe (dominio, estados de RIGE 
 | Declaración sin efecto | Declaración desplazada, descartada o con referencia o patrón sin coincidencia en la resolución; su causa objetiva se informa sin inferir intención | Término general, sin un séptimo tipo de hallazgo | I.6.3; R-11 (17/11/2026) |
 | Ejecución ecológica | Sesión en la que el agente recibe un pedido de cambio dentro del proyecto con sus archivos, registrada por problema y repetición | Unidad de observación del banco | Anexo III, D-41 |
 | Ejecutor | Variante de agente que recibe los pedidos del banco (`build` o la variante declarada de Charles) | Se distingue del brazo experimental | Anexo III, D-41 |
-| Elemento | Unidad identificable de configuración (agente, comando, skill, proveedor o servidor) que RIGE resuelve y relaciona | — | III.2, Tabla 18; A.I.3, resultado 1; I.6.1, Tabla 6 |
+| Elemento | Unidad identificable de configuración (agente, comando, skill, proveedor o servidor) que RIGE resuelve y relaciona por nombre | — | III.2, Tabla 18; A.I.3, resultado 1; I.6.1, Tabla 6 |
 | Elemento nativo | Elemento que OpenCode incorpora sin declaración del usuario | Contraparte de elemento declarado | Anexo III, D-61 |
 | Elemento sin uso | Elemento declarado al que ninguna declaración de un agente ni de un comando nombra | Hallazgo de RF-07 | Apartado I.6.3; Anexo III, D-61 |
 | Entrada de configuración | Representación de una vía de incorporación de configuración, registrada por resolución, sea o no un archivo | En documentación se llama *source*; uso corriente alterna capa, alcance o nivel (acuerdo cerrado: «entrada», acta del 26/09/2026) | A.I.3, resultado 1; acta del 26/09/2026 |
@@ -191,7 +191,7 @@ El glosario fija el vocabulario normativo del informe (dominio, estados de RIGE 
 | Valor efectivo | Valor que OpenCode aplica a una clave tras combinar todas las entradas | Se distingue del valor declarado, que puede quedar desplazado | A.I.3, resultado 1 |
 | Valor implícito | Valor que OpenCode aplica sin declaración del usuario | Contraparte de valor declarado | Apartado I.6.3 |
 | Veredicto | Dictamen cerrado y fijado antes de medir que clasifica la medición final según meta, no regresión y salvaguarda; solo «Criterio cumplido» acredita OE-4 | — | Apartado I.2.4; Anexo III, D-70 |
-| Verificación declarativa | Comprobación mediante lectura de archivos o salida de introspección, sin ejecutar la acción ni OpenCode para probar el efecto | Se distingue de probar ejecutando y de la evaluación estática de RIGE (III.4) | Apartado I.3.1; A.I.8 |
+| Verificación declarativa | Comprobación mediante lectura de archivos o salida de introspección, sin ejecutar la acción ni OpenCode para probar el efecto | Se distingue de probar ejecutando y de la evaluación estática de RIGE (III.3) | Apartado I.3.1; A.I.8 |
 
 *Tabla A.II.4. Glosario unificado del dominio y de la medición (orden alfabético). Fuente: elaboración propia. Los siete términos con fuente en el acta se validaron con la referente en la sesión del 26/09/2026.*
 
@@ -203,7 +203,7 @@ Las reglas de derivación describen el comportamiento de OpenCode 1.18.25. Cinco
 
 | **Cód.** | **Tipo**    | **Enunciado verificable**                                                                                                                                                                         | **Fuente**                        | **Estado**              | **Requisito derivado** |
 |----------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|-------------------------|------------------------|
-| RD-01 | Derivación | El valor efectivo de una clave resulta de aplicar las entradas en su orden de precedencia; prevalece la declaración de la última entrada que la declara | H-01; acta del 26/09/2026 | Validada | RF-01 |
+| RD-01 | Derivación | El valor efectivo de una clave resulta de aplicar las entradas en su orden de precedencia; prevalece la declaración de la última entrada que la declara. Se exceptúa `instructions`, que OpenCode 1.18.25 concatena entre entradas sin duplicados (`config.ts`, `mergeConfigConcatArrays`) y que RIGE deja fuera del alcance | H-01; acta del 26/09/2026 | Validada | RF-01 |
 | RD-02 | Derivación | En la fusión profunda, la posición de una clave la determina la primera entrada que la declara y su valor, la última | H-06; acta del 26/09/2026 | Validada | RF-01 |
 | RD-03 | Derivación | La decisión de permiso resulta de evaluar la cadena ordenada de reglas (nativas generales, nativas del agente, declaradas en `permission` raíz y declaradas del agente) y la determina la última coincidencia | H-05; acta del 26/09/2026 | Validada | RF-02 |
 | RD-04 | Derivación | Si ninguna declaración del usuario alcanza una clave, rige el valor implícito de la herramienta | Apartado I.6.3; acta del 26/09/2026 | Validada | RF-06 |
@@ -213,10 +213,10 @@ Las reglas de derivación describen el comportamiento de OpenCode 1.18.25. Cinco
 | RD-08 | Derivación | En la Consulta de permiso, el sujeto de acciones de tipo `read` o `edit` en las herramientas `read`, `edit`, `write` y `apply_patch` se evalúa con la ruta relativa al árbol de trabajo | H-24; confirmada por delegación el 17/11/2026 (R-11, R-16) | Validada | RF-02 |
 | RR-01 | Restricción | RIGE no modifica ninguna entrada de configuración; escribe únicamente en su propio almacén | Acta del 26/09/2026, decisión L-01 | Validada | RNF-01 |
 | RR-02 | Restricción | RIGE no expone el contenido que una sustitución incorpora; informa su origen y su condición de definido o no definido | Acta del 26/09/2026, decisión L-03; extensión del acta del 01/10/2026; segunda extensión del acta del 15/10/2026 | Validada | RNF-04 |
-| RR-03 | Restricción | RIGE resuelve únicamente sobre OpenCode 1.18.25; ante otra versión instalada advierte y no presenta sus resultados como válidos | Acta del 26/09/2026, decisión L-05 | Validada | RF-05 |
+| RR-03 | Restricción | RIGE resuelve únicamente sobre OpenCode 1.18.25; ante otra versión instalada advierte y no presenta sus resultados como válidos; si la versión instalada no se puede determinar, presenta los resultados con un aviso de que corresponden a OpenCode 1.18.25 | Acta del 26/09/2026, decisión L-05; versión no determinable: Anexo III, D-67 | Validada | RF-05 |
 | RE-01 | Existencia | Un elemento ingresa a la resolución si proviene de una entrada legible o si la herramienta lo incorpora sin declaración (nativo); si una entrada es ilegible, su carga se detiene con error y se registra el hallazgo correspondiente | Apartado I.6.3; acta del 26/09/2026; extensión del acta del 01/10/2026; segunda extensión del acta del 15/10/2026 | Validada | RF-04, RF-07 |
 | RE-02 | Existencia | Una regla se marca sin efecto si otra posterior del mismo tipo abarca todos sus casos. También si declara ruta absoluta del árbol de trabajo para `read` o `edit` en las herramientas `read`, `edit`, `write` y `apply_patch` (RF-07). | H-05; adaptado de Al-Shaer y Hamed (2004); constancia v2, punto 4.5: archivo confirmado. Extensión a directorio confirmada el 17/11/2026 (R-07) y por delegación (R-11); A.I.8; H-24 | Validada | RF-07 |
-| RE-03 | Existencia | Un elemento declarado se marca sin uso solo si ninguna declaración de un agente ni de un comando lo nombra | Apartado I.6.3; acta del 26/09/2026; extensión del acta del 01/10/2026; segunda extensión del acta del 15/10/2026 | Validada | RF-07 |
+| RE-03 | Existencia | Un elemento declarado se marca sin uso, en el sentido de sin referencia declarada, solo si ninguna declaración de un agente ni de un comando lo nombra. Un subagente sin referencia puede seguir disponible para el agente primario por la herramienta `task` (III.4) | Apartado I.6.3; acta del 26/09/2026; extensión del acta del 01/10/2026; segunda extensión del acta del 15/10/2026 | Validada | RF-07 |
 
 *Tabla A.II.5. Registro de reglas de negocio. Fuente: elaboración propia.*
 
@@ -274,7 +274,7 @@ La Tabla A.II.8 lista las trece relaciones del dominio con su multiplicidad.
 | Un agente evalúa una cadena ordenada de muchas reglas de permiso; una regla rige sobre uno o muchos agentes                                     | 1..* a 1..* {ordenada} |
 | Una declaración origina ninguna o muchas reglas de permiso; una regla nativa proviene de la herramienta sin declaración | 0..1 a 0..* |
 | Un agente puede lanzar muchos subagentes y un subagente puede ser lanzado por muchos agentes; el subagente se rige por su propio conjunto de reglas (RD-05)                             | 0..* a 0..* |
-| Una resolución produce ninguno o muchos hallazgos                                                    | 1 a 0..*          |
+| Sobre las entradas actuales de una resolución se detectan en vivo ninguno o muchos hallazgos        | 1 a 0..*          |
 | Un hallazgo recae sobre un elemento, una declaración, una entrada, una sustitución o una regla de permiso; relación confirmada por delegación el 17/11/2026 (R-11) | 0..* a 1 {xor: elemento, declaración, entrada, sustitución o regla de permiso} |
 
 *Tabla A.II.8. Relaciones del dominio y sus multiplicidades. Fuente: elaboración propia. Once relaciones validadas con la referente en la sesión del 26/09/2026; la relación entre declaración y regla de permiso y las multiplicidades, en la extensión del acta del 01/10/2026; la relación entre resolución y elemento, en la segunda extensión del 15/10/2026.*
