@@ -200,7 +200,7 @@ async function ejecutarFlujosNavegador(params: ParametrosNavegador): Promise<voi
     await alertaCredenciales.waitFor();
 
     // 2. Agentes (build) -> filtro inicial Declaradas, valor literal completo con aviso accesible
-    //    (U-1, D-76), sin Revelar/Ocultar; «Ruta completa» muestra la ruta absoluta (U-4);
+    //    (U-1, D-21), sin Revelar/Ocultar; «Ruta completa» muestra la ruta absoluta (U-4);
     //    búsqueda con '/', Drawer de base a determinante y cierre con Esc
     await page.locator("tr.row-clickable", { hasText: "build" }).first().click();
     await page.locator("h1", { hasText: "Agente · build" }).waitFor();

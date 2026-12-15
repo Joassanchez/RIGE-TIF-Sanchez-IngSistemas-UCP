@@ -143,7 +143,7 @@ Workspaces de Bun 1.3.14 con instalación aislada (`bunfig.toml`: `[install] lin
   - `GET /api/v1/eventos` (SSE) admite hasta 8 conexiones simultáneas; la novena recibe 503;
   - cabeceras: CSP `default-src 'self'` con `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy: no-referrer`, `Cross-Origin-Resource-Policy` y `Cross-Origin-Opener-Policy` `same-origin`; `Cache-Control: no-store` en las respuestas que llevan valores declarados y `no-cache` con `ETag` en las demás de las Resoluciones;
   - la SPA (`paquetes/ui`) se sirve sin conexión desde `activos-ui.ts`, sin CDN ni recursos externos; React escapa todo valor: nunca se usa `dangerouslySetInnerHTML` con datos de la configuración analizada;
-  - credenciales literales (D-76): la SPA muestra el valor completo con el aviso «Posible credencial escrita en forma literal»; la detección es heurística (`paquetes/contratos/credenciales.ts`) y lo sustituido (`{env:}`, `{file:}`) nunca se muestra (RNF-04).
+  - credenciales literales (D-21): la SPA muestra el valor completo con el aviso «Posible credencial escrita en forma literal»; la detección es heurística (`paquetes/contratos/credenciales.ts`) y lo sustituido (`{env:}`, `{file:}`) nunca se muestra (RNF-04).
 - **Almacén (ADR-061):**
   - la Resolución es inmutable;
   - se conservan las últimas 20 por Proyecto;

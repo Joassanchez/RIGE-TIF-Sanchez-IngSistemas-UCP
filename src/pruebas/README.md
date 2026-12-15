@@ -14,7 +14,7 @@
 
 - `bun run test:herramientas`: ejecuta las pruebas unitarias de los scripts en `herramientas/` y de las utilidades compartidas en `pruebas/utilidades/`.
 - `bun run paridad`: ejecuta la CLI congelada de `v1.0.0` (`datos/cli-606fb04.bun.txt`, con procedencia y SHA-256 en `datos/cli-606fb04.md` y `datos/cli-606fb04.json`) y la CLI actual sobre los 51 escenarios de `escenarios/MANIFIESTO.json`, en `--json`, con almacenes separados y entorno aislado. Exige igualdad de código, stdout y stderr; la única normalización es el literal `"versionRige"` (`utilidades/version-rige.ts`). Resultado registrado: 716 de 716 idénticos. `regresion/paridad-v100.test.ts` llama a la misma comparación dentro de `test:aceptacion`.
-- `bun run cobertura`: contrasta el catálogo externo (`03-requisitos/libro/catalogo`), `escenarios/COBERTURA.json` y `escenarios/MANIFIESTO.json` (integridad SHA-256 y vínculos `describe`), sin ejecutar `bun test`.
+- `bun run cobertura`: contrasta el catálogo externo (`03-requisitos/libro/catalogo`), `escenarios/COBERTURA.json` y `escenarios/MANIFIESTO.json` (integridad SHA-256 y vínculos `describe`), sin ejecutar `bun test`. La CI lo ejecuta en cada push, en Ubuntu y Windows.
 - `bun run diferencial --raiz <dir-global-npm>`: contrasta en vivo casos límite `v6-*` y aleatorios con semilla fija contra el binario oficial de OpenCode 1.18.25.
 - `bun run medir:rnf07` (y `--estricto`): mide latencia por etapa (`arranqueMs`, `lecturaMs`, `resolucionMs`, `salidaMs`, `totalMs` e `invocacionMs`) en 10 corridas de `valores` y 10 de `permiso` sobre `openchamber-doble`.
 - `bun run sin-red` (`--salida`, `--comparar`, `--strace`): verifica ejecución fuera de línea con intercepción de sockets y trazado opcional `strace` en Linux.

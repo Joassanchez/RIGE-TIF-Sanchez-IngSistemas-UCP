@@ -3,7 +3,7 @@ import { formatearValor } from "../utilidades/formato";
 
 export const TEXTO_AVISO_CREDENCIAL = "Posible credencial escrita en forma literal";
 
-/** Aviso heurístico junto a un valor literal que parece credencial (D-76, R-18): el valor sigue visible. */
+/** Aviso heurístico junto a un valor literal que parece credencial (D-21, R-18): el valor sigue visible. */
 export function AvisoCredencial() {
   return (
     <span role="note" aria-label={TEXTO_AVISO_CREDENCIAL} className="badge badge--warn aviso-credencial">
