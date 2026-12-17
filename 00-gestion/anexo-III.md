@@ -104,7 +104,7 @@ En el estilo arquitectónico de `2.0.0`, las tres alternativas empatan en fideli
 
 En la sensibilidad del estilo, el monolito modular cede ante las capas acopladas si el aislamiento (C2) pierde 15 puntos con reescalado (`4,67` frente a `4,64`) o si cede 12 puntos a costo (C5) o a madurez (C6). Empata si cede 15 a fidelidad, ejecutabilidad o solo lectura. Las capas acopladas alcanzan al ganador con `+3` en aislamiento. Los procesos separados necesitan cambiar dos o más puntajes.
 
-En la interfaz web local (D-29), el HTML en el servidor obtiene `2` en capacidad interactiva (W1), porque recarga la página en cada simulación, `5` en seguridad (W2), con el fundamento de IX.1.2, y `3` en mantenimiento (W3). La aplicación sobre el DOM sin biblioteca obtiene `5` en capacidad interactiva (W1), porque reproduce la misma interacción, y `4` en seguridad (W2), porque el escapado depende de la disciplina del código. Su mayor esfuerzo se puntúa en mantenimiento (W3), con `2`, porque exige reimplementar el estado y los atajos (ADR-119). Ningún peso solo cambia el ganador hasta 30 puntos; por pares, la aplicación sobre el DOM empata con React si W3 cede 20 puntos a W4, y el HTML en el servidor gana con W4 `+29` y W1 `−29`. La aplicación sobre el DOM alcanza a React con `+3` en mantenimiento.
+En la interfaz web local (D-29), el HTML en el servidor obtiene `2` en capacidad interactiva (W1), porque recarga la página en cada simulación, `5` en seguridad (W2), con el fundamento de IX.1.2, y `3` en mantenimiento (W3). La aplicación sobre el DOM sin biblioteca obtiene `5` en capacidad interactiva (W1), porque reproduce la misma interacción, y `4` en seguridad (W2), porque el escapado depende de la disciplina del código. Su mayor esfuerzo se puntúa en mantenimiento (W3), con `2`, porque exige reimplementar el estado y los atajos. Ningún peso solo cambia el ganador hasta 30 puntos; por pares, la aplicación sobre el DOM empata con React si W3 cede 20 puntos a W4, y el HTML en el servidor gana con W4 `+29` y W1 `−29`. La aplicación sobre el DOM alcanza a React con `+3` en mantenimiento.
 
 ### Parámetros de SQLite y retención (IX.2)
 
@@ -160,7 +160,7 @@ Se descarta el costo promedio porque cuota de servicio y alumbrado público son 
 
 La política adoptada supone la readaptación sin suscripciones pagas. Mantener ChatGPT Plus, a USD 20 mensuales de lista (X.3, Tabla 56), agrega USD 240 por año ($ 370 800) y lleva la meta mensual a USD 64,25, valor que usa E-05 (XI.2).
 
-En el canal de patrocinio se descarta la donación única sin escalones, porque carece del ingreso mensual recurrente que exige la readaptación trimestral y que mide E-05 (XI.2); GitHub Sponsors admite niveles mensuales (GitHub, s. f.-e). Se descarta también Open Source Collective, consultado el 02/10/2026, por su comisión del 10 % como host y la exigencia de un repositorio bajo una organización. El propio servicio recomienda otras alternativas para los proyectos de una sola persona o con menos de USD 600 anuales (Open Source Collective, s. f.-a, s. f.-b).
+En el canal de patrocinio se descarta la donación única sin escalones, porque carece del ingreso mensual recurrente que exige la readaptación trimestral y que mide E-05 (XI.2); GitHub Sponsors admite niveles mensuales (GitHub, s. f.-d). Se descarta también Open Source Collective, consultado el 02/10/2026, por su comisión del 10 % como host y la exigencia de un repositorio bajo una organización. El propio servicio recomienda otras alternativas para los proyectos de una sola persona o con menos de USD 600 anuales (Open Source Collective, s. f.-a, s. f.-b).
 
 | **Política de mantenimiento** | **Intervenciones por año** | **Patrocinio anual** | **USD** |
 |---|---|---|---|
@@ -170,7 +170,7 @@ En el canal de patrocinio se descarta la donación única sin escalones, porque 
 | Trimestral con la cota baja de 4 h | 4 | $ 142 016 | 91,92 |
 | **Trimestral con la cota alta de 22 h, adoptada, con amortización y energía** | **4** | **$ 820 203 a $ 820 480** | **530,88 a 531,06** |
 
-*Tabla A.III.6. Sensibilidad del punto de equilibrio del sostenimiento. Fuente: elaboración propia sobre anomalyco (s. f.-c, s. f.-d) y la estimación de readaptación del apartado X.5.*
+*Tabla A.III.6. Sensibilidad del punto de equilibrio del sostenimiento. Fuente: elaboración propia sobre anomalyco (s. f.-c) y la estimación de readaptación del apartado X.5.*
 
 ## A.III.3 · Historial del repositorio
 

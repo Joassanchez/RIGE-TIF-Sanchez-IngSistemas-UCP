@@ -9,7 +9,7 @@ La Tabla 64 detalla los cuatro PDF con nombre fijo de la carga sobre `v2.0.0`, r
 | `AE4_Sanchez_CapXII.pdf` | Capítulo XII, individual y firmado | `informe/cap-12/` | Versión de la carga |
 | `AE4_Sanchez_Bitacora.pdf` | Bitácora individual | Fuera del repositorio | Versión de la carga |
 
-*Tabla 64. Carga en el aula virtual. Fuente: elaboración propia sobre la consigna AE4.*
+*Tabla 64. Carga en la carpeta de Drive de la cátedra. Fuente: elaboración propia sobre la consigna AE4.*
 
 El cuadro de texto reúne enlaces al repositorio con la versión de la entrega final, `v2.0.0` (commit y corrida en XIII.1). Como antecedente, enlaza la entrega original de la AE4, `v1.0.0+docs.1`, del 16/11/2026. Suma el tablero (Anexo III, A.III.3), el Portafolio, el protocolo de contingencia (Instrumento 40) y la declaración de IA (sección 8 del archivo de lectura y bitácora). La Tabla 65 organiza el contenido del Portafolio Digital según los puntos (a) a (g) de la consigna AE4.
 

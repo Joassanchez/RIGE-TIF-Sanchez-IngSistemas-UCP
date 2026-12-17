@@ -94,7 +94,7 @@ La Tabla 39 reúne los requisitos y las capacidades que se verifican de nuevo so
 
 | **Requisito o capacidad** | **Verificación** | **Resultado en `2.0.0`** | **Referencia en `v1.0.0`** |
 |---|---|---|---|
-| RNF-07 CA-1 | Contenedor sin red, misma imagen que `v1.0.0`, 10 corridas por consulta | Peor caso de 101,05 ms en `valores` y 65,96 ms en `permiso` (< 2000 ms),. | 87,41 ms y 79,24 ms (15/11/2026) |
+| RNF-07 CA-1 | Contenedor sin red, misma imagen que `v1.0.0`, 10 corridas por consulta | Peor caso de 101,05 ms en `valores` y 65,96 ms en `permiso` (< 2000 ms). | 87,41 ms y 79,24 ms (15/11/2026) |
 | RNF-05 CA-2 | Comparación con y sin red en el contenedor | 266 subcomandos en 51 escenarios, sin diferencias | Cumplido el 15/11/2026 |
 | RNF-05 CA-1 | Monitor `strace` sin red | Cero llamadas `connect`, `sendto` y `sendmsg` en los 205 subcomandos de los 39 escenarios sin código de error esperado. Quedan sin monitorear los 61 subcomandos de los 12 escenarios restantes, 13 de ellos con código 1 esperado, porque el monitor se detiene ante ese código. Cumplimiento parcial, como en `v1.0.0` | Mismo límite del monitor (15/11/2026) |
 | RNF-09 | Suite: método, `Host`, origen, `Content-Type` y límite de cuerpo | Aprobado en la suite. Admite además `POST /api/v1/resoluciones`, pendiente de revalidación (R-24; VI.2) | Aprobado en la suite, solo `GET` y sin límite de cuerpo |
