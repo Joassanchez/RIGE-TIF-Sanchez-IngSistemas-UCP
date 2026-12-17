@@ -94,17 +94,17 @@ Los anexos se revisan junto con el capítulo que más los usa.
 | 1 | I | — | 5626 | Hecho 12/12 | Aprobada «todo lo recomendado» (12/12) | Hecha 12/12: 5626 → 4608 (−18 %); crítico aplicado | No (decisión del autor) | Sí, 12/12, sin auditoría de lo eliminado ni explicación (decisión del autor) |
 | 2 | II | Anexo I | 4272 | Hecho 12/12 (sin Gemini: agy headless sin permisos de lectura) | Aprobada «todo lo recomendado» (12/12); D1, constancia conjunta, queda como está (confirmación de la referente) | Hecha 12/12: 4272 → 4908 (+15 %, por agregados aprobados); Anexo I 13 544 → 13 758; auditoría de lo eliminado hecha | No (decisión del autor) | Sí, 13/12: sin crítico final; n.º 38351 queda sin número (decisión del autor) |
 | 3 | III | Anexo II; A.III.6 a A.III.8 | 3533 | Hecho 12/12 (esquema reducido: crítico + consistencia, ≈275 000 tokens) | Aprobada «todo lo recomendado» (12/12); T3 opción (c): texto ya, `src/` con `.trabajo/fichas/2.0.1-sin-uso/F-01` | Hecha 12/12: 3533 → 3393 (−4 %); auditoría de lo eliminado hecha (nada único perdido) | No (decisión del autor) | Sí, 13/12: matriz por sujeto declarada como cobertura del CA-2 de RF-15, que sigue Won't; F-01 no se publica |
-| 4 | IV | — | 2384 | | | | | |
-| 5 | V | — | 3818 | | | | | |
-| 6 | VI | A.III.9 | 5362 | | | | | |
-| 7 | VII | — | 2206 | | | | | |
-| 8 | VIII | A.III.10 | 1990 | | | | | |
-| 9 | IX | A.III.3 (matriz y datos) | 4752 | | | | | |
-| 10 | X | — | 2955 | | | | | |
-| 11 | XI | — | 4486 | | | | | |
-| 12 | XII | — | 1687 | | | | | |
-| 13 | XIII | A.III.4, A.III.5, A.III.11 | 1623 | | | | | |
-| 14 | Resumen y Conclusiones | — | 2565 | | | | | |
+| 4 | IV | — | 2384 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 2384 → 1991 (−16 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 2006 |
+| 5 | V | — | 3818 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 3818 → 3107 (−19 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 3162 |
+| 6 | VI | A.III.9 | 5362 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 5362 → 5051 (−6 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 5416 |
+| 7 | VII | — | 2206 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 2206 → 2040 (−8 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 2158 |
+| 8 | VIII | A.III.10 | 1990 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 1990 → 1826 (−8 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 1857 |
+| 9 | IX | A.III.3 (matriz y datos) | 4752 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 4752 → 4514 (−5 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 4728 |
+| 10 | X | — | 2955 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 2955 → 2763 (−6 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 2828 |
+| 11 | XI | — | 4486 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 4486 → 4386 (−2 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 4465 |
+| 12 | XII | — | 1687 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 1687 → 1687 (solo verificación de datos) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 1687 |
+| 13 | XIII | A.III.4, A.III.5, A.III.11 | 1623 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 1623 → 1542 (−5 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 1591 |
+| 14 | Resumen y Conclusiones | — | 2565 | Mapa (§7) | Autónoma (§7) | Hecha 13/12: 2565 → 1578 (Resumen 558; Conclusiones 1020; −38 %) | No (§7) | Sí, 13/12, cuota 2: crítico, consistencia y corrección; final 1739 (Resumen 574; Conclusiones 1165) |
 
 Anexos al inicio: I 13 544; II 5852; III 13 563 + 6521 (`00-gestion/anexo-III.md`). Cuerpo + Resumen y Conclusiones: 47 252. A.III.1 a A.III.3 se actualizan a medida que cambien D-nn.
 
@@ -185,6 +185,40 @@ Decisión del autor: cerrar todo lo que falta en **dos cuotas de 5 horas**, en c
    - C: XI, XII (solo correcciones de dato; primera persona, sin reescritura), XIII, Resumen, Conclusiones y pendientes de anexos.
 3. **Control del ingeniero:** `wc -w` antes y después, `python tools/estilo.py`, búsqueda de marcas pendientes y auditoría de lo eliminado con `git diff`.
 4. Tablero (§5): Redacción «Hecha» en cada fila. El autor commitea al terminar.
+
+### Resultado de la cuota 1 (13/12/2026)
+
+- Ficha única en `.trabajo/fichas-redaccion/cierre-IV-XIII.md` y ficha residual `cierre-IV-XIII-residual.md`. Tres subagentes `redactor` en paralelo (A, B y C) y uno residual. El ingeniero incorporó a A.III.3 los parámetros de SQLite (salen de IX.2.2) y cambió en A.III.3 «43 cambios declarados» por «confirmados en las notas».
+- Cuerpo IV-XIII + Resumen y Conclusiones: 33 828 → 30 485 palabras (−10 %); tras la cuota 2, 31 637 (−6 % neto). Anexo I 13 763 → 13 990 (recibe detalle de VI.5 e IX.3); `00-gestion/anexo-III.md` 6575 → 7057 (horas de V.4 y VI.1, D-59, SQLite).
+- `estilo.py`: sin E1, E2, E5 ni E6 nuevas; R8 de 4 a 1; F20 +2 es un falso positivo (viñetas de Conclusiones). Marcas pendientes: solo trasladadas, ninguna nueva.
+- Auditoría de lo eliminado (`git diff`, cifras y términos entre comillas invertidas): nada quedó sin lugar en el informe. Falta la auditoría por oración sin cifras: la cubre el crítico de la cuota 2.
+
+**Para la cuota 2 (ronda de corrección):**
+- X.5 (l. 9): remisión a V.4 por la capacitación, rota desde antes. Resuelta en la cuota 2.
+- V.1 (l. 18): oración de 66 palabras (anterior a esta pasada).
+- Anexo II, A.II.6, «Lectura prerregistrada»: A.I.8 respalda el 05/11 pero no el 24/10; recomendación: «criterio previo al 22/10/2026, conservado en el prerregistro del 05/11/2026», sin el 24/10.
+- A.III.6 y libro, RNF-07: «no informa» frente a «omite informar» el tamaño del proyecto; unificar.
+- A.III.11, fila de la delegación: «(I.1.3 a; II.3.3)» puede quedar en «(I.1.3 a)».
+- Anexo I, A.I.3, fila 20: remite a I.6.5; verificar.
+- RF-17 y RNF-07 (CA-1) cambiaron de texto (precisión: guarda la web, la línea de comandos resuelve en memoria): sumar al registro acumulado de validación con la referente.
+- Conclusiones: el costo exploratorio queda sin cifras (−27 % y −34 % siguen en VI.5).
+- Cap. XII: no se aplicaron los recortes de XII.3 y XII.8 del mapa (primera persona, solo datos). D.10 y D.12 verificadas sin cambios.
+- Fuera del informe, sin aplicar (fuera de la zona de escritura del ingeniero): `01-relevamiento/opencode/como-funciona.md` (l. 28) e `incidencias.md` (l. 33 y 72).
+
+### Resultado de la cuota 2 (13/12/2026)
+
+- `critico` por grupo (IV-VI: 22 hallazgos; VII-X: 16; XI-XIII, Resumen y Conclusiones: 19) y `verificador-consistencia` sobre el informe completo (9; numeración de tablas y figuras correlativa, cifras clave coincidentes). Ficha de corrección `cierre-IV-XIII-cuota2.md`, tres redactores en paralelo y dos rondas residuales de estilo.
+- Descartados por la evidencia: fecha de la segunda revisión de la AE2 (el dictamen es del 16/10/2026) y la «regla del 24/10/2026» de la instrucción de probar (A.I.8 la respalda).
+- Cuerpo IV-XIII + Resumen y Conclusiones: 31 637 palabras (33 828 al inicio de §7; −6 %). La cuota 2 agrega ≈1150 por las precisiones pedidas por el crítico. Resumen 574 (≤ 600).
+- `estilo.py` frente al inicio de §7: E1, E2, E5, E6 y R8 en cero; F20 +2 es falso positivo (viñetas de Conclusiones).
+- Armado de prueba: `build/20261213_InformeAE4_Sanchez_v3.docx`, sin errores.
+
+**Decisiones que quedan para el autor:**
+- IX.1, matriz web, W2 (seguridad): React 5 frente a HTML en el servidor 3 no se sostiene con hechos propios de la alternativa (también puede separar `GET` y `POST` y escapar). Cambiar el puntaje cambia los totales.
+- VIII.4: presentar la solicitud de marca antes de la exposición pública (hoy se posterga hasta publicar; el riesgo quedó declarado). VIII.2 cita el art. 26 de la Ley 22.362 sin la reforma de la Ley 27.444: hace falta registrar la fuente.
+- `LICENSE` y `NOTICE` ausentes en la entrega: dar el motivo o agregarlos en una versión de corrección.
+- XII.5 atribuye el desvío de `v1` a no entender OpenCode; VI.1 da otro motivo (primera persona, sin tocar).
+- XI.4, F-01: el denominador de «seis casos» de paridad (el plan dice 740; VI.5 informa 716 consultas) no consta en el informe.
 
 ### Cuota 2 · Verificación y cierre (≈550 000 tokens)
 

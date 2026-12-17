@@ -13,26 +13,22 @@ El MVP comprende cuatro objetivos del usuario y una subfunción (Cockburn, 2001)
 
 *Tabla 30. Casos de uso incluidos en el producto mínimo viable y requisitos que satisfacen. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
 
-RF-05, RF-08 y RF-09 extienden CU-01 y CU-03. Ante otra versión, CU-01 advierte y entrega salida vacía y código 1 por línea de comandos (RF-05, CA-1 y CA-2). CU-03 advierte y omite la decisión ante comandos compuestos. RF-03 es el canal transversal del agente externo. La Tabla 31 detalla los casos de uso excluidos del producto mínimo viable y su iteración prevista.
+RF-05, RF-08 y RF-09 extienden CU-01 y CU-03. Ante otra versión, CU-01 rechaza los resultados con aviso: salida vacía y código 1 por línea de comandos (RF-05, CA-1 y CA-2). CU-03 advierte y omite la decisión ante comandos compuestos. RF-03 es el canal transversal del agente externo. La Tabla 31 detalla los casos de uso excluidos del producto mínimo viable y su iteración prevista.
 
 | **Casos de uso expresamente excluidos del producto mínimo viable**                                 | **Iteración prevista**                                                           |
 |----------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
-| Informar la disponibilidad de la herramienta para el modelo junto con la decisión (RF-10, Should) | Tercera iteración; excluido del MVP del plan e incorporado en `v1.0.0` (apartado III.3) |
-| Consultar el resumen del ecosistema por tipo de elemento y por tipo de hallazgo (RF-11, Should)    | Tercera iteración; excluido del MVP del plan e incorporado en `v1.0.0` (apartado III.3) |
-| Informar la localización de cada declaración en el formato `ruta:línea:columna` (RF-12, Should)   | Tercera iteración; excluido del MVP del plan e incorporado en `v1.0.0` (apartado III.3) |
+| Informar la disponibilidad de la herramienta para el modelo junto con la decisión (RF-10, Should) | Tercera iteración, si los Must liberan horas |
+| Consultar el resumen del ecosistema por tipo de elemento y por tipo de hallazgo (RF-11, Should)    | Tercera iteración, si los Must liberan horas |
+| Informar la localización de cada declaración en el formato `ruta:línea:columna` (RF-12, Should)   | Tercera iteración, si los Must liberan horas |
 | Explorar las relaciones entre los elementos del ecosistema (RF-13, Could)                          | Fuera del período                                                                |
 | Consultar por línea de comandos el estado resuelto completo (RF-14, Could)                         | Fuera del período                                                                |
-| Consultar la matriz de agentes por tipo de permiso y la consulta inversa por acción (RF-15, Won't) | Fuera del período; evaluado al cierre en la hoja de ruta (XI.4)                  |
-| Listar por línea de comandos los elementos distintos de los agentes (decisión L-06) | Fuera del período |
+| Consultar la matriz de agentes por tipo de permiso y la consulta inversa por acción (RF-15, Won't) | Fuera del período (III.4) |
+| Listar los elementos distintos de los agentes (límite L-06) | Fuera del período |
 
-*Tabla 31. Casos de uso excluidos del producto mínimo viable, con la iteración prevista. Fuente: elaboración propia sobre los apartados III.3 y III.4.*
+*Tabla 31. Casos de uso excluidos del producto mínimo viable, con la iteración prevista. Fuente: elaboración propia sobre los apartados III.4 y III.5.*
 
-Nota: RNF-06, RNF-07 y RNF-08 quedan excluidos del MVP del plan; RNF-08 se incorpora en `v1.0.0` durante la tercera iteración (III.3; VI.1).
+*Nota.* RNF-06 y RNF-07, acreditados en la estabilización de la cuarta iteración, y RNF-08, condicionado en la tercera, quedan fuera del MVP.
 
-El aprendizaje validado contrasta la reducción del éxito declarado falso y la corrección de la verificación del ecosistema y de la consulta programática (Ries, 2011/2017). Las hipótesis y sus condiciones de contraste constan en I.3.4.
+El aprendizaje validado contrasta la reducción del éxito declarado falso y la corrección de la verificación del ecosistema y de la consulta programática (Ries, 2011). Las hipótesis y sus condiciones de contraste constan en I.2.4 y I.3.4.
 
-El prototipo `v1` es un esqueleto arquitectónico ejecutable (Cockburn, 2004): implementa CU-02 mínimo, precedido por CU-01 mínimo, con tres entradas de archivo y una clave. La interfaz local recibe el proyecto y la consulta; adaptador y núcleo aplican RD-01, con prevalencia de la última declaración. El almacén escribe y recupera resolución, valores y procedencia según RR-01 y RF-17. La interfaz devuelve valor, procedencia y declaraciones desplazadas. El recorrido acredita RNF-03 y la coincidencia con el comando nativo por agente. Permisos y línea de comandos corresponden a la segunda iteración (apartado V.1).
-
-El prototipo `v1` deja sin probar el evaluador de permisos incorporado, la cadena de reglas y los subagentes, el contrato de la línea de comandos y la detección de hallazgos.
-
-La revisión etiquetada [v1](https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP/releases/tag/v1), commit `a57c26b`, tiene una corrida exitosa de integración continua, n.º 38822464930 del 15/10/2026. Comprueba Ubuntu y Windows e incluye la comparación con OpenCode 1.18.25 (Anexo III, A.III.9).
+El prototipo `v1` es un esqueleto arquitectónico ejecutable (Cockburn, 2004) que implementa CU-02 mínimo, precedido por CU-01 mínimo, sobre tres entradas de archivo y una clave. Atraviesa interfaz local, adaptador, núcleo y almacén: aplica RD-01, persiste y recupera la resolución con su procedencia (RR-01, RF-17) y devuelve valor, procedencia y declaraciones desplazadas, coincidentes con el comando nativo por agente (RNF-03). Los permisos, la línea de comandos y los hallazgos corresponden a las iteraciones 2 y 3. La etiqueta `v1` (`a57c26b`) y su corrida exitosa de la CI del 15/10/2026 constan en el Anexo III, A.III.8, y el enlace al repositorio, en XIII.1.

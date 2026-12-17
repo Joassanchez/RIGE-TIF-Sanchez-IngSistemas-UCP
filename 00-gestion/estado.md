@@ -21,55 +21,50 @@ Estados: `borrador` → `revisada` → `aprobada` (esta última solo la asigna e
 | III.3 | `informe/cap-03/III.3-alcance-sistema-alcance-proyecto.md` | aprobada | AE2 | 17/11/2026 |
 | III.4 | `informe/cap-03/III.4-limites-sistema.md` | aprobada | AE2 | 17/11/2026 |
 | III.5 | `informe/cap-03/III.5-catalogo-requisitos.md` | aprobada | AE2 | 17/11/2026 |
-| IV.1 | `informe/cap-04/IV.1-definicion-negocios.md` | aprobada | AE2 | 17/11/2026 |
-| IV.2 | `informe/cap-04/IV.2-definiciones-estrategicas-vision-mision.md` | aprobada | AE2 | 17/11/2026 |
-| IV.3 | `informe/cap-04/IV.3-analisis-rivalidad-amplificada.md` | aprobada | AE2 | 17/11/2026 |
-| IV.4 | `informe/cap-04/IV.4-mapeo-competencia.md` | aprobada | AE2 | 17/11/2026 |
-| V.1 | `informe/cap-05/V.1-definicion-iteraciones-sprints.md` | aprobada | AE2 | 17/11/2026 |
-| V.2 | `informe/cap-05/V.2-entregables-cada-etapa.md` | aprobada | AE2 | 17/11/2026 |
-| V.3 | `informe/cap-05/V.3-organizacion-equipo.md` | aprobada | AE2 | 17/11/2026 |
-| V.4 | `informe/cap-05/V.4-cronograma.md` | aprobada | AE2 | 17/11/2026 |
-| V.5 | `informe/cap-05/V.5-descripcion-producto-minimo-viable.md` | aprobada | AE2 | 17/11/2026 |
-| VI.1 | `informe/cap-06/VI.1-marco-metodologico-aplicado.md` | aprobada | AE4 | 17/11/2026 |
-| VI.2 | `informe/cap-06/VI.2-definicion-terminado.md` | aprobada | AE4 | 17/11/2026 |
+| IV.1 | `informe/cap-04/IV.1-definicion-negocios.md` | revisada | AE2 | 13/12/2026 |
+| IV.2 | `informe/cap-04/IV.2-definiciones-estrategicas-vision-mision.md` | revisada | AE2 | 13/12/2026 |
+| IV.3 | `informe/cap-04/IV.3-analisis-rivalidad-amplificada.md` | revisada | AE2 | 13/12/2026 |
+| IV.4 | `informe/cap-04/IV.4-mapeo-competencia.md` | revisada | AE2 | 13/12/2026 |
+| V.1 | `informe/cap-05/V.1-definicion-iteraciones-sprints.md` | revisada | AE2 | 13/12/2026 |
+| V.2 | `informe/cap-05/V.2-entregables-cada-etapa.md` | revisada | AE2 | 13/12/2026 |
+| V.3 | `informe/cap-05/V.3-organizacion-equipo.md` | revisada | AE2 | 13/12/2026 |
+| V.4 | `informe/cap-05/V.4-cronograma.md` | revisada | AE2 | 13/12/2026 |
+| V.5 | `informe/cap-05/V.5-descripcion-producto-minimo-viable.md` | revisada | AE2 | 13/12/2026 |
+| VI.1 | `informe/cap-06/VI.1-marco-metodologico-aplicado.md` | revisada | AE4 | 13/12/2026 |
+| VI.2 | `informe/cap-06/VI.2-definicion-terminado.md` | revisada | AE4 | 13/12/2026 |
 | VI.3 | `informe/cap-06/VI.3-revision-retrospectiva.md` | aprobada | AE4 | 17/11/2026 |
-| VI.4 | `informe/cap-06/VI.4-configuracion-trazabilidad.md` | aprobada | AE4 | 17/11/2026 |
-| VI.5 | `informe/cap-06/VI.5-plan-pruebas-resultados.md` | aprobada | AE4 | 17/11/2026 |
-| VI.6 | `informe/cap-06/VI.6-riesgos.md` | aprobada | AE4 | 17/11/2026 |
-| VII.1 | `informe/cap-07/VII.1-roles-interesado.md` | aprobada | AE4 | 17/11/2026 |
-| VII.2 | `informe/cap-07/VII.2-producto.md` | aprobada | AE4 | 17/11/2026 |
-| VII.3 | `informe/cap-07/VII.3-experiencia.md` | aprobada | AE4 | 17/11/2026 |
-| VII.4 | `informe/cap-07/VII.4-canales.md` | aprobada | AE4 | 17/11/2026 |
-| VII.5 | `informe/cap-07/VII.5-dinamicas-intercambio.md` | aprobada | AE4 | 17/11/2026 |
-| VIII.1 | `informe/cap-08/VIII.1-signo-activos.md` | aprobada | AE4 | 17/11/2026 |
+| VI.4 | `informe/cap-06/VI.4-configuracion-trazabilidad.md` | revisada | AE4 | 13/12/2026 |
+| VI.5 | `informe/cap-06/VI.5-plan-pruebas-resultados.md` | revisada | AE4 | 13/12/2026 |
+| VI.6 | `informe/cap-06/VI.6-riesgos.md` | revisada | AE4 | 13/12/2026 |
+| VII.1 | `informe/cap-07/VII.1-roles-interesado.md` | revisada | AE4 | 13/12/2026 |
+| VII.2 | `informe/cap-07/VII.2-producto.md` | revisada | AE4 | 13/12/2026 |
+| VII.3 | `informe/cap-07/VII.3-experiencia.md` | revisada | AE4 | 13/12/2026 |
+| VII.4 | `informe/cap-07/VII.4-canales.md` | revisada | AE4 | 13/12/2026 |
+| VII.5 | `informe/cap-07/VII.5-dinamicas-intercambio.md` | revisada | AE4 | 13/12/2026 |
+| VIII.1 | `informe/cap-08/VIII.1-signo-activos.md` | revisada | AE4 | 13/12/2026 |
 | VIII.2 | `informe/cap-08/VIII.2-clases-niza.md` | aprobada | AE4 | 17/11/2026 |
-| VIII.3 | `informe/cap-08/VIII.3-busqueda-antecedentes.md` | aprobada | AE4 | 17/11/2026 |
-| VIII.4 | `informe/cap-08/VIII.4-conclusion-decision.md` | aprobada | AE4 | 17/11/2026 |
-| IX.1 | `informe/cap-09/IX.1-arquitectura-matriz-decision.md` | aprobada | AE4 | 17/11/2026 |
-| IX.2 | `informe/cap-09/IX.2-modelo-datos.md` | aprobada | AE4 | 17/11/2026 |
-| IX.3 | `informe/cap-09/IX.3-infraestructura-entornos.md` | aprobada | AE4 | 17/11/2026 |
+| VIII.3 | `informe/cap-08/VIII.3-busqueda-antecedentes.md` | revisada | AE4 | 13/12/2026 |
+| VIII.4 | `informe/cap-08/VIII.4-conclusion-decision.md` | revisada | AE4 | 13/12/2026 |
+| IX.1 | `informe/cap-09/IX.1-arquitectura-matriz-decision.md` | revisada | AE4 | 13/12/2026 |
+| IX.2 | `informe/cap-09/IX.2-modelo-datos.md` | revisada | AE4 | 13/12/2026 |
+| IX.3 | `informe/cap-09/IX.3-infraestructura-entornos.md` | revisada | AE4 | 13/12/2026 |
 | IX.4 | `informe/cap-09/IX.4-componentes-terceros.md` | aprobada | AE4 | 17/11/2026 |
-| X.1 | `informe/cap-10/X.1-recursos-humanos.md` | aprobada | AE2 | 17/11/2026 |
+| X.1 | `informe/cap-10/X.1-recursos-humanos.md` | revisada | AE2 | 13/12/2026 |
 | X.2 | `informe/cap-10/X.2-recursos-fisicos-materiales.md` | aprobada | AE2 | 17/11/2026 |
-| X.3 | `informe/cap-10/X.3-recursos-financieros.md` | aprobada | AE2 | 17/11/2026 |
-| X.4 | `informe/cap-10/X.4-recursos-tecnologicos.md` | aprobada | AE2 | 17/11/2026 |
-| X.5 | `informe/cap-10/X.5-otros-recursos.md` | aprobada | AE2 | 17/11/2026 |
-| XI.1 | `informe/cap-11/XI.1-plan-escalabilidad.md` | aprobada | AE4 | 17/11/2026 |
-| XI.2 | `informe/cap-11/XI.2-experimentos-validacion.md` | aprobada | AE4 | 17/11/2026 |
-| XI.3 | `informe/cap-11/XI.3-tecnologias-emergentes.md` | aprobada | AE4 | 17/11/2026 |
-| XI.4 | `informe/cap-11/XI.4-hoja-ruta.md` | aprobada | AE4 | 17/11/2026 |
-| XI.5 | `informe/cap-11/XI.5-responsabilidad-sostenibilidad.md` | aprobada | AE4 | 17/11/2026 |
-| XII.1 | `informe/cap-12/XII.1-aporte-propio.md` | aprobada | AE4 | 17/11/2026 |
-| XII.2 | `informe/cap-12/XII.2-decidir-antes-de-mirar.md` | aprobada | AE4 | 17/11/2026 |
-| XII.3 | `informe/cap-12/XII.3-medir-contra-lo-mas-simple.md` | aprobada | AE4 | 17/11/2026 |
-| XII.4 | `informe/cap-12/XII.4-primero-el-problema.md` | aprobada | AE4 | 17/11/2026 |
-| XII.5 | `informe/cap-12/XII.5-conocer-la-herramienta.md` | aprobada | AE4 | 17/11/2026 |
-| XII.6 | `informe/cap-12/XII.6-controlar-cada-version.md` | aprobada | AE4 | 17/11/2026 |
-| XII.7 | `informe/cap-12/XII.7-lo-que-se-hoy.md` | aprobada | AE4 | 17/11/2026 |
-| XII.8 | `informe/cap-12/XII.8-oportunidades-responsabilidad-sostenibilidad.md` | aprobada | AE4 | 17/11/2026 |
-| XIII.1 | `informe/cap-13/XIII.1-version-entregada.md` | aprobada | AE4 | 17/11/2026 |
-| XIII.2 | `informe/cap-13/XIII.2-inventario-codigo.md` | aprobada | AE4 | 17/11/2026 |
-| XIII.3 | `informe/cap-13/XIII.3-inventario-documentacion.md` | aprobada | AE4 | 17/11/2026 |
+| X.3 | `informe/cap-10/X.3-recursos-financieros.md` | revisada | AE2 | 13/12/2026 |
+| X.4 | `informe/cap-10/X.4-recursos-tecnologicos.md` | revisada | AE2 | 13/12/2026 |
+| X.5 | `informe/cap-10/X.5-otros-recursos.md` | revisada | AE2 | 13/12/2026 |
+| XI.1 | `informe/cap-11/XI.1-plan-escalabilidad.md` | revisada | AE4 | 13/12/2026 |
+| XI.2 | `informe/cap-11/XI.2-experimentos-validacion.md` | revisada | AE4 | 13/12/2026 |
+| XI.3 | `informe/cap-11/XI.3-tecnologias-emergentes.md` | revisada | AE4 | 13/12/2026 |
+| XI.4 | `informe/cap-11/XI.4-hoja-ruta.md` | revisada | AE4 | 13/12/2026 |
+| XI.5 | `informe/cap-11/XI.5-responsabilidad-sostenibilidad.md` | revisada | AE4 | 13/12/2026 |
+| XII.1 | `informe/cap-12/XII.1-aporte-propio.md` | revisada | AE4 | 17/12/2026 |
+| XII.2 | `informe/cap-12/XII.2-lecciones.md` | revisada | AE4 | 17/12/2026 |
+| XII.3 | `informe/cap-12/XII.3-oportunidades-responsabilidad-sostenibilidad.md` | revisada | AE4 | 17/12/2026 |
+| XIII.1 | `informe/cap-13/XIII.1-version-entregada.md` | revisada | AE4 | 13/12/2026 |
+| XIII.2 | `informe/cap-13/XIII.2-inventario-codigo.md` | revisada | AE4 | 13/12/2026 |
+| XIII.3 | `informe/cap-13/XIII.3-inventario-documentacion.md` | revisada | AE4 | 13/12/2026 |
 
 ## Producto Final AE4 (al 02/12/2026)
 
@@ -77,7 +72,7 @@ Estados: `borrador` → `revisada` → `aprobada` (esta última solo la asigna e
 |---|---|
 | AE2 | **Entrega Completa, definitiva** (DEV-AE2 14/2026, segunda revisión del 16/10/2026) |
 | AE3 | Parcial teórico: no aporta insumos al informe (autor, 05/11/2026) |
-| Informe completo y devolución AE4 | Devolución AE4 y revisión integral de cierre incorporadas el 02/12/2026: `00-resumen.md` llano (`550` palabras), glosario experimental en `I.3.2` y unificado alfabéticamente A–Z en `A.II.6` (`55` términos en Libro), poda y compactación de cuerpo (`Tabla 1`..`59` correlativas, `100 %` citadas; `42 972` palabras de resumen, cuerpo y conclusiones frente a `46 528` en `HEAD`) y Anexos (`A.I.1`–`16`, `A.II.1`–`8`, `A.III.1`–`47`; `83 019` palabras en fuentes Markdown frente a `94 719` en `HEAD`), anacronismo `bun run diferencial` (`v1.0.0+docs.1` vs `v1.0.0+ci.1`) y atribución de pruebas (`0/15`) corregidos, propuesta de valor calibrada en Caps. IV, VII, XI y Conclusiones, prevalencia de campo y diseño pareado `E-06` (`XI.2`/`XI.4`), reconstrucción declarada de horas desde 251 commits en `V.4` (`92,7 h`–`138,0 h` frente a `184 h` / `238 h` con reserva), y compilación final en `05-entregas/20261202_InformeAE4_Sanchez_v6.docx` (`72 873` palabras en OOXML, `sectPr=4`, 3 anexos en `página 1 de Y`, `0` `Fuente:` en campos `TC`, portada sin «Actividad de Evaluación») y `03-requisitos/20261202_CatalogoRequisitos_Sanchez_v5.xlsx`. Quedan a cargo del autor la inserción del logo, `F9`, exportación a PDF y firma en XII.8 |
+| Informe completo y devolución AE4 | Devolución AE4 y revisión integral de cierre incorporadas el 02/12/2026: `00-resumen.md` llano (`550` palabras), glosario experimental en `I.3.2` y unificado alfabéticamente A–Z en `A.II.6` (`55` términos en Libro), poda y compactación de cuerpo (`Tabla 1`..`59` correlativas, `100 %` citadas; `42 972` palabras de resumen, cuerpo y conclusiones frente a `46 528` en `HEAD`) y Anexos (`A.I.1`–`16`, `A.II.1`–`8`, `A.III.1`–`47`; `83 019` palabras en fuentes Markdown frente a `94 719` en `HEAD`), anacronismo `bun run diferencial` (`v1.0.0+docs.1` vs `v1.0.0+ci.1`) y atribución de pruebas (`0/15`) corregidos, propuesta de valor calibrada en Caps. IV, VII, XI y Conclusiones, prevalencia de campo y diseño pareado `E-06` (`XI.2`/`XI.4`), reconstrucción declarada de horas desde 251 commits en `V.4` (`92,7 h`–`138,0 h` frente a `184 h` / `238 h` con reserva), y compilación final en `05-entregas/20261202_InformeAE4_Sanchez_v6.docx` (`72 873` palabras en OOXML, `sectPr=4`, 3 anexos en `página 1 de Y`, `0` `Fuente:` en campos `TC`, portada sin «Actividad de Evaluación») y `03-requisitos/20261202_CatalogoRequisitos_Sanchez_v5.xlsx`. Quedan a cargo del autor la inserción del logo, `F9`, exportación a PDF y firma en XII.3 |
 | Libro de trabajo y portafolio | Regenerados `03-requisitos/20261202_CatalogoRequisitos_Sanchez_v4.xlsx` (`Catálogo` 27, `Trazabilidad` 51, `Entidades` 19, `Reglas` 14, `Glosario` 49, `Iteraciones` 4, `Recursos` 25), los `.docx` de Instrumentos 36, 37 y 39 en `05-entregas/portafolio-ae4/`, `00-gestion/entrega-ae4-texto-en-linea.md` y `00-gestion/guia-defensa-ae4.md` |
 | Bitácora | Borrador actualizado al 02/12/2026 en `00-gestion/bitacora.md`. Declarada fuera de Git en VI.4 y XIII.3; requiere `git rm --cached` del autor porque el archivo quedó rastreado en un commit previo |
 | `src/` y prueba diferencial | `src/paquetes/` sin cambios desde `v1.0.0+docs.1` (`4b014df`); incorporados `src/herramientas/diferencial-nativo.ts` (25/25 aprobados en vivo contra `1.18.25`), script `"diferencial"` en `src/package.json` y paso en `.github/workflows/ci.yml`; pendiente commit y etiqueta `v1.0.0+ci.1` del autor |

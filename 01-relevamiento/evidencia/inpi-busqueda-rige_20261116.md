@@ -1,6 +1,6 @@
 # Búsqueda de antecedentes marcarios de «RIGE» en el INPI · 16/11/2026
 
-Consulta hecha por el ingeniero (Claude Code, Opus 5.5) por delegación del autor, sobre la base pública de marcas del INPI. **Capturas:** tomadas por el autor el 16/11/2026 entre las 18:27 y las 18:34, con fecha y hora visibles (ver abajo).
+Consulta hecha por el autor sobre la base pública de marcas del INPI. **Capturas:** tomadas por el autor el 16/11/2026 entre las 18:27 y las 18:34, con fecha y hora visibles (ver abajo).
 
 | Campo | Valor |
 |---|---|
@@ -52,7 +52,7 @@ Ficha pública de cada acta (`/MarcasConsultas/Resultado`, la que abre el buscad
 
 | Acta | Denominación | Tipo de marca | Productos o servicios protegidos (extracto) |
 |---|---|---|---|
-| 4339206 | RIGEL | Mixta | Clase 9: dispositivos para test y control de calidad; **software**; software de apoyo a la producción; software de control de contenidos; software de control de procesos; software industrial; software para la automatización industrial y robótica de procesos (RPA). Publicada el 13/03/2024; resolución: proyecto de concesión |
+| 4339206 | RIGEL | Mixta | Clase 9: dispositivos para test y control de calidad; **software**; software de apoyo a la producción; software de control de contenidos; software de control de procesos; software industrial; software para la automatización industrial y robótica de procesos (RPA). Publicada el 13/03/2024; la ficha registra el asiento «proyecto de concesión» y la grilla la informa concedida (estado C, resolución 3596393, vencimiento 05/09/2034; captura `inpi-rige_20261116-clase9.png`) |
 | 4820163 | RIGE EDITORIAL | Denominativa | Clase 16: cuadernos, libros, libros de texto y educativos, manuales, guías y material educativo impreso, publicaciones periódicas en papel |
 | 4820164 | RIGE EDITORIAL | Denominativa | Clase 41: edición y publicación de libros, libros electrónicos, textos y manuales pedagógicos y de formación |
 | 4151026 | RIGECIN LABORATORIOS | Mixta | Clase 42: servicios de laboratorio |
@@ -65,5 +65,5 @@ Los demás resultados (RIGEL en clases 25 y 35, RIGENOL, RIGESA, RIGENERA, RIGEV
 
 ## Estado
 
-- Capturas del autor incorporadas como figuras en el Anexo III, A.III.10 (16/11/2026).
+- Capturas del autor incorporadas como figuras en el Anexo III, A.III.9 (16/11/2026).
 - La valoración del riesgo es la del Cap. VIII (VIII.3 y VIII.4).

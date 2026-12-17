@@ -16,8 +16,8 @@
 
 | Campo | Contenido |
 | --- | --- |
-| Referente | Valeria Areco — Desarrolladora, equipo de Sistemas de EMSA |
-| Participantes | Valeria Areco (referente) · Joaquín Sebastián Sánchez (autor) |
+| Referente | Desarrolladora, equipo de Sistemas de EMSA (identificada por su rol) |
+| Participantes | Referente · Joaquín Sebastián Sánchez (autor) |
 | Fecha y hora | 26/09/2026, 17:00 |
 | Canal | Presencial |
 | Duración | 35 minutos |

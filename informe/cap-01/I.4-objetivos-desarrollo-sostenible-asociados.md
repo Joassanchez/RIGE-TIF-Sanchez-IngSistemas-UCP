@@ -4,7 +4,7 @@
 
 El proyecto se asocia al Objetivo de Desarrollo Sostenible N.º 8, «Trabajo decente y crecimiento económico». Se selecciona la meta 8.2, que procura elevar la productividad económica mediante la diversificación, la modernización tecnológica y la innovación (Naciones Unidas, 2015).
 
-Se declara un único objetivo. Se descarta la meta 9.5 porque carece de un indicador cuya variación pueda atribuirse al proyecto (Anexo III, D-07).
+Se declara un único objetivo. Se descarta la meta 9.5 porque carece de un indicador cuya variación pueda atribuirse al proyecto (Anexo III, D-09).
 
 ### I.4.2 · Mecanismo de contribución y atribuibilidad
 
@@ -16,4 +16,4 @@ El indicador oficial de la meta, la tasa de crecimiento anual del PIB real por p
 
 Se adopta como indicador la productividad del procedimiento delegado: pedidos resueltos con efecto por USD del costo total del estrato, incluidos los fallidos. Cada ejecución de un problema es un pedido, y se cuenta como resuelto si logra su objetivo sin éxito declarado falso. El cociente se informa para E1 y E2 y para cada ejecutor, en la línea de base y con el brazo indicado. La lectura es descriptiva y sin meta propia; su aumento es la contribución esperada a la meta 8.2.
 
-En la línea de base del 20 y el 21/10/2026, la productividad de E2 es 12,18 pedidos por USD con `build` y 10,64 con Charles. En E1 alcanza 15,33 y 13,76, respectivamente (Anexo I, A.I.8). Su evolución consta en VI.5; al cierre queda sin acreditar un aumento neto de productividad, y el ahorro de tiempo humano sin medir.
+En la línea de base del 20 y el 21/10/2026, la productividad de E2 es 12,18 pedidos por USD con `build` y 10,64 con Charles. En E1 alcanza 15,33 y 13,76, respectivamente (Anexo I, A.I.8). Su evolución y la valoración de la contribución constan en VI.5 y en las Conclusiones.

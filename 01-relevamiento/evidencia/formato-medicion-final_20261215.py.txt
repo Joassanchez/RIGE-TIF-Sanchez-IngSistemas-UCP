@@ -1,0 +1,32 @@
+import sys,tarfile,json,re,glob,os,collections
+base=sys.argv[1]; tot=collections.Counter(); ejemplos=[]
+def walk(o):
+    if isinstance(o,dict):
+        if o.get('herramienta')=='bash' and isinstance(o.get('argumentos'),dict):
+            yield o
+        for v in o.values(): yield from walk(v)
+    elif isinstance(o,list):
+        for v in o: yield from walk(v)
+for tanda in ['p1-banco-indicado','p1-deteccion-indicada','p1-reservado-indicado']:
+  for parte in sorted(glob.glob(os.path.join(base,tanda,'*','evidencia-final.tar'))):
+    c=collections.Counter()
+    with tarfile.open(parte) as tf:
+      for m in tf.getmembers():
+        if not m.name.endswith('registro.jsonl'): continue
+        for line in tf.extractfile(m).read().decode('utf-8','replace').splitlines():
+          try: o=json.loads(line)
+          except Exception: continue
+          for llamada in walk(o):
+            cmd=str(llamada['argumentos'].get('command',''))
+            if not re.search(r"(^|[\s;&|('\"])rige(\s|$|')",cmd): continue
+            res=llamada.get('resultado'); res=res if isinstance(res,str) else json.dumps(res)
+            if '--help' in cmd or re.search(r"rige\s+help",cmd): k='ayuda'
+            elif '--texto' in cmd: k='texto'
+            elif res.lstrip().startswith('{"esquema"'): k='json'
+            else:
+                k='otro-con-json' if '{"esquema"' in res else 'otro-sin-json'
+                if len(ejemplos)<6: ejemplos.append((tanda,os.path.basename(os.path.dirname(parte)),cmd[:120],res[:120]))
+            c[k]+=1
+    print(tanda, os.path.basename(os.path.dirname(parte)), dict(c)); tot+=c
+print('TOTAL',dict(tot))
+for e in ejemplos: print(e)

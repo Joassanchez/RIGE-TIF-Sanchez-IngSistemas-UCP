@@ -3,7 +3,7 @@
 - Estado: aceptado (13/11/2026), con las modificaciones del 13/11
 - Fecha: 13/11/2026
 - Capítulos afectados: IX; XIII; manual §6
-- Origen: crítica externa de `src/` del 12-13/11/2026, hallazgo WEB-18; ficha T6-16
+- Origen: crítica de `src/` asistida por IA del 12-13/11/2026, hallazgo WEB-18; ficha T6-16
 
 ### Contexto
 

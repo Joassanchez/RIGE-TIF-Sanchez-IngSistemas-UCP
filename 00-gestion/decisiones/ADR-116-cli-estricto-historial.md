@@ -3,7 +3,7 @@
 - Estado: aceptado (13/11/2026), con las modificaciones del 13/11
 - Fecha: 13/11/2026
 - Capítulos afectados: IX; XIII; manual §6; `src/AGENTS.md` §5 (lo edita el autor)
-- Origen: crítica externa de `src/` del 12-13/11/2026, hallazgos CLI-16 y CLI-08; ficha T6-19. Precisa ADR-058 (códigos de salida) y ADR-114 (CLI legible).
+- Origen: crítica de `src/` asistida por IA del 12-13/11/2026, hallazgos CLI-16 y CLI-08; ficha T6-19. Precisa ADR-058 (códigos de salida) y ADR-114 (CLI legible).
 
 ### Contexto
 

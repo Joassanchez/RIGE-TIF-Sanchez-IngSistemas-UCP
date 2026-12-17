@@ -6,12 +6,12 @@
 
 | **Iteración** | **Fechas**     | **Objetivo verificable**                                                                                                                                                                                                                                                                                                                                        | **Requisitos comprometidos (ID)**                                                                | **Entregable de cierre** |
 |---------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|--------------------------|
-| 1             | 21/09 al 01/10 | Sobre un escenario con una clave declarada en tres entradas de distinta precedencia, RIGE informa el valor efectivo, su archivo y su línea, y las dos declaraciones desplazadas; persiste la resolución y la devuelve a la interfaz. El valor coincide con el comando nativo de resolución por agente y el núcleo registra cero dependencias hacia el adaptador | RF-01, RF-17, RNF-01, RNF-03, RNF-09; fijación de los valores de RNF-07                                         | Etiqueta v1              |
-| 2             | 02/10 al 24/10 | Para un agente y un comando de terminal simple, RIGE informa la decisión, la cadena, la regla determinante nativa o declarada y su explicación. Expone valores y permisos por línea de comandos con salida estructurada, determinista y ajustada al esquema publicado. La interfaz web local presenta la misma decisión, cadena y regla que la línea de comandos. La decisión coincide con el evaluador vigente en el 100 % de los casos de prueba; CA-9 de RF-02 y CA-3 de RF-09 se aceptan en la iteración 3 | RF-02, RF-03, RF-06, RF-08, RF-09, RF-16, RNF-10; verificación de H-18      | Etiqueta v2              |
-| 3             | 26/10 al 07/11 | RIGE descubre las ocho vías de configuración, advierte ante una versión distinta de la 1.18.25 y detecta los seis tipos de hallazgo con cero falsos positivos. La interfaz web local presenta los mismos hallazgos que la línea de comandos. Se acepta la normalización de rutas de RF-02, CA-9. También se acepta la forma que coincide de RF-07, CA-5. Sus escenarios y el defecto sembrado constan en el manifiesto | RF-04, RF-05, RF-07, RF-09 (CA-3), RNF-02, RNF-04, RNF-05. Condicionados: RF-10, RF-11, RF-12, RNF-08 | Etiqueta v3              |
-| 4             | 09/11 al 14/11 | La versión final satisface los criterios de aceptación de los dieciocho requisitos Must sin incorporar funcionalidad                                                                                                                                                                                                                                           | Ninguno nuevo; acreditación de RNF-06 y RNF-07 dentro de la estabilización                                                                                    | Versión final       |
+| 1             | 21/09 al 01/10 | Sobre una clave en tres entradas de distinta precedencia, informa valor efectivo, archivo, línea y dos declaraciones desplazadas. Persiste la resolución y la devuelve a la interfaz. Coincide con el comando nativo por agente; el núcleo tiene cero dependencias hacia el adaptador. | RF-01, RF-17, RNF-01, RNF-03, RNF-09; fijación de los valores de RNF-07                                 | Etiqueta `v1`            |
+| 2             | 02/10 al 24/10 | Para un agente y comando simple, informa decisión, cadena, regla determinante y explicación. Expone valores y permisos por línea de comandos, con salida estructurada, determinista y conforme al esquema. La web presenta igual decisión, cadena y regla. Coincide con la decisión de OpenCode 1.18.25, comprobada con el oráculo sobre los escenarios de la iteración. | RF-02, RF-03, RF-06, RF-08, RF-09, RF-16, RNF-10; verificación de H-18 (Anexo I, A.I.1)      | Etiqueta `v2`            |
+| 3             | 26/10 al 07/11 | Descubre las ocho vías de configuración, rechaza con aviso los resultados ante otra versión y detecta seis tipos de hallazgo sin falsos positivos, iguales en ambas interfaces. Acepta la normalización de rutas de RF-02 (CA-9), la forma relativa de RF-07 (CA-5) y la protección nativa de confirmación de RF-09 (CA-3), con escenarios y defecto sembrado en el manifiesto. | RF-02 (CA-9), RF-04, RF-05, RF-07, RF-09 (CA-3), RNF-02, RNF-04, RNF-05. Condicionados: RF-10, RF-11, RF-12, RNF-08. | Etiqueta `v3`            |
+| 4             | 09/11 al 14/11 | La versión congelada satisface los criterios de aceptación de los dieciocho requisitos Must. La iteración estabiliza sin incorporar funcionalidad. | Ninguno nuevo; acreditación de RNF-06 y RNF-07 dentro de la estabilización                                                                                    | Versión congelada            |
 
-*Tabla 30. Iteraciones del período técnico, con su objetivo verificable, sus requisitos comprometidos y su entregable de cierre. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
+*Tabla 24. Iteraciones del período técnico, con su objetivo verificable, sus requisitos comprometidos y su entregable de cierre. Fuente: elaboración propia sobre el catálogo del apartado III.5.*
 
 RF-12 se traslada a la iteración 3 el 30/10/2026. En ella se aceptan CA-9 de RF-02 y CA-5 de RF-07; CA-3 de RF-09 se agrega también en esa iteración. El cierre incorpora los Should RF-10, RF-11, RF-12 y RNF-08. La verificación de H-18 se registra el 30/10/2026, después del cierre planificado de la iteración 2. El estado de RNF-06 y de RNF-07 consta en VI.5 y en el Anexo I, A.I.10.
 
@@ -26,7 +26,7 @@ RF-12 se traslada a la iteración 3 el 30/10/2026. En ella se aceptan CA-9 de RF
 | **Presupuesto efectivo resultante**              | **190 h: 136 técnicas y 54 de reserva**                                                  |
 | Fase de cierre posterior al período (estimación) | 48 h efectivas en las semanas 15 y 16, sujetas a la confirmación de las fechas de la AE4 |
 
-*Tabla 33. Presupuesto de horas-persona del proyecto. Fuente: elaboración propia sobre el Instrumento 24.*
+*Tabla 27. Presupuesto de horas-persona del proyecto. Fuente: elaboración propia sobre el Instrumento 24.*
 
 | **Iteración** | **Tarea**                                                                           | **Requisitos**                              | **Horas** |
 |---------------|-------------------------------------------------------------------------------------|---------------------------------------------|-----------|
@@ -56,7 +56,7 @@ RF-12 se traslada a la iteración 3 el 30/10/2026. En ella se aceptan CA-9 de RF
 | 4             | Corrección de defectos, regresión completa, prueba de clonado y archivo de lectura; acreditación de RNF-06 y RNF-07 | Requisitos Must; RNF-06 y RNF-07 | 11        |
 |               | **Total de la capacidad técnica efectiva**                                          |                                             | **136**   |
 
-*Tabla 35. Estimación de horas por tarea e iteración. Fuente: elaboración propia.*
+*Tabla A.III.15. Estimación de horas por tarea e iteración. Fuente: elaboración propia.*
 
 | **Orden** | **Qué se posterga**                                                                                                       | **Horas liberadas** | **Acumulado** |
 |-----------|---------------------------------------------------------------------------------------------------------------------------|---------------------|---------------|
@@ -68,7 +68,7 @@ RF-12 se traslada a la iteración 3 el 30/10/2026. En ella se aceptan CA-9 de RF
 | 6         | RF-07 · hallazgos, con su vista web y su salida por línea de comandos (CU-04)                                             | 16                  | 35            |
 | 7         | Estabilización, reducida de 11 h a 1 h                                                                                    | 10                  | 45            |
 
-*Tabla 36. Cláusula de contingencia ante una caída de un tercio de la capacidad técnica. Fuente: elaboración propia sobre la Tabla 35.*
+*Tabla 29. Cláusula de contingencia ante una caída de un tercio de la capacidad técnica. Fuente: elaboración propia sobre la Tabla A.III.15.*
 
 | **Cláusula de contingencia (hoja Iteraciones)** | **Valor declarado** |
 |---|---|

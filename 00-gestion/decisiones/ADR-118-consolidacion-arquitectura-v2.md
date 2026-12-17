@@ -70,6 +70,14 @@ Aceptado por el autor el 11/12/2026.
   - Seguridad HTTP, OpenAPI, SSE y credenciales: `src/paquetes/rige/web/{api.ts,openapi.ts,eventos.ts,respuesta.ts,intermedios/origen.ts}` y `src/paquetes/contratos/credenciales.ts`.
   - Pirámide de pruebas verificada tras `c94cb84`: `bun run verificar`, `test:unidad` (692 pass, 1 skip), `test:arquitectura` (140 pass), `test:integracion` (51 pass), `test:herramientas` (193 pass), `test:aceptacion` (446 pass, 1 skip, 15 todo `linux-x64`) y `test:e2e` (6 flujos en Chrome headless).
 
+## Modificación del 15/12/2026 (aceptada por el autor el 15/12/2026)
+
+En la Matriz 3 (A3.1), el HTML generado en servidor pasa de `W2 = 3` a `W2 = 5`: el puntaje castigaba la escritura en `GET` propia de `v1.0.0`, que no es inherente a la alternativa, porque el HTML en servidor también puede separar `GET` de `POST` y escapa en las plantillas. Su índice pasa de `2,95` a `3,45` y el margen de A3.3 sobre A3.1, de `1,65` a `1,15`. El ganador no cambia: con `tools/sensibilidad_matriz.py`, ampliado a desplazamientos de pesos de hasta 30 puntos, el primer cambio aparece con un par de 29 puntos (`W4 +29`, `W1 -29`). Donde este ADR dice «`2,95`» y «obliga a mutar el almacén SQLite en `GET`», rige esta modificación (IX.1.2; Anexo III, A.III.2).
+
+## Modificación del 16/12/2026 (ADR-119, aceptado parcialmente por el autor el 16/12/2026)
+
+En la Matriz 3, la SPA sobre el DOM pasa de 4 a 5 en W1 (índice 3,65 → 4,00); el margen de React sobre el DOM baja de 0,95 a 0,60. El ganador no cambia. Detalle y sensibilidad en ADR-119.
+
 ## Nota del 12/12/2026 (cierre de `src/`; no cambia el estado)
 
 El comportamiento de credenciales sigue a D-76 (Anexo III) y a S-06, aprobada por el autor: la web muestra el valor literal completo con un aviso ante posibles credenciales, sin enmascarado por defecto; Hallazgos las lista con una vista previa redactada y el aviso. Donde este ADR dice «enmascarado reactivo», rige esa conducta. El cierre agrega además: instalación con `postinstall` y error `interfaz-sin-compilar`; paridad permanente contra la CLI de `606fb04`; e2e en la CI de Ubuntu (8 flujos); `no-store`/`no-cache` en lugar de `max-age=3600`; tope de 8 conexiones SSE; almacén 0700/0600 fuera de Windows. Evidencia: `01-relevamiento/evidencia/verificacion-v200_20261212.md`.

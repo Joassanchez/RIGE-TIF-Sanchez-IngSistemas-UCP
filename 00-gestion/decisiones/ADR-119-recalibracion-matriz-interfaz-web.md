@@ -1,6 +1,6 @@
 # ADR-119 — Recalibración de los puntajes de la matriz de la interfaz web (W1 a W4)
 
-- Estado: propuesto
+- Estado: aceptado parcialmente (16/12/2026)
 - Fecha: 12/12/2026
 - Capítulos afectados: Cap. IX (IX.1, Tabla 44); Anexo III (A.III.3); registro D-81
 - Origen: crítica del Cap. IX en la actualización del informe a `2.0.0` (12/12/2026)
@@ -37,7 +37,9 @@ Se recomienda **A2**: la ventaja es menor (0,35 frente a 0,95), pero cada puntaj
 
 ### Decisión del autor
 
-Pendiente.
+Aceptado parcialmente por el autor el 16/12/2026. Se adopta solo el primer punto de A2: la SPA sobre el DOM pasa de 4 a 5 en capacidad interactiva (W1), porque el esfuerzo de igualar la interacción ya puntúa en W3. Se conserva W2 = 4 para el DOM, porque React escapa por defecto todo valor y el DOM depende de la disciplina del código. El HTML en el servidor queda en W2 = 5 por la modificación del 15/12/2026 a ADR-118, que reemplaza el 4 propuesto aquí.
+
+Puntajes vigentes: HTML en el servidor 2/5/3/5 (3,45); SPA sobre el DOM 5/4/2/5 (4,00); SPA en React 5/5/4/4 (4,60). React gana por 0,60 sobre el DOM y por 1,15 sobre el HTML. Con el guion de sensibilidad (desplazamientos de hasta 30 puntos), ningún peso solo cambia el ganador; por pares, React empata con el DOM si W3 cede 20 puntos a W4, y el HTML gana con W4 +29 y W1 −29. El DOM alcanza a React con +3 en W3. La ventaja de React descansa en el mantenimiento (W3) y la seguridad por defecto (W2). Las referencias de este ADR a la Tabla 44, A.III.3 y D-81 corresponden hoy a la Tabla 51, A.III.2 y D-29.
 
 ### Consecuencias
 
