@@ -62,7 +62,7 @@ archivos propios; los tres .ts de produccion son las copias.
 
 | Archivo | SHA-256 |
 |---|---|
-| AVISOS.md | c192be15ea795ab0160dcb36ef7eeb1d6d19d9824984cf14cecdb46faf236b59 |
+| AVISOS.md | d01cdb25e7c9ff26b26209ce5b65c8e0b60fdf6d1cca4aa78a9c4d61ef5d9969 |
 | LICENSE | 625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b |
 | permiso.test.ts | 4d12d95b272d4c0d3560efab0feb226a556f6b7e896dc60e0497403c0dbaffd3 |
 | permiso.ts | c3a2f07e41afb5b245670224087ab11412331a15c83e3a61c3901c4edcf09228 |
