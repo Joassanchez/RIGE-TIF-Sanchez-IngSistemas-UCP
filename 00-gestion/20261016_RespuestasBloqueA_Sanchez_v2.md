@@ -135,7 +135,7 @@ El trabajo del 07 al 23/09 lo hice en archivos locales, sin control de versiones
 
 | | Documento | Respalda | Enlace |
 |:--|:--|:--|:--|
-| A | Constancias firmadas por Valeria Areco el 15/10/2026: v1 (entrevistas y extensión del 01/10) y v2 (once cambios posteriores) | Preguntas 1, 2, 3 y 4 | En el repositorio: `01-relevamiento/validacion/20261015_ConstanciaEntrevistas_Sanchez_v1_firmada.pdf` y `…_v2_firmada.pdf` |
+| A | Constancias firmadas por la referente el 15/10/2026: v1 (entrevistas y extensión del 01/10) y v2 (once cambios posteriores) | Preguntas 1, 2, 3 y 4 | En el repositorio: `01-relevamiento/validacion/20261015_ConstanciaEntrevistas_Sanchez_v1_firmada.pdf` y `…_v2_firmada.pdf` |
 | B | Maqueta reformulada, cinco pantallas (26/09/2026) | Pregunta 3 | <https://drive.google.com/file/d/1kz3OvG5lBim2Yb0Wyem856Li3syry-Px/view?usp=sharing> |
 | C | Etiqueta v1 | Pregunta 5 | <https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP/tree/v1> |
 | D | Medición del comando nativo de OpenCode (15/10/2026) | Pregunta 4 | En el repositorio: `01-relevamiento/evidencia/rnf07-comando-nativo_20261015.md` |

@@ -4,11 +4,11 @@
 
 | **Fuente** | **Rol o naturaleza** | **Canal** | **Período** | **Motivo declarado** |
 |---|---|---|---|---|
-| Valeria Areco | Referente técnica de EMSA | Entrevistas presenciales y correo electrónico | Contactos de II.2.3 y 17/11/2026 | Registrar la práctica del equipo y validar cambios (Anexo I, A.I.5; Anexo II, A.II.1) |
-| OpenCode 1.18.25 | Producto observado | Código del tag y escenarios controlados en entorno limpio | Guía: 21/09/2026; verificaciones del 13/10 al 14/11/2026 | Acreditar entradas, combinación y evaluación (Anexo I, A.I.3) |
-| Soluciones existentes | Productos de terceros | Pruebas directas y revisión documental | 17/09/2026; actualización: 01/10/2026 | Contrastar funciones y omisiones (Anexo I, A.I.4) |
-| Incidencias de OpenCode | Registro público | Búsqueda en GitHub | 28/11/2025 a 16/09/2026; consulta: 17/09/2026 | Identificar comportamientos inesperados registrados por terceros |
-| Definición de Charles | Artefacto del equipo de Sistemas de EMSA | Entrega por la referente, con consentimiento de uso | 13/10/2026 | Observar el agente de configuración y evaluar su incorporación como ejecutor |
+| Referente técnica de EMSA | Desarrolladora del equipo de Sistemas, identificada por su rol | Entrevistas presenciales y correo electrónico | Contactos de II.2.3 y 17/11/2026 | Registrar la práctica del equipo y validar cambios (Anexo I, A.I.3; Anexo II, A.II.1) |
+| OpenCode 1.18.25 | Producto observado | Código del tag y escenarios controlados en entorno limpio | Guía: 21/09/2026; verificaciones del 13/10 al 14/11/2026 | Acreditar entradas, combinación y evaluación (Anexo I, A.I.1) |
+| Soluciones existentes | Productos de terceros | Pruebas directas y revisión documental | 17/09/2026; actualización: 01/10/2026 | Contrastar funciones y omisiones (Anexo I, A.I.2) |
+| Incidencias de OpenCode | Registro público | Búsqueda en GitHub | Historial completo, sin límite inferior; aperturas de las 46 candidatas entre el 28/11/2025 y el 16/09/2026; consulta: 17/09/2026 | Identificar comportamientos inesperados registrados por terceros |
+| Definición de Charles | Artefacto del equipo de Sistemas de EMSA | Correo electrónico de la referente, con consentimiento de uso | 13/10/2026 | Observar el agente de configuración y evaluar su incorporación como ejecutor |
 | Agentes ejecutores | Sujetos de medición | Arnés en contenedor de referencia | II.2.1 | Medir el éxito declarado falso del procedimiento delegado |
 
 *Tabla 8. Fuentes primarias. Fuente: elaboración propia.*

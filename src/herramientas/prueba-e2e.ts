@@ -21,12 +21,14 @@ import { crearInstalacionOpenCode } from "../pruebas/utilidades/instalacion-open
 const TOKEN_OPENAI_SINTETICO = "sk-proj-E2eDemoTokenNoReal123456";
 const TOKEN_GITHUB_SINTETICO = "ghp_E2eDemoTokenNoReal123456";
 const MARCADOR_SECRETO = "E2eDemoTokenNoReal";
+const VALOR_INYECCION = "<img src=x onerror=alert(1)>";
 
 interface ParametrosNavegador {
   readonly direccion: string;
   readonly proyecto: string;
   readonly tokenGithub: string;
   readonly marcadorSecreto: string;
+  readonly valorInyeccion: string;
 }
 
 function prepararEntornoE2e() {
@@ -60,6 +62,7 @@ function prepararEntornoE2e() {
           agent: {
             build: {
               temperature: 0.1,
+              description: VALOR_INYECCION,
             },
           },
         },
@@ -99,7 +102,6 @@ function prepararEntornoE2e() {
       PATH: `${instalacion}${delimiter}${process.env.PATH ?? ""}`,
       ProgramData: administrada,
       RIGE_ALMACEN: almacen,
-      RIGE_PUERTO: "4747",
     };
 
     const configuracion = new ConfiguracionSistema({
@@ -148,7 +150,8 @@ function prepararEntornoE2e() {
 }
 
 async function ejecutarFlujosNavegador(params: ParametrosNavegador): Promise<void> {
-  const { direccion, proyecto, tokenGithub, marcadorSecreto } = params;
+  const { direccion, proyecto, tokenGithub, marcadorSecreto, valorInyeccion } = params;
+  const TEXTO_AVISO = "Posible credencial escrita en forma literal";
   const leerDom = (page: Page) =>
     page.evaluate(() => ({
       activeElementId: document.activeElement?.id ?? null,
@@ -161,6 +164,7 @@ async function ejecutarFlujosNavegador(params: ParametrosNavegador): Promise<voi
   const erroresConsola: string[] = [];
   const erroresPagina: string[] = [];
   const respuestasHttpError: string[] = [];
+  const dialogos: string[] = [];
 
   try {
     navegador = await chromium.launch({ channel: "chrome", headless: true });
@@ -175,6 +179,10 @@ async function ejecutarFlujosNavegador(params: ParametrosNavegador): Promise<voi
     });
     page.on("pageerror", (err) => {
       erroresPagina.push(err.message);
+    });
+    page.on("dialog", (dialogo) => {
+      dialogos.push(dialogo.message());
+      void dialogo.dismiss();
     });
     page.on("response", (res) => {
       if (res.status() >= 400) respuestasHttpError.push(`${res.status()} ${res.url()}`);
@@ -191,7 +199,8 @@ async function ejecutarFlujosNavegador(params: ParametrosNavegador): Promise<voi
     });
     await alertaCredenciales.waitFor();
 
-    // 2. Agentes (build) -> filtro inicial Declaradas, enmascarado + Revelar/Ocultar sin Drawer,
+    // 2. Agentes (build) -> filtro inicial Declaradas, valor literal completo con aviso accesible
+    //    (U-1, D-21), sin Revelar/Ocultar; «Ruta completa» muestra la ruta absoluta (U-4);
     //    búsqueda con '/', Drawer de base a determinante y cierre con Esc
     await page.locator("tr.row-clickable", { hasText: "build" }).first().click();
     await page.locator("h1", { hasText: "Agente · build" }).waitFor();
@@ -201,19 +210,31 @@ async function ejecutarFlujosNavegador(params: ParametrosNavegador): Promise<voi
 
     const filaToken = page.locator("tbody tr.row-clickable", { hasText: "options.token" });
     await filaToken.waitFor();
-    const textoInicialFila = await filaToken.innerText();
-    assert.ok(textoInicialFila.includes("ghp_••••3456"), "Debe enmascarar ghp_••••3456 por defecto");
-    assert.ok(!textoInicialFila.includes(marcadorSecreto), "No debe exponer el secreto sin revelar");
+    const textoFila = await filaToken.innerText();
+    assert.ok(textoFila.includes(tokenGithub), "U-1: debe mostrar la credencial literal completa");
+    assert.ok(!textoFila.includes("••••"), "U-1: no debe enmascarar el valor");
+    assert.equal(
+      await filaToken.getByRole("note", { name: TEXTO_AVISO }).count(),
+      1,
+      "U-1: el aviso de posible credencial debe estar junto al valor",
+    );
+    assert.equal(
+      await filaToken.getByRole("button", { name: /Revelar|Ocultar/ }).count(),
+      0,
+      "U-1: no deben quedar botones Revelar/Ocultar",
+    );
 
-    await filaToken.getByRole("button", { name: "Revelar" }).click();
-    assert.equal(await page.locator('[role="dialog"]').count(), 0, "Revelar no debe abrir el Drawer");
-    assert.ok((await filaToken.innerText()).includes(tokenGithub), "Debe mostrar el valor al revelar");
-
-    await filaToken.getByRole("button", { name: "Ocultar" }).click();
-    assert.equal(await page.locator('[role="dialog"]').count(), 0, "Ocultar no debe abrir el Drawer");
-    const textoOcultoFila = await filaToken.innerText();
-    assert.ok(textoOcultoFila.includes("ghp_••••3456"), "Debe volver a enmascarar al ocultar");
-    assert.ok(!textoOcultoFila.includes(marcadorSecreto), "No debe quedar expuesto tras ocultar");
+    const btnRutaCompleta = page.getByRole("button", { name: "Ruta completa" });
+    assert.ok(!(await filaToken.innerText()).includes("proyecto-e2e"), "U-4: por defecto la ubicación es corta");
+    await btnRutaCompleta.click();
+    assert.equal(await btnRutaCompleta.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator('[role="dialog"]').count(), 0, "Ruta completa no debe abrir el Drawer");
+    const textoFilaCompleta = await filaToken.innerText();
+    assert.ok(
+      /proyecto-e2e[\\/]opencode\.jsonc:\d+:\d+/.test(textoFilaCompleta),
+      "U-4: con «Ruta completa» la ubicación es ruta absoluta:línea:columna",
+    );
+    await btnRutaCompleta.click();
 
     await page.keyboard.press("/");
     const domTrasSlash = await leerDom(page);
@@ -274,16 +295,33 @@ async function ejecutarFlujosNavegador(params: ParametrosNavegador): Promise<voi
       "Debe resaltar las reglas declaradas del proyecto con .row-declared",
     );
 
-    // 5. Hallazgos -> Posibles credenciales literales redactadas sin exponer secreto completo + Historial
+    // 5. Hallazgos -> posibles credenciales literales con aviso accesible (U-1) y aviso de
+    //    lectura en vivo (U-5) + Historial
     await page.locator("aside.sidebar a.nav-item", { hasText: "Hallazgos" }).click();
     await page.locator("h1", { hasText: "Hallazgos en disco" }).waitFor();
     await page.getByRole("heading", { name: /Posibles credenciales literales/ }).waitFor();
     const domHallazgos = await leerDom(page);
-    assert.ok(domHallazgos.bodyText.includes("sk-p••••3456"), "Debe mostrar sk-p••••3456 redactada");
-    assert.ok(domHallazgos.bodyText.includes("ghp_••••3456"), "Debe mostrar ghp_••••3456 redactada");
     assert.ok(
-      !domHallazgos.bodyText.includes(marcadorSecreto),
-      "No debe aparecer la credencial completa en document.body.innerText",
+      /estado actual del disco, no la foto del análisis #\d+/.test(domHallazgos.bodyText),
+      "U-5: Hallazgos debe aclarar que muestra el disco actual",
+    );
+    const tarjetasCredenciales = page.locator("article.finding-card", { hasText: "Vista previa que entrega la API" });
+    assert.equal(await tarjetasCredenciales.count(), 2, "Debe listar las dos credenciales literales del escenario");
+    assert.equal(
+      await tarjetasCredenciales.getByRole("note", { name: TEXTO_AVISO }).count(),
+      2,
+      "U-1: cada credencial detectada lleva el aviso accesible",
+    );
+    // La API de credenciales entrega solo la vista previa (vistaPrevia); la UI la muestra tal cual.
+    assert.ok(domHallazgos.bodyText.includes("sk-p••••3456"), "Debe mostrar la vista previa de la API (OpenAI)");
+    assert.ok(domHallazgos.bodyText.includes("ghp_••••3456"), "Debe mostrar la vista previa de la API (GitHub)");
+    assert.ok(!domHallazgos.bodyText.includes(marcadorSecreto), "La API de credenciales no entrega el literal completo");
+
+    await page.locator("aside.sidebar a.nav-item", { hasText: "Entradas" }).click();
+    await page.locator("h1", { hasText: "Entradas y vías en disco" }).waitFor();
+    assert.ok(
+      /estado actual del disco, no la foto del análisis #\d+/.test((await leerDom(page)).bodyText),
+      "U-5: Entradas debe aclarar que muestra el disco actual",
     );
 
     await page.locator("aside.sidebar a.nav-item", { hasText: "Historial y Comparar" }).click();
@@ -315,6 +353,53 @@ async function ejecutarFlujosNavegador(params: ParametrosNavegador): Promise<voi
     await page.locator("h1", { hasText: "Reglas y matriz de permisos" }).waitFor();
     assert.ok((await leerDom(page)).scrollWidth <= 390, "Reglas y Matriz en 390px no debe desbordar horizontalmente");
 
+    // 7. Foco visible (U-6, S-08): al navegar con Tab, :focus-visible dibuja un contorno en ambos temas
+    await page.setViewportSize({ width: 1280, height: 800 });
+    for (const [boton, temaEsperado] of [["Claro", null], ["Oscuro", "oscuro"]] as const) {
+      const grupo = page.locator('[role="group"][aria-label="Tema visual"]').first();
+      await grupo.getByRole("button", { name: boton }).click();
+      assert.equal((await leerDom(page)).tema, temaEsperado);
+      await page.keyboard.press("Tab");
+      const foco = await page.evaluate(() => {
+        const activo = document.activeElement as HTMLElement | null;
+        if (!activo || activo === document.body) return null;
+        const estilo = getComputedStyle(activo);
+        return {
+          etiqueta: activo.tagName,
+          focoVisible: activo.matches(":focus-visible"),
+          estilo: estilo.outlineStyle,
+          ancho: Number.parseFloat(estilo.outlineWidth),
+          color: estilo.outlineColor,
+          fondo: getComputedStyle(document.body).backgroundColor,
+        };
+      });
+      assert.ok(foco, `U-6 (${boton}): Tab debe enfocar un control`);
+      assert.ok(foco.focoVisible, `U-6 (${boton}): el control enfocado con Tab debe coincidir con :focus-visible`);
+      assert.notEqual(foco.estilo, "none", `U-6 (${boton}): el contorno no puede ser none (${foco.etiqueta})`);
+      assert.ok(foco.ancho >= 2, `U-6 (${boton}): el contorno debe medir al menos 2px (${foco.ancho})`);
+      assert.ok(
+        foco.color !== "transparent" && foco.color !== "rgba(0, 0, 0, 0)" && foco.color !== foco.fondo,
+        `U-6 (${boton}): el color del contorno (${foco.color}) debe distinguirse del fondo (${foco.fondo})`,
+      );
+    }
+
+    // 8. Inyección (U-7, K-03): un valor con HTML se muestra como texto y no crea elementos
+    await page.locator("aside.sidebar a.nav-item", { hasText: "Agentes" }).click();
+    await page.locator("h1", { hasText: "Agente · build" }).waitFor();
+    await page.locator("#input-buscar-clave").fill("description");
+    const filaInyeccion = page.locator("tbody tr.row-clickable", { hasText: "description" });
+    await filaInyeccion.waitFor();
+    assert.ok((await filaInyeccion.innerText()).includes(valorInyeccion), "U-7: el valor debe verse como texto literal");
+    assert.equal(await page.locator("img").count(), 0, "U-7: no debe existir ningún elemento img inyectado");
+    await filaInyeccion.locator("td").first().click();
+    const drawerInyeccion = page.locator('[role="dialog"]');
+    await drawerInyeccion.waitFor();
+    assert.ok(((await drawerInyeccion.textContent()) ?? "").includes(valorInyeccion), "U-7: el Drawer muestra el valor como texto");
+    assert.equal(await page.locator("img").count(), 0, "U-7: el Drawer no inyecta img");
+    await page.keyboard.press("Escape");
+    await drawerInyeccion.waitFor({ state: "detached" });
+    assert.deepEqual(dialogos, [], `U-7: no debe abrirse ningún diálogo (${dialogos.join(" | ")})`);
+
     assert.deepEqual(respuestasHttpError, [], `Respuestas HTTP >= 400 inesperadas: ${respuestasHttpError.join(" | ")}`);
     assert.deepEqual(erroresConsola, [], `Errores de consola inesperados: ${erroresConsola.join(" | ")}`);
     assert.deepEqual(erroresPagina, [], `Errores de página inesperados: ${erroresPagina.join(" | ")}`);
@@ -337,7 +422,7 @@ async function ejecutarConPuenteNode(temporal: string, direccion: string, proyec
     'import assert from "node:assert/strict";',
     `import { chromium } from ${JSON.stringify(urlPlaywright)};`,
     `const ejecutarFlujosNavegador = ${ejecutarFlujosNavegador.toString()};`,
-    `await ejecutarFlujosNavegador({ direccion: ${JSON.stringify(direccion)}, proyecto: ${JSON.stringify(proyecto)}, tokenGithub: ${JSON.stringify(TOKEN_GITHUB_SINTETICO)}, marcadorSecreto: ${JSON.stringify(MARCADOR_SECRETO)} });`,
+    `await ejecutarFlujosNavegador({ direccion: ${JSON.stringify(direccion)}, proyecto: ${JSON.stringify(proyecto)}, tokenGithub: ${JSON.stringify(TOKEN_GITHUB_SINTETICO)}, marcadorSecreto: ${JSON.stringify(MARCADOR_SECRETO)}, valorInyeccion: ${JSON.stringify(VALOR_INYECCION)} });`,
     "",
   ].join("\n");
   writeFileSync(guion, codigo, "utf8");
@@ -365,9 +450,10 @@ async function ejecutarE2e(): Promise<void> {
         proyecto,
         tokenGithub: TOKEN_GITHUB_SINTETICO,
         marcadorSecreto: MARCADOR_SECRETO,
+        valorInyeccion: VALOR_INYECCION,
       });
     }
-    console.log("E2E Nivel 5 OK: 6 flujos verificados en Chrome headless sin errores.");
+    console.log("E2E Nivel 5 OK: 8 flujos verificados en Chrome headless sin errores.");
   } finally {
     if (servidorActivo) {
       servidorActivo.detener();

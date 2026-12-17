@@ -198,7 +198,7 @@ Estado: borrador del ingeniero, 25/09/2026. Ajustado el 09/10/2026 según `PROTO
 
 **Canal:** `[DATO PENDIENTE: el mismo canal de la entrevista]`. **Motivo:** obtener el agente con que el equipo consulta su configuración, para usarlo como ejecutor principal de la línea de base.
 
-> Hola, Valeria. Te escribo por el proyecto final. En la entrevista me contaste que consultan la configuración del entorno mediante un agente propio. Quería pedirte, si es posible, la definición de ese agente (el archivo con sus instrucciones, el modelo y los permisos) y, si también lo tienen, la del agente con el que crean otros agentes.
+> Hola, [referente]. Te escribo por el proyecto final. En la entrevista me contaste que consultan la configuración del entorno mediante un agente propio. Quería pedirte, si es posible, la definición de ese agente (el archivo con sus instrucciones, el modelo y los permisos) y, si también lo tienen, la del agente con el que crean otros agentes.
 >
 > Los usaría para medir cómo responde un agente real ante preguntas sobre configuración, antes y después de disponer de la herramienta que estoy desarrollando. Tres cosas:
 > 1. Si alguno se modificó después de nuestra entrevista, ¿me podrías pasar la versión anterior, o indicarme la fecha de la última modificación?
@@ -218,7 +218,7 @@ Estado: borrador del ingeniero, 25/09/2026. Ajustado el 09/10/2026 según `PROTO
 
 **Canal:** el mismo del pedido original, por escrito, para que la respuesta quede fechada. **Motivo:** fuente F-1 del protocolo; reemplaza el relato oral de la segunda entrevista por una constancia.
 
-> Hola, Valeria. Retomo el pedido que te hice sobre el agente con el que consultan la configuración. Además, necesito confirmar por escrito algo que me comentaste, porque lo voy a usar para diseñar la medición del proyecto:
+> Hola, [referente]. Retomo el pedido que te hice sobre el agente con el que consultan la configuración. Además, necesito confirmar por escrito algo que me comentaste, porque lo voy a usar para diseñar la medición del proyecto:
 >
 > 1. Cuando necesitan corregir o cambiar la configuración del entorno (permisos, modelos, agentes), ¿lo hacen mayormente pidiéndoselo a un agente, o editando los archivos a mano? Si podés, una proporción aproximada.
 > 2. Cuando el agente hace el cambio o responde qué configuración rige, ¿verifican después que sea correcto? ¿Cómo?

@@ -1,6 +1,6 @@
 # ADR-113 — Interfaz web: recorrido por proyecto y sistema visual sobrio
 
-- Estado: aceptado (13/11/2026), con las modificaciones del 13/11
+- Estado: reemplazado por ADR-117 / ADR-118 (11/12/2026)
 - Fecha: 11/11/2026
 - Reemplaza: la parte de diseño visual y de navegación de ADR-110 (se conserva E-A: estilos locales en `/estilos.css` y CSP `style-src 'self'`)
 - Capítulos afectados: IX (interfaz), XIII (inventario), manual §6 y §8
@@ -62,7 +62,7 @@ Aceptado por el autor el 13/11/2026, junto con la primera y la segunda modificac
 
 ### Modificación propuesta (13/11/2026)
 
-Origen: crítica externa de la web y de la CLI con Claude Fable 5.2, del 12/11/2026 (hallazgos WEB-03, WEB-04, WEB-06 y CLI-03). Fichas T6-07, T6-09, T6-10 y T6-14. Precisa el «sistema visual sobrio con color solo con significado»; no cambia los fondos neutros.
+Origen: crítica asistida por IA de la web y de la CLI con Claude Fable 5.2, del 12/11/2026 (hallazgos WEB-03, WEB-04, WEB-06 y CLI-03). Fichas T6-07, T6-09, T6-10 y T6-14. Precisa el «sistema visual sobrio con color solo con significado»; no cambia los fondos neutros.
 
 1. **Colores por roles compartidos con la CLI.** Una tabla única en `interfaces/presentacion/roles.ts` asigna un significado a cada rol (permitida, pregunta, denegada, rige, declarado, nativo, desplazado, parcial, estructura, pista). La web lo traduce a variables CSS y la CLI a ANSI básico.
    - Verde, ámbar y rojo quedan solo para el efecto de un permiso y la severidad, siempre con su glifo (✓ ? ✗).

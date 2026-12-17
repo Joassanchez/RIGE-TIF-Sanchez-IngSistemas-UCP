@@ -4,7 +4,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal } from "../utilidades/api-local";
 import { solicitarLocal, type SolicitudLocal } from "../utilidades/cliente-http-local";
 import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
 
@@ -56,7 +56,7 @@ describe("RNF-09 CA-1", () => {
 
 describe("RNF-09 CA-2", () => {
   const estado = prepararServidor();
-  test("solo GET se atiende, incluidos HEAD y OPTIONS reales", async () => {
+  test("rechaza con 405 los métodos distintos de GET y acota POST a /api/v1/resoluciones", async () => {
     const { puerto } = estado();
     for (const metodo of ["POST", "PUT", "DELETE", "HEAD", "OPTIONS"]) {
       const respuesta = await solicitar(puerto, { ruta: "/", metodo });
@@ -83,6 +83,29 @@ describe("RNF-09 CA-2", () => {
       cuerpo: JSON.stringify({ proyecto: "." }),
     })).estado).toBe(400);
     expect((await solicitar(puerto, { ruta: "/" })).estado).toBe(200);
+  });
+});
+
+describe("RNF-09 CA-2 (H-4, W-19) método antes que origen", () => {
+  const estado = prepararServidor();
+  test("un método distinto de GET fuera de POST /api/v1/resoluciones responde 405 con Allow aunque traiga Origin ajeno", async () => {
+    const { puerto } = estado();
+    const ajeno = { origin: "https://ajeno.example", "content-type": "application/json" };
+    for (const [ruta, metodo, permitido] of [
+      ["/", "POST", "GET"],
+      ["/api/v1/estado", "POST", "GET"],
+      ["/api/v1/estado", "PUT", "GET"],
+      ["/api/v1/resoluciones/1", "POST", "GET"],
+      ["/api/v1/resoluciones", "PUT", "POST"],
+      ["/api/v1/resoluciones", "DELETE", "POST"],
+    ] as const) {
+      const respuesta = await solicitar(puerto, { ruta, metodo, cabeceras: ajeno, cuerpo: "{}" });
+      expect(respuesta.estado).toBe(405);
+      expect(respuesta.cabeceras.allow).toBe(permitido);
+    }
+    expect((await solicitar(puerto, {
+      ruta: "/api/v1/resoluciones", metodo: "POST", cabeceras: ajeno, cuerpo: "{}",
+    })).estado).toBe(403);
   });
 });
 

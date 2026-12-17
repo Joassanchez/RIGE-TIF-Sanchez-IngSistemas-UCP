@@ -7,16 +7,31 @@ export interface OpcionesConfiguracion {
   readonly entorno: Readonly<Record<string, string | undefined>>;
   readonly rutaArchivo: string;
   readonly plataforma: string;
+  /** Lectura del archivo; se inyecta solo en pruebas. */
+  readonly leerArchivo?: (ruta: string) => string;
+}
+
+const codigosIlegible = new Set(["EACCES", "EPERM", "EISDIR"]);
+
+function codigoFalla(falla: unknown): unknown {
+  return typeof falla === "object" && falla !== null && "code" in falla ? falla.code : undefined;
 }
 
 export class ConfiguracionSistema implements PuertoConfiguracion {
   constructor(private readonly opciones: OpcionesConfiguracion) {}
 
   leer(): Resultado<ConfiguracionRige, ErrorUso> {
-    const { entorno, rutaArchivo, plataforma } = this.opciones;
+    const { entorno, rutaArchivo, plataforma, leerArchivo = (ruta: string) => readFileSync(ruta, "utf8") } = this.opciones;
     const archivo = new Map<string, string>();
     if (existsSync(rutaArchivo)) {
-      const contenido = readFileSync(rutaArchivo, "utf8");
+      let contenido: string;
+      try {
+        contenido = leerArchivo(rutaArchivo);
+      } catch (falla) {
+        // ADR-069: un rige.env existente que no se puede leer es un error de uso (codigo 1), no una falla interna.
+        if (!codigosIlegible.has(String(codigoFalla(falla)))) throw falla;
+        return { exito: false, error: errorConfiguracionInvalida("rige.env", "el archivo existe pero no se puede leer") };
+      }
       const lineas = contenido.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/);
       for (const [indice, original] of lineas.entries()) {
         const linea = original.trim();

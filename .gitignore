@@ -18,7 +18,8 @@ __pycache__/
 .claude/
 CLAUDE.md
 AGENTS.md
-tools/
+tools/*
+!tools/sensibilidad_matriz.py
 
 # Comprobantes con datos personales (no se publican)
 01-relevamiento/evidencia/PRIV/
@@ -34,3 +35,6 @@ informe/AGENTS.md
 00-gestion/preguntas-defensa.md
 
 00-gestion/bitacora.md
+
+# Material personal de estudio para la defensa (no se entrega)
+repaso-final/

@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { crearInstalacionOpenCode } from "../utilidades/instalacion-opencode";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal } from "../utilidades/api-local";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { crearResolucionGuardadaAnterior } from "../utilidades/resolucion-guardada";
 

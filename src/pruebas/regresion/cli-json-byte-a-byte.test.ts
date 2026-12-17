@@ -13,6 +13,9 @@ import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/siste
 import { resolverProyecto } from "../../paquetes/rige/aplicacion/historial";
 import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
 import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
+// En la evolución posterior solo cambia el literal de versión respecto de f085d3d (1.0.0);
+// el resto de los bytes y el contrato esquema: 2 se verifican byte a byte.
+import { normalizarVersionRige } from "../utilidades/version-rige";
 
 function compararCasos(
   casos: { args: string[]; codigo?: number; extra?: Record<string, string>; precarga?: boolean }[],
@@ -33,7 +36,7 @@ function compararCasos(
     for (const formato of [[], ["--json"]]) {
       restaurar();
       const nuevo = ejecutar(actual, [...c.args, ...formato], c.extra ?? {}, c.precarga ?? false);
-      expect({ codigo: nuevo.exitCode, salida: nuevo.stdout, error: nuevo.stderr }, c.args.join(" ")).toEqual({
+      expect({ codigo: nuevo.exitCode, salida: normalizarVersionRige(nuevo.stdout), error: nuevo.stderr }, c.args.join(" ")).toEqual({
         codigo: previo.exitCode,
         salida: previo.stdout,
         error: previo.stderr,
@@ -116,10 +119,10 @@ test("T5-23 L-2 buffers heredados y --json contra ejecutable congelado f085d3d, 
     expect(JSON.parse(capturas[3]!.stdout.toString()).explicacion).not.toBeNull();
     expect(capturas[14]!.stderr.length).toBeGreaterThan(0);
     const medido = ejecutar(actual, [...casos[0]!.args, "--tiempos"]);
-    expect(medido.stdout).toEqual(capturas[0]!.stdout);
+    expect(normalizarVersionRige(medido.stdout)).toEqual(capturas[0]!.stdout);
     expect(JSON.parse(medido.stderr.toString()).tiempos.totalMs).toBeGreaterThan(0);
     const depurado = ejecutar(actual, [...casos[0]!.args, "--depurar"], {}, true);
-    expect(depurado.stdout).toEqual(capturas[13]!.stdout);
+    expect(normalizarVersionRige(depurado.stdout)).toEqual(capturas[13]!.stdout);
     expect(JSON.parse(depurado.stderr.toString()).error.stack).toContain("FALLO-T523");
     // Servir usa el mismo puerto libre y el mismo estado restaurado. Solo se mata el hijo creado aquí.
     const iniciar = async (programa: string) => {

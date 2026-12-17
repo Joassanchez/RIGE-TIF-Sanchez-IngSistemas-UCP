@@ -1,0 +1,5 @@
+# Contexto de herramientas/contenedor-medicion/Dockerfile (construido desde src/).
+**/node_modules
+paquetes/rige/web/activos-ui.ts
+rige.env
+*.tsbuildinfo

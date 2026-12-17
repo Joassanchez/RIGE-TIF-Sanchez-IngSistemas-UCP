@@ -1,6 +1,6 @@
 # ADR-110 — Diseño visual y de uso de la interfaz web local
 
-- Estado: aceptado (16/11/2026)
+- Estado: reemplazado por ADR-117 / ADR-118 (11/12/2026)
 - Fecha: 09/11/2026
 - Capítulos afectados: IX (IX.1 y IX.3, interfaz), XIII (inventario), manual de despliegue §6 y §8
 - Origen: sesión del 09/11/2026. El autor, al recorrer la interfaz en Docker, la juzgó impresentable y pidió mejorar UI y UX; eligió tema claro y oscuro automático y alcance de UI y UX completo

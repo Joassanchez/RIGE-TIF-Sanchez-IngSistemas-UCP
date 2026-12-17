@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mensaje inicial de rige servir v2",
+  "type": "object",
+  "properties": {
+    "esquema": { "const": 2 },
+    "direccion": { "type": "string" }
+  },
+  "required": ["esquema", "direccion"],
+  "additionalProperties": false
+}

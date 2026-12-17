@@ -21,8 +21,8 @@ afterEach(() => {
   for (const t of temporales.splice(0)) borrarTemporal(t);
 });
 
-function prepararFase2(debounceMs = 40) {
-  const temporal = mkdtempSync(join(tmpdir(), "rige-fase2-web-"));
+function prepararWeb(debounceMs = 40) {
+  const temporal = mkdtempSync(join(tmpdir(), "rige-credenciales-eventos-"));
   temporales.push(temporal);
   const almacenDir = join(temporal, "almacen");
   const hogar = join(temporal, "hogar");
@@ -91,9 +91,9 @@ function prepararFase2(debounceMs = 40) {
   return { proyecto, temporal, puerto, manejar, pedir, gestorEventos };
 }
 
-describe("Bloque C Fase 2 · credenciales y SSE de cambios", () => {
+describe("RNF-04 CA-1 (Bloque C Fase 2 · credenciales)", () => {
   test("GET /api/v1/credenciales detecta literales redactados, respeta RNF-04 y openapi lo documenta", async () => {
-    const { proyecto, pedir } = prepararFase2();
+    const { proyecto, pedir } = prepararWeb();
 
     const spec = await (await pedir("/api/v1/openapi.json")).json() as { paths: Record<string, unknown> };
     expect(spec.paths["/api/v1/credenciales"]).toBeDefined();
@@ -115,9 +115,11 @@ describe("Bloque C Fase 2 · credenciales y SSE de cambios", () => {
     const ausente = await pedir(`/api/v1/credenciales?proyecto=${encodeURIComponent(join(proyecto, "no-existe"))}`);
     expect(ausente.status).toBe(404);
   });
+});
 
+describe("RNF-09 CA-1 y CA-3 (Bloque C Fase 2 · SSE de cambios)", () => {
   test("GET /api/v1/eventos aplica bordes de seguridad y emite conectado y cambio al modificar opencode.json", async () => {
-    const { proyecto, puerto, manejar, pedir, gestorEventos } = prepararFase2(40);
+    const { proyecto, puerto, manejar, pedir, gestorEventos } = prepararWeb(40);
 
     try {
       const ajeno = await manejar(

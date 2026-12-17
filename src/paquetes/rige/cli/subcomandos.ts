@@ -1,6 +1,6 @@
 import type { Resultado } from "../aplicacion/respuestas";
 import type { ErrorUso } from "../aplicacion/errores";
-import type { RespuestaEstado, RespuestaEstadoCli } from "../aplicacion/respuestas";
+import type { RespuestaEstadoEsquema, RespuestaEstadoCli } from "../aplicacion/respuestas";
 import { versionEsquemaSalida,
   type RespuestaAgentes,
   type RespuestaComparacion,
@@ -40,8 +40,8 @@ export interface CasosUsoCli {
   readonly consultarAgentes: ConsultarAgentes;
   readonly consultarEntradas: ConsultarEntradas;
   readonly consultarHallazgos: ConsultarHallazgos;
-  readonly prepararAlmacen: () => Resultado<RespuestaEstado, ErrorUso>;
-  readonly consultarEstado: () => Resultado<RespuestaEstado, ErrorUso>;
+  readonly prepararAlmacen: () => Resultado<RespuestaEstadoEsquema, ErrorUso>;
+  readonly consultarEstado: () => Resultado<RespuestaEstadoEsquema, ErrorUso>;
   readonly describirAlmacen: () => Resultado<RespuestaEstadoCli, ErrorUso>;
   readonly iniciarServidor: () => Resultado<{ readonly direccion: string }, ErrorUso>;
 }
@@ -346,7 +346,7 @@ export const subcomandos: readonly DefinicionSubcomando<unknown, unknown>[] = [
     },
     renderizar: renderizarComparacion,
   }),
-  definir<Record<string, never>, RespuestaEstado>({
+  definir<Record<string, never>, RespuestaEstadoEsquema>({
     nombre: "esquema",
     grupo: "almacen",
     resumen: "Crea o verifica el esquema del almacén SQLite",

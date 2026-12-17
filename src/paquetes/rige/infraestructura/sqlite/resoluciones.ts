@@ -52,7 +52,7 @@ export class RepositorioResolucionesSqlite implements PuertoResoluciones {
         insertarEntrada.run(id, entrada.orden, entrada.via, entrada.referencia, entrada.resumen, entrada.condicion);
       }
       base.query(`DELETE FROM resolucion WHERE id IN (
-        SELECT id FROM resolucion WHERE proyecto_id = ? ORDER BY instante DESC, id DESC LIMIT -1 OFFSET ?
+        SELECT id FROM resolucion WHERE proyecto_id = ? ORDER BY id DESC LIMIT -1 OFFSET ?
       )`).run(proyecto.id, this.retencion);
       return { exito: true, valor: id } as const;
     });

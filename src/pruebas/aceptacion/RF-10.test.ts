@@ -7,7 +7,7 @@ import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/siste
 import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
 import { consultarPermiso } from "../../paquetes/rige/aplicacion/consultas";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal } from "../utilidades/api-local";
 
 const raizEscenarios = join(import.meta.dir, "../escenarios");
 const temporales: ReturnType<typeof copiarEscenario>[] = [];

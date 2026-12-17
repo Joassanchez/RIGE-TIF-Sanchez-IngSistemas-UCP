@@ -6,8 +6,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
-import { type SolicitudLocal } from "../utilidades/cliente-http-local";
+import { analizarPorApi, solicitarJsonLocal } from "../utilidades/api-local";
+import { solicitarLocal, type SolicitudLocal } from "../utilidades/cliente-http-local";
 
 const rutaReadme = "pruebas/escenarios/v1-precedencia/proyecto";
 const tieneGit = existsSync(resolve(import.meta.dir, "../../..", ".git"));

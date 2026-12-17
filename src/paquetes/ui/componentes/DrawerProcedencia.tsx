@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
 import type { RespuestaValores } from "@rige/contratos/salidas";
-import { contieneCredencialValor, enmascararValorCredencial } from "../utilidades/credenciales";
-import { etiquetaVia, formatearValor, nombreCortoProyecto, textoCortoUbicacion, vscodeHref } from "../utilidades/formato";
+import { etiquetaVia, nombreCortoProyecto, textoCortoUbicacion, vscodeHref } from "../utilidades/formato";
+import { ValorConAviso } from "./AvisoCredencial";
 import { Badge } from "./Badge";
 
 type ItemValor = RespuestaValores["valores"][number];
@@ -19,12 +18,6 @@ export function DrawerProcedencia({
   readonly motivoReglas: Readonly<Record<string, string>>;
   readonly alCerrar: () => void;
 }) {
-  const [revelado, setRevelado] = useState(false);
-
-  useEffect(() => {
-    setRevelado(false);
-  }, [item?.clave]);
-
   if (!item) return null;
 
   const { rastro } = item;
@@ -39,13 +32,7 @@ export function DrawerProcedencia({
       declaracion: det,
     },
   ];
-  const tieneCredencial =
-    contieneCredencialValor(rastro.valor) ||
-    nodos.some((n) => contieneCredencialValor(n.declaracion.valor));
-  const mostrarValor = (valor: unknown) =>
-    !revelado && contieneCredencialValor(valor)
-      ? enmascararValorCredencial(valor)
-      : formatearValor(valor);
+  const claveFinal = rastro.ruta.at(-1);
 
   const explicarRegla = (regla: string) => motivoReglas[regla] ?? regla.replaceAll("-", " ");
 
@@ -73,20 +60,8 @@ export function DrawerProcedencia({
         <div className="drawer__body">
           <div>
             <div className="section-label">Valor vigente</div>
-            <div className="secret-value">
-              <span className="drawer__value">{mostrarValor(rastro.valor)}</span>
-              {tieneCredencial ? (
-                <>
-                  <Badge variante="warn">Posible credencial</Badge>
-                  <button
-                    type="button"
-                    className="btn btn--secondary btn--xs"
-                    onClick={() => setRevelado((prev) => !prev)}
-                  >
-                    {revelado ? "Ocultar" : "Revelar"}
-                  </button>
-                </>
-              ) : null}
+            <div>
+              <ValorConAviso valor={rastro.valor} clave={claveFinal} className="drawer__value" />
             </div>
             <p className="drawer__note">{explicarRegla(rastro.motivo)}</p>
           </div>
@@ -104,7 +79,9 @@ export function DrawerProcedencia({
                     <span className="stack-node__dot" />
                     <div className="stack-card">
                       <div className="stack-card__head">
-                        <strong className="mono">{mostrarValor(declaracion.valor)}</strong>
+                        <strong className="mono">
+                          <ValorConAviso valor={declaracion.valor} clave={claveFinal} />
+                        </strong>
                         <Badge variante={nodo.ganador ? "accent" : "neutral"}>
                           {nodo.ganador ? "Prevalece" : "Anulada"} · {viaLabel}
                         </Badge>
@@ -118,6 +95,9 @@ export function DrawerProcedencia({
                           <span className="cell-muted mono">{declaracion.origen.tipo === "implicito" ? "Valor de fábrica" : ubicacion}</span>
                         )}
                       </div>
+                      {declaracion.localizacion ? (
+                        <div className="stack-card__abs mono cell-muted">{declaracion.localizacion}</div>
+                      ) : null}
                       <div className="stack-card__note">{explicarRegla(declaracion.regla)}</div>
                     </div>
                   </div>

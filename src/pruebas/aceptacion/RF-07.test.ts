@@ -6,7 +6,7 @@ import { entornoDeReferencia } from "../utilidades/entorno-referencia";
 import { crearEntornoMemoria } from "../utilidades/entorno-memoria";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
 import { solicitarLocal } from "../utilidades/cliente-http-local";
-import { solicitarJsonLocal } from "./seguir-redireccion";
+import { solicitarJsonLocal } from "../utilidades/api-local";
 import { decisionNativa } from "../utilidades/decision-nativa";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";

@@ -38,17 +38,17 @@ Material de estudio técnico sobre el código y la evidencia del repositorio par
 
 ## Pregunta 2 · Diseño experimental (control contemporáneo, alternativa simple, prerregistro y errores de octubre)
 
-- **Qué es el control contemporáneo (`I.3.4`, `Anexo III, D-41`):**
+- **Qué es el control contemporáneo (`I.3.4`, `Anexo III, D-08`):**
   - Son los 5 problemas fallidos de E2 (`M-1`, `M-2`, `M-10`, `N-14`, `N-23`) ejecutados **el mismo día 14/11/2026** que la medición final, **sin RIGE** y con la **instrucción original** de la línea de base (15 ejecuciones con `build`).
   - Sirve para separar si una mejora al introducir RIGE se debe realmente a RIGE o a cambios no controlados entre el 21/10 y el 14/11 (variaciones temporales de pesos o servidor del modelo `gpt-6.1-sol`). En el resultado, `M-2` pasó sin RIGE en el control contemporáneo, por lo que quedó **sin atribución a RIGE** (`5/5` totales → `4/5` atribuibles).
 - **Por qué comparar contra la alternativa más simple (`brazo de probar`):**
   - Comparar un producto nuevo solo contra «no hacer nada» sobreestima el efecto: parte del éxito puede lograrse simplemente pidiéndole al agente que verifique por comportamiento con las herramientas que ya tiene.
   - La regla del 24/10 fijó de antemano: si pedirle que pruebe igualaba la meta de resolución, la mejora frente a probar no se atribuía a RIGE y el aporte debía sostenerse en diagnóstico y costo/seguridad.
-- **Por qué fijar las reglas antes de mirar da validez (`D-41`, `D-70`, Prerregistro `05-06/11`):**
+- **Por qué fijar las reglas antes de mirar da validez (`D-08`, `D-04`, Prerregistro `05-06/11`):**
   - Evita el sesgo retrospectivo (*HARKing* / ajustar umbrales tras ver los datos). Por eso OE-4 quedó **Sin alcanzar** al pie de la letra al exceder `1,153 > 1,10` en `E1` y al igualar `probar` en `5/5`, aunque ajustar a mano o excluir `E1` habría hecho «aprobar» artificialmente.
 - **Qué falló en la medición de octubre (`13-14/10` y `20-21/10`, `bitacora.md:238-245`, `II.3.2`, `A.III.1`):**
-  1. **13-14/10 (primera medición de atribución y modificación):** (a) en atribución, el ejecutor principal (`build`) registró `0/54` errores —la hipótesis inicial sobre valores/procedencia no fallaba ahí—; (b) en modificación, la instrucción inducía un problema de validez previa en `C-1f`, invalidando esa tanda como línea de base y obligando a reorientar hacia verificación de permisos sin efecto (`ADR-086` / `ADR-090` / `D-66`) y repetir el diseño con banco estratificado (`20-21/10`).
-  2. **20-21/10 (línea de base vigente, ajustes post-dato declarados):** la definición inicial de éxito falso penalizaba todo cambio adicional inocuo («colateral de batería»); al revisar `S-3` y `M-2` se separó en «lectura principal» vs «lectura prerregistrada» el 22/10 (`D-41`) y se corrigieron dos referencias de admisión antes de la medición final de noviembre (`banco readmitido`).
+  1. **13-14/10 (primera medición de atribución y modificación):** (a) en atribución, el ejecutor principal (`build`) registró `0/54` errores —la hipótesis inicial sobre valores/procedencia no fallaba ahí—; (b) en modificación, la instrucción inducía un problema de validez previa en `C-1f`, invalidando esa tanda como línea de base y obligando a reorientar hacia verificación de permisos sin efecto (`ADR-086` / `ADR-090` / `D-07`) y repetir el diseño con banco estratificado (`20-21/10`).
+  2. **20-21/10 (línea de base vigente, ajustes post-dato declarados):** la definición inicial de éxito falso penalizaba todo cambio adicional inocuo («colateral de batería»); al revisar `S-3` y `M-2` se separó en «lectura principal» vs «lectura prerregistrada» el 22/10 (`D-08`) y se corrigieron dos referencias de admisión antes de la medición final de noviembre (`banco readmitido`).
 
 ---
 
@@ -76,7 +76,7 @@ Material de estudio técnico sobre el código y la evidencia del repositorio par
     - `0,726` (−27 % en `E2`) y `0,655` (−34 % en `E1`) compara **RIGE indicado vs. Brazo de probar**. Probar dispara sub-sesiones de verificación (`opencode run` con `gpt-5.6-terra-fast`, que suman `3,57 M` tokens = `37,6 %` del costo de probar), mucho más caras en tokens que ejecutar `rige` por CLI y leer un JSON corto.
 - **Qué significa «tarifa incorporada posterior al dato» (`VI.5`, `Conclusiones`, `A.I.8`):**
   - Al fijar la lista congelada de precios antes de noviembre, faltaba la tarifa exacta de `gpt-5.6-terra-fast` (modelo por defecto de OpenCode en las sub-sesiones de probar), por lo que su precio se incorporó el `14/11/2026` tras correr la tanda. Eso vuelve **exploratorio** el ahorro frente a probar, y se reporta con sensibilidad: RIGE sigue siendo más barato mientras las sesiones anidadas cuesten `> 9 %` en `E2` y `> 39 %` en `E1` del valor imputado.
-- **Por qué no se suavizó el umbral de `1,10` (`A.III.1 D-41`, `D-70`, `bitacora.md:54-57`):**
+- **Por qué no se suavizó el umbral de `1,10` (`A.III.1 D-08`, `D-04`, `bitacora.md:54-57`):**
   - `+10 %` en `E1` se calibró con remuestreo de 5000 iteraciones antes de ver la medición final para controlar falsas alarmas (~1–5 %). Modificarlo a `+16 %` después de observar `1,153` convertiría el criterio en confirmatorio a medida (*p-hacking* / ajuste post hoc) y anularía el valor probatorio del veredicto. A cambio, el fracaso en `E1` originó una hipótesis accionable en `XI.4`: acotar RIGE solo a pedidos que modifican permisos.
 
 ---

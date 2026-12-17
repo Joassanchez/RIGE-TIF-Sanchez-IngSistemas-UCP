@@ -1,27 +1,38 @@
 import { esquemasHttp } from "@rige/contratos/http";
+import { esquemasSalida } from "@rige/contratos/esquemas-salida";
 import { versionRige } from "../aplicacion/respuestas";
 
-export function construirOpenApi(versionHerramienta: string): Record<string, unknown> {
-  const jsonRef = (nombre: keyof typeof esquemasHttp, description: string) => ({
-    description,
-    content: {
-      "application/json": {
-        schema: { $ref: `#/components/schemas/${nombre}` },
-      },
-    },
-  });
-  const respuestaError = jsonRef("ErrorHttp", "Error controlado de solicitud, análisis o almacén");
+type NombreComponente = keyof typeof esquemasHttp | keyof typeof esquemasSalida;
 
-  return {
+export function construirOpenApi(versionHerramienta: string): Record<string, unknown> {
+  const ref = (nombre: NombreComponente) => ({ $ref: `#/components/schemas/${nombre}` });
+  const jsonEsquema = (schema: Record<string, unknown>, description: string) => ({
+    description,
+    content: { "application/json": { schema } },
+  });
+  const jsonRef = (nombre: NombreComponente, description: string) => jsonEsquema(ref(nombre), description);
+  /** Envoltorio HTTP cuyo campo `campo` es una respuesta de salida publicada. */
+  const envoltorio = (nombre: keyof typeof esquemasHttp, campo: string, salida: keyof typeof esquemasSalida, description: string) =>
+    jsonEsquema({ allOf: [ref(nombre), { type: "object", properties: { [campo]: ref(salida) } }] }, description);
+  const respuestaError = jsonRef("ErrorHttp", "Error controlado de solicitud, análisis o almacén");
+  const rechazos = {
+    "403": jsonRef("ErrorHttp", "Solicitud rechazada: Host no local, Sec-Fetch-Site ajeno u Origin ajeno (RNF-09)"),
+    "405": {
+      ...jsonRef("ErrorHttp", "Método no permitido; la cabecera Allow indica el admitido (RNF-09 CA-2)"),
+      headers: { Allow: { schema: { type: "string" } } },
+    },
+  };
+
+  const documento = {
     openapi: "3.1.0",
     info: {
       title: "RIGE API local",
       version: versionRige,
-      description: `API local de solo lectura sobre la configuración efectiva de OpenCode ${versionHerramienta}.`,
+      description: `API local de solo lectura sobre la configuración de OpenCode; escribe solo en el almacén propio. Configuración efectiva de OpenCode ${versionHerramienta}.`,
     },
     servers: [{ url: "/" }],
     components: {
-      schemas: esquemasHttp,
+      schemas: { ...esquemasHttp, ...esquemasSalida },
     },
     paths: {
       "/api/v1/estado": {
@@ -47,7 +58,10 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
           summary: "Proyectos recientes o historial de análisis de un proyecto",
           parameters: [{ name: "proyecto", in: "query", required: false, schema: { type: "string" } }],
           responses: {
-            "200": { description: "Listado de recientes o historial del proyecto" },
+            "200": jsonEsquema(
+              { oneOf: [ref("RespuestaProyectosRecientes"), ref("RespuestaHistorialProyecto")] },
+              "Listado de recientes o historial del proyecto",
+            ),
             "400": respuestaError,
             "404": respuestaError,
             "503": respuestaError,
@@ -86,7 +100,7 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
           summary: "Resumen de una resolución guardada",
           parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer", minimum: 1 } }],
           responses: {
-            "200": jsonRef("ResumenResolucion", "Resumen de la foto y metadatos"),
+            "200": envoltorio("ResumenResolucion", "agentes", "RespuestaAgentes", "Resumen de la foto y metadatos"),
             "304": { description: "Sin cambios (ETag)" },
             "400": respuestaError,
             "404": respuestaError,
@@ -99,7 +113,7 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
           summary: "Agentes efectivos de una resolución guardada",
           parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer", minimum: 1 } }],
           responses: {
-            "200": { description: "Contrato RespuestaAgentes" },
+            "200": jsonRef("RespuestaAgentes", "Contrato RespuestaAgentes"),
             "304": { description: "Sin cambios (ETag)" },
             "400": respuestaError,
             "404": respuestaError,
@@ -116,7 +130,7 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
             { name: "clave", in: "query", required: false, schema: { type: "string" } },
           ],
           responses: {
-            "200": jsonRef("ValoresAgente", "Valores efectivos y sobre de análisis"),
+            "200": envoltorio("ValoresAgente", "respuesta", "RespuestaValores", "Valores efectivos y sobre de análisis"),
             "304": { description: "Sin cambios (ETag)" },
             "400": respuestaError,
             "404": respuestaError,
@@ -137,7 +151,7 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
             { name: "lanzadoPor", in: "query", required: false, schema: { type: "string" } },
           ],
           responses: {
-            "200": { description: "Contrato RespuestaPermiso" },
+            "200": jsonRef("RespuestaPermiso", "Contrato RespuestaPermiso"),
             "304": { description: "Sin cambios (ETag)" },
             "400": respuestaError,
             "404": respuestaError,
@@ -155,7 +169,7 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
             { name: "lanzadoPor", in: "query", required: false, schema: { type: "string" } },
           ],
           responses: {
-            "200": { description: "Contrato RespuestaReglas" },
+            "200": jsonRef("RespuestaReglas", "Contrato RespuestaReglas"),
             "304": { description: "Sin cambios (ETag)" },
             "400": respuestaError,
             "404": respuestaError,
@@ -169,7 +183,7 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
           summary: "Entradas y mapa de vías actuales en disco",
           parameters: [{ name: "proyecto", in: "query", required: true, schema: { type: "string" } }],
           responses: {
-            "200": { description: "Contrato RespuestaEntradas" },
+            "200": jsonRef("RespuestaEntradas", "Contrato RespuestaEntradas"),
             "400": respuestaError,
             "404": respuestaError,
             "422": respuestaError,
@@ -181,7 +195,7 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
           summary: "Hallazgos actuales en disco",
           parameters: [{ name: "proyecto", in: "query", required: true, schema: { type: "string" } }],
           responses: {
-            "200": { description: "Contrato RespuestaHallazgos" },
+            "200": jsonRef("RespuestaHallazgos", "Contrato RespuestaHallazgos"),
             "400": respuestaError,
             "404": respuestaError,
             "422": respuestaError,
@@ -228,7 +242,7 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
             { name: "hasta", in: "query", required: true, schema: { type: "integer", minimum: 1 } },
           ],
           responses: {
-            "200": { description: "Contrato RespuestaComparacion" },
+            "200": jsonRef("RespuestaComparacion", "Contrato RespuestaComparacion"),
             "304": { description: "Sin cambios (ETag)" },
             "400": respuestaError,
             "404": respuestaError,
@@ -239,4 +253,11 @@ export function construirOpenApi(versionHerramienta: string): Record<string, unk
       },
     },
   };
+
+  for (const metodos of Object.values(documento.paths) as unknown as Record<string, { responses: Record<string, unknown> }>[]) {
+    for (const operacion of Object.values(metodos)) {
+      operacion.responses = { ...operacion.responses, ...rechazos };
+    }
+  }
+  return documento;
 }

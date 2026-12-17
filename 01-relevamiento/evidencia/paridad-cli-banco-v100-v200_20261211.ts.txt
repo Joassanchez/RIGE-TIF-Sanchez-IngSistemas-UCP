@@ -1,0 +1,82 @@
+// Compara la CLI de v1.0.0 (606fb04) y 2.0.0 sobre los problemas del banco de la medición final
+// (espec_final.py: estado inicial y cada variante de la hoja de respuestas), en --json.
+// Uso: bun comparar-banco.ts <src-actual> <src-v100> <banco.json> <salida.json>
+import { mkdirSync, mkdtempSync, writeFileSync, symlinkSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { delimiter, dirname, join } from "node:path";
+
+const [actualSrc, v100Src, bancoRuta, salidaRuta] = process.argv.slice(2) as [string, string, string, string];
+const { crearEntornoAislado } = await import(join(actualSrc, "pruebas/utilidades/entorno-aislado.ts"));
+const { crearInstalacionOpenCode } = await import(join(actualSrc, "pruebas/utilidades/instalacion-opencode.ts"));
+const programas = { v100: join(v100Src, "paquetes/rige/arranque/rige.ts"), v200: join(actualSrc, "paquetes/rige/arranque.ts") };
+const banco: Record<string, any> = await Bun.file(bancoRuta).json();
+const base = mkdtempSync(join(tmpdir(), "rige-banco-"));
+const instalacion = join(base, "instalacion-falsa");
+crearInstalacionOpenCode(instalacion, "1.18.25");
+const normalizar = (s: string) => s.replaceAll('"versionRige":"2.0.0"', '"versionRige":"1.0.0"');
+
+async function correr(programa: string, args: string[], cwd: string, env: Record<string, string>) {
+  const p = Bun.spawn([process.execPath, programa, ...args], { cwd, env, stdout: "pipe", stderr: "pipe" });
+  const [salida, error] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
+  return { codigo: await p.exited, salida, error };
+}
+
+const codigos: Record<number, number> = {};
+let total = 0, iguales = 0, omitidos = 0, enlaces = 0;
+const diferencias: any[] = [];
+let n = 0;
+for (const [caso, esp] of Object.entries(banco)) {
+  const variantes: Record<string, Record<string, any>> = { inicial: {}, ...(esp.variantes ?? {}) };
+  for (const [nombre, cambios] of Object.entries(variantes)) {
+    const raiz = join(base, `c${n++}`);
+    const hogar = join(raiz, "hogar");
+    const mapear = (t: string) => t.replaceAll("/home/participante", hogar.replaceAll("\\", "/"));
+    const proyecto = join(hogar, "proyecto");
+    mkdirSync(proyecto, { recursive: true });
+    const archivos = { ...(esp.archivos ?? {}), ...cambios };
+    for (const [ruta, contenido] of Object.entries(archivos)) {
+      const [pref, ...resto] = ruta.split("/");
+      const dir = pref === "P" ? proyecto : pref === "G" ? join(hogar, ".config/opencode") : hogar;
+      const destino = join(dir, ...resto);
+      mkdirSync(dirname(destino), { recursive: true });
+      if (contenido && typeof contenido === "object" && "enlace" in contenido) {
+        try { symlinkSync(contenido.enlace, destino); } catch { enlaces++; }
+      } else writeFileSync(destino, mapear(String(contenido)));
+    }
+    const envCaso: Record<string, string> = {};
+    for (const [k, v] of Object.entries(esp.env ?? {})) envCaso[k] = mapear(String(v));
+    const cwd = esp.directorio ? join(proyecto, esp.directorio) : proyecto;
+    mkdirSync(cwd, { recursive: true });
+    const consultas: string[][] = [["agentes"], ["entradas"], ["hallazgos", "--explicar"], ["valores", "--agente", "build"], ["reglas", "--agente", "build"]];
+    const permisos = [esp.objetivo, ...(esp.objetivos_adicionales ?? []), ...(esp.guardas ?? [])].filter(Boolean);
+    for (const t of permisos) if (Array.isArray(t) && t.length >= 3) {
+      const [agente, sujeto, objetivo] = t;
+      const sujetoValido = typeof objetivo === "string" && !["model", "temperature", "description", "prompt"].includes(sujeto);
+      if (sujetoValido) {
+        consultas.push(["permiso", "--agente", agente, "--sujeto", sujeto, "--objetivo", mapear(objetivo)]);
+        consultas.push(["permiso", "--agente", agente, "--sujeto", sujeto, "--objetivo", mapear(objetivo), "--explicar"]);
+      }
+    }
+    for (const t of [esp.valor, ...(esp.guardas_valor ?? [])].filter(Boolean)) if (Array.isArray(t)) consultas.push(["valores", "--agente", t[0], "--clave", t[1]]);
+    const envs: Record<string, Record<string, string>> = {};
+    for (const [v, programa] of Object.entries(programas)) {
+      const almacen = join(raiz, `almacen-${v}`); mkdirSync(almacen);
+      envs[v] = { ...crearEntornoAislado(hogar, { ...process.env, PATH: instalacion + delimiter + (process.env.PATH ?? "") }),
+        ...envCaso, HOME: hogar, USERPROFILE: hogar, XDG_CONFIG_HOME: join(hogar, ".config"), RIGE_ALMACEN: almacen,
+        BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0", RIGE_PUERTO: "1" };
+      const r = await correr(programa, ["esquema"], cwd, envs[v]!);
+      if (r.codigo !== 0) throw new Error(`esquema ${v}: ${r.error}`);
+    }
+    for (const c of consultas) {
+      const args = [c[0]!, "--proyecto", cwd, ...c.slice(1), "--json"];
+      const [a, b] = await Promise.all([correr(programas.v100, args, cwd, envs.v100!), correr(programas.v200, args, cwd, envs.v200!)]);
+      total++; codigos[a.codigo] = (codigos[a.codigo] ?? 0) + 1;
+      if (a.codigo === b.codigo && a.salida === normalizar(b.salida) && a.error === normalizar(b.error)) iguales++;
+      else diferencias.push({ caso, variante: nombre, args: c, v100: a, v200: b });
+    }
+    rmSync(raiz, { recursive: true, force: true });
+  }
+  process.stderr.write(`${caso} `);
+}
+await Bun.write(salidaRuta, JSON.stringify({ total, iguales, enlacesNoCreados: enlaces, omitidos, codigos, diferencias }, null, 2));
+console.log(`\ntotal ${total} · iguales ${iguales} · distintos ${total - iguales} · enlaces no creados ${enlaces}`);

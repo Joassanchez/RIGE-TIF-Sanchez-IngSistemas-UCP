@@ -17,7 +17,7 @@ Las fuentes F-1 a F-3 son primarias; F-4 a F-8, secundarias. Ninguna fuente aisl
 
 | Cód. | Fuente | Afirmación | Límite que se declara |
 |---|---|---|---|
-| F-1 | Referente (Valeria Areco), confirmación escrita y agente del equipo (AD-17) | P1 | Informante único; organización ajena al ámbito de implantación |
+| F-1 | Referente, confirmación escrita y agente del equipo (AD-17) | P1 | Informante único; organización ajena al ámbito de implantación |
 | F-2 | Encuesta de práctica (`borrador-encuesta-practica.md`) | P1 (preguntas 8, 13 y 14); P2 en forma declarada (preguntas 9 y 10) | No probabilística; autoselección; error silencioso no declarable |
 | F-3 | Incidencias del repositorio de OpenCode: reclasificación de las 32 de A.VI.6 y búsqueda complementaria | P1 y P2 | Piso de ocurrencia, no prevalencia |
 | F-4 | Literatura académica | P2; P1 en lo que estudie prácticas | Dominios de configuración distintos de OpenCode |

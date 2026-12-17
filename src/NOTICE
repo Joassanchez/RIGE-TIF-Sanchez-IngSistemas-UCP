@@ -1,0 +1,51 @@
+RIGE 2.0.0
+Copyright (c) 2026 Joaquín Sebastián Sánchez
+
+El código de esta carpeta (src/) se distribuye bajo licencia MIT; el texto
+íntegro consta en LICENSE. La licencia no alcanza al resto del repositorio
+(informe, gestión, relevamiento, instrumentos y entregas) ni autoriza el uso
+del nombre RIGE.
+
+Componentes de terceros
+=======================
+
+OpenCode 1.18.25 (anomalyco/opencode)
+  Copyright (c) 2025 opencode. Licencia MIT.
+  Copia atribuida en paquetes/rige/opencode/vendor/, con su LICENSE, AVISOS.md
+  y PROCEDENCIA.md. Las referencias pruebas/escenarios/*/REFERENCIA.json
+  registran salidas del binario 1.18.25, y los ejecutables congelados de
+  pruebas/datos/ empaquetan el evaluador con su licencia.
+
+jsonc-parser 3.3.1
+  Copyright (c) Microsoft. Licencia MIT.
+  Dependencia de ejecución de paquetes/rige; también empaquetada en los
+  ejecutables congelados de pruebas/datos/.
+
+react 19.3.1, react-dom 19.3.1 y scheduler 0.28.0
+  Copyright (c) Meta Platforms, Inc. and affiliates. Licencia MIT.
+  La instalación los compila en paquetes/rige/web/activos-ui.ts, que conserva
+  sus avisos.
+
+Texto de la licencia MIT de los componentes de terceros
+=======================================================
+
+Cada componente se distribuye bajo el texto siguiente, precedido de su propio
+aviso de copyright:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

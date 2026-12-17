@@ -114,4 +114,24 @@ describe("consultarCredenciales (Fase 2 heurística + RNF-04)", () => {
     expect(serializado).not.toContain("RealEnvValueNoDebeFiltrarse");
     expect(serializado).not.toContain("ArchivoSecretoQueNoDebeAparecer");
   });
+
+  test("U-2 b un literal en una clave sensible se informa por nombre de clave; una plantilla no", () => {
+    const { proyecto, entorno } = crearProyecto({
+      "opencode.json": JSON.stringify({
+        provider: {
+          literal: { options: { apiKey: "abc123" } },
+          plantilla: { options: { apiKey: "{env:X}" } },
+        },
+      }),
+    });
+
+    const res = consultarCredenciales({ adaptador: adaptadorOpenCode, entorno, rutas: entorno }, proyecto);
+    expect(res.exito).toBe(true);
+    if (!res.exito) return;
+
+    expect(res.valor.credenciales.map((c) => ({ patron: c.patron, clave: c.clave }))).toEqual([
+      { patron: "clave-sensible", clave: "provider.literal.options.apiKey" },
+    ]);
+    expect(JSON.stringify(res.valor)).not.toContain("abc123");
+  });
 });

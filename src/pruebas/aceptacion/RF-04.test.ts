@@ -6,7 +6,8 @@ import { copiarEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
 import { consultarCadenas } from "../utilidades/cadenas";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal } from "../utilidades/api-local";
+import { solicitarLocal } from "../utilidades/cliente-http-local";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
 import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
@@ -193,11 +194,11 @@ describe("T3-03 R-5", () => {
 });
 
 describe("T3-03 R-6", () => {
-  test("web presenta el mismo objeto y escapa las referencias con seguridad en la ruta", async () => {
+  test("GET /api/v1/entradas devuelve el mismo objeto que la CLI como JSON con nosniff, informa la ruta <script> como dato y rechaza sitio cruzado, POST y Host ajeno", async () => {
     const escenario = preparar();
     expect(lanzar(escenario.raiz, ["esquema"], escenario.env).codigo).toBe(0);
     const rutaMaliciosa = join(escenario.raiz, "dir-variable/command/<script>.md");
-    // Windows no admite < en nombres: el texto del error y las plantillas se verifican tambien en sus unitarias.
+    // Windows no admite < en nombres. La API JSON informa la ruta como dato; el escape al mostrarla lo hace React (e2e, flujo 8).
     if (process.platform !== "win32") writeFileSync(rutaMaliciosa, "Comando");
     const servidor = await lanzarServidor(escenario.raiz, escenario.env);
     try {
@@ -206,7 +207,11 @@ describe("T3-03 R-6", () => {
       expect(pagina.estado).toBe(200);
       expect(pagina.cabeceras["content-type"]).toContain("application/json");
       expect(pagina.datos).toEqual(JSON.parse(cli(escenario).salida));
-      expect(pagina.cuerpo).not.toContain("<script>.md");
+      expect(pagina.cabeceras["x-content-type-options"]).toBe("nosniff");
+      if (process.platform !== "win32") {
+        const referencias = (pagina.datos as { entradas: { referencia: unknown }[] }).entradas.map(e => e.referencia);
+        expect(referencias.some(r => typeof r === "string" && r.endsWith("<script>.md"))).toBe(true);
+      }
       for (const sitio of ["cross-site", "same-site"]) {
         expect((await solicitarLocal({ host: "127.0.0.1", puerto: servidor.puerto, ruta, cabeceras: { "Sec-Fetch-Site": sitio } })).estado).toBe(403);
       }

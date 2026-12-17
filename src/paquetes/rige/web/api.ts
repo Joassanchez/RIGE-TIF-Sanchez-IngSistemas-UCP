@@ -1,14 +1,17 @@
 import { createHash } from "node:crypto";
 import { nombresEsquemasSalida, versionEsquemaSalida } from "@rige/contratos/salidas";
-import { errorSolicitudInvalida, type ErrorUso } from "../aplicacion/errores";
+import { errorRutaInexistente, errorSolicitudInvalida, type ErrorUso } from "../aplicacion/errores";
 import { versionRige, type Resultado } from "../aplicacion/respuestas";
-import { respuestaErrorApi } from "./intermedios/errores";
+import { respuestaErrorApi, respuestaServicioNoDisponible } from "./intermedios/errores";
 import { construirOpenApi } from "./openapi";
 import { responderJson, responderSinContenido } from "./respuesta";
 import type { CasosWeb, PresentacionWeb } from "./servidor";
 
-const maxBytesCuerpo = 64 * 1024;
-const cacheInmutable = "private, max-age=3600";
+export const maxBytesCuerpo = 64 * 1024;
+/** Respuestas que llevan valores declarados (pueden contener credenciales literales): nunca en la caché. */
+const cacheValores = "no-store";
+/** Resto de las respuestas de Resoluciones: el navegador revalida siempre con ETag (`sobre` cambia al guardar). */
+const cacheRevalidable = "no-cache";
 
 function calcularEtag(cuerpo: unknown): string {
   const hash = createHash("sha256").update(JSON.stringify(cuerpo)).digest("hex").slice(0, 24);
@@ -25,12 +28,12 @@ function coincideEtag(solicitud: Request, etag: string): boolean {
     .includes(etag);
 }
 
-function responderConEtag(solicitud: Request, cuerpo: unknown): Response {
+function responderConEtag(solicitud: Request, cuerpo: unknown, cache: string): Response {
   const etag = calcularEtag(cuerpo);
   if (coincideEtag(solicitud, etag)) {
-    return responderSinContenido(304, { ETag: etag }, cacheInmutable);
+    return responderSinContenido(304, { ETag: etag }, cache);
   }
-  return responderJson(200, cuerpo, { ETag: etag }, cacheInmutable);
+  return responderJson(200, cuerpo, { ETag: etag }, cache);
 }
 
 function decodificarSegmento(segmento: string): Resultado<string, ErrorUso> {
@@ -49,13 +52,32 @@ function decodificarSegmento(segmento: string): Resultado<string, ErrorUso> {
   }
 }
 
+/** Lee el cuerpo hasta el límite y corta el flujo al superarlo, también con Transfer-Encoding: chunked (X-05). */
+async function leerCuerpoAcotado(solicitud: Request): Promise<string | undefined> {
+  if (!solicitud.body) return "";
+  const lector = solicitud.body.getReader();
+  const partes: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await lector.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytesCuerpo) {
+      await lector.cancel();
+      return undefined;
+    }
+    partes.push(value);
+  }
+  return new TextDecoder().decode(Buffer.concat(partes));
+}
+
 async function leerCuerpoJson(solicitud: Request): Promise<Resultado<{ readonly proyecto: string; readonly agente?: string }, ErrorUso>> {
   const largo = solicitud.headers.get("Content-Length");
   if (largo !== null && Number(largo) > maxBytesCuerpo) {
     return { exito: false, error: errorSolicitudInvalida("el cuerpo JSON supera el límite permitido") };
   }
-  const texto = await solicitud.text();
-  if (Buffer.byteLength(texto, "utf8") > maxBytesCuerpo) {
+  const texto = await leerCuerpoAcotado(solicitud);
+  if (texto === undefined) {
     return { exito: false, error: errorSolicitudInvalida("el cuerpo JSON supera el límite permitido") };
   }
   let parsed: unknown;
@@ -120,24 +142,21 @@ async function responderAltaResolucion(solicitud: Request, casos: CasosWeb): Pro
   );
 }
 
-function responderResumenResolucion(solicitud: Request, id: string, casos: CasosWeb, presentacion: PresentacionWeb): Response {
+function responderResumenResolucion(solicitud: Request, id: string, casos: CasosWeb): Response {
   const resumen = casos.consultarResumenResolucion(id);
   if (!resumen.exito) return respuestaErrorApi(resumen.error);
-  const { agentes, sobre } = resumen.valor;
-  const versionHerramienta =
-    "versionHerramienta" in agentes && typeof agentes.versionHerramienta === "string"
-      ? agentes.versionHerramienta
-      : presentacion.versionHerramienta;
+  const { versionHerramienta, agentes, sobre } = resumen.valor;
   return responderConEtag(
     solicitud,
     { esquema: versionEsquemaSalida, id: resumen.valor.id, versionHerramienta, agentes, sobre },
+    cacheRevalidable,
   );
 }
 
 function responderAgentesResolucion(solicitud: Request, id: string, casos: CasosWeb): Response {
   const agentes = casos.consultarAgentes(id);
   if (!agentes.exito) return respuestaErrorApi(agentes.error);
-  return responderConEtag(solicitud, agentes.valor);
+  return responderConEtag(solicitud, agentes.valor, cacheRevalidable);
 }
 
 function responderAgenteValores(solicitud: Request, id: string, nombreCodificado: string, url: URL, casos: CasosWeb): Response {
@@ -146,7 +165,7 @@ function responderAgenteValores(solicitud: Request, id: string, nombreCodificado
   const clave = url.searchParams.get("clave") ?? "";
   const resultado = casos.consultarResolucion(id, nombre.valor, clave);
   if (!resultado.exito) return respuestaErrorApi(resultado.error);
-  return responderConEtag(solicitud, resultado.valor);
+  return responderConEtag(solicitud, resultado.valor, cacheValores);
 }
 
 function responderPermiso(solicitud: Request, id: string, url: URL, casos: CasosWeb): Response {
@@ -168,7 +187,7 @@ function responderPermiso(solicitud: Request, id: string, url: URL, casos: Casos
     ...(parametros.has("lanzadoPor") ? { lanzadoPor: parametros.get("lanzadoPor")! } : {}),
   });
   if (!resultado.exito) return respuestaErrorApi(resultado.error);
-  return responderConEtag(solicitud, resultado.valor);
+  return responderConEtag(solicitud, resultado.valor, cacheValores);
 }
 
 function responderReglas(solicitud: Request, id: string, url: URL, casos: CasosWeb): Response {
@@ -181,7 +200,7 @@ function responderReglas(solicitud: Request, id: string, url: URL, casos: CasosW
     ...(url.searchParams.has("lanzadoPor") ? { lanzadoPor: url.searchParams.get("lanzadoPor")! } : {}),
   });
   if (!resultado.exito) return respuestaErrorApi(resultado.error);
-  return responderConEtag(solicitud, resultado.valor);
+  return responderConEtag(solicitud, resultado.valor, cacheValores);
 }
 
 function responderEntradas(url: URL, casos: CasosWeb): Response {
@@ -198,10 +217,7 @@ function responderHallazgos(url: URL, casos: CasosWeb): Response {
 
 function responderCredenciales(url: URL, casos: CasosWeb): Response {
   if (!casos.consultarCredenciales) {
-    return responderJson(503, {
-      esquema: versionEsquemaSalida,
-      error: { codigo: "servicio-no-disponible", mensaje: "La inspección de credenciales no está habilitada." },
-    });
+    return respuestaServicioNoDisponible("La inspección de credenciales no está habilitada.");
   }
   const proyecto = url.searchParams.get("proyecto") ?? "";
   const resultado = casos.consultarCredenciales(proyecto);
@@ -209,11 +225,8 @@ function responderCredenciales(url: URL, casos: CasosWeb): Response {
 }
 
 function responderEventos(solicitud: Request, url: URL, casos: CasosWeb, presentacion: PresentacionWeb): Response {
-  if (!casos.observarProyecto || !presentacion.gestorEventos) {
-    return responderJson(503, {
-      esquema: versionEsquemaSalida,
-      error: { codigo: "servicio-no-disponible", mensaje: "La observación de cambios en disco no está habilitada." },
-    });
+  if (!casos.observarProyecto) {
+    return respuestaServicioNoDisponible("La observación de cambios en disco no está habilitada.");
   }
   const proyecto = url.searchParams.get("proyecto") ?? "";
   return presentacion.gestorEventos.responderEventosSse(solicitud, proyecto, casos.observarProyecto);
@@ -225,7 +238,7 @@ function responderComparar(solicitud: Request, url: URL, casos: CasosWeb): Respo
     url.searchParams.get("hasta") ?? "",
   );
   if (!resultado.exito) return respuestaErrorApi(resultado.error);
-  return responderConEtag(solicitud, resultado.valor);
+  return responderConEtag(solicitud, resultado.valor, cacheValores);
 }
 
 interface ContextoApi {
@@ -235,44 +248,68 @@ interface ContextoApi {
   readonly presentacion: PresentacionWeb;
 }
 
-const rutasExactas: Readonly<Record<string, (ctx: ContextoApi) => Response | Promise<Response>>> = {
-  "GET /api/v1/estado": ({ casos, presentacion }) => responderEstado(casos, presentacion),
-  "GET /api/v1/esquemas": () => responderJson(200, { esquema: versionEsquemaSalida, esquemas: nombresEsquemasSalida }, undefined, "public, max-age=300"),
-  "GET /api/v1/openapi.json": ({ presentacion }) => responderJson(200, construirOpenApi(presentacion.versionHerramienta), undefined, "public, max-age=300"),
-  "GET /api/v1/recientes": ({ url, casos }) => responderRecientes(url, casos),
-  "POST /api/v1/resoluciones": ({ solicitud, casos }) => responderAltaResolucion(solicitud, casos),
-  "GET /api/v1/entradas": ({ url, casos }) => responderEntradas(url, casos),
-  "GET /api/v1/hallazgos": ({ url, casos }) => responderHallazgos(url, casos),
-  "GET /api/v1/credenciales": ({ url, casos }) => responderCredenciales(url, casos),
-  "GET /api/v1/eventos": ({ solicitud, url, casos, presentacion }) => responderEventos(solicitud, url, casos, presentacion),
-  "GET /api/v1/comparar": ({ solicitud, url, casos }) => responderComparar(solicitud, url, casos),
-};
+export interface RutaApi {
+  readonly metodo: "GET" | "POST";
+  /** Plantilla de la ruta en la notación de OpenAPI. */
+  readonly plantilla: string;
+  readonly responder: (parametros: readonly string[], ctx: ContextoApi) => Response | Promise<Response>;
+}
 
-const rutasConParametros: readonly {
-  readonly patron: RegExp;
-  readonly responder: (capturas: RegExpExecArray, ctx: ContextoApi) => Response;
-}[] = [
+/** Tabla única del enrutador de la API; OpenAPI y las pruebas se contrastan contra ella. */
+export const rutasApi: readonly RutaApi[] = [
+  { metodo: "GET", plantilla: "/api/v1/estado", responder: (_p, { casos, presentacion }) => responderEstado(casos, presentacion) },
   {
-    patron: /^\/api\/v1\/resoluciones\/([^/]+)$/,
-    responder: (c, { solicitud, casos, presentacion }) => responderResumenResolucion(solicitud, c[1]!, casos, presentacion),
+    metodo: "GET",
+    plantilla: "/api/v1/esquemas",
+    responder: () => responderJson(200, { esquema: versionEsquemaSalida, esquemas: nombresEsquemasSalida }, undefined, "public, max-age=300"),
   },
   {
-    patron: /^\/api\/v1\/resoluciones\/([^/]+)\/agentes$/,
-    responder: (c, { solicitud, casos }) => responderAgentesResolucion(solicitud, c[1]!, casos),
+    metodo: "GET",
+    plantilla: "/api/v1/openapi.json",
+    responder: (_p, { presentacion }) => responderJson(200, construirOpenApi(presentacion.versionHerramienta), undefined, "public, max-age=300"),
+  },
+  { metodo: "GET", plantilla: "/api/v1/recientes", responder: (_p, { url, casos }) => responderRecientes(url, casos) },
+  { metodo: "POST", plantilla: "/api/v1/resoluciones", responder: (_p, { solicitud, casos }) => responderAltaResolucion(solicitud, casos) },
+  { metodo: "GET", plantilla: "/api/v1/entradas", responder: (_p, { url, casos }) => responderEntradas(url, casos) },
+  { metodo: "GET", plantilla: "/api/v1/hallazgos", responder: (_p, { url, casos }) => responderHallazgos(url, casos) },
+  { metodo: "GET", plantilla: "/api/v1/credenciales", responder: (_p, { url, casos }) => responderCredenciales(url, casos) },
+  {
+    metodo: "GET",
+    plantilla: "/api/v1/eventos",
+    responder: (_p, { solicitud, url, casos, presentacion }) => responderEventos(solicitud, url, casos, presentacion),
+  },
+  { metodo: "GET", plantilla: "/api/v1/comparar", responder: (_p, { solicitud, url, casos }) => responderComparar(solicitud, url, casos) },
+  {
+    metodo: "GET",
+    plantilla: "/api/v1/resoluciones/{id}",
+    responder: ([id], { solicitud, casos }) => responderResumenResolucion(solicitud, id!, casos),
   },
   {
-    patron: /^\/api\/v1\/resoluciones\/([^/]+)\/agentes\/([^/]+)$/,
-    responder: (c, { solicitud, url, casos }) => responderAgenteValores(solicitud, c[1]!, c[2]!, url, casos),
+    metodo: "GET",
+    plantilla: "/api/v1/resoluciones/{id}/agentes",
+    responder: ([id], { solicitud, casos }) => responderAgentesResolucion(solicitud, id!, casos),
   },
   {
-    patron: /^\/api\/v1\/resoluciones\/([^/]+)\/permiso$/,
-    responder: (c, { solicitud, url, casos }) => responderPermiso(solicitud, c[1]!, url, casos),
+    metodo: "GET",
+    plantilla: "/api/v1/resoluciones/{id}/agentes/{nombre}",
+    responder: ([id, nombre], { solicitud, url, casos }) => responderAgenteValores(solicitud, id!, nombre!, url, casos),
   },
   {
-    patron: /^\/api\/v1\/resoluciones\/([^/]+)\/reglas$/,
-    responder: (c, { solicitud, url, casos }) => responderReglas(solicitud, c[1]!, url, casos),
+    metodo: "GET",
+    plantilla: "/api/v1/resoluciones/{id}/permiso",
+    responder: ([id], { solicitud, url, casos }) => responderPermiso(solicitud, id!, url, casos),
+  },
+  {
+    metodo: "GET",
+    plantilla: "/api/v1/resoluciones/{id}/reglas",
+    responder: ([id], { solicitud, url, casos }) => responderReglas(solicitud, id!, url, casos),
   },
 ];
+
+const rutasCompiladas = rutasApi.map((ruta) => ({
+  ruta,
+  patron: new RegExp(`^${ruta.plantilla.replaceAll(".", "\\.").replace(/\{[^}]+\}/g, "([^/]+)")}$`),
+}));
 
 export function manejarApi(
   solicitud: Request,
@@ -280,20 +317,12 @@ export function manejarApi(
   casos: CasosWeb,
   presentacion: PresentacionWeb,
 ): Response | Promise<Response> {
-  const ruta = url.pathname;
   const ctx: ContextoApi = { solicitud, url, casos, presentacion };
-  const exacta = rutasExactas[`${solicitud.method} ${ruta}`];
-  if (exacta) return exacta(ctx);
-
-  if (solicitud.method === "GET") {
-    for (const entrada of rutasConParametros) {
-      const capturas = entrada.patron.exec(ruta);
-      if (capturas) return entrada.responder(capturas, ctx);
-    }
+  for (const { ruta, patron } of rutasCompiladas) {
+    if (ruta.metodo !== solicitud.method) continue;
+    const capturas = patron.exec(url.pathname);
+    if (capturas) return ruta.responder(capturas.slice(1), ctx);
   }
 
-  return responderJson(404, {
-    esquema: versionEsquemaSalida,
-    error: { codigo: "ruta-inexistente", mensaje: `Ruta de API no encontrada: ${ruta}` },
-  });
+  return respuestaErrorApi(errorRutaInexistente(url.pathname));
 }

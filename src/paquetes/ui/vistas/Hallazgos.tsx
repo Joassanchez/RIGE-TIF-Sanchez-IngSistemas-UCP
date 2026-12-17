@@ -1,4 +1,6 @@
 import type { ErrorApi, RespuestaCredenciales } from "../api/cliente";
+import { AvisoCredencial } from "../componentes/AvisoCredencial";
+import { AvisoLecturaEnVivo } from "../componentes/AvisoLecturaEnVivo";
 import { Badge } from "../componentes/Badge";
 import { ErrorBanner } from "../componentes/ErrorBanner";
 import type { RespuestaHallazgos } from "@rige/contratos/salidas";
@@ -13,6 +15,7 @@ import {
 } from "../utilidades/formato";
 
 export function VistaHallazgos({
+  analisisId,
   proyecto,
   hallazgos,
   credenciales,
@@ -21,6 +24,7 @@ export function VistaHallazgos({
   cargando,
   alNotificar,
 }: {
+  readonly analisisId: number;
   readonly proyecto: string;
   readonly hallazgos: RespuestaHallazgos | null;
   readonly credenciales: RespuestaCredenciales | null;
@@ -56,6 +60,23 @@ export function VistaHallazgos({
         ) : null}
       </header>
 
+      <AvisoLecturaEnVivo analisisId={analisisId} />
+
+      {hallazgos && (hallazgos.incompleta || hallazgos.motivos.length > 0) ? (
+        <div className="alert alert--warn" role="note">
+          <div>
+            <strong>Análisis parcial:</strong> al menos una entrada impidió evaluar los hallazgos dependientes de la resolución completa.
+            {hallazgos.motivos.length > 0 ? (
+              <ul className="lista-avisos">
+                {hallazgos.motivos.map((m) => (
+                  <li key={m}>{hallazgos.reglas[m] ?? m}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
       {cargando ? (
         <div className="loading-box">Inspeccionando hallazgos actuales en disco...</div>
       ) : error ? (
@@ -71,14 +92,6 @@ export function VistaHallazgos({
           <>
             {hallazgos.hallazgos.length > 0 ? (
               <section className="section">
-                {hallazgos.incompleta ? (
-                  <div className="alert alert--warn">
-                    <span>
-                      <strong>Análisis parcial:</strong> al menos una entrada impidió evaluar los hallazgos dependientes de la resolución completa.
-                    </span>
-                  </div>
-                ) : null}
-
                 {hallazgos.hallazgos.map((h, i) => {
                   const esErrorCritico = h.tipo === "entrada-ilegible" || h.tipo === "entrada-descartada";
                   const href = vscodeHref(h.entrada.referencia, h.localizacion);
@@ -162,16 +175,15 @@ export function VistaHallazgos({
               `### Posible credencial literal · ${c.clave}`,
               `- **Patrón:** ${c.etiqueta} (\`${c.patron}\`)`,
               `- **Ubicación:** \`${c.localizacion}\``,
-              `- **Vista previa redactada:** \`${c.vistaPrevia}\``,
+              `- **Aviso:** Posible credencial escrita en forma literal`,
+              `- **Vista previa (API):** \`${c.vistaPrevia}\``,
               `- **Recomendación:** Reemplazá el valor literal por \`{env:NOMBRE_VARIABLE}\`.`,
             ].join("\n");
             return (
               <article key={`${i}-${c.patron}-${c.localizacion}-${c.clave}`} className="finding-card">
                 <div className="finding-card__top">
                   <div className="finding-card__tags">
-                    <Badge variante="warn" conPunto>
-                      Posible credencial
-                    </Badge>
+                    <AvisoCredencial />
                     <Badge variante="neutral">{c.etiqueta}</Badge>
                     <span className="cell-mono cell-muted">{c.clave}</span>
                   </div>
@@ -185,7 +197,7 @@ export function VistaHallazgos({
                 </div>
 
                 <p className="finding-card__cause">
-                  Valor redactado detectado: <code className="mono">{c.vistaPrevia}</code>
+                  Vista previa que entrega la API: <code className="mono">{c.vistaPrevia}</code>
                 </p>
 
                 <div className="finding-card__foot">
@@ -197,7 +209,7 @@ export function VistaHallazgos({
                     className="btn btn--ghost"
                     onClick={() => {
                       copiarAlPortapapeles(md);
-                      alNotificar("Diagnóstico redactado copiado");
+                      alNotificar("Diagnóstico copiado");
                     }}
                   >
                     Copiar diagnóstico

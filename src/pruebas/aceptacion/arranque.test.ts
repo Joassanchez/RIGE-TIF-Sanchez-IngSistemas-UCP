@@ -1,7 +1,7 @@
 import { borrarTemporal } from "../utilidades/borrar-temporal";
 import { afterEach, describe, expect, test } from "bun:test";
 import { Database } from "bun:sqlite";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
@@ -49,7 +49,7 @@ describe("A-5 RNF-09", () => {
       expect(servidor.direccion).toBe(`http://127.0.0.1:${puerto}`);
       const inicio = await solicitarLocal({ host: "127.0.0.1", puerto, ruta: "/" });
       expect(inicio.estado).toBe(200);
-      expect(inicio.cuerpo).toContain(`Local · solo lectura · sin red · RIGE ${estado.versionRige}`);
+      expect(inicio.cuerpo).toContain(`Local · solo lectura sobre la configuración · sin red · RIGE ${estado.versionRige}`);
       expect(inicio.cuerpo).not.toContain(estado.almacen.ruta);
       expect(inicio.cuerpo).not.toContain("Esquema del almacén");
       expect((await solicitarLocal({ host: "127.0.0.1", puerto, ruta: "/otra" })).estado).toBe(404);
@@ -191,5 +191,20 @@ describe("A-8 RNF-08", () => {
     });
     expect(resultado.error).toBe(JSON.stringify(error) + "\n");
     expect(readdirSync(temporal, { recursive: true }).sort()).toEqual(antes);
+  });
+});
+
+describe("H-6 permisos del almacén fuera de Windows", () => {
+  test.skipIf(process.platform === "win32")("rige esquema con un almacén nuevo deja la base en 0600 y el directorio en 0700", () => {
+    const temporal = escenario();
+    const directorio = join(temporal, "nuevo", "almacen");
+    const preparada = lanzar(temporal, ["esquema"], { RIGE_ALMACEN: directorio });
+    expect(preparada.codigo).toBe(0);
+    expect(statSync(join(directorio, "rige.db")).mode & 0o777).toBe(0o600);
+    expect(statSync(directorio).mode & 0o777).toBe(0o700);
+    for (const sufijo of ["-wal", "-shm"]) {
+      const ruta = join(directorio, `rige.db${sufijo}`);
+      if (existsSync(ruta)) expect(statSync(ruta).mode & 0o777).toBe(0o600);
+    }
   });
 });

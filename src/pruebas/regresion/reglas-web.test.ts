@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 import { lanzarServidor } from "../utilidades/subproceso";
 import { solicitarLocal, type SolicitudLocal } from "../utilidades/cliente-http-local";
-import { analizarPorApi, solicitarJsonLocal } from "../aceptacion/seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal } from "../utilidades/api-local";
 import type { RespuestaReglas } from "../../paquetes/rige/aplicacion/respuestas";
 import { entornoDeReferencia, type ReferenciaEntorno } from "../utilidades/entorno-referencia";
 

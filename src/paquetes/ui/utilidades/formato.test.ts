@@ -49,3 +49,13 @@ describe("UI utilidades/formato", () => {
     expect(cmd).toContain("'echo '\\''hola'\\'''");
   });
 });
+
+describe("U-4 utilidades/formato textoUbicacion", () => {
+  test("alterna entre la ubicación corta y la ruta absoluta con línea y columna", async () => {
+    const { textoUbicacion } = await import("./formato");
+    expect(textoUbicacion("/p/opencode.json", "/p", "/p/opencode.json:3:7", false)).toBe("./opencode.json:3:7");
+    expect(textoUbicacion("/p/opencode.json", "/p", "/p/opencode.json:3:7", true)).toBe("/p/opencode.json:3:7");
+    expect(textoUbicacion("/p/opencode.json", "/p", undefined, true)).toBe("/p/opencode.json");
+    expect(textoUbicacion(null, "/p", undefined, true)).toBe("—");
+  });
+});

@@ -15,7 +15,10 @@ RIGE es una herramienta local de **solo lectura** que resuelve y explica la conf
   - ADR-029: oráculo;
   - ADR-054: plataformas;
   - ADR-061: ciclo de vida de la Resolución y modelo de datos del almacén;
-  - ADR-062: distribución, web, dependencias, configuración propia, versionado y arnés de pruebas.
+  - ADR-062: distribución, web, dependencias, configuración propia, versionado y arnés de pruebas (parcialmente reemplazado por ADR-117 y ADR-118);
+  - ADR-101, ADR-102 y ADR-104: worktree sin procesos, detección de versión sin ejecutar y variables que constituyen entrada;
+  - ADR-117: API JSON `/api/v1/*`, OpenAPI 3.1 y SPA React sin conexión;
+  - ADR-118: versión `2.0.0`, tres paquetes, seis capas y pirámide de pruebas de cinco niveles.
 - **Ficha de la tarea (ADR-067):** `../.trabajo/fichas/<incremento>/<tarea>.md`. Es la especificación de lo que hay que hacer: criterios, archivos, interfaces, pruebas, comandos y condiciones de detención. No se amplía ni se reinterpreta: si no alcanza o contradice un ADR, detenete. `odd/tasks/inc0-esqueleto.md` es un antecedente congelado del incremento 0 (ADR-065): consultalo solo si la ficha remite a él y no lo modifiques.
 - Nada de esto se contradice sin un ADR nuevo aceptado por el autor. Si una tarea lo exige, **detenete y avisá**.
 
@@ -25,34 +28,41 @@ RIGE es una herramienta local de **solo lectura** que resuelve y explica la conf
 |---|---|---|
 | RNF-01 | Nunca escribir sobre las entradas de configuración; solo se escribe en el almacén propio | Prueba de resúmenes SHA-256 antes y después |
 | RNF-02 | Fidelidad a OpenCode 1.18.25; ante la duda, fallar de forma visible | Resultados de referencia (ADR-029) |
-| RNF-03 | `nucleo` no depende de `opencode` ni contiene identificaciones de la herramienta (`opencode`, `OPENCODE_`, …) | `pruebas/arquitectura/` |
+| RNF-03 | `paquetes/rige/dominio` y `paquetes/contratos` no dependen de `opencode/` ni contienen identificaciones de la herramienta (`opencode`, `OPENCODE_`, …) | `pruebas/arquitectura/`; `tsconfig.dominio.json` con `"types": []` |
 | RNF-04 | El contenido que una sustitución `{env:…}` o `{file:…}` incorpora solo existe como `ValorSustituido`; se emite su origen y su condición, nunca su contenido: ni en la salida, ni en el canal de error, ni con `--depurar`, ni en el almacén | Prueba de búsqueda textual del valor en todas las salidas y en el archivo SQLite |
 | RNF-05 | Sin conexiones salientes; ningún cliente de red en el código | `pruebas/arquitectura/`; `fetch` reemplazado por una función que falla |
 
-## 3. Estructura y dependencias (ADR-058)
+## 3. Estructura y dependencias (ADR-058, ADR-118)
 
-Workspaces de Bun 1.3.14 con instalación aislada: `paquetes/nucleo`, `paquetes/opencode` y `paquetes/rige`. La clave exacta de `bunfig.toml` se verifica en el incremento 0.
+Workspaces de Bun 1.3.14 con instalación aislada (`bunfig.toml`: `[install] linker = "isolated"`). Tres paquetes por frontera de ejecución y contrato (ADR-118):
+
+- `paquetes/contratos` (`@rige/contratos`): tipos y esquemas compartidos de salida, HTTP, credenciales y formato;
+- `paquetes/rige` (`@rige/rige`): seis capas (`dominio/`, `opencode/`, `aplicacion/`, `infraestructura/sqlite` e `infraestructura/sistema`, `cli/`, `web/`) más `arranque.ts`;
+- `paquetes/ui` (`@rige/ui`): SPA React que `bun run build:ui` compila en `paquetes/rige/web/activos-ui.ts` (generado, fuera de git).
 
 | Módulo | Puede depender de |
 |---|---|
-| `nucleo` | nada externo; ningún módulo del runtime con E/S |
-| `opencode` | `nucleo` y las bibliotecas que admita la política de dependencias (ADR-062) |
-| `rige/aplicacion` | `nucleo` |
-| `rige/adaptadores` | `rige/aplicacion` (puertos) y `nucleo`. Solo `adaptadores/sistema` importa `node:fs`, y solo para leer. Única excepción: `adaptadores/almacen-sqlite` usa `mkdirSync` para crear su propio directorio (ADR-061). Solo `adaptadores/almacen-sqlite` importa `bun:sqlite` |
-| `rige/interfaces` | `rige/aplicacion`; nunca los adaptadores |
-| `rige/arranque` | todo; es el único punto de ensamblado |
+| `contratos` | solo `contratos` |
+| `rige/dominio` | solo `rige/dominio`; ningún módulo del runtime con E/S (`tsconfig.dominio.json` con `"types": []`) |
+| `rige/opencode` | `rige/dominio` y `jsonc-parser` 3.3.1 |
+| `rige/aplicacion` | `rige/dominio` y `contratos` |
+| `rige/infraestructura` | `rige/dominio` y los puertos y límites de `rige/aplicacion` (`puertos`, `limites`). Solo `infraestructura/sistema` importa `node:fs`, y solo funciones de lectura. Única excepción: `infraestructura/sqlite` usa `mkdirSync` para crear su propio directorio (ADR-061). Solo `infraestructura/sqlite` importa `bun:sqlite` y sus guiones `.sql` |
+| `rige/cli` y `rige/web` | su propia capa, `contratos` y los módulos públicos de `rige/aplicacion` (`analisis`, `consultas`, `diagnostico`, `historial`, `observacion`, `respuestas`, `errores`); nunca la infraestructura |
+| `ui` | `ui`, `contratos`, `react` y `react-dom` 19.3.1 |
+| `rige/arranque` | todo; es el único punto de ensamblado. Importa `web/servidor` en forma diferida, solo para `servir` |
 
-**Política de dependencias (ADR-062):**
-- Versiones exactas, sin rangos. `bun.lock` versionado. Instalación con `bun install --frozen-lockfile`.
-- **Ejecución:** solo bibliotecas que OpenCode 1.18.25 usa en la misma versión. Hoy, `jsonc-parser` 3.3.1, y solo en `paquetes/opencode`.
-- **Desarrollo:** `typescript` 7.0.2 y `@types/bun` 1.3.14.
-- **`tsconfig`:** `"types": ["bun"]` en los paquetes que usan el runtime; `"types": []` en `paquetes/nucleo`.
+**Política de dependencias (ADR-062, ADR-117 y ADR-118):**
+- Versiones exactas, sin rangos. `bun.lock` versionado. Instalación con `bun install --frozen-lockfile`, que ejecuta `postinstall` (compila la UI).
+- **Ejecución del producto:** solo bibliotecas que OpenCode 1.18.25 usa en la misma versión: `jsonc-parser` 3.3.1, y solo en `paquetes/rige/opencode`.
+- **Excepción del paquete `ui` (ADR-117):** `react` y `react-dom` 19.3.1 (con `scheduler` como dependencia transitiva), solo en `paquetes/ui`, compilados sin conexión en `activos-ui.ts` con sus avisos MIT; tipos `@types/react` 19.3.3 y `@types/react-dom` 19.3.0 en desarrollo.
+- **Desarrollo:** `typescript` 7.0.2, `@types/bun` 1.3.14 y `playwright-core` 1.65.2 (Apache-2.0), este último solo para `herramientas/prueba-e2e.ts` (ADR-118); nunca lo importa el producto.
+- **`tsconfig`:** `"types": ["bun"]` en `paquetes/rige`; `"types": []` en `paquetes/contratos` y en `paquetes/rige/tsconfig.dominio.json`; `"types": ["react", "react-dom"]` en `paquetes/ui`.
 - **Runtime:** Bun 1.3.14, la versión que incorpora OpenCode 1.18.25. No se sube a la 1.4.
-- Sin frameworks, sin ORM y sin bibliotecas de prueba distintas de `bun test`.
+- Fuera de React en `paquetes/ui`, sin frameworks; sin ORM; sin bibliotecas de prueba distintas de `bun test`, salvo `playwright-core` para la e2e.
 - Agregar cualquier otra dependencia requiere autorización del autor y su registro en un ADR.
 
-**Invocación y configuración (ADR-062):**
-- Scripts: `bun run esquema`, `bun run servir`, `bun run rige -- <subcomando>`, `bun run verificar` y `bun test`.
+**Invocación y configuración (ADR-062, ADR-118):**
+- Scripts: `bun run esquema`, `bun run servir`, `bun run rige -- <subcomando>`, `bun run verificar`, `bun test`, `bun run build:ui` (compila la SPA), `bun run dev:web` (recompila la SPA al cambiar `paquetes/ui`), `bun run test:e2e` (Chrome real) y `bun run paridad` (CLI actual contra la CLI congelada de `v1.0.0`). Los niveles de prueba están en `pruebas/README.md`.
 - Configuración propia en `rige.env`, copiada de `rige.env.example` y leída en forma explícita. Solo admite `RIGE_PUERTO` (4747 por defecto) y `RIGE_ALMACEN`. Una variable `OPENCODE_*` en ese archivo es un error visible.
 - Nunca se usa un archivo `.env`, porque Bun lo carga solo en el entorno que RIGE analiza.
 
@@ -107,34 +117,56 @@ Workspaces de Bun 1.3.14 con instalación aislada: `paquetes/nucleo`, `paquetes/
 
   `--texto` fuerza texto también por tubería; `--json` fuerza JSON también en consola. El stack solo se emite con `--depurar`.
 
-  Códigos estables de error de uso (código 1): `almacen-sin-esquema` (ADR-061; el mensaje nombra `bun run esquema`), `via-no-soportada` (ADR-062 y ADR-101; el mensaje nombra la variable) y `version-no-soportada` (ADR-102). Toda respuesta y todo error declaran `esquema: 2` (`versionEsquemaSalida`); el esquema publicado está en `esquemas/salida/` y un campo opcional nuevo no cambia el entero (ADR-062, precisión de C5). Las filas de ADR-102 rigen desde la iteración 3 (T3-01).
+  Códigos estables de error (fuente: `CATALOGO_ERRORES` en `paquetes/rige/aplicacion/errores.ts`, con su estado HTTP). Errores de uso, código CLI 1:
 
-- **Paridad:** la CLI y la web presentan el mismo objeto de respuesta del caso de uso; la web no crea datos: solo presenta, filtra, cuenta o agrega lo que traen las respuestas de los casos de uso.
-- **Web:**
-  - solo `127.0.0.1`, solo GET, verificación de `Host` y sin CORS (RNF-09);
-  - se rechazan las solicitudes con `Sec-Fetch-Site: cross-site` o `same-site`, en todas las rutas (ADR-062);
-  - HTML generado en el servidor, sin JavaScript en el cliente;
-  - **todo valor se escapa por defecto**, porque los valores de la configuración analizada pueden contener HTML. Insertar HTML sin escapar exige una función explícita, que solo usan las plantillas fijas.
-  - para la paridad, cada página incluye la respuesta del caso de uso como JSON en `<script type="application/json" id="respuesta">`. Es un dato que el navegador no ejecuta, con `<` escapado, así que no contradice la regla de «sin JavaScript en el cliente».
+  | Código | HTTP | Origen |
+  |---|---|---|
+  | `almacen-sin-esquema` | 503 | ADR-061; pista «Probá: rige esquema» |
+  | `configuracion-invalida` | 422 | `rige.env` o configuración que OpenCode 1.18.25 rechaza |
+  | `proyecto-inexistente`, `resolucion-inexistente`, `agente-inexistente`, `agente-sin-declaraciones` | 404 | consultas |
+  | `analisis-insuficientes`, `resoluciones-de-otro-proyecto` | 422 | comparar (ADR-112) |
+  | `clave-no-resuelta`, `contenido-no-soportado`, `entrada-ilegible`, `cadena-incompleta` | 422 | análisis |
+  | `via-no-soportada` | 422 | ADR-062 y ADR-101; el mensaje nombra la variable |
+  | `version-no-soportada` | 422 | ADR-102 |
+  | `solicitud-invalida` | 400 | solo web |
+  | `puerto-ocupado`, `entorno-incompleto` | 500 (la API responde `interno`) | arranque y entorno |
+  | `interfaz-sin-compilar` | 503 (solo lo emite la CLI, antes de servir) | `rige servir` sin `paquetes/rige/web/activos-ui.ts`; el mensaje pide `bun run build:ui` |
+
+  Códigos propios de la CLI: `argumentos-invalidos` (2) e `interno` (70). Códigos de borde de la API, también en `CATALOGO_ERRORES`: `ruta-inexistente` (404), `origen-rechazado` (403), `metodo-no-permitido` (405, con `Allow`), `servicio-no-disponible` (503) e `interno` (500). Un código de uso que no figura en el catálogo responde HTTP 422. Toda respuesta y todo error declaran `esquema: 2` (`versionEsquemaSalida`); los esquemas publicados están en `esquemas/salida/` (CLI) y `esquemas/http/` (API), y un campo opcional nuevo no cambia el entero (ADR-062, precisión de C5).
+
+- **Paridad:** la CLI y la API devuelven el mismo objeto de respuesta del caso de uso; la SPA no crea datos: solo presenta, filtra, cuenta o agrega lo que traen las respuestas de la API. La salida JSON de la CLI de `2.0.0` es idéntica a la de `v1.0.0` salvo `versionRige` (`pruebas/regresion/paridad-v100.test.ts`, `bun run paridad`): ningún cambio puede alterarla.
+- **Web (RNF-09, ADR-117 y ADR-118):**
+  - solo `127.0.0.1`; `Host` igual a `127.0.0.1:<puerto>` o `localhost:<puerto>`; sin CORS;
+  - se rechazan con 403 las solicitudes con `Sec-Fetch-Site` distinto de `same-origin` o `none`, en todas las rutas;
+  - **única escritura:** `POST /api/v1/resoluciones`, que solo escribe en el almacén propio; exige `Content-Type: application/json`, `Origin` local si está presente y cuerpo de hasta 64 KiB (`maxRequestBodySize`, también con `Transfer-Encoding: chunked`). Todo otro método responde 405 con `Allow`;
+  - las rutas de la API se declaran una sola vez en `rutasApi` (`web/api.ts`); `web/openapi.ts` las publica en `GET /api/v1/openapi.json` y las pruebas contrastan ambas;
+  - `GET /api/v1/eventos` (SSE) admite hasta 8 conexiones simultáneas; la novena recibe 503;
+  - cabeceras: CSP `default-src 'self'` con `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy: no-referrer`, `Cross-Origin-Resource-Policy` y `Cross-Origin-Opener-Policy` `same-origin`; `Cache-Control: no-store` en las respuestas que llevan valores declarados y `no-cache` con `ETag` en las demás de las Resoluciones;
+  - la SPA (`paquetes/ui`) se sirve sin conexión desde `activos-ui.ts`, sin CDN ni recursos externos; React escapa todo valor: nunca se usa `dangerouslySetInnerHTML` con datos de la configuración analizada;
+  - credenciales literales (D-21): la SPA muestra el valor completo con el aviso «Posible credencial escrita en forma literal»; la detección es heurística (`paquetes/contratos/credenciales.ts`) y lo sustituido (`{env:}`, `{file:}`) nunca se muestra (RNF-04).
 - **Almacén (ADR-061):**
   - la Resolución es inmutable;
   - se conservan las últimas 20 por Proyecto;
-  - el esquema se crea con `bun run esquema` desde `esquemas/almacen/`;
-  - RIGE nunca migra en silencio: el esquema vigente es `user_version = 2` (`002_formato2.sql`) y el documento usa `formato: 2`; con otro valor falla con `almacen-sin-esquema`.
-- **Vías del adaptador (ADR-062 C8, ADR-101 y ADR-102):**
-  - se observan todas las vías locales de archivo;
+  - el esquema se crea con `bun run esquema` desde `paquetes/rige/infraestructura/sqlite/` (`001_inicial.sql` y `002_formato2.sql`);
+  - RIGE nunca migra en silencio: el esquema vigente es `user_version = 2` (`002_formato2.sql`) y el documento usa `formato: 2`; con otro valor falla con `almacen-sin-esquema`;
+  - fuera de Windows, `arranque.ts` fija `process.umask(0o077)`: el directorio del almacén queda en 0700 y la base y sus `-wal`/`-shm`, en 0600;
+  - la caché de lectura (`aplicacion/cache-resoluciones.ts`, cinco Resoluciones) se invalida solo en el propio proceso: un servidor por almacén.
+- **Vías del adaptador (ADR-062 C8, ADR-101, ADR-102 y ADR-104):**
+  - se observan todas las vías locales de archivo y el directorio administrado;
   - el worktree sigue el criterio de descubrimiento de git leyendo `.git`, sin ejecutar procesos (ADR-101): `"/"` sin repositorio, con un `.git` archivo inválido o sin `git` en `PATH` (declaración `git-no-encontrado`);
   - `GIT_DIR`, `GIT_WORK_TREE`, `GIT_CEILING_DIRECTORIES` y `GIT_COMMON_DIR` definidas → `via-no-soportada`;
-  - `OPENCODE_CONFIG_CONTENT` y `OPENCODE_PERMISSION` definidas → `via-no-soportada` hasta que la iteración 3 implemente su lectura (RF-04, RF-07);
-  - la versión de OpenCode se lee del `package.json` del paquete `opencode-ai` del primer `opencode` del `PATH`, sin ejecutarlo (ADR-102, desde la iteración 3);
-  - las vías remotas y administradas figuran como no observadas.
+  - `OPENCODE_CONFIG_CONTENT` (JSONC) y `OPENCODE_PERMISSION` (JSON estricto) son vías definidas (`variable-contenido` y `variable-permiso`): se analizan, su texto crudo no se emite ni se guarda y su huella entra en el resumen del conjunto cuando constituyen entradas (ADR-104);
+  - el TOML legado `config`, `OPENCODE_DISABLE_PROJECT_CONFIG`, `OPENCODE_TEST_HOME`, `OPENCODE_TEST_MANAGED_CONFIG_DIR` y un `name:` en frontmatter Markdown → `via-no-soportada`;
+  - la versión de OpenCode se lee del `package.json` del paquete `opencode-ai` del primer `opencode` del `PATH`, sin ejecutarlo (ADR-102);
+  - las vías remotas (`remota-wellknown`, `remota-organizacion`) y `preferencias-macos` figuran como no observadas.
 - **Idioma:** los identificadores del dominio, las carpetas y los casos de uso van en español, sin tildes ni ñ.
-- **Copia del evaluador de OpenCode:** extracción en `paquetes/opencode/vendor/` con el **cuerpo literal y la firma adaptada**: `plataforma` reemplaza a `process.platform` y `hogar` a `os.homedir()`, para mantener la determinación. Lleva `LICENSE` MIT y `PROCEDENCIA.md` con el hash del original, la lista exacta de cambios y el hash de la versión propia.
+- **Copia del evaluador de OpenCode:** extracción en `paquetes/rige/opencode/vendor/` con el **cuerpo literal y la firma adaptada**: `plataforma` reemplaza a `process.platform` y `hogar` a `os.homedir()`, para mantener la determinación. Lleva `LICENSE` MIT, `AVISOS.md` y `PROCEDENCIA.md` con el hash del original, la lista exacta de cambios y el hash de la versión propia.
 
 ## 6. Pruebas
 
 - **Una prueba por criterio de aceptación**, en `pruebas/aceptacion/`, con el ID en el nombre (`RF-01.test.ts`, `describe("RF-01 CA-2", …)`).
-- **Las pruebas unitarias** van junto al código (`*.test.ts`).
+- **Las pruebas unitarias** van junto al código (`*.test.ts`, `*.test.tsx` en `paquetes/ui`).
+- **Niveles:** `test:unidad`, `test:integracion`, `test:aceptacion`, `test:arquitectura`, `test:herramientas` y `test:e2e` (detalle en `pruebas/README.md`). La e2e usa `playwright-core` con Google Chrome instalado (y Node.js en el `PATH` en Windows); no corre en `bun test`.
 - **Aislamiento obligatorio (ADR-062, C6):**
   - las pruebas unitarias reciben el entorno por el puerto, como objeto de prueba, y nunca modifican `process.env`;
   - las pruebas de aceptación de la CLI y de la web lanzan la CLI o el servidor como **subproceso**; las demás llaman al caso de uso en proceso, con el entorno construido como objeto. En ambos casos el entorno se arma desde cero:

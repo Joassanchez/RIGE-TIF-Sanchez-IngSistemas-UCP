@@ -9,6 +9,7 @@ import { crearPersistenciaSqlite } from "../../paquetes/rige/infraestructura/sql
 import { EntornoLecturaSistema, existenciaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";
 import { versionRige } from "../../paquetes/rige/aplicacion/respuestas";
 import { ServicioRige } from "../../paquetes/rige/aplicacion/servicio";
+import { rutasApi } from "../../paquetes/rige/web/api";
 import { crearGestorEventos } from "../../paquetes/rige/web/eventos";
 import { crearManejador, type CasosWeb } from "../../paquetes/rige/web/servidor";
 import { borrarTemporal } from "../utilidades/borrar-temporal";
@@ -18,23 +19,7 @@ afterEach(() => {
   for (const ruta of temporales.splice(0)) borrarTemporal(ruta);
 });
 
-const rutasEsperadasApi = [
-  "/api/v1/estado",
-  "/api/v1/esquemas",
-  "/api/v1/openapi.json",
-  "/api/v1/recientes",
-  "/api/v1/resoluciones",
-  "/api/v1/resoluciones/{id}",
-  "/api/v1/resoluciones/{id}/agentes",
-  "/api/v1/resoluciones/{id}/agentes/{nombre}",
-  "/api/v1/resoluciones/{id}/permiso",
-  "/api/v1/resoluciones/{id}/reglas",
-  "/api/v1/entradas",
-  "/api/v1/hallazgos",
-  "/api/v1/credenciales",
-  "/api/v1/eventos",
-  "/api/v1/comparar",
-] as const;
+const rutasEsperadasApi = [...new Set(rutasApi.map((ruta) => ruta.plantilla))];
 
 function prepararEntornoWeb() {
   const temporal = mkdtempSync(join(tmpdir(), "rige-api-res-"));
@@ -92,13 +77,14 @@ function prepararEntornoWeb() {
 }
 
 describe("API HTTP local · consistencia OpenAPI y casos borde", () => {
-  test("GET /api/v1/openapi.json publica exactamente las 15 rutas reales de api.ts", async () => {
+  test("GET /api/v1/openapi.json publica exactamente las rutas reales de api.ts", async () => {
     const { pedir } = prepararEntornoWeb();
     const res = await pedir("/api/v1/openapi.json");
     expect(res.status).toBe(200);
     const spec = (await res.json()) as { openapi: string; paths: Record<string, unknown> };
     expect(spec.openapi).toBe("3.1.0");
     expect(Object.keys(spec.paths).sort()).toEqual([...rutasEsperadasApi].sort());
+    expect(rutasEsperadasApi).toHaveLength(15);
   });
 
   test("devuelve 503 servicio-no-disponible cuando faltan consultarCredenciales u observarProyecto", async () => {
@@ -226,5 +212,91 @@ describe("API HTTP local · consistencia OpenAPI y casos borde", () => {
     const lectura = await res.body!.getReader().read();
     expect(lectura.done).toBe(true);
     gestorEventos.cerrarTodos();
+  });
+});
+
+describe("H-8 (K-05) OpenAPI coincide con el enrutador", () => {
+  test("rutas y métodos iguales a la tabla de api.ts; 403 y 405 documentados; descripción de solo lectura", async () => {
+    const { pedir } = prepararEntornoWeb();
+    const spec = (await (await pedir("/api/v1/openapi.json")).json()) as {
+      info: { description: string };
+      paths: Record<string, Record<string, { responses: Record<string, unknown> }>>;
+    };
+    expect(spec.info.description).toContain("solo lectura sobre la configuración de OpenCode; escribe solo en el almacén propio");
+    const operaciones = Object.entries(spec.paths)
+      .flatMap(([ruta, metodos]) => Object.keys(metodos).map((metodo) => `${metodo.toUpperCase()} ${ruta}`))
+      .sort();
+    expect(operaciones).toEqual(rutasApi.map((ruta) => `${ruta.metodo} ${ruta.plantilla}`).sort());
+    for (const metodos of Object.values(spec.paths)) {
+      for (const operacion of Object.values(metodos)) {
+        expect(Object.keys(operacion.responses)).toEqual(expect.arrayContaining(["403", "405"]));
+      }
+    }
+  });
+
+  test("F-5 cada GET 200 con contrato referencia por $ref un esquema resoluble en components", async () => {
+    const { pedir } = prepararEntornoWeb();
+    type Esquema = Record<string, unknown>;
+    const spec = (await (await pedir("/api/v1/openapi.json")).json()) as {
+      components: { schemas: Record<string, Esquema> };
+      paths: Record<string, Record<string, { responses: Record<string, { content?: Record<string, { schema?: Esquema }> }> }>>;
+    };
+    const refs = (valor: unknown): string[] => {
+      if (Array.isArray(valor)) return valor.flatMap(refs);
+      if (valor === null || typeof valor !== "object") return [];
+      return Object.entries(valor).flatMap(([clave, hijo]) => (clave === "$ref" && typeof hijo === "string" ? [hijo] : refs(hijo)));
+    };
+    // Sin contrato de datos propio: el índice de esquemas y el propio documento OpenAPI.
+    const sinContrato = new Set(["/api/v1/esquemas", "/api/v1/openapi.json"]);
+    const conRef = new Map<string, string[]>();
+    for (const [ruta, metodos] of Object.entries(spec.paths)) {
+      const get = metodos.get;
+      if (!get || sinContrato.has(ruta)) continue;
+      const contenido = Object.values(get.responses["200"]?.content ?? {});
+      const encontrados = contenido.flatMap((c) => refs(c.schema));
+      expect({ ruta, encontrados: encontrados.length > 0 }).toEqual({ ruta, encontrados: true });
+      for (const ref of encontrados) {
+        expect(ref.startsWith("#/components/schemas/")).toBe(true);
+        expect(Object.keys(spec.components.schemas)).toContain(ref.slice("#/components/schemas/".length));
+      }
+      conRef.set(ruta, encontrados.map((ref) => ref.slice("#/components/schemas/".length)));
+    }
+    const esperados: Record<string, string> = {
+      "/api/v1/resoluciones/{id}/agentes": "RespuestaAgentes",
+      "/api/v1/resoluciones/{id}/agentes/{nombre}": "RespuestaValores",
+      "/api/v1/resoluciones/{id}/permiso": "RespuestaPermiso",
+      "/api/v1/resoluciones/{id}/reglas": "RespuestaReglas",
+      "/api/v1/entradas": "RespuestaEntradas",
+      "/api/v1/hallazgos": "RespuestaHallazgos",
+      "/api/v1/comparar": "RespuestaComparacion",
+      "/api/v1/recientes": "RespuestaProyectosRecientes",
+      "/api/v1/resoluciones/{id}": "RespuestaAgentes",
+    };
+    for (const [ruta, esquema] of Object.entries(esperados)) expect(conRef.get(ruta)).toContain(esquema);
+    expect(conRef.get("/api/v1/recientes")).toContain("RespuestaHistorialProyecto");
+
+    // Las referencias internas de cada esquema de salida se resuelven dentro de él gracias a su $id.
+    for (const [nombre, esquema] of Object.entries(spec.components.schemas)) {
+      if (!nombre.startsWith("Respuesta")) continue;
+      expect(typeof esquema.$id).toBe("string");
+      for (const ref of refs(esquema)) {
+        expect(ref.startsWith("#/$defs/")).toBe(true);
+        expect(Object.keys((esquema.$defs ?? {}) as Esquema)).toContain(ref.slice("#/$defs/".length));
+      }
+    }
+  });
+});
+
+describe("H-11 (K-13) eventos sin observador en el servicio", () => {
+  test("GET /api/v1/eventos responde 503 en lugar de emitir conectado", async () => {
+    const { proyecto, pedir, gestorEventos } = prepararEntornoWeb();
+    try {
+      const res = await pedir(`/api/v1/eventos?proyecto=${encodeURIComponent(proyecto)}`);
+      expect(res.status).toBe(503);
+      expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
+      expect(await res.json()).toMatchObject({ esquema: 2, error: { codigo: "servicio-no-disponible" } });
+    } finally {
+      gestorEventos.cerrarTodos();
+    }
   });
 });

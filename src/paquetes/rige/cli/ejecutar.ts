@@ -39,6 +39,7 @@ const opcionesConValor = new Set(
     .filter(([, def]) => def.type === "string")
     .map(([nombre]) => nombre)
 );
+const tokensNoConsumibles = new Set(["--json", "--texto", "--"]);
 const opcionesVersionPermitidas = new Set(["--version", "-v", "-V", "--json", "--texto"]);
 
 function normalizarObjetivo(argumentos: readonly string[]): string[] {
@@ -81,8 +82,10 @@ function escanearBanderas(argumentos: readonly string[]): {
       !arg.includes("=") &&
       opcionesConValor.has(arg.slice(2)) &&
       i + 1 < argumentos.length &&
-      (arg === "--objetivo" || !argumentos[i + 1]!.startsWith("-"))
+      (arg === "--objetivo" || !tokensNoConsumibles.has(argumentos[i + 1]!))
     ) {
+      // K-4: el token siguiente es el valor (o su ausencia, que parseArgs rechaza con codigo 2);
+      // nunca se interpreta como -h/--help/--version. --json, --texto y -- conservan su efecto.
       i++;
     }
   }
@@ -132,23 +135,23 @@ function pista(codigo: string, colorError: boolean, subcomando?: string): string
   return "";
 }
 
+/** Reescrituras del mensaje al modo texto; el `mensaje` del JSON no cambia. */
+export const reescriturasTexto: readonly {
+  readonly codigo: string;
+  readonly patron: string | RegExp;
+  readonly reemplazo: string;
+}[] = [
+  { codigo: "resolucion-inexistente", patron: "la resolución", reemplazo: "el análisis" },
+  { codigo: "resoluciones-de-otro-proyecto", patron: "Las resoluciones", reemplazo: "Los análisis" },
+  { codigo: "agente-sin-declaraciones", patron: /^El agente (.+) no tiene declaraciones\.$/, reemplazo: 'No existe el agente "$1".' },
+  { codigo: "almacen-sin-esquema", patron: " Ejecute bun run esquema.", reemplazo: "" },
+  { codigo: "almacen-sin-esquema", patron: " Muévalo o bórrelo y ejecute bun run esquema.", reemplazo: " Movelo o borralo." },
+];
+
 function mensajeErrorTexto(codigo: string, mensaje: string): string {
-  if (codigo === "resolucion-inexistente") {
-    return mensaje.replace("la resolución", "el análisis");
-  }
-  if (codigo === "resoluciones-de-otro-proyecto") {
-    return mensaje.replace("Las resoluciones", "Los análisis");
-  }
-  if (codigo === "agente-sin-declaraciones") {
-    const coincidencia = mensaje.match(/^El agente (.+) no tiene declaraciones\.$/);
-    if (coincidencia) return `No existe el agente "${coincidencia[1]}".`;
-  }
-  if (codigo === "almacen-sin-esquema") {
-    return mensaje
-      .replace(" Ejecute bun run esquema.", "")
-      .replace(" Muévalo o bórrelo y ejecute bun run esquema.", " Movelo o borralo.");
-  }
-  return mensaje;
+  return reescriturasTexto
+    .filter(r => r.codigo === codigo)
+    .reduce((texto, r) => texto.replace(r.patron, r.reemplazo), mensaje);
 }
 
 function escribirError(

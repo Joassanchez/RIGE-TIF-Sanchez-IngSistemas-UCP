@@ -3,8 +3,8 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from
 import { join, resolve } from "node:path";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal, solicitarPaginaLocal as solicitarLocal, type RespuestaJsonLocal } from "../aceptacion/seguir-redireccion";
-import { type SolicitudLocal } from "../utilidades/cliente-http-local";
+import { analizarPorApi, solicitarJsonLocal, type RespuestaJsonLocal } from "../utilidades/api-local";
+import { solicitarLocal, type SolicitudLocal } from "../utilidades/cliente-http-local";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { crearEntornoAislado } from "../utilidades/entorno-aislado";
 import { capturarRegresionT512 } from "../utilidades/regresion-t5-12";
@@ -15,6 +15,7 @@ import { compararResoluciones } from "../../paquetes/rige/aplicacion/historial";
 import { consultarProyectosRecientes } from "../../paquetes/rige/aplicacion/historial";
 import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
 import { crearEntornoMemoria } from "../utilidades/entorno-memoria";
+import { normalizarVersionRige } from "../utilidades/version-rige";
 
 const limpiezas: (() => void)[] = [];
 afterEach(() => { for (const limpiar of limpiezas.splice(0).reverse()) limpiar(); });
@@ -173,8 +174,9 @@ describe("T5-14 K-4", () => {
   test("valores y permiso identicos a d814418 sin dependencia del almacen", () => {
     const congelado = JSON.parse(readFileSync(new URL("../datos/salidas-d814418-t5-14.json", import.meta.url), "utf8"));
     // El mapa de vias de entradas depende de los ancestros del temporal; T5-14
-    // congela los comandos valores y permiso completos, sin normalizaciones adicionales.
-    const casos = capturarRegresionT512().casos.filter(c => c.argumentos[0] !== "entradas");
+    // congela los comandos valores y permiso completos; solo se normaliza el literal "versionRige" (d814418 era 1.0.0).
+    const casos = capturarRegresionT512().casos.filter(c => c.argumentos[0] !== "entradas")
+      .map(c => ({ ...c, salida: normalizarVersionRige(c.salida), error: normalizarVersionRige(c.error) }));
     expect(casos).toEqual(congelado.casos);
   });
 });

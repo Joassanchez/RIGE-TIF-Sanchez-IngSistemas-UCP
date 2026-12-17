@@ -285,7 +285,8 @@ export const esquemasHttp = {
         "type": "object",
         "properties": {
           "codigo": {
-            "type": "string"
+            "type": "string",
+            "description": "Código estable del catálogo de errores (CATALOGO_ERRORES), con su estado HTTP: `solicitud-invalida` (400); `origen-rechazado` (403); `proyecto-inexistente`, `resolucion-inexistente`, `agente-sin-declaraciones`, `agente-inexistente` y `ruta-inexistente` (404); `metodo-no-permitido` (405); `configuracion-invalida`, `analisis-insuficientes`, `resoluciones-de-otro-proyecto`, `clave-no-resuelta`, `via-no-soportada`, `version-no-soportada`, `contenido-no-soportado`, `entrada-ilegible` y `cadena-incompleta` (422); `almacen-sin-esquema`, `servicio-no-disponible` e `interfaz-sin-compilar` (503; el último lo emite solo la CLI); `interno` (500; `puerto-ocupado` y `entorno-incompleto` se informan como `interno`). Un código de uso del adaptador fuera del catálogo responde 422."
           },
           "mensaje": {
             "type": "string"

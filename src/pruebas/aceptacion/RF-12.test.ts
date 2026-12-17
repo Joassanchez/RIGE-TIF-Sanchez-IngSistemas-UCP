@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { copiarEscenario, type OpcionesEscenario } from "../utilidades/escenario";
 import { entornoDeReferencia } from "../utilidades/entorno-referencia";
 import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
+import { analizarPorApi, solicitarJsonLocal } from "../utilidades/api-local";
 import { validarEsquema } from "../utilidades/validar-esquema";
 import { adaptadorOpenCode } from "../../paquetes/rige/opencode/adaptador";
 import { EntornoLecturaSistema } from "../../paquetes/rige/infraestructura/sistema/entorno-lectura";

@@ -11,7 +11,7 @@ import { crearEntornoMemoria } from "../utilidades/entorno-memoria";
 import { borrarTemporal } from "../utilidades/borrar-temporal";
 
 test("T5-07 M-1 version coherente en manifiestos, constante y lock", async () => {
-  const paquetes = ["contratos", "rige"];
+  const paquetes = ["contratos", "rige", "ui"];
   for (const ruta of ["package.json", ...paquetes.map(p => `paquetes/${p}/package.json`)]) {
     expect((await Bun.file(ruta).json()).version).toBe(versionRige);
   }

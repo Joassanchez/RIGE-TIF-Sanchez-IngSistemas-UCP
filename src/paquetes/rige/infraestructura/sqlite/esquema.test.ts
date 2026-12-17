@@ -1,7 +1,7 @@
 import { borrarTemporal } from "../../../../pruebas/utilidades/borrar-temporal";
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
 import { Database } from "bun:sqlite";
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { AlmacenSqlite, abrirConexion } from "./esquema";
@@ -380,5 +380,13 @@ describe("T0-09 modelo y restricciones SQL genericas", () => {
     expect(() => base.run(`UPDATE ${tabla} SET ${columna} = ${columna}`)).toThrow("inmutable");
     expect(() => base.run(`UPDATE ${tabla} SET ${columna} = 'otro'`)).toThrow("inmutable");
     expect(base.query(`SELECT * FROM ${tabla}`).all()).toEqual(antes);
+  });
+});
+
+describe("H-6 (X-02) permisos del almacén fuera de Windows", () => {
+  test.skipIf(process.platform === "win32")("crea el directorio del almacén con modo 0o700", () => {
+    const { directorio, almacen } = escenario();
+    expect(almacen.preparar().exito).toBe(true);
+    expect(statSync(directorio).mode & 0o777).toBe(0o700);
   });
 });

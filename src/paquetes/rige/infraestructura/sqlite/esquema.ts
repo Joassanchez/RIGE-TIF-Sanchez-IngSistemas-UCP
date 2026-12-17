@@ -84,7 +84,8 @@ export class AlmacenSqlite implements PuertoAlmacen {
   }
 
   preparar(): Estado {
-    mkdirSync(this.directorio, { recursive: true });
+    // Fuera de Windows el almacén puede guardar credenciales literales: solo el usuario lo atraviesa (X-02).
+    mkdirSync(this.directorio, { recursive: true, mode: 0o700 });
     const base = abrirConexion(this.ruta, false, this.busyTimeoutMs);
     try {
       const esperado = this.obtenerEsperado();

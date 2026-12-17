@@ -3,11 +3,11 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test
 import { Database } from "bun:sqlite";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { isAbsolute, join } from "node:path";
+import { isAbsolute, join, resolve } from "node:path";
 import { copiarEscenario } from "../utilidades/escenario";
 import { crearEntornoAislado } from "../utilidades/entorno-aislado";
-import { lanzar, lanzarServidor } from "../utilidades/subproceso";
-import { analizarPorApi, solicitarJsonLocal } from "./seguir-redireccion";
+import { lanzar, lanzarServidor, puertoLibre } from "../utilidades/subproceso";
+import { analizarPorApi, solicitarJsonLocal } from "../utilidades/api-local";
 import type { RespuestaValores } from "../../paquetes/rige/aplicacion/respuestas";
 import { prepararConsultas } from "../utilidades/consultas-cli";
 import { validarEsquema } from "../utilidades/validar-esquema";
@@ -73,6 +73,86 @@ describe("RF-03 CA-2", () => {
       }
     });
   }
+});
+
+async function primeraLineaDe(salida: ReadableStream<Uint8Array>): Promise<string> {
+  const lector = salida.getReader();
+  const decodificador = new TextDecoder();
+  let texto = "";
+  try {
+    while (!texto.includes("\n")) {
+      const fragmento = await lector.read();
+      if (fragmento.done) throw new Error("servir termino sin mensaje inicial.");
+      texto += decodificador.decode(fragmento.value, { stream: true });
+    }
+    return texto.slice(0, texto.indexOf("\n"));
+  } finally { lector.releaseLock(); }
+}
+
+describe("K-1 RF-03 CA-2 todas las salidas --json validan contra su esquema publicado", () => {
+  const salidas = new Map<string, { codigo: number | null; salida: string }>();
+  let escenario: ReturnType<typeof prepararConsultas>;
+  const fuera = (argumentos: readonly string[]) => lanzar(escenario.raiz, argumentos, escenario.variables);
+  beforeAll(async () => {
+    escenario = prepararConsultas();
+    salidas.set("esquema", fuera(["esquema", "--json"]));
+    const puerto = puertoLibre();
+    const proceso = Bun.spawn([process.execPath, resolve(import.meta.dir, "../../paquetes/rige/arranque.ts"), "servir", "--json"], {
+      cwd: resolve(import.meta.dir, "../.."),
+      env: { ...crearEntornoAislado(escenario.raiz, process.env), BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0",
+        ...escenario.variables, RIGE_PUERTO: String(puerto) },
+      stdout: "pipe", stderr: "pipe",
+    });
+    try {
+      salidas.set("servir", { codigo: 0, salida: await primeraLineaDe(proceso.stdout) + "\n" });
+      const entrada = join(escenario.proyecto, "opencode.json");
+      const original = readFileSync(entrada, "utf8");
+      expect((await analizarPorApi(puerto, escenario.proyecto)).estado).toBe(201);
+      writeFileSync(entrada, original.replace('"Revisa el proyecto"', '"Revisa el proyecto con cambios"'));
+      expect((await analizarPorApi(puerto, escenario.proyecto)).estado).toBe(201);
+    } finally {
+      proceso.kill();
+      await proceso.exited;
+    }
+    salidas.set("--version", fuera(["--version", "--json"]));
+    salidas.set("estado", fuera(["estado", "--json"]));
+    salidas.set("recientes", fuera(["recientes", "--json"]));
+    salidas.set("recientes --proyecto", fuera(["recientes", "--proyecto", escenario.proyecto, "--json"]));
+    salidas.set("comparar", fuera(["comparar", "--proyecto", escenario.proyecto, "--json"]));
+    for (const [comando, opciones] of [
+      ["valores", ["--agente", "revisor"]], ["permiso", ["--agente", "build", "--sujeto", "read", "--objetivo", "a"]],
+      ["reglas", ["--agente", "build"]], ["agentes", []], ["entradas", []], ["hallazgos", []],
+    ] as [string, string[]][]) salidas.set(comando, escenario.consultar(comando, [...opciones, "--json"]));
+  }, 60000);
+  afterAll(() => escenario?.borrar());
+  test.each([
+    ["valores", "valores"], ["permiso", "permiso"], ["reglas", "reglas"], ["agentes", "agentes"],
+    ["entradas", "entradas"], ["hallazgos", "hallazgos"], ["recientes", "proyectos-recientes"],
+    ["recientes --proyecto", "historial-proyecto"], ["comparar", "comparacion"], ["esquema", "estado-esquema"],
+    ["estado", "estado"], ["servir", "servidor"], ["--version", "version"],
+  ])("%s --json valida contra %s.json", async (etiqueta, nombre) => {
+    const resultado = salidas.get(etiqueta)!;
+    expect(resultado.codigo).toBe(0);
+    expect(resultado.salida.endsWith("\n")).toBe(true);
+    expect(resultado.salida.trim().split("\n")).toHaveLength(1);
+    await validarRespuesta(nombre, JSON.parse(resultado.salida));
+  });
+});
+
+describe("RF-03 CA-5 --estricto", () => {
+  test("K-7 hallazgos --estricto sale con 3 si hay hallazgos y con 0 si no los hay, con la misma salida", () => {
+    const conHallazgos = prepararCli("v5-ruta-relativa-no-confirma");
+    const normal = conHallazgos.consultar("hallazgos", []);
+    const estricto = conHallazgos.consultar("hallazgos", ["--estricto"]);
+    expect(normal.codigo).toBe(0);
+    expect(JSON.parse(normal.salida).hallazgos.length).toBeGreaterThan(0);
+    expect(estricto).toEqual({ ...normal, codigo: 3 });
+    const sinHallazgos = prepararCli();
+    writeFileSync(join(sinHallazgos.proyecto, "opencode.json"), '{"agent":{"revisor":{"description":"Revisor"}}}');
+    const limpio = sinHallazgos.consultar("hallazgos", ["--estricto"]);
+    expect(limpio.codigo).toBe(0);
+    expect(JSON.parse(limpio.salida).hallazgos).toEqual([]);
+  });
 });
 
 describe("K-6 RF-03 CA-1 (CLI v2)", () => {

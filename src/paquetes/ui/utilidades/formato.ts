@@ -191,3 +191,14 @@ export function descargarJson(nombreArchivo: string, datos: unknown): void {
   document.body.removeChild(enlace);
   URL.revokeObjectURL(url);
 }
+
+/** Localización para mostrar: corta (relativa al proyecto) o completa `ruta:línea:columna` absoluta (RF-12 CA-1). */
+export function textoUbicacion(
+  referencia: string | null,
+  proyecto: string,
+  localizacion: string | undefined,
+  completa: boolean,
+): string {
+  if (!completa) return textoCortoUbicacion(referencia, proyecto, localizacion);
+  return localizacion ?? referencia ?? "—";
+}

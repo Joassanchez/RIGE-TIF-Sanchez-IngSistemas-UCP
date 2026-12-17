@@ -52,6 +52,8 @@ N-1 bloquea a quien instaló con `curl`, el método que la documentación muestr
 
 Aceptado por el autor el 30/10/2026, en la sesión del día, junto con las demás recomendaciones de la iteración 3 («te acepto todo»).
 
+**Nota del 12/12/2026 (alcance de V-B en Windows).** El código (`src/paquetes/rige/opencode/version.ts`) busca el `package.json` de `opencode-ai` hacia arriba desde la ruta real del ejecutable y, como respaldo, en `node_modules/opencode-ai` junto al ejecutable. En Linux cubre npm, pnpm y bun, porque la ruta real resuelve los enlaces. En Windows cubre npm; los lanzadores de pnpm y bun dejan el paquete en otra carpeta y RIGE declara `version-no-determinada` con advertencia, como indica `src/MANUAL.md` (§10). El comportamiento por gestor en Windows es una suposición sobre la disposición de sus instalaciones globales, sin contraste con instalaciones reales. La decisión no cambia: la medición y la CI usan npm.
+
 ### Consecuencias
 
 - **`src/` (iteración 3):** vía de versión en el adaptador de OpenCode (lectura por archivo, sin procesos), comparación con `versionSoportada`, código de uso `version-no-soportada`, declaración `version-no-determinada` en las respuestas y escenarios con paquete falso.

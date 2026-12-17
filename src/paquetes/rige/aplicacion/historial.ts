@@ -31,14 +31,14 @@ import {
   respuestaEstado,
   versionEsquemaSalida,
   type RespuestaComparacion,
-  type RespuestaEstado,
+  type RespuestaEstadoEsquema,
   type RespuestaEstadoCli,
   type RespuestaHistorialProyecto,
   type RespuestaPreparacion,
   type RespuestaProyectosRecientes,
 } from "./respuestas";
 
-export type ConsultarEstado = () => Resultado<RespuestaEstado, ErrorUso>;
+export type ConsultarEstado = () => Resultado<RespuestaEstadoEsquema, ErrorUso>;
 export type ConsultarProyectosRecientes = () => Resultado<RespuestaProyectosRecientes, ErrorUso>;
 export type ResolverProyecto = (proyecto: string, agente?: string) => Resultado<{ readonly id: number }, ErrorUso>;
 export type CompararResoluciones = (desde: string, hasta: string) => Resultado<RespuestaComparacion, ErrorUso>;
@@ -59,7 +59,7 @@ export function prepararAlmacen(almacen: PuertoAlmacen): Resultado<RespuestaPrep
   return { exito: true, valor: respuestaEstado(resultado.valor) };
 }
 
-export function consultarEstado(almacen: PuertoAlmacen): Resultado<RespuestaEstado, ErrorUso> {
+export function consultarEstado(almacen: PuertoAlmacen): Resultado<RespuestaEstadoEsquema, ErrorUso> {
   const resultado = almacen.consultar();
   if (!resultado.exito) return resultado;
   return { exito: true, valor: respuestaEstado(resultado.valor) };

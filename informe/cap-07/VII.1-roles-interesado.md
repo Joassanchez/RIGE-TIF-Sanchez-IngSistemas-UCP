@@ -1,23 +1,19 @@
 ## VII.1 · Roles de interesado
 
-Se considera interesado a quien intercambia algo con el proyecto y, mediante ese intercambio, condiciona la adopción, el contenido o la continuidad del producto. Los perfiles describen esa relación. Los actores de la ejecución y la evaluación del proyecto constan en V.3; los del sistema, en I.6.4 y III.1. La base de usuarios identificados y el régimen de sostenimiento se precisan en IV.1.
+Se considera interesado del producto a quien intercambia valor con RIGE (lo usa, lo consume, lo valida, lo mejora o lo financia), en forma vigente o prevista. Con ese intercambio condiciona su adopción, su contenido o su continuidad (Anexo III, D-24). El autor y la cátedra intervienen en el proyecto (V.3) sin intercambiar valor con el producto: la cátedra evalúa el TIF. La referente también interviene en el proyecto y es interesada porque valida el contenido del producto. La disponibilidad de una capacidad resulta insuficiente para acreditar su adopción.
 
-Se distingue entre lo observado, lo inferido y lo supuesto. Lo observado consta en el producto o en un registro, incluidas las declaraciones en constancias firmadas. Las inferencias se deducen de esa evidencia. Las relaciones previstas sin contraste se presentan como supuestos. La disponibilidad de una capacidad resulta insuficiente para acreditar su adopción.
+El desarrollador decide la adopción en su entorno; dentro de una organización, queda como supuesto. El segmento excluye a quien usa otra versión de OpenCode (RF-05) y a quien usa otra herramienta de agentes. La readaptación a la última versión estable es la primera evolución de XI.4, y el adaptador de otra herramienta, la última. Solo el desarrollador tiene necesidad acreditada: la declara la referente (II.6, Tabla 16). La definición de Charles revela la práctica de delegar la configuración, y las incidencias públicas, el mecanismo como señal débil (Anexo I, A.I.4); la demanda de verificar su efecto queda sin revelar.
 
-La Tabla 38 caracteriza los cinco perfiles con el mismo criterio de inclusión. Desarrollador designa a quien configura su entorno y decide adoptar RIGE. Sus variantes de uso en Windows, de actualización, configuración o auditoría de cambios pertenecen al mismo perfil (IV.1). El desarrollador de otra herramienta queda fuera del segmento vigente.
-
-| **Rol** | **Relación con el proyecto** | **Qué condiciona** | **Base probatoria** |
+| **Rol** | **Relación con el producto y qué condiciona** | **Estado del vínculo** | **Evidencia de uso de RIGE** |
 |---|---|---|---|
-| Desarrollador, decisor | Configura su entorno y decide incorporar RIGE al procedimiento | Adopción y utilidad de las consultas | Uso propio observado en el registro del 11/11/2026. Uso externo en proyectos propios sin documentar (salvo la prueba del manual del 17/11/2026, VI.2). |
-| Agente externo, consumidor delegado | Escribe configuración por encargo del desarrollador o consume la salida de RIGE | Forma estructurada y versionada del resultado | Contrato observado en el producto. Incorporación espontánea al procedimiento supuesta. |
-| Referente de EMSA, validadora | Contrasta el catálogo, las reglas y el dominio con la práctica relevada | Contenido y conformidad del cierre | Validaciones observadas en las actas, las constancias firmadas y el correo del 17/11/2026. Uso del producto sin documentar. |
-| Comunidad, aportante después de publicar | Puede comunicar incidencias o contribuir código | Correcciones y evolución | Participación y motivación supuestas |
-| Patrocinador, financiador después de publicar | Puede financiar continuidad o un desarrollo acotado | Sostenimiento posterior | Aportes y motivación supuestos |
+| Desarrollador, decisor | Configura su entorno y decide adoptar RIGE; condiciona la adopción y la utilidad de las consultas | Previsto; sin uso externo | Instalación con el manual por una persona ajena al perfil (VI.2) |
+| Agente externo, usuario directo de la salida | Escribe configuración por encargo del desarrollador y consume la salida; condiciona la forma estructurada y versionada del resultado | Observado en la medición controlada | Consumo de JSON con instrucción (VI.5); sin instrucción (S) |
+| Referente de EMSA, validadora | Contrasta el catálogo, las reglas y el dominio con la práctica relevada; condiciona el contenido del catálogo | Acotado a `v1.0.0` | Validaciones y conformidad (Anexo II, A.II.1) |
+| Comunidad, aportante | Comunica incidencias o contribuye código; condiciona las correcciones y la evolución | Previsto tras publicar | Participación (S) |
+| Patrocinador, financiador | Financia la continuidad o un desarrollo acotado; condiciona el sostenimiento | Previsto tras publicar | Aportes (S) |
 
-*Tabla 38. Caracterización de los roles de interesado y base probatoria. Fuente: elaboración propia sobre la documentación de RIGE y la bitácora individual registradas en el Anexo I, A.I.10; las actas y constancias del Anexo II, A.II.1 y A.II.2.*
+*Tabla 41. Interesados del producto: relación, vínculo y evidencia de uso; (S) indica supuesto. Fuente: elaboración propia sobre II.6, VI.2, VI.5 y las actas y constancias (Anexo II, A.II.1).*
 
-Se adoptan los cinco perfiles porque abarcan la decisión de uso, la validación y el financiamiento. Se descarta limitar el análisis al bloque de segmentos de clientes del lienzo (IV.1). Ese bloque omite a quien valida y a quien financia (Anexo III, D-73).
+Se adoptan los cinco perfiles porque abarcan la decisión de uso, el consumo programático, la validación, la evolución del código y el financiamiento. Limitar el análisis al bloque de segmentos del lienzo queda descartado, porque ese bloque omite a quien valida y a quien financia (Anexo III, D-24). El agente externo se incluye porque su conducta define el problema, el éxito declarado falso (I.3), y su resultado mide OE-4.
 
-La cátedra queda excluida: su relación corresponde a la evaluación académica y termina con ella. OpenCode condiciona el producto como proveedor y queda excluido mientras permanezca inactiva la salida estratégica de IV.1 y IV.3. EMSA queda fuera de la implantación (I.1.2).
-
-El agente externo constituye el caso límite. Su inclusión responde a que exige un resultado apto para consumo programático, mientras la decisión de adoptar y de donar corresponde al desarrollador. La confirmación de ese papel delegado se obtiene por correo de la referente del 17/11/2026 (III.1, Tabla 17).
+OpenCode y EMSA también quedan fuera. OpenCode condiciona el producto por su versión y su licencia MIT sin recibir nada de RIGE, y se vuelve interesado si se activa la salida estratégica de aportarle la función (Anexo III, D-22). EMSA queda fuera de la implantación (I.1.2), y su equipo es adoptante potencial (S).

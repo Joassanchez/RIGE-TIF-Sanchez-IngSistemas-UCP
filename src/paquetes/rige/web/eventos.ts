@@ -3,9 +3,10 @@ import type {
   ObservarProyecto,
   SuscripcionProyecto,
 } from "../aplicacion/observacion";
+import { versionEsquemaSalida } from "@rige/contratos/salidas";
 import { errorSolicitudInvalida } from "../aplicacion/errores";
-import { versionEsquemaSalida } from "../aplicacion/respuestas";
-import { respuestaErrorApi } from "./intermedios/errores";
+import { codigoObservacionNoDisponible } from "../aplicacion/observacion";
+import { respuestaErrorApi, respuestaServicioNoDisponible } from "./intermedios/errores";
 import { cabecerasSeguras } from "./respuesta";
 
 export type ObservarProyectoWeb = ObservarProyecto;
@@ -25,7 +26,10 @@ function mensajeSse(evento: string, datos: unknown): Uint8Array {
   return codificador.encode(`event: ${evento}\ndata: ${JSON.stringify(datos)}\n\n`);
 }
 
-export function crearGestorEventos(intervaloPingMs = 20_000): GestorEventos {
+/** Tope de conexiones SSE simultáneas (X-04): cada una sostiene un observador del sistema de archivos. */
+export const maxConexionesSse = 8;
+
+export function crearGestorEventos(intervaloPingMs = 20_000, maxConexiones = maxConexionesSse): GestorEventos {
   const cierresActivos = new Set<() => void>();
 
   return {
@@ -34,16 +38,23 @@ export function crearGestorEventos(intervaloPingMs = 20_000): GestorEventos {
         return respuestaErrorApi(errorSolicitudInvalida("indique un proyecto para observar"));
       }
 
-      let suscripcion: SuscripcionProyecto | undefined;
+      if (cierresActivos.size >= maxConexiones) {
+        return respuestaServicioNoDisponible(
+          `Se alcanzó el máximo de ${maxConexiones} conexiones simultáneas de aviso de cambios.`,
+        );
+      }
+
       let enviarCambio: ((cambio: CambioObservado) => void) | undefined;
 
       const observacion = observar(proyecto, (cambio) => {
         enviarCambio?.(cambio);
       });
       if (!observacion.exito) {
-        return respuestaErrorApi(observacion.error);
+        return observacion.error.codigo === codigoObservacionNoDisponible
+          ? respuestaServicioNoDisponible(observacion.error.mensaje)
+          : respuestaErrorApi(observacion.error);
       }
-      suscripcion = observacion.valor;
+      const suscripcion: SuscripcionProyecto = observacion.valor;
 
       let limpiado = false;
       let timerPing: ReturnType<typeof setInterval> | undefined;
@@ -60,7 +71,7 @@ export function crearGestorEventos(intervaloPingMs = 20_000): GestorEventos {
           timerPing = undefined;
         }
         try {
-          suscripcion?.cerrar();
+          suscripcion.cerrar();
         } catch {
           // Cierre idempotente del observador.
         }
@@ -71,6 +82,7 @@ export function crearGestorEventos(intervaloPingMs = 20_000): GestorEventos {
         }
       };
 
+      cierresActivos.add(limpiar);
       const stream = new ReadableStream<Uint8Array>({
         start(controller) {
           controladorStream = controller;
@@ -78,7 +90,6 @@ export function crearGestorEventos(intervaloPingMs = 20_000): GestorEventos {
             limpiar();
             return;
           }
-          cierresActivos.add(limpiar);
           solicitud.signal.addEventListener("abort", limpiar, { once: true });
 
           const emitir = (bytes: Uint8Array) => {

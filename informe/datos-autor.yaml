@@ -10,11 +10,13 @@ autor:
   correo: "joassanchez03@gmail.com"
 equipo: "Sanchez"          # usado en la nomenclatura de archivos (AAAAMMDD_InformeAEn_Equipo_vN)
 docente: "PosDr. Darío Ezequiel Díaz"
+docente_tesis: "PosDr. Díaz Darío Ezequiel"   # portada de la tesis (variante TESIS), apellido primero como el autor
+sede: "Sede Regional Posadas"
 comision: "Comisión A · Sede Posadas"
 lugar: "Posadas, Misiones"
 anio: 2026
 repositorio: "https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP"
 tablero: "https://trello.com/b/BhNydwGK"
 referente:
-  nombre: "Valeria Areco"
+  rol: "Desarrolladora del equipo de Sistemas (nombre reservado: sin autorización escrita para publicarlo)"
   organizacion: "EMSA (Electricidad de Misiones S.A.) — equipo de Sistemas"

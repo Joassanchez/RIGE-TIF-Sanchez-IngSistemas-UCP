@@ -19,6 +19,7 @@ import type {
   RespuestaReglas,
   Resultado,
 } from "../aplicacion/respuestas";
+import { maxBytesCuerpo } from "./api";
 import { crearGestorEventos, type GestorEventos, type ObservarProyectoWeb } from "./eventos";
 import { conErrores, type ManejadorHttp } from "./intermedios/errores";
 import { conVerificacionDeOrigen } from "./intermedios/origen";
@@ -57,8 +58,12 @@ export interface CasosWeb {
 export interface PresentacionWeb {
   readonly versionHerramienta: string;
   readonly registrarError?: ((solicitud: Request, error: unknown) => void) | undefined;
-  readonly gestorEventos?: GestorEventos | undefined;
+  /** Obligatorio: lo crea iniciarServidor; las pruebas lo pasan explícito. */
+  readonly gestorEventos: GestorEventos;
 }
+
+/** Lo que recibe iniciarServidor: el gestor de eventos lo crea el propio servidor. */
+export type PresentacionServidor = Omit<PresentacionWeb, "gestorEventos">;
 
 export function crearManejador(puerto: number, casos: CasosWeb, presentacion: PresentacionWeb): ManejadorHttp {
   const enrutar = crearEnrutador(casos, presentacion);
@@ -70,8 +75,12 @@ export interface ServidorIniciado {
   detener(): void;
 }
 
-export function iniciarServidor(puerto: number, casos: CasosWeb, presentacion: PresentacionWeb): Resultado<ServidorIniciado, ErrorUso> {
-  const gestorEventos = presentacion.gestorEventos ?? crearGestorEventos();
+export function iniciarServidor(
+  puerto: number,
+  casos: CasosWeb,
+  presentacion: PresentacionServidor,
+): Resultado<ServidorIniciado, ErrorUso> {
+  const gestorEventos = crearGestorEventos();
   const presentacionActiva: PresentacionWeb = { ...presentacion, gestorEventos };
   try {
     let manejador: ManejadorHttp | undefined;
@@ -79,6 +88,8 @@ export function iniciarServidor(puerto: number, casos: CasosWeb, presentacion: P
       hostname: "127.0.0.1",
       port: puerto,
       idleTimeout: 60,
+      // Bun corta el cuerpo al superar el límite, también con Transfer-Encoding: chunked (X-05).
+      maxRequestBodySize: maxBytesCuerpo,
       fetch: (solicitud) => (manejador ??= crearManejador(servidor.port ?? puerto, casos, presentacionActiva))(solicitud),
     });
     const puertoReal = servidor.port ?? puerto;

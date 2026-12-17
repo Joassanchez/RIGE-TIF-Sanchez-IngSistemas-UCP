@@ -36,8 +36,8 @@ export function responderJson(
 
 export function responderSinContenido(
   estado: 204 | 304,
-  cabeceras?: Readonly<Record<string, string>>,
-  cache = "private, max-age=3600",
+  cabeceras: Readonly<Record<string, string>> | undefined,
+  cache: string,
 ): Response {
   const headers = cabecerasSeguras("application/json; charset=utf-8", cache, cabeceras);
   headers.delete("Content-Type");
@@ -53,6 +53,58 @@ export function responderHtmlSpa(
     status: estado,
     headers: cabecerasSeguras("text/html; charset=utf-8", "no-store", cabeceras),
   });
+}
+
+/** Única detección de rutas de la API en la capa web. */
+export function esRutaApi(destino: Request | string): boolean {
+  if (typeof destino === "string") return destino.startsWith("/api/");
+  try {
+    return esRutaApi(new URL(destino.url).pathname);
+  } catch {
+    return false;
+  }
+}
+
+export function escaparHtml(valor: string): string {
+  return valor
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+/** Única página HTML de error: escapa siempre el título, el mensaje y el detalle. */
+export function paginaError(
+  estado: number,
+  titulo: string,
+  mensaje: string,
+  detalle?: string,
+  cabeceras?: Readonly<Record<string, string>>,
+): Response {
+  const t = escaparHtml(titulo);
+  const d = detalle === undefined ? "" : `<p>Ruta consultada: <code>${escaparHtml(detalle)}</code></p>`;
+  const html = `<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${t} · RIGE</title>
+  <link rel="stylesheet" href="/activos/tokens.css">
+  <link rel="stylesheet" href="/activos/estilos.css">
+</head>
+<body>
+  <main class="entry-main">
+    <section class="analyze-box">
+      <h1>${t}</h1>
+      <p>${escaparHtml(mensaje)}</p>
+      ${d}
+      <a class="btn btn--secondary" href="/">Volver a Inicio</a>
+    </section>
+  </main>
+</body>
+</html>`;
+  return responderHtmlSpa(estado, html, cabeceras);
 }
 
 export function responderRecurso(

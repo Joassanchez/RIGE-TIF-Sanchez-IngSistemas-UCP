@@ -145,12 +145,17 @@ describe("R-2 RF-17 CA-3", () => {
     expect(repositorio.listar("/otro")).toEqual({ exito: true, valor: [{
       id: otro.valor, instante, resumenEntradas: documento("/otro").resumenEntradas,
     }] });
-    // Una insercion tardia con instante antiguo debe ser la descartada.
+    // AE4-29: la retencion sigue el orden de alta (id), no el reloj. Una insercion tardia con
+    // instante antiguo se conserva y se borra la mas vieja por id.
     const antigua = repositorio.guardar(documento(), "2026-09-01T00:00:00.000Z");
     expect(antigua.exito).toBe(true);
     if (!antigua.exito) throw new Error(antigua.error.mensaje);
-    expect(repositorio.leer(antigua.valor).exito).toBe(false);
-    expect(repositorio.listar("/proyecto")).toEqual(lista);
+    expect(repositorio.leer(antigua.valor).exito).toBe(true);
+    expect(repositorio.leer(ids[1]!)).toMatchObject({ exito: false, error: { codigo: "resolucion-inexistente" } });
+    const despues = repositorio.listar("/proyecto");
+    expect(despues.exito).toBe(true);
+    if (!despues.exito) throw new Error(despues.error.mensaje);
+    expect(despues.valor.map(({ id }) => id)).toEqual([...ids.slice(2).reverse(), antigua.valor]);
   });
 });
 

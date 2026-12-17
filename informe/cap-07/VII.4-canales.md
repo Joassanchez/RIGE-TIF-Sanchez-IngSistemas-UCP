@@ -2,32 +2,20 @@
 
 La captura de uso se propone por autoinforme con evidencia voluntaria, sin telemetría, porque RIGE opera sin conexiones salientes.
 
-Se elige el autoservicio con el manual tras la publicación, porque el proyecto carece de uso externo documentado y cuenta con un solo mantenedor. Se descartan el acompañamiento por el equipo de la referente y el compromiso inmediato de integración con el agente externo (Anexo III, D-73).
+Se elige el autoservicio con el manual tras la publicación, porque el proyecto cuenta con un solo mantenedor para dar soporte. El acompañamiento por el equipo de la referente queda descartado (Anexo III, D-24), igual que el compromiso inmediato de integración mediante una skill o un servidor MCP (XI.4).
 
-El repositorio privado con el docente como colaborador corresponde al acceso académico durante el período (IV.1). Después de la aprobación del TIF, los canales de difusión tienen eficacia supuesta. Los espacios públicos de OpenCode quedan por identificar y sus reglas de difusión de terceros permanecen pendientes de verificar. Se descarta una nómina amplia de comunidades sin evidencia que la sostenga (Anexo III, D-73).
+Se descarta una nómina amplia de comunidades sin evidencia que la sostenga (Anexo III, D-24). El descubrimiento se dirige a las incidencias del repositorio de OpenCode que reportan fallas de precedencia o de permisos (Anexo I, A.I.4). Ese canal alcanza sobre todo a usuarios de versiones posteriores a la 1.18.25, que RF-05 excluye hasta la readaptación (XI.4). Cada respuesta se da caso por caso, con la salida de RIGE que explica ese caso, sin mensajes genéricos.
 
-### Desarrollador
+| **Perfil** | **Descubrimiento** | **Acceso** | **Métrica de lectura** |
+|---|---|---|---|
+| Desarrollador | Incidencias del repositorio de OpenCode sobre precedencia y permisos (Anexo I, A.I.4); repositorio publicado e invitación directa | Repositorio y manual | Invitaciones, invitados que responden, rechazos y causas de inelegibilidad; instalación, primera consulta y evento de valor (E-03) |
+| Agente externo | El desarrollador lo introduce en su procedimiento | Invocación desde la terminal del agente | Proporción de cambios encargados en los que consulta RIGE sin pedido; umbral fijado antes de la integración (XI.4) |
+| Referente | Contacto directo | Sesiones y correo | Cambios confirmados sobre los presentados (Anexo II, A.II.1) |
+| Comunidad | Repositorio publicado | Repositorio publicado | Incidencias válidas (reproducibles y dentro del alcance), aparte de las contribuciones incorporadas o rechazadas por fidelidad o alcance |
+| Patrocinador | Sin canal propio; piezas públicas del repositorio | GitHub Sponsors para la donación recurrente; acuerdo por hito sin canal definido | Ingreso recurrente neto recibido (E-05, XI.2) |
 
-El descubrimiento se propone mediante espacios públicos de OpenCode, el repositorio publicado y el contacto directo, limitado a la invitación y sin acompañamiento durante el uso. El repositorio distribuye el código; el manual orienta la instalación y las consultas locales. La comunicación de incidencias en ese repositorio constituye el canal de retroalimentación previsto.
+*Tabla 44. Canales y métrica de lectura por perfil. Fuente: elaboración propia sobre el Anexo III, D-24.*
 
-Para evaluar el contacto se requieren registros de invitaciones, alcance, rechazos y causas de inelegibilidad. Esos registros orientan la revisión del canal o del segmento convocado. La instalación, la primera consulta y el evento de valor se registran por separado para localizar la interrupción del recorrido. Ese evento es una consulta ante un cambio de configuración o la corrección de una declaración en el proyecto propio. El protocolo del experimento de adopción se desarrolla en XI.2.
+Esas tres etapas se registran por separado para localizar la interrupción del recorrido. Cuenta como evento de valor una consulta ante un cambio de configuración o la corrección de una declaración en el proyecto propio, informada con la salida guardada y su fecha. En el experimento de adopción (XI.2), el cuestionario de E-03 registra, como protocolo propuesto, si consulta la persona o su agente. Un evento disparado por el agente cuenta solo si el desarrollador lo informa con esa evidencia.
 
-### Agente externo
-
-El desarrollador introduce RIGE en su procedimiento; el acceso y el uso ocurren por línea de comandos. La salida estructurada constituye el punto de contacto técnico. La retroalimentación depende del desarrollador.
-
-Se distingue si consulta la persona o su agente. Para una integración futura, la métrica propuesta es la consulta sin orden sobre oportunidades de uso, cada modificación de configuración delegada en el agente, con umbral previo a su construcción. El resultado orienta la revisión de esa incorporación al procedimiento, cuyo contraste condicionado corresponde a XI.4.
-
-### Referente
-
-El contacto observado se sostiene mediante sesiones y constancias. Se accede al alcance por la explicación y la maqueta; las confirmaciones firmadas devuelven la validación (Anexo II, A.II.1). El correo del 17/11/2026 registra las confirmaciones y la conformidad con `v1.0.0`; la constancia que reúne esa respuesta queda pendiente de firma (Anexo II, A.II.1).
-
-### Comunidad
-
-El descubrimiento previsto ocurre en el repositorio publicado y en los espacios de difusión por verificar. Código y documentación constituyen el acceso; incidencias y propuestas de código, la retroalimentación. Se separan las incidencias válidas de las contribuciones de código. Para estas, se distingue entre incorporadas y rechazadas por fidelidad o alcance. Esa lectura orienta correcciones o revisión documental, con eficacia supuesta.
-
-### Patrocinador
-
-GitHub Sponsors es el canal previsto para la donación recurrente; el canal del acuerdo por hito queda sin definir. La meta bruta mensual de X.3 (USD 44,25) supone costos nulos de cobro, conversión, retiro e impuestos, mientras el contraste en E-05 mide el ingreso recurrente neto recibido (XI.2). La atención de incidencias y la revisión de aportes quedan fuera de esa cobertura. Su protocolo de contraste corresponde a XI.2.
-
-Se descartan estrellas, descargas y clones como prueba de adopción: esos recuentos dejan sin acreditar uso. El origen del contacto se registra de manera descriptiva; un resultado favorable de adopción conserva sin demostrar la eficacia del descubrimiento.
+Se descartan estrellas, descargas y clones como prueba de adopción, porque esos recuentos dejan sin acreditar el uso.

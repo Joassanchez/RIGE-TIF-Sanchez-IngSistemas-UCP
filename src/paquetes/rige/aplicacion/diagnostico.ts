@@ -238,26 +238,31 @@ export function consultarHallazgos(
   };
 }
 
+/**
+ * `claveActual` es el nombre de la clave que contiene el valor (los elementos de un
+ * arreglo heredan la del arreglo): la regla por nombre de clave sensible la necesita (U-2 b).
+ */
 function recorrerValor(
   valor: ValorJson,
   rutaBase: string,
+  claveActual: string | undefined,
   alEncontrar: (clave: string, hallazgo: HallazgoPatronCredencial) => void,
 ): void {
   if (typeof valor === "string") {
-    const hallazgo = detectarPatronCredencial(valor);
+    const hallazgo = detectarPatronCredencial(valor, claveActual);
     if (hallazgo) alEncontrar(rutaBase, hallazgo);
     return;
   }
   if (Array.isArray(valor)) {
     for (const [idx, item] of valor.entries()) {
-      recorrerValor(item, `${rutaBase}[${idx}]`, alEncontrar);
+      recorrerValor(item, `${rutaBase}[${idx}]`, claveActual, alEncontrar);
     }
     return;
   }
   if (valor !== null && typeof valor === "object") {
     for (const [k, v] of Object.entries(valor)) {
       const siguienteRuta = rutaBase ? `${rutaBase}.${k}` : k;
-      recorrerValor(v, siguienteRuta, alEncontrar);
+      recorrerValor(v, siguienteRuta, k, alEncontrar);
     }
   }
 }
@@ -278,7 +283,7 @@ export function consultarCredenciales(
       // RNF-04: omitir cualquier valor derivado de {env:...} o {file:...}.
       if (decl.sustituciones && decl.sustituciones.length > 0) continue;
       const loc = localizacion(referencia, decl.posicion);
-      recorrerValor(decl.valor, decl.ruta.join("."), (clave, hallazgo) => {
+      recorrerValor(decl.valor, decl.ruta.join("."), decl.ruta.at(-1), (clave, hallazgo) => {
         detectadas.push({
           patron: hallazgo.patron,
           etiqueta: hallazgo.etiqueta,

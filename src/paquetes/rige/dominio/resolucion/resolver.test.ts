@@ -4,6 +4,7 @@ import type { EntornoLectura } from "../contrato/entorno";
 import type { DeclaracionUbicada, Resolucion } from "./tipos";
 import { crearEntornoMemoria } from "../../../../pruebas/utilidades/entorno-memoria";
 import { adaptadorFicticio } from "../../../../pruebas/utilidades/adaptador-ficticio";
+import { copiarJson } from "./resolver";
 
 const hoja = (ruta: readonly string[], valor: Declaracion["valor"], linea = 1): Declaracion => ({
   ruta, valor, posicion: { linea, columna: 3 },
@@ -227,5 +228,30 @@ describe("N-7", () => {
     origen[0]!.origen = "MUTADA";
     expect(r.reglas.segunda).toBe("Segunda.");
     expect(r.noResueltas[0]?.sustituciones?.map(x => x.origen)).toEqual(["X1", "X2"]);
+  });
+});
+
+describe("K-5 copia profunda propia del dominio", () => {
+  test("resolver.ts no declara structuredClone y usa la copia del dominio", async () => {
+    const fuente = await Bun.file(new URL("./resolver.ts", import.meta.url)).text();
+    expect(fuente).not.toContain("structuredClone");
+    expect(fuente).toContain("copiarJson(");
+  });
+  test("copia objetos, arreglos y primitivos sin compartir referencias y conserva orden y claves especiales", () => {
+    const original = JSON.parse('{"b":1,"a":[true,null,"x",{"__proto__":{"y":2},"z":-0}],"c":{"d":{"e":"f"}}}');
+    const copia = copiarJson(original);
+    expect(copia).toEqual(original);
+    expect(Object.keys(copia)).toEqual(["b", "a", "c"]);
+    expect(copia).not.toBe(original);
+    expect(copia.a).not.toBe(original.a);
+    expect(copia.a[3]).not.toBe(original.a[3]);
+    expect(Object.hasOwn(copia.a[3], "__proto__")).toBe(true);
+    expect(Object.getPrototypeOf(copia.a[3])).toBe(Object.prototype);
+    expect(Object.is(copia.a[3].z, -0)).toBe(true);
+    copia.c.d.e = "cambiado";
+    expect(original.c.d.e).toBe("f");
+    for (const primitivo of [1, "s", true, null, undefined]) expect(copiarJson(primitivo)).toBe(primitivo);
+    expect(copiarJson({ opcional: undefined })).toEqual({ opcional: undefined });
+    expect(() => copiarJson(new Date(0))).toThrow();
   });
 });

@@ -1,6 +1,6 @@
 {
   "name": "rige",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "bin": {
@@ -12,6 +12,7 @@
     "esquema": "bun ./paquetes/rige/arranque.ts esquema",
     "servir": "bun ./paquetes/rige/arranque.ts servir",
     "rige": "bun ./paquetes/rige/arranque.ts",
+    "postinstall": "bun ./herramientas/compilar-ui.ts",
     "build:ui": "bun ./herramientas/compilar-ui.ts",
     "dev:web": "bun ./herramientas/compilar-ui.ts --watch",
     "verificar": "bun ./herramientas/verificar.ts",
@@ -23,6 +24,7 @@
     "decisiones": "bun ./herramientas/decisiones-nativas.ts",
     "cobertura": "bun ./herramientas/cobertura.ts",
     "sin-red": "bun ./herramientas/sin-red.ts",
+    "paridad": "bun ./herramientas/paridad-v100.ts",
     "test:unidad": "bun test paquetes/contratos paquetes/ui paquetes/rige/dominio paquetes/rige/opencode paquetes/rige/aplicacion paquetes/rige/infraestructura paquetes/rige/cli",
     "test:integracion": "bun test pruebas/integracion paquetes/rige/web",
     "test:aceptacion": "bun test pruebas/aceptacion pruebas/regresion",

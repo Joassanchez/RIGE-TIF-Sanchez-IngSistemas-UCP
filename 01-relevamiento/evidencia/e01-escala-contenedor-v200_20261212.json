@@ -1,0 +1,521 @@
+{
+ "plataforma": "linux",
+ "commit": "a0c173e",
+ "corridasPorConsulta": 10,
+ "resultados": [
+  {
+   "serie": "tamano",
+   "cantidad": 1,
+   "archivos": 32,
+   "consulta": "valores",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 51.668027999999964,
+    "mediana": 58.435024,
+    "peor": 65.84064299999994
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.39642599999999817,
+     "mediana": 0.43963850000000093,
+     "peor": 0.6980530000000016
+    },
+    "lecturaMs": {
+     "minimo": 7.7817580000000035,
+     "mediana": 8.590630999999998,
+     "peor": 10.638095
+    },
+    "resolucionMs": {
+     "minimo": 3.233119000000002,
+     "mediana": 4.241304499999998,
+     "peor": 4.961537
+    },
+    "salidaMs": {
+     "minimo": 0.14558600000000155,
+     "mediana": 0.16270899999999955,
+     "peor": 0.25446999999999775
+    },
+    "totalMs": {
+     "minimo": 12.0533,
+     "mediana": 13.481233500000002,
+     "peor": 16.240697000000004
+    }
+   },
+   "cociente": null
+  },
+  {
+   "serie": "tamano",
+   "cantidad": 1,
+   "archivos": 32,
+   "consulta": "permiso",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 54.33902699999999,
+    "mediana": 58.39344999999997,
+    "peor": 61.05813599999999
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.4176920000000024,
+     "mediana": 0.45578250000000153,
+     "peor": 0.5315870000000018
+    },
+    "lecturaMs": {
+     "minimo": 8.088282,
+     "mediana": 8.393540000000002,
+     "peor": 8.797927000000001
+    },
+    "resolucionMs": {
+     "minimo": 4.5599050000000005,
+     "mediana": 5.702707,
+     "peor": 7.360410000000002
+    },
+    "salidaMs": {
+     "minimo": 0.13951600000000042,
+     "mediana": 0.15533299999999883,
+     "peor": 0.27007700000000057
+    },
+    "totalMs": {
+     "minimo": 13.767308,
+     "mediana": 14.8895165,
+     "peor": 17.062818
+    }
+   },
+   "cociente": null
+  },
+  {
+   "serie": "tamano",
+   "cantidad": 1,
+   "archivos": 32,
+   "consulta": "hallazgos",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 54.965098000000125,
+    "mediana": 62.799496999999974,
+    "peor": 75.50387599999999
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.381613999999999,
+     "mediana": 0.47454950000000196,
+     "peor": 0.660624999999996
+    },
+    "lecturaMs": {
+     "minimo": 7.9478149999999985,
+     "mediana": 8.901571500000003,
+     "peor": 11.590979000000004
+    },
+    "resolucionMs": {
+     "minimo": 5.586629000000002,
+     "mediana": 6.493067999999997,
+     "peor": 8.709404
+    },
+    "salidaMs": {
+     "minimo": 0.13313199999999625,
+     "mediana": 0.16056749999999909,
+     "peor": 0.2743199999999959
+    },
+    "totalMs": {
+     "minimo": 14.352561999999999,
+     "mediana": 16.290482,
+     "peor": 20.278593
+    }
+   },
+   "cociente": null
+  },
+  {
+   "serie": "tamano",
+   "cantidad": 1,
+   "archivos": 32,
+   "consulta": "permiso --explicar",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 52.7532299999998,
+    "mediana": 59.78113250000024,
+    "peor": 66.0971199999999
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.4144140000000007,
+     "mediana": 0.4791969999999992,
+     "peor": 0.8323800000000006
+    },
+    "lecturaMs": {
+     "minimo": 7.274340000000002,
+     "mediana": 8.020627999999999,
+     "peor": 8.634413000000002
+    },
+    "resolucionMs": {
+     "minimo": 5.353285,
+     "mediana": 5.8781745,
+     "peor": 8.794162999999998
+    },
+    "salidaMs": {
+     "minimo": 0.20737899999999598,
+     "mediana": 0.2341029999999975,
+     "peor": 0.36634300000000053
+    },
+    "totalMs": {
+     "minimo": 13.980289999999997,
+     "mediana": 14.569457499999999,
+     "peor": 17.992241999999997
+    }
+   },
+   "cociente": null
+  },
+  {
+   "serie": "tamano",
+   "cantidad": 10,
+   "archivos": 311,
+   "consulta": "valores",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 71.18455199999971,
+    "mediana": 80.43974550000007,
+    "peor": 114.12351599999965
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.40282299999999793,
+     "mediana": 0.4570800000000048,
+     "peor": 0.8943519999999978
+    },
+    "lecturaMs": {
+     "minimo": 15.862651999999997,
+     "mediana": 18.521488500000004,
+     "peor": 32.06553
+    },
+    "resolucionMs": {
+     "minimo": 13.147527999999994,
+     "mediana": 14.169358499999994,
+     "peor": 20.081362999999996
+    },
+    "salidaMs": {
+     "minimo": 0.27533299999998917,
+     "mediana": 0.3952410000000022,
+     "peor": 0.5918400000000048
+    },
+    "totalMs": {
+     "minimo": 30.189161,
+     "mediana": 33.977418,
+     "peor": 53.197921
+    }
+   },
+   "cociente": {
+    "mediana": 1.3765673391355169,
+    "peor": 1.7333293054261294
+   }
+  },
+  {
+   "serie": "tamano",
+   "cantidad": 10,
+   "archivos": 311,
+   "consulta": "permiso",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 76.7678619999997,
+    "mediana": 81.79140250000023,
+    "peor": 93.68507700000009
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.40560400000000385,
+     "mediana": 0.5235644999999991,
+     "peor": 0.6536960000000036
+    },
+    "lecturaMs": {
+     "minimo": 15.608530000000002,
+     "mediana": 17.462559499999998,
+     "peor": 27.454696000000006
+    },
+    "resolucionMs": {
+     "minimo": 15.952885999999992,
+     "mediana": 17.819090499999998,
+     "peor": 22.524372
+    },
+    "salidaMs": {
+     "minimo": 0.2715739999999869,
+     "mediana": 0.2934629999999956,
+     "peor": 0.46306599999999776
+    },
+    "totalMs": {
+     "minimo": 32.537139,
+     "mediana": 37.021500499999995,
+     "peor": 44.32615800000001
+    }
+   },
+   "cociente": {
+    "mediana": 1.4006948125175045,
+    "peor": 1.5343586152056805
+   }
+  },
+  {
+   "serie": "tamano",
+   "cantidad": 10,
+   "archivos": 311,
+   "consulta": "hallazgos",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 84.11671999999999,
+    "mediana": 88.25400349999973,
+    "peor": 147.18778199999997
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.3892150000000001,
+     "mediana": 0.4248634999999972,
+     "peor": 0.604177
+    },
+    "lecturaMs": {
+     "minimo": 16.146508000000004,
+     "mediana": 17.4181405,
+     "peor": 29.855621
+    },
+    "resolucionMs": {
+     "minimo": 23.03815399999999,
+     "mediana": 26.369335500000005,
+     "peor": 57.714504
+    },
+    "salidaMs": {
+     "minimo": 0.2649250000000052,
+     "mediana": 0.3578870000000052,
+     "peor": 0.6754689999999925
+    },
+    "totalMs": {
+     "minimo": 41.299341000000005,
+     "mediana": 44.812839,
+     "peor": 76.04964799999999
+    }
+   },
+   "cociente": {
+    "mediana": 1.4053297831350426,
+    "peor": 1.9494069681932618
+   }
+  },
+  {
+   "serie": "tamano",
+   "cantidad": 10,
+   "archivos": 311,
+   "consulta": "permiso --explicar",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 74.74889299999995,
+    "mediana": 79.68308700000034,
+    "peor": 91.87377299999935
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.4120449999999991,
+     "mediana": 0.454067000000002,
+     "peor": 0.5853570000000019
+    },
+    "lecturaMs": {
+     "minimo": 16.305723999999998,
+     "mediana": 18.460217500000002,
+     "peor": 23.378596
+    },
+    "resolucionMs": {
+     "minimo": 16.455175000000004,
+     "mediana": 17.678068499999995,
+     "peor": 23.540419999999997
+    },
+    "salidaMs": {
+     "minimo": 0.4462170000000043,
+     "mediana": 0.5329049999999995,
+     "peor": 0.7801170000000042
+    },
+    "totalMs": {
+     "minimo": 33.82271399999999,
+     "mediana": 37.199569499999996,
+     "peor": 48.30801
+    }
+   },
+   "cociente": {
+    "mediana": 1.3329136412730225,
+    "peor": 1.389981484821116
+   }
+  },
+  {
+   "serie": "reglas",
+   "cantidad": 10,
+   "archivos": 1,
+   "consulta": "hallazgos",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 49.04273899999953,
+    "mediana": 50.7101674999999,
+    "peor": 53.78301400000055
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.3681020000000004,
+     "mediana": 0.3967099999999988,
+     "peor": 0.7416490000000024
+    },
+    "lecturaMs": {
+     "minimo": 4.6285039999999995,
+     "mediana": 4.754096500000003,
+     "peor": 5.112650000000002
+    },
+    "resolucionMs": {
+     "minimo": 4.0491619999999955,
+     "mediana": 4.671028000000003,
+     "peor": 5.265623000000005
+    },
+    "salidaMs": {
+     "minimo": 0.10600600000000071,
+     "mediana": 0.12003399999999687,
+     "peor": 0.16761899999999486
+    },
+    "totalMs": {
+     "minimo": 9.572057000000001,
+     "mediana": 10.213268,
+     "peor": 10.880490000000002
+    }
+   },
+   "cociente": null
+  },
+  {
+   "serie": "reglas",
+   "cantidad": 100,
+   "archivos": 1,
+   "consulta": "hallazgos",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 56.58789900000011,
+    "mediana": 63.88175649999994,
+    "peor": 65.75556799999958
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.37328100000000575,
+     "mediana": 0.3993039999999972,
+     "peor": 0.5997589999999988
+    },
+    "lecturaMs": {
+     "minimo": 6.322116000000001,
+     "mediana": 7.189122999999999,
+     "peor": 8.336825999999995
+    },
+    "resolucionMs": {
+     "minimo": 10.725064000000003,
+     "mediana": 13.014222499999999,
+     "peor": 14.711345999999999
+    },
+    "salidaMs": {
+     "minimo": 0.11964799999999798,
+     "mediana": 0.1272665000000046,
+     "peor": 0.19070099999999712
+    },
+    "totalMs": {
+     "minimo": 18.024826000000004,
+     "mediana": 20.954592,
+     "peor": 23.208526
+    }
+   },
+   "cociente": {
+    "mediana": 1.2597425654332548,
+    "peor": 1.2226084614744521
+   }
+  },
+  {
+   "serie": "reglas",
+   "cantidad": 1000,
+   "archivos": 1,
+   "consulta": "hallazgos",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 273.1185920000007,
+    "mediana": 281.3222170000008,
+    "peor": 299.15031199999976
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.3820880000000031,
+     "mediana": 0.41884199999999794,
+     "peor": 0.5179550000000006
+    },
+    "lecturaMs": {
+     "minimo": 12.645099000000002,
+     "mediana": 14.045022499999998,
+     "peor": 15.921982
+    },
+    "resolucionMs": {
+     "minimo": 216.15749399999999,
+     "mediana": 221.652584,
+     "peor": 241.80153399999998
+    },
+    "salidaMs": {
+     "minimo": 0.12492400000002135,
+     "mediana": 0.14215800000002332,
+     "peor": 0.1930590000000052
+    },
+    "totalMs": {
+     "minimo": 231.21941299999997,
+     "mediana": 236.66521049999997,
+     "peor": 256.293286
+    }
+   },
+   "cociente": {
+    "mediana": 4.403795894372458,
+    "peor": 4.549429365434143
+   }
+  },
+  {
+   "serie": "reglas",
+   "cantidad": 10000,
+   "archivos": 1,
+   "consulta": "hallazgos",
+   "estado": "completa",
+   "cortes": 0,
+   "invocacionMs": {
+    "minimo": 21491.600167,
+    "mediana": 23166.293646000013,
+    "peor": 23454.212566000002
+   },
+   "tiempos": {
+    "arranqueMs": {
+     "minimo": 0.4016449999999949,
+     "mediana": 0.4525660000000009,
+     "peor": 0.5858369999999979
+    },
+    "lecturaMs": {
+     "minimo": 54.551933000000005,
+     "mediana": 60.150822,
+     "peor": 69.39318499999999
+    },
+    "resolucionMs": {
+     "minimo": 21386.054267,
+     "mediana": 23055.948399,
+     "peor": 23339.185597000003
+    },
+    "salidaMs": {
+     "minimo": 0.16220699999757926,
+     "mediana": 0.17478350000055798,
+     "peor": 0.23392599999715458
+    },
+    "totalMs": {
+     "minimo": 21441.304245,
+     "mediana": 23116.969899,
+     "peor": 23399.653139000002
+    }
+   },
+   "cociente": {
+    "mediana": 82.34789947642118,
+    "peor": 78.40276819099564
+   }
+  }
+ ],
+ "codigo": 0
+}

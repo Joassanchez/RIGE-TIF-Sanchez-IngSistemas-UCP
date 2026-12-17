@@ -1,0 +1,19 @@
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+1.3.14
+RNF-07 · linux · 10 corridas consecutivas por consulta · estricto (< 2000 ms)
+Consulta  Etapa          Minimo (ms)  Mediana (ms)  Peor (ms)
+valores   invocacionMs        55.037        59.415    101.048
+valores   arranqueMs           0.401         0.554      1.029
+valores   lecturaMs            7.794         8.883     28.217
+valores   resolucionMs         3.208         3.788      9.234
+valores   salidaMs             0.128         0.151      0.284
+valores   totalMs             11.897        13.853     38.782
+permiso   invocacionMs        55.813        59.398     65.955
+permiso   arranqueMs           0.421         0.524      0.752
+permiso   lecturaMs            7.595         8.625     10.543
+permiso   resolucionMs         5.410         6.175      8.206
+permiso   salidaMs             0.119         0.145      0.191
+permiso   totalMs             13.927        15.335     19.440
+invocacionMs: pared del subproceso completo; totalMs: desde ejecutarCli hasta antes de emitir tiempos.
+Medicion finalizada; el umbral solo se acredita en el contenedor de referencia (ADR-054/055).
+codigo=0

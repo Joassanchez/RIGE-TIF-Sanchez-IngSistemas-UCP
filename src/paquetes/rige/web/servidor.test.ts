@@ -1,10 +1,14 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { errorAlmacenSinEsquema } from "../aplicacion/errores";
 import type { ConsultarEstado } from "../aplicacion/historial";
-import { versionRige, type RespuestaEstado } from "../aplicacion/respuestas";
-import { crearManejador, iniciarServidor, type CasosWeb } from "./servidor";
+import { versionRige, type RespuestaEstadoEsquema } from "../aplicacion/respuestas";
+import { solicitarLocal } from "../../../pruebas/utilidades/cliente-http-local";
+import { crearGestorEventos } from "./eventos";
+import { crearManejador, iniciarServidor, type CasosWeb, type PresentacionWeb } from "./servidor";
 
-const respuesta: RespuestaEstado = {
+const presentacion = (): PresentacionWeb => ({ versionHerramienta: "1.18.25", gestorEventos: crearGestorEventos(0) });
+
+const respuesta: RespuestaEstadoEsquema = {
   esquema: 2,
   versionRige,
   almacen: { ruta: "/temporal/rige.db", versionEsquema: 1 },
@@ -26,9 +30,7 @@ function casosEstado(consultarEstado: ConsultarEstado): CasosWeb {
   };
 }
 const manejarEstado = (puerto: number, consultar: ConsultarEstado) =>
-  crearManejador(puerto, casosEstado(consultar), {
-    versionHerramienta: "1.18.25",
-  });
+  crearManejador(puerto, casosEstado(consultar), presentacion());
 const iniciarEstado = (puerto: number, consultar: ConsultarEstado) =>
   iniciarServidor(puerto, casosEstado(consultar), {
     versionHerramienta: "1.18.25",
@@ -44,7 +46,7 @@ describe("T5-13 R-4 borde", () => {
     const manejar = crearManejador(
       12345,
       { ...casosEstado(noConsultar), consultarReglas: noConsultar },
-      { versionHerramienta: "1.18.25" },
+      presentacion(),
     );
     for (const headers of [
       {},
@@ -75,9 +77,7 @@ describe("W-11", () => {
       },
       consultarResolucion: () => { throw new Error("No consultar durante el alta"); },
     };
-    const manejar = crearManejador(12345, casos, {
-      versionHerramienta: "1.18.25",
-    });
+    const manejar = crearManejador(12345, casos, presentacion());
     const post = (body: string) =>
       manejar(
         new Request("http://127.0.0.1/api/v1/resoluciones", {
@@ -122,7 +122,7 @@ describe("W-12", () => {
           return { exito: false, error: { codigo: "resolucion-inexistente", mensaje: "No existe la resolución 7 en el almacén." } };
         },
       },
-      { versionHerramienta: "1.18.25" },
+      presentacion(),
     );
     const solicitar = (ruta: string) =>
       manejar(new Request(`http://127.0.0.1${ruta}`, { headers: { Host: "127.0.0.1:12345" } }));
@@ -163,9 +163,7 @@ describe("W-4", () => {
       },
     };
     const solicitar = (ruta = "/") => new Request(`http://127.0.0.1${ruta}`, { headers: { Host: "localhost:12345" } });
-    const manejar = crearManejador(12345, casos, {
-      versionHerramienta: "1.18.25",
-    });
+    const manejar = crearManejador(12345, casos, presentacion());
 
     const spa = await manejar(solicitar("/"));
     expect(spa.status).toBe(200);
@@ -188,7 +186,7 @@ describe("W-4", () => {
         await crearManejador(
           12345,
           { ...casos, consultarProyectosRecientes: () => ({ exito: false, error: errorAlmacenSinEsquema }) },
-          { versionHerramienta: "1.18.25" },
+          presentacion(),
         )(solicitar("/api/v1/recientes"))
       ).status,
     ).toBe(503);
@@ -198,7 +196,7 @@ describe("W-4", () => {
         await crearManejador(
           12345,
           { ...casos, consultarEstado: () => { throw new Error("Detalle privado"); } },
-          { versionHerramienta: "1.18.25" },
+          presentacion(),
         )(solicitar("/api/v1/estado"))
       ).status,
     ).toBe(500);
@@ -215,7 +213,7 @@ describe("T5-14 K-5 borde", () => {
     const manejar = crearManejador(
       12345,
       { ...casosEstado(no), compararResoluciones: no, consultarProyectosRecientes: no },
-      { versionHerramienta: "1.18.25" },
+      presentacion(),
     );
     for (const ruta of ["/", "/api/v1/comparar?desde=1&hasta=2", "/api/v1/recientes"]) {
       for (const headers of [
@@ -315,6 +313,73 @@ describe("O-4", () => {
     expect(await falla.clone().text()).not.toContain("Detalle privado");
     for (const recibida of [...respuestas, uso, falla]) {
       expect([...recibida.headers.keys()].filter((nombre) => nombre.startsWith("access-control-"))).toEqual([]);
+    }
+  });
+});
+
+describe("H-3 (X-05) límite del cuerpo en Bun.serve", () => {
+  test("el manejador corta un cuerpo sin fin al superar 64 KiB sin leerlo entero", async () => {
+    let altas = 0;
+    let leidos = 0;
+    const manejar = crearManejador(12345, {
+      ...casosEstado(() => ({ exito: true, valor: respuesta })),
+      resolverProyecto: () => { altas++; return { exito: true as const, valor: { id: 1 } }; },
+    }, presentacion());
+    const sinFin = new ReadableStream<Uint8Array>({
+      pull(controlador) {
+        leidos++;
+        controlador.enqueue(new Uint8Array(4096).fill(0x78));
+      },
+    });
+    const res = await manejar(new Request("http://127.0.0.1/api/v1/resoluciones", {
+      method: "POST",
+      headers: { Host: "127.0.0.1:12345", "Content-Type": "application/json" },
+      body: sinFin,
+    }));
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ error: { codigo: "solicitud-invalida" } });
+    expect(leidos).toBeLessThan(40);
+    expect(altas).toBe(0);
+  });
+
+  test("un POST chunked mayor a 64 KiB se rechaza sin llegar al caso de uso", async () => {
+    let altas = 0;
+    const casos: CasosWeb = {
+      ...casosEstado(() => ({ exito: true, valor: respuesta })),
+      resolverProyecto: () => { altas++; return { exito: true as const, valor: { id: 1 } }; },
+    };
+    const original = Bun.serve;
+    let opciones: Parameters<typeof Bun.serve>[0] | undefined;
+    const servir = spyOn(Bun, "serve").mockImplementation(((o: Parameters<typeof Bun.serve>[0]) => {
+      opciones = o;
+      return original(o);
+    }) as typeof Bun.serve);
+    let iniciado: ReturnType<typeof iniciarServidor>;
+    try {
+      iniciado = iniciarServidor(0, casos, { versionHerramienta: "1.18.25" });
+    } finally {
+      servir.mockRestore();
+    }
+    if (!iniciado.exito) throw new Error(iniciado.error.mensaje);
+    expect(opciones && "maxRequestBodySize" in opciones ? opciones.maxRequestBodySize : undefined).toBe(64 * 1024);
+    const puerto = Number(new URL(iniciado.valor.direccion).port);
+    try {
+      // Bun responde 413 o corta la conexión sin leer el resto del cuerpo: ambos son rechazo.
+      const estado = await solicitarLocal({
+        host: "127.0.0.1", puerto, ruta: "/api/v1/resoluciones", metodo: "POST",
+        cabeceras: { Host: `127.0.0.1:${puerto}`, "Content-Type": "application/json", "Transfer-Encoding": "chunked" },
+        cuerpo: `{"proyecto":"${"x".repeat(96 * 1024)}"}`,
+      }).then(
+        (r) => r.estado,
+        (falla: { code?: string }) => {
+          if (falla.code === "ECONNRESET" || falla.code === "EPIPE") return 413;
+          throw falla;
+        },
+      );
+      expect([400, 413]).toContain(estado);
+      expect(altas).toBe(0);
+    } finally {
+      iniciado.valor.detener();
     }
   });
 });

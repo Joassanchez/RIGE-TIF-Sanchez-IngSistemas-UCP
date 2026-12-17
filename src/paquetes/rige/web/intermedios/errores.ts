@@ -1,12 +1,8 @@
-import { metadatosError, type ErrorUso } from "../../aplicacion/errores";
-import { versionEsquemaSalida } from "../../aplicacion/respuestas";
-import { responderHtmlSpa, responderJson } from "../respuesta";
+import { errorInterno, errorServicioNoDisponible, metadatosError, type ErrorUso } from "../../aplicacion/errores";
+import { versionEsquemaSalida } from "@rige/contratos/salidas";
+import { esRutaApi, paginaError, responderJson } from "../respuesta";
 
 export type ManejadorHttp = (solicitud: Request) => Response | Promise<Response>;
-
-function htmlMinimo(titulo: string, mensaje: string): string {
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${titulo} · RIGE</title><link rel="stylesheet" href="/activos/tokens.css"><link rel="stylesheet" href="/activos/estilos.css"></head><body><main class="entry-main"><section class="analyze-box"><h1>${titulo}</h1><p>${mensaje}</p><a class="btn btn--secondary" href="/">Volver a Inicio</a></section></main></body></html>`;
-}
 
 export function serializarErrorApi(error: ErrorUso): {
   readonly estado: number;
@@ -38,17 +34,14 @@ export function serializarErrorApi(error: ErrorUso): {
   };
 }
 
-export function respuestaErrorApi(error: ErrorUso): Response {
-  const { estado, cuerpo } = serializarErrorApi(error);
-  return responderJson(estado, cuerpo);
+/** 503 controlado cuando una capacidad opcional del servicio no está disponible. */
+export function respuestaServicioNoDisponible(mensaje: string): Response {
+  return respuestaErrorApi(errorServicioNoDisponible(mensaje));
 }
 
-function esRutaApi(solicitud: Request): boolean {
-  try {
-    return new URL(solicitud.url).pathname.startsWith("/api/");
-  } catch {
-    return false;
-  }
+export function respuestaErrorApi(error: ErrorUso, cabeceras?: Record<string, string>): Response {
+  const { estado, cuerpo } = serializarErrorApi(error);
+  return responderJson(estado, cuerpo, cabeceras);
 }
 
 export function conErrores(
@@ -58,12 +51,9 @@ export function conErrores(
   const responderFallaInterna = (solicitud: Request, falla: unknown): Response => {
     registrarError?.(solicitud, falla);
     if (esRutaApi(solicitud)) {
-      return responderJson(500, {
-        esquema: versionEsquemaSalida,
-        error: { codigo: "interno", mensaje: "Falla interna de RIGE." },
-      });
+      return respuestaErrorApi(errorInterno);
     }
-    return responderHtmlSpa(500, htmlMinimo("Error 500", "Falla interna de RIGE."));
+    return paginaError(500, "Error 500", "Falla interna de RIGE.");
   };
 
   return (solicitud) => {

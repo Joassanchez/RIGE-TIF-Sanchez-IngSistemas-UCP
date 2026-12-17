@@ -3,14 +3,40 @@ import { compararAnalisis, obtenerHistorialProyecto, type ErrorApi } from "../ap
 import { Badge } from "../componentes/Badge";
 import { ErrorBanner } from "../componentes/ErrorBanner";
 import type { RespuestaComparacion, RespuestaHistorialProyecto } from "@rige/contratos/salidas";
-import { contieneCredencialValor, enmascararValorCredencial } from "../utilidades/credenciales";
+import { ValorConAviso } from "../componentes/AvisoCredencial";
 import {
   descargarJson,
   etiquetaVia,
   fechaLocal,
-  formatearValor,
   textoCortoUbicacion,
 } from "../utilidades/formato";
+
+type EstadoDiff = NonNullable<RespuestaComparacion["comparaciones"][number]["cambios"][number]["antes"]>;
+
+/** Celda de la comparación: valor completo con aviso si parece credencial literal (U-1). */
+export function CeldaDiff({
+  estado,
+  clave,
+  proyecto,
+  claseValor,
+}: {
+  readonly estado: EstadoDiff | null | undefined;
+  readonly clave: string | undefined;
+  readonly proyecto: string;
+  readonly claseValor: string;
+}) {
+  if (!estado) return <span className="cell-muted">—</span>;
+  const via = etiquetaVia(estado.determinante.via, estado.determinante.origen.tipo);
+  const ubicacion = estado.determinante.localizacion
+    ? textoCortoUbicacion(estado.determinante.referencia, proyecto, estado.determinante.localizacion)
+    : "";
+  return (
+    <div className="diff-cell">
+      <ValorConAviso valor={estado.valor} clave={clave} className={claseValor} />
+      <span className="diff-cell__origin">{ubicacion ? `${via} · ${ubicacion}` : via}</span>
+    </div>
+  );
+}
 
 export function VistaHistorial({
   analisisId,
@@ -33,16 +59,6 @@ export function VistaHistorial({
   const [comparacion, setComparacion] = useState<RespuestaComparacion | null>(null);
   const [errorCmp, setErrorCmp] = useState<ErrorApi | null>(null);
   const [cargandoCmp, setCargandoCmp] = useState(false);
-  const [reveladas, setReveladas] = useState<ReadonlySet<string>>(() => new Set());
-
-  const alternarRevelado = (claveCelda: string) => {
-    setReveladas((prev) => {
-      const next = new Set(prev);
-      if (next.has(claveCelda)) next.delete(claveCelda);
-      else next.add(claveCelda);
-      return next;
-    });
-  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -77,7 +93,6 @@ export function VistaHistorial({
 
   useEffect(() => {
     setFiltroAgente("");
-    setReveladas(new Set());
     if (!desde || !hasta || (historial?.analisis.length ?? 0) < 2) {
       setComparacion(null);
       setErrorCmp(null);
@@ -112,45 +127,6 @@ export function VistaHistorial({
   const filasDiff = (comparacion?.comparaciones ?? [])
     .filter((ag) => !filtroAgente || ag.agente === filtroAgente)
     .flatMap((ag) => ag.cambios.map((c) => ({ agente: ag.agente, cambio: c })));
-
-  type EstadoDiff = NonNullable<RespuestaComparacion["comparaciones"][number]["cambios"][number]["antes"]>;
-
-  const renderCeldaDiff = (claveCelda: string, estado: EstadoDiff | null | undefined, claseValor: string) => {
-    if (!estado) return <span className="cell-muted">—</span>;
-    const via = etiquetaVia(estado.determinante.via, estado.determinante.origen.tipo);
-    const ubicacion = estado.determinante.localizacion
-      ? textoCortoUbicacion(
-          estado.determinante.referencia,
-          proyecto,
-          estado.determinante.localizacion,
-        )
-      : "";
-    const esCredencial = contieneCredencialValor(estado.valor);
-    const estaRevelada = reveladas.has(claveCelda);
-    const textoValor = !esCredencial || estaRevelada
-      ? formatearValor(estado.valor)
-      : enmascararValorCredencial(estado.valor);
-    return (
-      <div className="diff-cell">
-        {esCredencial ? (
-          <div className="secret-value">
-            <span className={claseValor}>{textoValor}</span>
-            <Badge variante="warn">Posible credencial</Badge>
-            <button
-              type="button"
-              className="btn btn--secondary btn--xs"
-              onClick={() => alternarRevelado(claveCelda)}
-            >
-              {estaRevelada ? "Ocultar" : "Revelar"}
-            </button>
-          </div>
-        ) : (
-          <span className={claseValor}>{textoValor}</span>
-        )}
-        <span className="diff-cell__origin">{ubicacion ? `${via} · ${ubicacion}` : via}</span>
-      </div>
-    );
-  };
 
   const seccionGuardados = (
     <section className="section">
@@ -350,8 +326,12 @@ export function VistaHistorial({
                                 <strong>{agente}</strong>
                               </td>
                               <td className="cell-mono">{cambio.ruta.join(".")}</td>
-                              <td>{renderCeldaDiff(`${claveBase}-antes`, cambio.antes, "diff-cell__val cell-muted")}</td>
-                              <td>{renderCeldaDiff(`${claveBase}-despues`, cambio.despues, "diff-cell__val diff-after")}</td>
+                              <td>
+                                <CeldaDiff estado={cambio.antes} clave={cambio.ruta.at(-1)} proyecto={proyecto} claseValor="diff-cell__val cell-muted" />
+                              </td>
+                              <td>
+                                <CeldaDiff estado={cambio.despues} clave={cambio.ruta.at(-1)} proyecto={proyecto} claseValor="diff-cell__val diff-after" />
+                              </td>
                             </tr>
                           );
                         })
