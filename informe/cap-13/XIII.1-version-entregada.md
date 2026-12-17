@@ -1,6 +1,6 @@
 ## XIII.1 · Versión entregada y criterio de versionado
 
-La versión de la entrega final es la etiqueta anotada `v2.0.0` del [repositorio de RIGE](https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP), con commit y fecha [DATO PENDIENTE: fecha y commit de la etiqueta v2.0.0]. Su corrida de la CI es [DATO PENDIENTE: corrida de la CI sobre la etiqueta v2.0.0]. Consolida la arquitectura y la web descritas en IX.1 y conserva la salida JSON de la línea de comandos de `v1.0.0`. Sobre `2.0.0` se verifican de nuevo los tiempos y RNF-05 el 12/12/2026; esa verificación y sus límites constan en VI.2 y VI.5.
+La versión de la entrega final es la etiqueta anotada `v2.0.0` del [repositorio de RIGE](https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP), con commit `f34d93f` y fecha 17/12/2026. Su corrida de la CI, `50163198980`, es exitosa el 17/12/2026 en Ubuntu y en Windows. Consolida la arquitectura y la web descritas en IX.1 y conserva la salida JSON de la línea de comandos de `v1.0.0`. Sobre `2.0.0` se verifican de nuevo los tiempos y RNF-05 el 12/12/2026; esa verificación y sus límites constan en VI.2 y VI.5.
 
 La versión medida sigue siendo `v1.0.0` (`606fb04`, 13/11/2026). La entrega original de la AE4 es `v1.0.0+docs.1` (`4b014df`, 16/11/2026), con el mismo código que `v1.0.0` y la corrida exitosa n.º 43955620014 (Anexo III, A.III.8).
 

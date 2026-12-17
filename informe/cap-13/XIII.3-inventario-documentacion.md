@@ -1,6 +1,6 @@
 ## XIII.3 · Inventario de la documentación y del cierre
 
-La Tabla 64 detalla los cuatro PDF con nombre fijo de la carga en el aula virtual sobre `v2.0.0` [DATO PENDIENTE: instancia y fecha de la carga sobre v2.0.0]. Un cuadro de texto los acompaña, y la evidencia de proceso va al Portafolio Digital.
+La Tabla 64 detalla los cuatro PDF con nombre fijo de la carga sobre `v2.0.0`, realizada el 17/12/2026 en la [carpeta de Drive de la cátedra](https://drive.google.com/drive/folders/18SQsAXFNfqfvVuSwOhNNWWNz83XTYOuv). Un cuadro de texto los acompaña, y la evidencia de proceso va al Portafolio Digital.
 
 | **Archivo** | **Contenido** | **Fuente en el repositorio** | **Versión** |
 |---|---|---|---|

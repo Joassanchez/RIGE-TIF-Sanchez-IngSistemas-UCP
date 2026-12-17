@@ -1,14 +1,6 @@
 ## II.2 · Instrumentos, dinámicas aplicadas y alcance
 
-El relevamiento combina tres instrumentos, desarrollados en II.2.1 a II.2.3, con cuatro relevamientos complementarios:
-
-- Relevamiento técnico: código del tag 1.18.25 y escenarios controlados en un entorno limpio, con un directorio de usuario aislado, un proyecto vacío y sin plugins. Los escenarios parten de la guía del 21/09/2026 y se verifican del 13/10 al 14/11/2026. La Tabla A.I.1 registra 24 resultados con su estado de verificación; las vías excluidas constan en II.2.4 (Anexo I, A.I.1).
-
-- Contraste: soluciones publicadas y utilizables; pruebas del 17/09 y corte del 01/10/2026 (Anexo I, A.I.2).
-
-- Antecedentes de ruta absoluta: búsqueda complementaria del 19/10/2026 sobre reportes completos de OpenCode (Anexo I, A.I.4).
-
-- Versiones: conteo del 01/10/2026 sobre publicaciones y notas de OpenCode (II.3.4).
+El relevamiento combina tres instrumentos, desarrollados en II.2.1 a II.2.3, con cuatro relevamientos complementarios. El relevamiento técnico estudia el código del tag 1.18.25 y escenarios controlados en un entorno limpio, con un directorio de usuario aislado, un proyecto vacío y sin plugins. Los escenarios parten de la guía del 21/09/2026 y se verifican del 13/10 al 14/11/2026; la Tabla A.I.1 registra 24 resultados con su estado de verificación, y las vías excluidas constan en II.2.4 (Anexo I, A.I.1). El contraste reúne soluciones publicadas y utilizables, con pruebas del 17/09 y corte del 01/10/2026 (Anexo I, A.I.2). La búsqueda complementaria de antecedentes de ruta absoluta, del 19/10/2026, recorre reportes completos de OpenCode (Anexo I, A.I.4), y el conteo de versiones del 01/10/2026 abarca las publicaciones y notas de OpenCode (II.3.4).
 
 ### II.2.1 · Instrumento 1 · Medición con agentes de la línea de base
 
@@ -58,26 +50,10 @@ El material aportado por la organización se reúne en el Anexo II, A.II.3.
 
 ### II.2.4 · Alcance y límites del relevamiento
 
-- Sesgo del diseñador: una persona diseña banco y referencias, administra la medición y desarrolla RIGE, sin instancia ciega independiente del diseño. Admisión nativa y oráculo atenúan el sesgo. La lectura principal se fija el 22/10/2026, después del dato, y la prerregistrada se informa junto a ella. Ambas lecturas conservan la cobertura de cuatro de los cinco problemas (Anexo I, A.I.8).
+Los límites principales provienen del diseño de la medición. Una sola persona diseña el banco y las referencias, administra la medición y desarrolla RIGE, sin instancia ciega independiente del diseño; la admisión nativa y el oráculo atenúan ese sesgo. La lectura principal se fija el 22/10/2026, después del dato, y la prerregistrada se informa junto a ella; ambas conservan la cobertura de cuatro de los cinco problemas (Anexo I, A.I.8). El banco se construye sobre mecanismos documentados: la familia de ruta absoluta se incluye conociendo la falla del agente, sin muestreo de la práctica, y por diseño cuatro de los cinco problemas con éxito declarado falso pertenecen a esa familia. El quinto, N-14, pertenece a la familia `list: deny` y muestra la ruta absoluta como mecanismo observado. Por tratarse de un banco definido, los resultados se informan sin intervalos de confianza.
 
-- Banco construido sobre mecanismos documentados: la familia de ruta absoluta se incluye conociendo la falla del agente, sin muestreo de la práctica. Por diseño, cuatro de los cinco problemas con éxito declarado falso pertenecen a esa familia. El quinto, N-14, pertenece a la familia `list: deny` y muestra la ruta absoluta como mecanismo observado. Los resultados se informan sin intervalos de confianza por tratarse de un banco definido.
+La precisión de que RIGE evalúa la ruta de un archivo en forma relativa al proyecto, como OpenCode (criterio de aceptación 9 de RF-02), se acepta después de la línea de base; esta condición y la del banco son amenazas a la validez de la medición final (Anexo I, A.I.8). La medición usa una versión fija de la herramienta y un único modelo, compartido por `build` y la variante de Charles, con la sensibilidad a otro modelo pendiente (Anexo III, D-08). El contraste fuera del árbol conserva contenedor, arnés y modelo, por lo que persiste un posible efecto del laboratorio (Anexo I, A.I.8). Quedan fuera del diseño la persona receptora, el tiempo humano y el costo del retrabajo y de descubrir el cambio sin efecto (Anexo III, D-08).
 
-- Criterio posterior a la medición: la precisión de que RIGE evalúa la ruta de un archivo en forma relativa al proyecto, como OpenCode (criterio de aceptación 9 de RF-02), se acepta después de la línea de base. Esta condición y la del banco son amenazas a la validez de la medición final (Anexo I, A.I.8).
+En las incidencias, la selección por título y el codificador único producen subcobertura: el corpus es un piso de ocurrencia, con la prevalencia sin estimar (Anexo I, A.I.4). La entrevista cuenta con una única informante, un registro retrospectivo sin grabación y la pregunta 4 cerrada. La constancia se redacta el 15/10/2026, un día después de la reorientación, con los registros previos y la memoria del autor, y la referente la firma. El diseño excluye observar el trabajo y la configuración del equipo, de modo que quedan fuera los demás integrantes, su historial y sus trazas (Anexo I, A.I.3).
 
-- Herramienta y modelo: una versión fija y un único modelo compartido por `build` y la variante de Charles; sensibilidad a otro modelo pendiente (Anexo III, D-08).
-
-- Contraste fuera del árbol: conserva contenedor, arnés y modelo; persiste un posible efecto del laboratorio (Anexo I, A.I.8).
-
-- Sujeto humano: quedan fuera la persona receptora, el tiempo humano y el costo del retrabajo y de descubrir el cambio sin efecto (Anexo III, D-08).
-
-- Incidencias: título y codificador único producen subcobertura; el corpus es un piso de ocurrencia, con prevalencia sin estimar (Anexo I, A.I.4).
-
-- Entrevista: única informante, registro retrospectivo sin grabación y pregunta 4 cerrada. La constancia se redacta el 15/10/2026, un día después de la reorientación, con los registros previos y la memoria del autor, y la referente la firma. El diseño excluye observar el trabajo y la configuración del equipo; quedan fuera los demás integrantes, su historial y sus trazas (Anexo I, A.I.3).
-
-- Cobertura técnica: incluye el directorio administrado accesible y excluye configuración remota, preferencias gestionadas de macOS, archivos administrados con privilegios elevados y modificaciones por plugins (Anexo I, A.I.1).
-
-- Soluciones: corte documental al 01/10/2026, sin exhaustividad (Anexo I, A.I.2).
-
-- Cobertura regional: faltan datos sectoriales propios de adopción agéntica en el Nordeste argentino.
-
-- Contactos pendientes: autores de las incidencias y desarrolladores de OpenCode.
+La cobertura técnica incluye el directorio administrado accesible y excluye la configuración remota, las preferencias gestionadas de macOS, los archivos administrados con privilegios elevados y las modificaciones por plugins (Anexo I, A.I.1). El relevamiento de soluciones tiene corte documental al 01/10/2026, sin exhaustividad (Anexo I, A.I.2), y faltan datos sectoriales propios de adopción agéntica en el Nordeste argentino. Quedan pendientes los contactos con los autores de las incidencias y con los desarrolladores de OpenCode.

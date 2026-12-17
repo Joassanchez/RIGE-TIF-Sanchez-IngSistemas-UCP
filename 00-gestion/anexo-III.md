@@ -180,9 +180,9 @@ La Tabla A.III.7 reúne las referencias y el volumen de actividad del repositori
 |---|---|
 | Enlace al repositorio | <https://github.com/Joassanchez/RIGE-TIF-Sanchez-IngSistemas-UCP> |
 | Enlace al tablero de gestión | <https://trello.com/b/BhNydwGK> |
-| Período cubierto por el historial | 24/09/2026 a la etiqueta `v2.0.0` [DATO PENDIENTE: fecha de la etiqueta v2.0.0] |
+| Período cubierto por el historial | 24/09/2026 a la etiqueta `v2.0.0` (17/12/2026) |
 | Commits de los hitos | `v1` `a57c26b`, `v2` `be010cf`, `v3` `d8fa23e`, versión congelada `0df6cb7`, `v1.0.0` `606fb04`, `v1.0.0+docs.1` `4b014df` y `v1.0.0+ci.1` `0816347`; `v2.0.0`, en XIII.1 |
-| Cantidad de commits del autor en el período | [DATO PENDIENTE: commits hasta la etiqueta v2.0.0] hasta `v2.0.0`; 216 hasta `v1.0.0` y 229 hasta `v1.0.0+docs.1` |
+| Cantidad de commits del autor en el período | 265 hasta `v2.0.0`; 216 hasta `v1.0.0` y 229 hasta `v1.0.0+docs.1` |
 
 *Tabla A.III.7. Referencias del repositorio, del tablero y de los hitos. Fuente: elaboración propia sobre el historial del repositorio.*
 

@@ -101,6 +101,7 @@ Los scripts de `tools/` no fijan destinos: el agente elige la carpeta con esta t
 | Manual de despliegue | `src/` (dentro de la etiqueta entregada; 11 secciones de la Guía 07, §3) | carga: `AE4_Sanchez_Manual.pdf` | copia exacta del repositorio | Consigna AE4, apartados 3 y 7 |
 | Instrumentos 36 a 39 | `instrumentos/` | Portafolio AE4, punto (a); se vuelcan en los Caps. VIII, XI y XIII | `Instrumento36` a `Instrumento39` | Plantillas AE4 |
 | Instrumento 40 · Guion y contingencia | `instrumentos/` | Portafolio AE4, punto (g) | `Instrumento40` | Plantillas AE4 |
+| Tesis encuadernada | `informe/` + `informe/preliminares/` (variante `TESIS` de `armar.py`) | `05-entregas/` | `Tesis` | Versión para imprimir y encuadernar; decisión del autor del 17/12/2026 |
 | Bitácora individual | `00-gestion/bitacora.md` | carga: `AE4_Sanchez_Bitacora.pdf` | semanas 13 a 15 arriba | Consigna AE4, apartados 3 y 13 |
 
 Nomenclatura: `AAAAMMDD_TipoDocumento_Equipo_vN.ext` (Guía AE2, 10.2). Los scripts la aplican y nunca sobrescriben un archivo existente. **Carga de la AE4:** cuatro PDF con nombre fijo (`AE4_Sanchez_Informe.pdf`, `_Manual`, `_CapXII`, `_Bitacora`; Consigna AE4, apartado 3; lista 09, punto 29).
